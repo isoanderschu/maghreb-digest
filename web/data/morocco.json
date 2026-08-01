@@ -2,7 +2,7 @@
   "country": "morocco",
   "display_name": "Morocco",
   "country_code": "MA",
-  "generated_at": "2026-08-01T22:20:37.013467+00:00",
+  "generated_at": "2026-08-01T22:27:14.838197+00:00",
   "digest_date": "2026-08-01",
   "window_hours": 36,
   "stats": {
@@ -77,11 +77,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 1.0974,
+      "salience": 1.0898,
       "components": {
         "attention_mass": 1.6094,
         "alignment_entropy": 1.0,
-        "recency": 0.6431,
+        "recency": 0.6402,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -140,11 +140,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 1.0655,
+      "salience": 1.0496,
       "components": {
         "attention_mass": 1.3863,
         "alignment_entropy": 1.0,
-        "recency": 0.93,
+        "recency": 0.9257,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -193,11 +193,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.9559,
+      "salience": 0.9125,
       "components": {
         "attention_mass": 1.0986,
         "alignment_entropy": 1.0,
-        "recency": 0.957,
+        "recency": 0.9526,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -228,49 +228,6 @@
       ]
     },
     {
-      "id": "mo-20260801-005",
-      "headline_en": "Sebta : le bilan de la vague de migration grimpe à 67 morts, l'Espagne renforce sa frontière maritime",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "excluded": false,
-      "day_n": 1,
-      "salience": 0.9257,
-      "components": {
-        "attention_mass": 1.0986,
-        "alignment_entropy": 1.0,
-        "recency": 0.806,
-        "burst": 0.0,
-        "beat_affinity": 0.5
-      },
-      "alignments": [
-        "diaspora",
-        "independent"
-      ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/07/migration-sebta.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress FR",
-          "alignment": "independent",
-          "title": "Sebta : le bilan de la vague de migration grimpe à 67 morts, l'Espagne renforce sa frontière maritime",
-          "url": "https://fr.hespress.com/483716-sebta-le-bilan-de-la-vague-de-migration-grimpe-a-67-morts-lespagne-renforce-sa-frontiere-maritime.html",
-          "lang": "fr",
-          "published_at": "2026-08-01T17:10:06+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "Yabiladi",
-          "alignment": "diaspora",
-          "title": "Le bilan de la tentative de passage vers Ceuta s’élève à 67 morts",
-          "url": "https://www.yabiladi.com/articles/details/199828/bilan-tentative-passage-vers-ceuta.html",
-          "lang": "fr",
-          "published_at": "2026-08-01T10:38:00+00:00",
-          "is_lead": false
-        }
-      ]
-    },
-    {
       "id": "mo-20260801-002",
       "headline_en": "Le roi Mohammed VI préside à Tétouan la cérémonie de prestation de serment des Officiers lauréats des grandes écoles et Instituts militaires et paramilitaires",
       "summary_en": "",
@@ -279,11 +236,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.9138,
+      "salience": 0.8862,
       "components": {
         "attention_mass": 1.3863,
         "alignment_entropy": 0.9183,
-        "recency": 0.2736,
+        "recency": 0.2724,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -323,6 +280,49 @@
       ]
     },
     {
+      "id": "mo-20260801-005",
+      "headline_en": "Sebta : le bilan de la vague de migration grimpe à 67 morts, l'Espagne renforce sa frontière maritime",
+      "summary_en": "",
+      "topic": "politics",
+      "is_press_freedom": false,
+      "labelled": false,
+      "excluded": false,
+      "day_n": 1,
+      "salience": 0.8749,
+      "components": {
+        "attention_mass": 1.0986,
+        "alignment_entropy": 1.0,
+        "recency": 0.8023,
+        "burst": 0.0,
+        "beat_affinity": 0.5
+      },
+      "alignments": [
+        "diaspora",
+        "independent"
+      ],
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/07/migration-sebta.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress FR",
+          "alignment": "independent",
+          "title": "Sebta : le bilan de la vague de migration grimpe à 67 morts, l'Espagne renforce sa frontière maritime",
+          "url": "https://fr.hespress.com/483716-sebta-le-bilan-de-la-vague-de-migration-grimpe-a-67-morts-lespagne-renforce-sa-frontiere-maritime.html",
+          "lang": "fr",
+          "published_at": "2026-08-01T17:10:06+00:00",
+          "is_lead": true
+        },
+        {
+          "source_name": "Yabiladi",
+          "alignment": "diaspora",
+          "title": "Le bilan de la tentative de passage vers Ceuta s’élève à 67 morts",
+          "url": "https://www.yabiladi.com/articles/details/199828/bilan-tentative-passage-vers-ceuta.html",
+          "lang": "fr",
+          "published_at": "2026-08-01T10:38:00+00:00",
+          "is_lead": false
+        }
+      ]
+    },
+    {
       "id": "mo-20260801-007",
       "headline_en": "Sebta : Sánchez dénonce les positions « égoïstes » de certains pays européens",
       "summary_en": "",
@@ -331,11 +331,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.9,
+      "salience": 0.843,
       "components": {
         "attention_mass": 1.0986,
         "alignment_entropy": 1.0,
-        "recency": 0.6778,
+        "recency": 0.6747,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -374,11 +374,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.87,
+      "salience": 0.8057,
       "components": {
         "attention_mass": 1.0986,
         "alignment_entropy": 1.0,
-        "recency": 0.5278,
+        "recency": 0.5254,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -417,11 +417,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.8245,
+      "salience": 0.749,
       "components": {
         "attention_mass": 1.0986,
         "alignment_entropy": 1.0,
-        "recency": 0.3001,
+        "recency": 0.2987,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -460,11 +460,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.8147,
+      "salience": 0.7369,
       "components": {
         "attention_mass": 1.0986,
         "alignment_entropy": 1.0,
-        "recency": 0.2513,
+        "recency": 0.2502,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -503,11 +503,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.8143,
+      "salience": 0.7363,
       "components": {
         "attention_mass": 1.0986,
         "alignment_entropy": 1.0,
-        "recency": 0.2492,
+        "recency": 0.2481,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -546,11 +546,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5518,
+      "salience": 0.7198,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9975,
+        "recency": 0.9929,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -579,11 +579,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5502,
+      "salience": 0.7178,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9896,
+        "recency": 0.985,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -612,11 +612,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5495,
+      "salience": 0.7169,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.986,
+        "recency": 0.9815,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -645,11 +645,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5467,
+      "salience": 0.7135,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9722,
+        "recency": 0.9678,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -678,11 +678,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5464,
+      "salience": 0.7132,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9709,
+        "recency": 0.9664,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -711,11 +711,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.546,
+      "salience": 0.7127,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.969,
+        "recency": 0.9645,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -744,11 +744,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5435,
+      "salience": 0.7095,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9561,
+        "recency": 0.9517,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -777,11 +777,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5419,
+      "salience": 0.7075,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9481,
+        "recency": 0.9437,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -810,11 +810,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5414,
+      "salience": 0.7069,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9456,
+        "recency": 0.9412,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -843,11 +843,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5395,
+      "salience": 0.7046,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9363,
+        "recency": 0.932,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -876,11 +876,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5384,
+      "salience": 0.7032,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9308,
+        "recency": 0.9265,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -909,11 +909,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5369,
+      "salience": 0.7014,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9234,
+        "recency": 0.9191,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -942,11 +942,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5368,
+      "salience": 0.7012,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9228,
+        "recency": 0.9186,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -975,11 +975,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5358,
+      "salience": 0.7,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9179,
+        "recency": 0.9137,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1008,11 +1008,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5339,
+      "salience": 0.6975,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.908,
+        "recency": 0.9038,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1041,11 +1041,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5338,
+      "salience": 0.6974,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9075,
+        "recency": 0.9034,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1074,11 +1074,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5312,
+      "salience": 0.6942,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8945,
+        "recency": 0.8903,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1107,11 +1107,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5303,
+      "salience": 0.6931,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8901,
+        "recency": 0.886,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1140,11 +1140,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5288,
+      "salience": 0.6913,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8828,
+        "recency": 0.8787,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1173,11 +1173,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5278,
+      "salience": 0.69,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8779,
+        "recency": 0.8738,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1206,11 +1206,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5268,
+      "salience": 0.6888,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8727,
+        "recency": 0.8687,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1239,11 +1239,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5257,
+      "salience": 0.6874,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8673,
+        "recency": 0.8633,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1272,11 +1272,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5251,
+      "salience": 0.6866,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8643,
+        "recency": 0.8603,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1305,11 +1305,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5227,
+      "salience": 0.6836,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8521,
+        "recency": 0.8482,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1338,11 +1338,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5218,
+      "salience": 0.6825,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8476,
+        "recency": 0.8437,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1371,11 +1371,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5203,
+      "salience": 0.6807,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8402,
+        "recency": 0.8363,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1404,11 +1404,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.52,
+      "salience": 0.6803,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8387,
+        "recency": 0.8348,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1437,11 +1437,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5164,
+      "salience": 0.6758,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8205,
+        "recency": 0.8168,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1470,11 +1470,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.515,
+      "salience": 0.6741,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8137,
+        "recency": 0.81,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1503,11 +1503,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5136,
+      "salience": 0.6723,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8065,
+        "recency": 0.8028,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1536,11 +1536,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5119,
+      "salience": 0.6702,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7981,
+        "recency": 0.7944,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1569,11 +1569,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5099,
+      "salience": 0.6677,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.788,
+        "recency": 0.7844,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1602,11 +1602,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5085,
+      "salience": 0.666,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7812,
+        "recency": 0.7776,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1635,11 +1635,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5085,
+      "salience": 0.666,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7812,
+        "recency": 0.7776,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1668,11 +1668,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5077,
+      "salience": 0.665,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7772,
+        "recency": 0.7737,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1701,11 +1701,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5069,
+      "salience": 0.6639,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.773,
+        "recency": 0.7695,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1734,11 +1734,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5034,
+      "salience": 0.6597,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7559,
+        "recency": 0.7524,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1767,11 +1767,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5033,
+      "salience": 0.6595,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7552,
+        "recency": 0.7518,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1800,11 +1800,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5027,
+      "salience": 0.6587,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.752,
+        "recency": 0.7485,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1833,11 +1833,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5023,
+      "salience": 0.6583,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7504,
+        "recency": 0.7469,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1866,11 +1866,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5018,
+      "salience": 0.6577,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7478,
+        "recency": 0.7443,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1899,11 +1899,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5004,
+      "salience": 0.6559,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7406,
+        "recency": 0.7372,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1932,11 +1932,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5002,
+      "salience": 0.6556,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7397,
+        "recency": 0.7363,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1965,11 +1965,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4984,
+      "salience": 0.6534,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7307,
+        "recency": 0.7273,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1998,11 +1998,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4967,
+      "salience": 0.6513,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7222,
+        "recency": 0.7189,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2031,11 +2031,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4966,
+      "salience": 0.6512,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7217,
+        "recency": 0.7184,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2064,11 +2064,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4963,
+      "salience": 0.6508,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7201,
+        "recency": 0.7168,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2097,11 +2097,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4945,
+      "salience": 0.6485,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7111,
+        "recency": 0.7079,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2130,11 +2130,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4923,
+      "salience": 0.6458,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7001,
+        "recency": 0.6969,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2163,11 +2163,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4915,
+      "salience": 0.6449,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6963,
+        "recency": 0.6931,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2196,11 +2196,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4913,
+      "salience": 0.6446,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6953,
+        "recency": 0.6921,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2229,11 +2229,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4901,
+      "salience": 0.6431,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6894,
+        "recency": 0.6862,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2262,11 +2262,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4891,
+      "salience": 0.6418,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6842,
+        "recency": 0.681,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2295,11 +2295,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4877,
+      "salience": 0.64,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.677,
+        "recency": 0.6739,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2328,11 +2328,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4877,
+      "salience": 0.64,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.677,
+        "recency": 0.6739,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2361,11 +2361,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4874,
+      "salience": 0.6397,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6756,
+        "recency": 0.6725,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2394,11 +2394,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4868,
+      "salience": 0.639,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6729,
+        "recency": 0.6698,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2427,11 +2427,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4858,
+      "salience": 0.6377,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6676,
+        "recency": 0.6645,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2460,11 +2460,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4855,
+      "salience": 0.6374,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6663,
+        "recency": 0.6632,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2493,11 +2493,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4842,
+      "salience": 0.6358,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6599,
+        "recency": 0.6568,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2535,11 +2535,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.483,
+      "salience": 0.6342,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6535,
+        "recency": 0.6505,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2568,11 +2568,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4828,
+      "salience": 0.634,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6526,
+        "recency": 0.6496,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2601,11 +2601,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4824,
+      "salience": 0.6334,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6505,
+        "recency": 0.6475,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2634,11 +2634,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4821,
+      "salience": 0.6332,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6494,
+        "recency": 0.6464,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2667,11 +2667,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4817,
+      "salience": 0.6326,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6472,
+        "recency": 0.6442,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2700,11 +2700,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4801,
+      "salience": 0.6306,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6391,
+        "recency": 0.6362,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2733,11 +2733,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4787,
+      "salience": 0.6289,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6321,
+        "recency": 0.6292,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2766,11 +2766,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4782,
+      "salience": 0.6283,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6299,
+        "recency": 0.627,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2799,11 +2799,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4781,
+      "salience": 0.6282,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6294,
+        "recency": 0.6265,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2832,11 +2832,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4781,
+      "salience": 0.6282,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6293,
+        "recency": 0.6264,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2865,11 +2865,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4775,
+      "salience": 0.6275,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6264,
+        "recency": 0.6235,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2898,11 +2898,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.476,
+      "salience": 0.6255,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6187,
+        "recency": 0.6159,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2931,11 +2931,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.476,
+      "salience": 0.6255,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6187,
+        "recency": 0.6159,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2964,11 +2964,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4748,
+      "salience": 0.6241,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6128,
+        "recency": 0.61,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2997,11 +2997,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4737,
+      "salience": 0.6226,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.607,
+        "recency": 0.6042,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3030,11 +3030,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4711,
+      "salience": 0.6194,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5942,
+        "recency": 0.5915,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3063,11 +3063,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.471,
+      "salience": 0.6194,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5939,
+        "recency": 0.5912,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3096,11 +3096,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4708,
+      "salience": 0.619,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5925,
+        "recency": 0.5898,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3129,11 +3129,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4699,
+      "salience": 0.6179,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5881,
+        "recency": 0.5854,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3162,11 +3162,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4699,
+      "salience": 0.6179,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5881,
+        "recency": 0.5854,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3195,11 +3195,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4681,
+      "salience": 0.6157,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5791,
+        "recency": 0.5764,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3228,11 +3228,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4676,
+      "salience": 0.615,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5765,
+        "recency": 0.5738,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3261,11 +3261,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4668,
+      "salience": 0.6141,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5726,
+        "recency": 0.5699,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3294,11 +3294,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4658,
+      "salience": 0.6129,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5679,
+        "recency": 0.5653,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3327,11 +3327,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4647,
+      "salience": 0.6114,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5621,
+        "recency": 0.5595,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3360,11 +3360,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4646,
+      "salience": 0.6113,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5616,
+        "recency": 0.559,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3393,11 +3393,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4627,
+      "salience": 0.609,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5524,
+        "recency": 0.5499,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3426,11 +3426,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4625,
+      "salience": 0.6087,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5511,
+        "recency": 0.5485,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3459,11 +3459,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4601,
+      "salience": 0.6058,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5394,
+        "recency": 0.5369,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3492,11 +3492,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4531,
+      "salience": 0.597,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5042,
+        "recency": 0.5018,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3525,11 +3525,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.44,
+      "salience": 0.5808,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.4389,
+        "recency": 0.4369,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3558,11 +3558,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4311,
+      "salience": 0.5696,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3941,
+        "recency": 0.3923,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3591,11 +3591,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4311,
+      "salience": 0.5696,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3941,
+        "recency": 0.3923,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3624,11 +3624,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4311,
+      "salience": 0.5696,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3941,
+        "recency": 0.3923,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3657,11 +3657,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4311,
+      "salience": 0.5696,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3941,
+        "recency": 0.3923,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3690,11 +3690,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4311,
+      "salience": 0.5696,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3941,
+        "recency": 0.3923,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3723,11 +3723,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4269,
+      "salience": 0.5644,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3732,
+        "recency": 0.3715,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3756,11 +3756,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4263,
+      "salience": 0.5637,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3701,
+        "recency": 0.3684,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3788,12 +3788,12 @@
       "is_press_freedom": false,
       "labelled": false,
       "excluded": false,
-      "day_n": 1,
-      "salience": 0.4262,
+      "day_n": 2,
+      "salience": 0.5635,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3695,
+        "recency": 0.3678,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3822,11 +3822,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4227,
+      "salience": 0.5592,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3521,
+        "recency": 0.3504,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3855,11 +3855,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4219,
+      "salience": 0.5582,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3482,
+        "recency": 0.3466,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3888,11 +3888,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4214,
+      "salience": 0.5576,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3455,
+        "recency": 0.3439,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3921,11 +3921,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4204,
+      "salience": 0.5563,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3405,
+        "recency": 0.3389,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3954,11 +3954,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4196,
+      "salience": 0.5554,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3367,
+        "recency": 0.3351,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3987,11 +3987,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4185,
+      "salience": 0.554,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3313,
+        "recency": 0.3298,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4020,11 +4020,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4173,
+      "salience": 0.5525,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.325,
+        "recency": 0.3235,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4053,11 +4053,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4154,
+      "salience": 0.5501,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3157,
+        "recency": 0.3142,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4086,11 +4086,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4145,
+      "salience": 0.549,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3113,
+        "recency": 0.3099,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4119,11 +4119,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4141,
+      "salience": 0.5486,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3094,
+        "recency": 0.308,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4152,11 +4152,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4137,
+      "salience": 0.548,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3072,
+        "recency": 0.3058,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4177,39 +4177,6 @@
       ]
     },
     {
-      "id": "mo-20260801-137",
-      "headline_en": "Revue du web. CAN féminine: le Maroc s’impose face à l’Algérie et se rapproche d’une qualification pour le deuxième tour",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "excluded": false,
-      "day_n": 2,
-      "salience": 0.4131,
-      "components": {
-        "attention_mass": 0.6931,
-        "alignment_entropy": 0.0,
-        "recency": 0.304,
-        "burst": 0.0,
-        "beat_affinity": 0.5
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/UTPT2X5OKNAU3KOPUZXCTXZNHA.webp?auth=73712ea56d52245c5d7bfd2b631bd5729a92b53c8e127962c774cfa5f0897a24&smart=true&width=1320&height=880",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "alignment": "palace_close",
-          "title": "Revue du web. CAN féminine: le Maroc s’impose face à l’Algérie et se rapproche d’une qualification pour le deuxième tour",
-          "url": "https://fr.le360.ma/societe/revue-du-web-can-feminine-le-maroc-simpose-face-a-lalgerie-et-se-rapproche-dune-qualification-pour_M3NZS6HBVFCLFB6EZ3DETEAVRQ/",
-          "lang": "fr",
-          "published_at": "2026-07-31T17:46:06+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
       "id": "mo-20260801-060",
       "headline_en": "Ces héritiers qui reprendront les rênes : Hamza Kabbaj, l'héritier qui a ouvert la Bourse",
       "summary_en": "",
@@ -4218,11 +4185,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.413,
+      "salience": 0.5472,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3038,
+        "recency": 0.3024,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4243,6 +4210,39 @@
       ]
     },
     {
+      "id": "mo-20260801-137",
+      "headline_en": "Revue du web. CAN féminine: le Maroc s’impose face à l’Algérie et se rapproche d’une qualification pour le deuxième tour",
+      "summary_en": "",
+      "topic": "politics",
+      "is_press_freedom": false,
+      "labelled": false,
+      "excluded": false,
+      "day_n": 2,
+      "salience": 0.5472,
+      "components": {
+        "attention_mass": 0.6931,
+        "alignment_entropy": 0.0,
+        "recency": 0.3026,
+        "burst": 0.0,
+        "beat_affinity": 0.5
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/UTPT2X5OKNAU3KOPUZXCTXZNHA.webp?auth=73712ea56d52245c5d7bfd2b631bd5729a92b53c8e127962c774cfa5f0897a24&smart=true&width=1320&height=880",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "alignment": "palace_close",
+          "title": "Revue du web. CAN féminine: le Maroc s’impose face à l’Algérie et se rapproche d’une qualification pour le deuxième tour",
+          "url": "https://fr.le360.ma/societe/revue-du-web-can-feminine-le-maroc-simpose-face-a-lalgerie-et-se-rapproche-dune-qualification-pour_M3NZS6HBVFCLFB6EZ3DETEAVRQ/",
+          "lang": "fr",
+          "published_at": "2026-07-31T17:46:06+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
       "id": "mo-20260801-061",
       "headline_en": "Ces héritiers qui reprendront les rênes : Omar Lazraq, la relève par le haut standing",
       "summary_en": "",
@@ -4251,11 +4251,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4126,
+      "salience": 0.5467,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3018,
+        "recency": 0.3004,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4284,11 +4284,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4125,
+      "salience": 0.5465,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3011,
+        "recency": 0.2997,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4317,11 +4317,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4119,
+      "salience": 0.5458,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2981,
+        "recency": 0.2967,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4350,11 +4350,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4117,
+      "salience": 0.5455,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.297,
+        "recency": 0.2956,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4383,11 +4383,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4115,
+      "salience": 0.5453,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2963,
+        "recency": 0.295,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4416,11 +4416,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4112,
+      "salience": 0.5449,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2946,
+        "recency": 0.2933,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4449,11 +4449,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4099,
+      "salience": 0.5433,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2881,
+        "recency": 0.2868,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4482,11 +4482,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4087,
+      "salience": 0.5418,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2821,
+        "recency": 0.2809,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4507,39 +4507,6 @@
       ]
     },
     {
-      "id": "mo-20260801-067",
-      "headline_en": "Témoignage. “Moi Anas*, j’ai tenté Sebta et je remettrai ça”",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "excluded": false,
-      "day_n": 2,
-      "salience": 0.4085,
-      "components": {
-        "attention_mass": 0.6931,
-        "alignment_entropy": 0.0,
-        "recency": 0.2811,
-        "burst": 0.0,
-        "beat_affinity": 0.5
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "TelQuel",
-          "alignment": "independent",
-          "title": "Témoignage. “Moi Anas*, j’ai tenté Sebta et je remettrai ça”",
-          "url": "https://telquel.ma/2026/07/31/temoignage-moi-anas-jai-tente-sebta-et-je-remettrai-ca_2001670",
-          "lang": "fr",
-          "published_at": "2026-07-31T15:52:58+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
       "id": "mo-20260801-140",
       "headline_en": "Le producteur marocain Zakaria Alaoui raconte les coulisses de «L’Odyssée» au Maroc",
       "summary_en": "",
@@ -4548,11 +4515,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4085,
+      "salience": 0.5416,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2812,
+        "recency": 0.2799,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4573,6 +4540,39 @@
       ]
     },
     {
+      "id": "mo-20260801-067",
+      "headline_en": "Témoignage. “Moi Anas*, j’ai tenté Sebta et je remettrai ça”",
+      "summary_en": "",
+      "topic": "politics",
+      "is_press_freedom": false,
+      "labelled": false,
+      "excluded": false,
+      "day_n": 2,
+      "salience": 0.5415,
+      "components": {
+        "attention_mass": 0.6931,
+        "alignment_entropy": 0.0,
+        "recency": 0.2798,
+        "burst": 0.0,
+        "beat_affinity": 0.5
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "TelQuel",
+          "alignment": "independent",
+          "title": "Témoignage. “Moi Anas*, j’ai tenté Sebta et je remettrai ça”",
+          "url": "https://telquel.ma/2026/07/31/temoignage-moi-anas-jai-tente-sebta-et-je-remettrai-ca_2001670",
+          "lang": "fr",
+          "published_at": "2026-07-31T15:52:58+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
       "id": "mo-20260801-068",
       "headline_en": "NEET : les grands oubliés des politiques de l'emploi",
       "summary_en": "",
@@ -4581,11 +4581,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4084,
+      "salience": 0.5414,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2805,
+        "recency": 0.2792,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4614,11 +4614,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4082,
+      "salience": 0.5411,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2796,
+        "recency": 0.2783,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4647,11 +4647,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.408,
+      "salience": 0.541,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2789,
+        "recency": 0.2777,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4680,11 +4680,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4079,
+      "salience": 0.5408,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2783,
+        "recency": 0.277,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4713,11 +4713,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4076,
+      "salience": 0.5404,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2766,
+        "recency": 0.2753,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4746,11 +4746,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4072,
+      "salience": 0.54,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2749,
+        "recency": 0.2736,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4779,11 +4779,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4067,
+      "salience": 0.5393,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2721,
+        "recency": 0.2708,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4812,11 +4812,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.406,
+      "salience": 0.5385,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2689,
+        "recency": 0.2677,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4845,11 +4845,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4053,
+      "salience": 0.5376,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2654,
+        "recency": 0.2642,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4878,11 +4878,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4046,
+      "salience": 0.5367,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2616,
+        "recency": 0.2604,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4911,11 +4911,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4029,
+      "salience": 0.5346,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2533,
+        "recency": 0.2522,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4944,11 +4944,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4028,
+      "salience": 0.5344,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2525,
+        "recency": 0.2513,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4977,11 +4977,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4027,
+      "salience": 0.5343,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2521,
+        "recency": 0.2509,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5010,11 +5010,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4027,
+      "salience": 0.5343,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2521,
+        "recency": 0.2509,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5043,11 +5043,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4016,
+      "salience": 0.533,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2469,
+        "recency": 0.2458,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5076,11 +5076,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4013,
+      "salience": 0.5326,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2452,
+        "recency": 0.244,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5109,11 +5109,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4011,
+      "salience": 0.5323,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2441,
+        "recency": 0.243,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5142,11 +5142,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4011,
+      "salience": 0.5323,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2441,
+        "recency": 0.243,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5175,11 +5175,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4008,
+      "salience": 0.532,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2428,
+        "recency": 0.2416,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5208,11 +5208,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4008,
+      "salience": 0.5319,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2425,
+        "recency": 0.2414,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5241,11 +5241,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4005,
+      "salience": 0.5316,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2413,
+        "recency": 0.2402,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5274,11 +5274,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4002,
+      "salience": 0.5312,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2398,
+        "recency": 0.2387,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5307,11 +5307,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.3999,
+      "salience": 0.5308,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.238,
+        "recency": 0.2369,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5340,11 +5340,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.3998,
+      "salience": 0.5307,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2378,
+        "recency": 0.2367,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5373,11 +5373,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.3998,
+      "salience": 0.5307,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2377,
+        "recency": 0.2366,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5406,11 +5406,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.3998,
+      "salience": 0.5307,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2376,
+        "recency": 0.2365,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5439,11 +5439,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.3996,
+      "salience": 0.5305,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2366,
+        "recency": 0.2355,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5472,11 +5472,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.3993,
+      "salience": 0.5301,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2351,
+        "recency": 0.234,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5505,11 +5505,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.3989,
+      "salience": 0.5296,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2331,
+        "recency": 0.2321,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5538,11 +5538,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.3987,
+      "salience": 0.5293,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2321,
+        "recency": 0.231,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5571,11 +5571,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.3985,
+      "salience": 0.5291,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2313,
+        "recency": 0.2303,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5604,11 +5604,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.3985,
+      "salience": 0.5291,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2311,
+        "recency": 0.23,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5637,11 +5637,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.3981,
+      "salience": 0.5286,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2293,
+        "recency": 0.2283,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5670,11 +5670,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.3978,
+      "salience": 0.5283,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2278,
+        "recency": 0.2268,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5703,11 +5703,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.3977,
+      "salience": 0.5281,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2272,
+        "recency": 0.2261,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5736,11 +5736,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.3976,
+      "salience": 0.528,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2269,
+        "recency": 0.2259,
         "burst": 0.0,
         "beat_affinity": 0.5
       },

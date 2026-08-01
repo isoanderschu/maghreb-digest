@@ -77,5 +77,22 @@ misclassification is recoverable.
 - Cross-lingual linking is wired but inert — needs a multilingual embedding key,
   so Arabic and French clusters of the same event currently stay separate.
 - Cluster-merge weights are cold-start guesses, not fitted.
-- **Outlet alignment labels are an outsider's first pass** and drive a ranking
-  signal — they should be confirmed before the spread bars are trusted.
+
+## To do
+
+**Editorial line.** Each outlet can be tagged with where it sits politically
+(state / palace-close / independent / critical / diaspora). That enables a real
+measurement: the entropy of the editorial-line mix covering a story separates an
+*announcement* (one camp talking) from an *argument* (several camps engaged) —
+the thing no commercial product computes.
+
+It is **switched off in this version**: the tags are still in `config/*.yml` and
+the signal is still computed, but it is weighted 0 and hidden in the UI. The
+measurement is only as good as the tags, and the current ones are an outsider's
+guess. Turning it on means sourcing the tags from someone who knows these
+outlets, then changing one weight in `pipeline/src/score.py`.
+
+**Other open items**
+- English summaries: currently one per story. Possibly redundant once the story
+  headline is in English — worth deciding before wiring the API key.
+- Burst scoring, cross-lingual linking, fitted merge weights (above).

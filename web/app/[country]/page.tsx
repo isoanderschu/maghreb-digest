@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import Shell from "@/components/Shell";
 import StoryBlock from "@/components/StoryBlock";
 import {
-  ALIGNMENT_LABEL,
   availableCountries,
   getDigest,
   rankedStories,
@@ -69,10 +68,7 @@ export default async function CountryPage({
         <div>
           {allHeadlines.map(({ article, story }) => (
             <div className="headline-row" key={article.url}>
-              <span className="who">
-                <span className={`dot align-${article.alignment}`} />
-                {article.source_name}
-              </span>
+              <span className="who">{article.source_name}</span>
               <span className="what">
                 <a
                   href={article.url}
@@ -111,11 +107,6 @@ export default async function CountryPage({
             stories fall back to their lead headline.
           </div>
         )}
-        <div style={{ marginTop: 6 }}>
-          Alignment labels ({Object.values(ALIGNMENT_LABEL).join(", ")}) are a
-          first pass and drive the ranking — worth confirming before trusting
-          the spread bars.
-        </div>
       </div>
     </Shell>
   );

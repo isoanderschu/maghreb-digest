@@ -1,13 +1,14 @@
 """Salience scoring.
 
-Four components, stored separately so weights can be retuned without re-running
-the pipeline. Two are fully active in v1; two need inputs that do not exist yet
-and report 0.0 rather than being faked:
+Components are stored separately so weights can be retuned without re-running
+the pipeline. Inactive ones report 0.0 rather than being approximated - a faked
+signal would silently distort the ranking:
 
   attention_mass    ACTIVE   distinct outlets, log-damped
-  alignment_entropy ACTIVE   how politically contested the coverage is
+  recency           ACTIVE   newest item, decayed over 24h
+  beat_affinity     ACTIVE   from the labeller (0 without an API key)
+  alignment_entropy PARKED   still computed, weighted 0 - see README
   burst             INACTIVE needs weeks of per-country volume history
-  beat_affinity     INACTIVE needs an LLM key
 
 Weights below are a guess. There is no ground truth for "what she should have
 read", so these are a starting point to be tuned against real reactions.
@@ -19,11 +20,11 @@ from collections import Counter
 from datetime import datetime, timezone
 
 WEIGHTS = {
-    "attention_mass": 0.40,
-    "alignment_entropy": 0.25,
-    "recency": 0.20,
-    "burst": 0.0,          # activate once history exists
-    "beat_affinity": 0.15,
+    "attention_mass": 0.50,
+    "recency": 0.25,
+    "beat_affinity": 0.25,
+    "alignment_entropy": 0.0,  # parked - see README "Editorial line"
+    "burst": 0.0,              # activate once history exists
 }
 
 # Per-(outlet x topic) authority is the design goal; v1 uses a flat per-outlet
@@ -45,11 +46,14 @@ def attention_mass(cluster: list[dict], authority: dict[str, float] | None = Non
 
 
 def alignment_entropy(cluster: list[dict]) -> float:
-    """Shannon entropy over the alignment mix of the covering outlets.
+    """Shannon entropy over the editorial-line mix of the covering outlets.
 
-    Low entropy = one political camp talking, i.e. an announcement.
-    High entropy = state AND independent AND critical outlets all engaged,
-    i.e. a genuine national argument. Normalised to [0, 1].
+    PARKED at weight 0 and hidden in the UI. The measurement is sound - low
+    entropy means one camp is talking (an announcement), high entropy means the
+    coverage is contested - but it is only as good as the per-outlet editorial
+    line labels, which are currently an outsider's guess. Kept computed so it
+    can be switched back on by changing one weight once the labels are sourced
+    from someone who actually knows these outlets.
     """
     seen: dict[str, str] = {}
     for it in cluster:

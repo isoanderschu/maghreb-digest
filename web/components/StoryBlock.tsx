@@ -1,10 +1,4 @@
-import {
-  ALIGNMENT_LABEL,
-  alignmentSpread,
-  relativeTime,
-  type Article,
-  type Story,
-} from "@/lib/data";
+import { relativeTime, type Article, type Story } from "@/lib/data";
 
 function isRTL(lang: string) {
   return lang === "ar";
@@ -14,10 +8,7 @@ function SourceRow({ article }: { article: Article }) {
   return (
     <div className="src">
       <div className="src-meta">
-        <span className={`dot align-${article.alignment}`} />
         <span className="src-name">{article.source_name}</span>
-        <span>·</span>
-        <span>{ALIGNMENT_LABEL[article.alignment] ?? article.alignment}</span>
         {article.published_at && (
           <>
             <span>·</span>
@@ -48,7 +39,6 @@ export default function StoryBlock({ story }: { story: Story }) {
   const visible = rest.slice(0, 3);
   const hidden = rest.slice(3);
   const outlets = new Set(story.articles.map((a) => a.source_name)).size;
-  const spread = alignmentSpread(story);
 
   return (
     <article className="story">
@@ -105,17 +95,6 @@ export default function StoryBlock({ story }: { story: Story }) {
           {outlets} {outlets === 1 ? "outlet" : "outlets"}
         </span>
         <span>{story.topic}</span>
-        {outlets > 1 && (
-          <span
-            className="spread"
-            title="Shannon entropy over the political alignment of the covering outlets. Low means one camp is talking; high means the coverage is contested."
-          >
-            alignment spread
-            <span className="spread-bar">
-              <i style={{ width: `${Math.round(spread * 100)}%` }} />
-            </span>
-          </span>
-        )}
       </div>
     </article>
   );
