@@ -19,7 +19,20 @@ UA = (
     "(KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 )
 HEADERS = {"User-Agent": UA, "Accept-Language": "fr,ar,en;q=0.8"}
-TIMEOUT = 20
+# A daily cron must not hang on one stalled host. 12s connect+read with a
+# single retry bounds the worst case at ~25s per URL instead of an open wait.
+TIMEOUT = 12
+
+_SESSION = requests.Session()
+_SESSION.mount(
+    "https://",
+    requests.adapters.HTTPAdapter(
+        max_retries=requests.adapters.Retry(
+            total=1, backoff_factor=0.5, status_forcelist=[502, 503, 504]
+        ),
+        pool_maxsize=16,
+    ),
+)
 
 NS = {
     "sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
@@ -52,7 +65,7 @@ def url_hash(url: str) -> str:
 
 def _get(url: str, **kw) -> requests.Response | None:
     try:
-        r = requests.get(url, headers=HEADERS, timeout=TIMEOUT, **kw)
+        r = _SESSION.get(url, headers=HEADERS, timeout=TIMEOUT, **kw)
         r.raise_for_status()
         return r
     except Exception:
@@ -138,6 +151,11 @@ def fetch_rss(source, window_hours):
                 "summary": body or summary,
                 "published_at": published,
                 "image_url": image,
+                "categories": [
+                    t.get("term", "").strip().lower()
+                    for t in (e.get("tags") or [])
+                    if t.get("term")
+                ],
             }
         )
     return out
@@ -255,9 +273,69 @@ def fetch_gnews(source, window_hours):
     return out
 
 
+def url_section(url: str) -> str | None:
+    """First meaningful path segment, which most of these outlets use as the
+    section (`/politique`, `/sports`, `/culture`)."""
+    path = urlparse(url).path.strip("/").split("/")
+    for seg in path:
+        if seg and not seg.isdigit() and len(seg) < 40:
+            return seg.lower()
+    return None
+
+
+def _section_of(item: dict, spec: dict) -> str | None:
+    if spec.get("from_url"):
+        return url_section(item.get("url") or "")
+    if spec.get("from_feed_category"):
+        cats = item.get("categories") or []
+        return cats[0] if cats else None
+    return item.get("section")
+
+
+def _section_allowed(item: dict, spec: dict) -> bool:
+    """Allow/deny on section. Absent section is always allowed - we never drop
+    an item just because the outlet gave us no metadata."""
+    include = {s.lower() for s in spec.get("include", [])}
+    exclude = {s.lower() for s in spec.get("exclude", [])}
+    if spec.get("from_feed_category"):
+        cats = {c.lower() for c in (item.get("categories") or [])}
+        if not cats:
+            return True
+        if exclude and cats & exclude:
+            return False
+        return not include or bool(cats & include)
+    section = _section_of(item, spec)
+    if section is None:
+        return True
+    if exclude and section in exclude:
+        return False
+    return not include or section in include
+
+
 def fetch_source(source: dict, window_hours: int) -> list[dict]:
-    """Run one source's adapter and normalise the results."""
-    items = get_adapter(source["method"])(source, window_hours)
+    """Run one source's adapter and normalise the results.
+
+    A source may fan out into several section feeds; sections the outlet
+    publishes but we do not want (sport, culture) are simply never fetched.
+    """
+    spec = source.get("sections") or {}
+    template = spec.get("feed_template")
+
+    if template:
+        items = []
+        for section in spec.get("include", []):
+            child = {**source, "url": template.format(section=section)}
+            child.pop("sections", None)
+            for it in get_adapter(source["method"])(child, window_hours):
+                it["section"] = section
+                items.append(it)
+    else:
+        items = get_adapter(source["method"])(source, window_hours)
+        if spec:
+            items = [it for it in items if _section_allowed(it, spec)]
+        for it in items:
+            it.setdefault("section", _section_of(it, spec))
+
     cutoff = datetime.now(timezone.utc) - timedelta(hours=window_hours)
     now = datetime.now(timezone.utc)
 
@@ -274,6 +352,8 @@ def fetch_source(source: dict, window_hours: int) -> list[dict]:
         it["alignment"] = source["alignment"]
         it["lang"] = source.get("lang", "fr")
         it["url_hash"] = url_hash(it["url"])
+        it.setdefault("section", None)
+        it["corroboration_only"] = bool(source.get("corroboration_only"))
         # Tier-C sources are on the Google News fallback precisely because
         # their own site is unreachable (Cloudflare, or a JS-only SPA), so
         # fetching the resolved page is guaranteed to fail - it just fails

@@ -3,25 +3,35 @@ country_code: MA
 display_name: Morocco
 languages: [ar, fr, en]
 
-# alignment ∈ state | palace_close | independent | critical | diaspora
-# NOTE: these are a first pass and drive a ranking signal (alignment entropy).
-# They should be reviewed by the reader before being trusted.
+# Relevance is handled at INTAKE wherever the outlet exposes structure, not by
+# filtering text afterwards. Measured on a real day, keyword filters misfire
+# badly in these languages: حفل means both "party" and "ceremony", so the King's
+# allegiance ceremony scored as entertainment; "recettes" is both "recipes" and
+# "revenues", so tourism revenue data scored as lifestyle. Sections are
+# unambiguous, so we simply never ingest sport or culture.
+#
+# `alignment` is retained but unused in v1 - see README "Editorial line".
 
 sources:
-  # ---- Tier A: direct RSS ----
+  # ---- Hespress: per-section feeds (10-12 items EACH, vs 10 for the mixed
+  #      feed) - so this both drops sport and roughly triples relevant volume.
   - id: hespress_ar
     name: Hespress
     method: rss
-    url: https://www.hespress.com/feed
     lang: ar
     alignment: independent
+    sections:
+      feed_template: "https://www.hespress.com/{section}/feed"
+      include: [politique, economie, societe, regions, faits-divers]
 
   - id: hespress_fr
     name: Hespress FR
     method: rss
-    url: https://fr.hespress.com/feed
     lang: fr
     alignment: independent
+    sections:
+      feed_template: "https://fr.hespress.com/{section}/feed"
+      include: [politique, economie, societe, regions]
 
   - id: telquel
     name: TelQuel
@@ -29,6 +39,11 @@ sources:
     url: https://telquel.ma/feed
     lang: fr
     alignment: independent
+    # No section feeds (Cloudflare blocks them); the main feed carries
+    # <category> tags, which fetch.py reads instead.
+    sections:
+      from_feed_category: true
+      exclude: [culture, sport, sports, lifestyle, "art de vivre", people]
 
   - id: aujourdhui
     name: Aujourd'hui le Maroc
@@ -44,13 +59,17 @@ sources:
     lang: fr
     alignment: diaspora
 
-  # ---- Tier B: news sitemaps ----
+  # ---- Le360: no section feeds, but its URLs carry the section, so the same
+  #      allowlist is applied structurally on the path.
   - id: le360
     name: Le360
     method: sitemap_news
     url: https://fr.le360.ma/arc/outboundfeeds/sitemap-news/
     lang: fr
     alignment: palace_close
+    sections:
+      from_url: true
+      exclude: [sports, sport, culture, monde, tourisme, medias-tv, lifestyle, people]
 
   - id: leconomiste
     name: L'Économiste
@@ -60,16 +79,16 @@ sources:
     lang: fr
     alignment: independent
 
-  # ---- Tier C: Google News fallback (Cloudflare / SPA blocked) ----
-  - id: map
-    name: MAP
-    method: gnews
-    query: site:mapnews.ma
-    hl: fr
-    gl: MA
-    lang: fr
-    alignment: state
-
+  # ---- Tier C: reachable only via Google News. No body text, no section
+  #      metadata, no images, and their links no longer resolve to the
+  #      publisher (Google removed the URL from the article page).
+  #
+  #      `corroboration_only` means these may JOIN a story and add to its
+  #      attention mass, but a cluster made ONLY of them never reaches the
+  #      ranked view - it stays in All headlines. Rationale: Google News gives
+  #      no section metadata, so their sport and foreign copy cannot be filtered
+  #      structurally, and anything a state broadcaster reports that genuinely
+  #      matters is also carried by an outlet we can filter and enrich.
   - id: snrt
     name: SNRT News
     method: gnews
@@ -78,6 +97,7 @@ sources:
     gl: MA
     lang: ar
     alignment: state
+    corroboration_only: true
 
   - id: medi1
     name: Medi1 TV
@@ -87,8 +107,22 @@ sources:
     gl: MA
     lang: fr
     alignment: state
+    corroboration_only: true
 
-# Gate 0 — structural pre-filter (URL/subdomain only, never content keywords)
+  # MAP returns ~1 usable item/day: Cloudflare-blocked and barely indexed by
+  # Google News. Off until there is a working route to it.
+  - id: map
+    name: MAP
+    method: gnews
+    query: site:mapnews.ma
+    hl: fr
+    gl: MA
+    lang: fr
+    alignment: state
+    active: false
+
+# Gate 0 - structural pre-filter on URL only, never on content wording.
+# Everything dropped here is counted and reported in the run output.
 exclude_url_patterns:
   - /sport
   - /sports
@@ -98,7 +132,5 @@ exclude_url_patterns:
   - /cuisine
   - /recettes
   - /lifestyle
-  - /medias24-sport
-  - sport.le360.ma
-  - /video/
   - /videos/
+  - sport.le360.ma

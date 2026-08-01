@@ -19,6 +19,9 @@ import math
 from collections import Counter
 from datetime import datetime, timezone
 
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
 WEIGHTS = {
     "attention_mass": 0.50,
     "recency": 0.25,
@@ -123,3 +126,51 @@ def pick_lead(cluster: list[dict]) -> dict:
         ),
         reverse=True,
     )[0]
+
+
+def diversify(
+    stories: list[dict],
+    texts: list[str],
+    lam: float = 0.72,
+    limit: int = 40,
+) -> list[int]:
+    """Re-order by Maximal Marginal Relevance and return the new index order.
+
+    A single mega-event fragments into many legitimately distinct sub-stories -
+    on a real Morocco day, Throne Day produced five (the oath ceremony, the
+    M'diq reception, the armed-forces greetings, the diaspora celebration, the
+    US message), and they took five of the top thirteen slots between them.
+    Merging them would be wrong: they are different events. Crowding out the
+    rest of the country's news is also wrong.
+
+    MMR resolves that by penalising a candidate for resembling what has already
+    been selected, so the second Throne Day item still ranks - just not
+    immediately. `lam` trades relevance against variety; 1.0 is a plain sort.
+    """
+    if len(stories) <= 2:
+        return list(range(len(stories)))
+
+    try:
+        vec = TfidfVectorizer(sublinear_tf=True, min_df=1, max_features=20000)
+        matrix = vec.fit_transform(texts)
+        sim = cosine_similarity(matrix)
+    except ValueError:
+        return sorted(range(len(stories)), key=lambda i: -stories[i]["salience"])
+
+    order = sorted(range(len(stories)), key=lambda i: -stories[i]["salience"])
+    # Only the head of the list competes for attention; the tail keeps its
+    # plain salience order so All headlines stays chronological-ish and cheap.
+    head, tail = order[:limit], order[limit:]
+
+    selected: list[int] = []
+    pool = set(head)
+    while pool:
+        best, best_score = None, -1e9
+        for i in pool:
+            penalty = max((sim[i, j] for j in selected), default=0.0)
+            score = lam * stories[i]["salience"] - (1 - lam) * penalty
+            if score > best_score:
+                best, best_score = i, score
+        selected.append(best)
+        pool.discard(best)
+    return selected + tail

@@ -65,14 +65,40 @@ def _jsonld(html: str) -> dict:
     return {}
 
 
+# Google removed the publisher URL from the Google News article page: the
+# `data-n-a-sg` / `data-n-a-ts` signature markers this technique depended on are
+# gone, and no non-Google URL survives anywhere in the payload. Verified against
+# a live article - consent cookies do not bring them back.
+#
+# Rather than delete the code (Google may restore it, and we would want it), the
+# resolver probes a few times per run and switches itself off once it is clear
+# it is not working. That saves ~114 pointless round trips on a Morocco run.
+_RESOLVE_PROBES = 3
+_resolve_state = {"attempts": 0, "successes": 0, "enabled": True}
+
+
+def resolution_status() -> str:
+    st = _resolve_state
+    if st["attempts"] == 0:
+        return "not attempted"
+    return (
+        f"{st['successes']}/{st['attempts']} resolved"
+        f"{'' if st['enabled'] else ' - disabled after probe'}"
+    )
+
+
 def resolve_gnews_url(gnews_url: str) -> str | None:
     """Resolve a Google News redirect to the publisher URL.
 
     Two-step: scrape the signature/timestamp off the article page, then POST to
-    Google's batchexecute endpoint. This is an undocumented workaround and is
-    expected to break eventually - callers must treat None as normal and fall
-    back to the Google News link.
+    Google's batchexecute endpoint. Undocumented, and currently non-functional -
+    see the note above. Callers must treat None as normal and fall back to the
+    Google News link, which still redirects correctly in a browser.
     """
+    st = _resolve_state
+    if not st["enabled"]:
+        return None
+    st["attempts"] += 1
     try:
         blob = gnews_url.split("/articles/")[1].split("?")[0]
         r = _get(gnews_url)
@@ -97,9 +123,17 @@ def resolve_gnews_url(gnews_url: str) -> str | None:
             timeout=TIMEOUT,
         )
         m = re.search(r'https?://(?!news\.google)[^\\"\s]+', resp.text)
-        return m.group(0) if m else None
+        if m:
+            st["successes"] += 1
+            return m.group(0)
+        return None
     except Exception:
         return None
+    finally:
+        # Once we have probed enough times with nothing to show, stop paying
+        # two round trips per article for a technique that is not working.
+        if st["enabled"] and st["attempts"] >= _RESOLVE_PROBES and st["successes"] == 0:
+            st["enabled"] = False
 
 
 def enrich_item(item: dict) -> dict:

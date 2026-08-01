@@ -1,0 +1,71 @@
+"""Structural junk filtering.
+
+These are NOT topic filters. Every pattern here targets an artefact of how the
+feed is produced - a daily template, a broadcaster's programme grid, a section
+index page that leaked into a search feed - not what a story is about.
+
+That distinction matters because topic keywords misfire badly in this corpus.
+Measured on a real Morocco day: حفل means both "party" and "ceremony", so the
+King's allegiance ceremony scored as entertainment; "recettes" is both "recipes"
+and "revenues", so tourism revenue data scored as lifestyle. Everything below
+was checked for 100% precision against a 302-article sample before being added.
+"""
+from __future__ import annotations
+
+import re
+
+# Daily bulletins republished from a fixed template. They never carry an
+# argument and would otherwise rank well, because every outlet runs one.
+WEATHER = re.compile(
+    r"(les temp[ée]ratures (attendues|pr[ée]vues)"
+    r"|le temps qu.il fera"
+    r"|alerte m[ée]t[ée]o"
+    r"|bulletin m[ée]t[ée]o"
+    r"|pr[ée]visions m[ée]t[ée]o"
+    r"|m[ée]t[ée]o\s*[.:]"
+    r"|نشرة إنذارية"
+    r"|أحوال الطقس"
+    r"|درجات الحرارة المرتقبة)",
+    re.I,
+)
+
+# Broadcaster programme grid entries, e.g. "MEDI1 LA MATINALE". Case-SENSITIVE:
+# an earlier version used re.I and swallowed two real TelQuel headlines.
+TV_LISTING = re.compile(r"^[A-Z0-9][A-Z0-9 '\-·:]{7,}$")
+
+# Section and pagination pages that Google News indexes alongside articles:
+# "Art-et-culture - Page 770", "إقتصاد - Page 700", "- SNRTnews".
+INDEX_PAGE = re.compile(r"(\bPage\s+\d+\b|^\s*[-–—]\s*\S+\s*$)")
+
+# A real headline is a sentence. Bare section names ("مجتمع", "رياضة") arrive as
+# titles from search-derived feeds.
+MIN_TITLE_CHARS = 22
+
+REASONS = ("weather", "tv_listing", "index_page", "too_short")
+
+
+def junk_reason(item: dict) -> str | None:
+    """Why this item is not a news story, or None if it looks like one."""
+    title = (item.get("title") or "").strip()
+    if len(title) < MIN_TITLE_CHARS:
+        return "too_short"
+    if INDEX_PAGE.search(title):
+        return "index_page"
+    if TV_LISTING.match(title):
+        return "tv_listing"
+    if WEATHER.search(title):
+        return "weather"
+    return None
+
+
+def partition(items: list[dict]) -> tuple[list[dict], dict[str, list[dict]]]:
+    """Split into (kept, {reason: dropped}). Nothing is discarded silently."""
+    kept: list[dict] = []
+    dropped: dict[str, list[dict]] = {r: [] for r in REASONS}
+    for it in items:
+        reason = junk_reason(it)
+        if reason:
+            dropped[reason].append(it)
+        else:
+            kept.append(it)
+    return kept, {k: v for k, v in dropped.items() if v}

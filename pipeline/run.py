@@ -27,7 +27,8 @@ from enrich import enrich_all  # noqa: E402
 from fetch import fetch_source  # noqa: E402
 from label import MODEL as LABEL_MODEL  # noqa: E402
 from label import is_excluded, label_clusters  # noqa: E402
-from score import pick_lead, score_cluster  # noqa: E402
+from quality import partition  # noqa: E402
+from score import diversify, pick_lead, score_cluster  # noqa: E402
 
 WEB_DATA = ROOT.parent / "web" / "data"
 
@@ -68,7 +69,13 @@ def build(
             print(f"       {source['id']:14s} {len(items):4d}")
 
     kept, dropped = gate_0(raw, cfg.get("exclude_url_patterns", []))
-    print(f"[2/6] gate 0: kept {len(kept)}, dropped {len(dropped)} on URL pattern")
+    kept, junk = partition(kept)
+    junk_total = sum(len(v) for v in junk.values())
+    summary = ", ".join(f"{k} {len(v)}" for k, v in sorted(junk.items()))
+    print(
+        f"[2/6] gate 0: dropped {len(dropped)} on URL, "
+        f"{junk_total} as non-articles ({summary or 'none'}); kept {len(kept)}"
+    )
 
     seen, items = set(), []
     for it in kept:
@@ -137,7 +144,13 @@ def build(
                 "topic": label["iptc_topic"],
                 "is_press_freedom": label["is_press_freedom"],
                 "labelled": label.get("labelled", False),
-                "excluded": is_excluded(label),
+                # A story sourced only from corroboration-only outlets stays
+                # out of the ranked view but remains in All headlines.
+                "corroboration_only": all(
+                    a.get("corroboration_only") for a in cluster
+                ),
+                "excluded": is_excluded(label)
+                or all(a.get("corroboration_only") for a in cluster),
                 "day_n": cluster_age_days(cluster, now),
                 "salience": round(components.pop("salience"), 4),
                 "components": {k: round(v, 4) for k, v in components.items()},
@@ -160,7 +173,13 @@ def build(
             }
         )
 
+    # Rank, then diversify so one mega-event cannot take the whole page.
     stories.sort(key=lambda s: s["salience"], reverse=True)
+    texts = [
+        f"{s['headline_en']} {' '.join(a['title'] or '' for a in s['articles'][:3])}"
+        for s in stories
+    ]
+    stories = [stories[i] for i in diversify(stories, texts)]
 
     return {
         "country": country,
@@ -173,10 +192,15 @@ def build(
             "articles": len(items),
             "stories": len(stories),
             "visible": sum(1 for s in stories if not s["excluded"]),
+            "corroboration_only": sum(
+                1 for s in stories if s.get("corroboration_only")
+            ),
             "dropped_gate0": len(dropped),
+            "dropped_junk": junk_total,
             "labelled": sum(1 for s in stories if s["labelled"]),
         },
         "topics": dict(Counter(s["topic"] for s in stories)),
+        "junk_dropped": {k: len(v) for k, v in junk.items()},
         "source_health": health,
         "stories": stories,
     }
