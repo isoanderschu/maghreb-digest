@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Daily digest pipeline for one country.
+
+    python run.py morocco [--window 36] [--no-enrich] [--effort low]
+
+Writes a frozen JSON snapshot to web/data/<country>.json. The web app and (later)
+the email renderer both read that snapshot - the digest is a data structure, not
+a page, which is what keeps the email surface cheap to add.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).parent
+sys.path.insert(0, str(ROOT / "src"))
+
+from cluster import cluster_age_days, cluster_items, link_crosslingual  # noqa: E402
+from enrich import enrich_all  # noqa: E402
+from fetch import fetch_source  # noqa: E402
+from label import is_excluded, label_clusters  # noqa: E402
+from score import pick_lead, score_cluster  # noqa: E402
+
+WEB_DATA = ROOT.parent / "web" / "data"
+
+
+def gate_0(items: list[dict], patterns: list[str]) -> tuple[list[dict], list[dict]]:
+    """Structural pre-filter on URL and subdomain only.
+
+    Deliberately never matches on content: a keyword filter would need every
+    phrasing across Arabic, French and English, and would silently swallow real
+    stories. Everything dropped here is returned so it can be audited.
+    """
+    kept, dropped = [], []
+    for it in items:
+        url = (it.get("url") or "").lower()
+        (dropped if any(p in url for p in patterns) else kept).append(it)
+    return kept, dropped
+
+
+def build(country: str, window: int, do_enrich: bool, effort: str) -> dict:
+    cfg = yaml.safe_load((ROOT / "config" / f"{country}.yml").read_text())
+    sources = [s for s in cfg["sources"] if s.get("active", True)]
+
+    print(f"[1/6] fetch  ({len(sources)} sources, {window}h window)")
+    health, raw = [], []
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        results = pool.map(lambda s: (s, _safe_fetch(s, window)), sources)
+        for source, items in results:
+            health.append(
+                {"id": source["id"], "name": source["name"], "count": len(items)}
+            )
+            raw.extend(items)
+            print(f"       {source['id']:14s} {len(items):4d}")
+
+    kept, dropped = gate_0(raw, cfg.get("exclude_url_patterns", []))
+    print(f"[2/6] gate 0: kept {len(kept)}, dropped {len(dropped)} on URL pattern")
+
+    seen, items = set(), []
+    for it in kept:
+        if it["url_hash"] not in seen:
+            seen.add(it["url_hash"])
+            items.append(it)
+    print(f"       deduped to {len(items)}")
+
+    if do_enrich:
+        print(f"[3/6] enrich {len(items)} article pages")
+        items = enrich_all(items)
+    else:
+        print("[3/6] enrich skipped (--no-enrich)")
+        for it in items:
+            it.setdefault("body", it.get("summary", ""))
+
+    items = [it for it in items if (it.get("title") or "").strip()]
+
+    print("[4/6] cluster")
+    clusters = link_crosslingual(cluster_items(items))
+    clusters.sort(key=len, reverse=True)
+    print(f"       {len(clusters)} stories from {len(items)} articles")
+
+    print(f"[5/6] label ({len(clusters)} stories)")
+    labels = label_clusters(clusters, effort=effort)
+
+    print("[6/6] score + publish")
+    now = datetime.now(timezone.utc)
+    stories = []
+    for i, (cluster, label) in enumerate(zip(clusters, labels)):
+        components = score_cluster(cluster, beat=label["beat_relevance"] / 10.0, now=now)
+        lead = pick_lead(cluster)
+        articles = sorted(
+            cluster,
+            key=lambda it: it.get("published_at") or now,
+            reverse=True,
+        )
+        stories.append(
+            {
+                "id": f"{country[:2]}-{now:%Y%m%d}-{i:03d}",
+                "headline_en": label["headline_en"],
+                "summary_en": label["summary_en"],
+                "topic": label["iptc_topic"],
+                "is_press_freedom": label["is_press_freedom"],
+                "labelled": label.get("labelled", False),
+                "excluded": is_excluded(label),
+                "day_n": cluster_age_days(cluster, now),
+                "salience": round(components.pop("salience"), 4),
+                "components": {k: round(v, 4) for k, v in components.items()},
+                "alignments": sorted(
+                    {a.get("alignment", "independent") for a in cluster}
+                ),
+                "image_url": lead.get("image_url"),
+                "articles": [
+                    {
+                        "source_name": a.get("source_name"),
+                        "alignment": a.get("alignment"),
+                        "title": a.get("title"),
+                        "url": a.get("url"),
+                        "lang": a.get("lang"),
+                        "published_at": _iso(a.get("published_at")),
+                        "is_lead": a["url_hash"] == lead["url_hash"],
+                    }
+                    for a in articles
+                ],
+            }
+        )
+
+    stories.sort(key=lambda s: s["salience"], reverse=True)
+
+    return {
+        "country": country,
+        "display_name": cfg["display_name"],
+        "country_code": cfg["country_code"],
+        "generated_at": _iso(now),
+        "digest_date": f"{now:%Y-%m-%d}",
+        "window_hours": window,
+        "stats": {
+            "articles": len(items),
+            "stories": len(stories),
+            "visible": sum(1 for s in stories if not s["excluded"]),
+            "dropped_gate0": len(dropped),
+            "labelled": sum(1 for s in stories if s["labelled"]),
+        },
+        "topics": dict(Counter(s["topic"] for s in stories)),
+        "source_health": health,
+        "stories": stories,
+    }
+
+
+def _safe_fetch(source: dict, window: int) -> list[dict]:
+    try:
+        return fetch_source(source, window)
+    except Exception as exc:  # noqa: BLE001 - one bad source must not fail the run
+        print(f"       {source['id']:14s} ERROR {type(exc).__name__}: {exc}")
+        return []
+
+
+def _iso(dt) -> str | None:
+    return dt.isoformat() if isinstance(dt, datetime) else None
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("country")
+    ap.add_argument("--window", type=int, default=36)
+    ap.add_argument("--no-enrich", action="store_true")
+    ap.add_argument("--effort", default="medium")
+    args = ap.parse_args()
+
+    digest = build(args.country, args.window, not args.no_enrich, args.effort)
+
+    WEB_DATA.mkdir(parents=True, exist_ok=True)
+    out = WEB_DATA / f"{args.country}.json"
+    out.write_text(json.dumps(digest, ensure_ascii=False, indent=2))
+
+    s = digest["stats"]
+    print(
+        f"\nwrote {out.relative_to(ROOT.parent)}  "
+        f"{s['stories']} stories ({s['visible']} visible), "
+        f"{s['articles']} articles, {s['labelled']} labelled"
+    )
+
+
+if __name__ == "__main__":
+    main()

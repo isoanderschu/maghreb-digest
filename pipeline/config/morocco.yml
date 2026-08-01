@@ -1,0 +1,104 @@
+country: morocco
+country_code: MA
+display_name: Morocco
+languages: [ar, fr, en]
+
+# alignment ∈ state | palace_close | independent | critical | diaspora
+# NOTE: these are a first pass and drive a ranking signal (alignment entropy).
+# They should be reviewed by the reader before being trusted.
+
+sources:
+  # ---- Tier A: direct RSS ----
+  - id: hespress_ar
+    name: Hespress
+    method: rss
+    url: https://www.hespress.com/feed
+    lang: ar
+    alignment: independent
+
+  - id: hespress_fr
+    name: Hespress FR
+    method: rss
+    url: https://fr.hespress.com/feed
+    lang: fr
+    alignment: independent
+
+  - id: telquel
+    name: TelQuel
+    method: rss
+    url: https://telquel.ma/feed
+    lang: fr
+    alignment: independent
+
+  - id: aujourdhui
+    name: Aujourd'hui le Maroc
+    method: rss
+    url: https://aujourdhui.ma/feed
+    lang: fr
+    alignment: independent
+
+  - id: yabiladi
+    name: Yabiladi
+    method: rss
+    url: https://www.yabiladi.com/rss
+    lang: fr
+    alignment: diaspora
+
+  # ---- Tier B: news sitemaps ----
+  - id: le360
+    name: Le360
+    method: sitemap_news
+    url: https://fr.le360.ma/arc/outboundfeeds/sitemap-news/
+    lang: fr
+    alignment: palace_close
+
+  - id: leconomiste
+    name: L'Économiste
+    method: sitemap_index
+    url: https://www.leconomiste.com/sitemap_index.xml
+    child_pattern: post-sitemap
+    lang: fr
+    alignment: independent
+
+  # ---- Tier C: Google News fallback (Cloudflare / SPA blocked) ----
+  - id: map
+    name: MAP
+    method: gnews
+    query: site:mapnews.ma
+    hl: fr
+    gl: MA
+    lang: fr
+    alignment: state
+
+  - id: snrt
+    name: SNRT News
+    method: gnews
+    query: site:snrtnews.com
+    hl: ar
+    gl: MA
+    lang: ar
+    alignment: state
+
+  - id: medi1
+    name: Medi1 TV
+    method: gnews
+    query: site:medi1tv.com
+    hl: fr
+    gl: MA
+    lang: fr
+    alignment: state
+
+# Gate 0 — structural pre-filter (URL/subdomain only, never content keywords)
+exclude_url_patterns:
+  - /sport
+  - /sports
+  - /football
+  - /people/
+  - /horoscope
+  - /cuisine
+  - /recettes
+  - /lifestyle
+  - /medias24-sport
+  - sport.le360.ma
+  - /video/
+  - /videos/

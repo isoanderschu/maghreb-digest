@@ -1,0 +1,278 @@
+"""Source adapters. Each returns a list of raw item dicts.
+
+Adapter contract: fn(source: dict, window_hours: int) -> list[dict]
+Item keys: source_id, url, title, summary, published_at (tz-aware), lang, image_url
+"""
+from __future__ import annotations
+
+import hashlib
+import re
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from urllib.parse import urlparse
+
+import feedparser
+import requests
+
+UA = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+)
+HEADERS = {"User-Agent": UA, "Accept-Language": "fr,ar,en;q=0.8"}
+TIMEOUT = 20
+
+NS = {
+    "sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
+    "news": "http://www.google.com/schemas/sitemap-news/0.9",
+}
+
+_ADAPTERS: dict[str, callable] = {}
+
+
+def adapter(name):
+    def deco(fn):
+        _ADAPTERS[name] = fn
+        return fn
+
+    return deco
+
+
+def get_adapter(name):
+    if name not in _ADAPTERS:
+        raise ValueError(f"unknown fetch method: {name}")
+    return _ADAPTERS[name]
+
+
+def url_hash(url: str) -> str:
+    """Stable id, ignoring tracking params and trailing slashes."""
+    p = urlparse(url)
+    clean = f"{p.netloc.lower().removeprefix('www.')}{p.path.rstrip('/')}"
+    return hashlib.sha1(clean.encode()).hexdigest()[:16]
+
+
+def _get(url: str, **kw) -> requests.Response | None:
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=TIMEOUT, **kw)
+        r.raise_for_status()
+        return r
+    except Exception:
+        return None
+
+
+def _parse_dt(value) -> datetime | None:
+    """Accept struct_time, ISO-8601, or RFC-822."""
+    if value is None:
+        return None
+    if isinstance(value, tuple) or hasattr(value, "tm_year"):
+        return datetime(*value[:6], tzinfo=timezone.utc)
+    s = str(value).strip()
+    # ISO-8601, tolerating fractional seconds and Z
+    iso = re.sub(r"(\.\d+)?Z$", "+00:00", s)
+    try:
+        dt = datetime.fromisoformat(iso)
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        pass
+    try:
+        from email.utils import parsedate_to_datetime
+
+        dt = parsedate_to_datetime(s)
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except Exception:
+        return None
+
+
+def _clean(html: str | None) -> str:
+    if not html:
+        return ""
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)).strip()
+
+
+def _parse_xml(content: bytes):
+    """Tolerant XML parse.
+
+    Several of these publishers emit a BOM or stray blank lines before the XML
+    declaration, which ElementTree rejects outright. Trim to the first tag.
+    """
+    if not content:
+        return None
+    start = content.find(b"<?xml")
+    if start == -1:
+        start = content.find(b"<")
+    if start == -1:
+        return None
+    try:
+        return ET.fromstring(content[start:])
+    except ET.ParseError:
+        return None
+
+
+@adapter("rss")
+def fetch_rss(source, window_hours):
+    r = _get(source["url"])
+    if r is None:
+        return []
+    feed = feedparser.parse(r.content)
+    out = []
+    for e in feed.entries:
+        published = _parse_dt(
+            e.get("published_parsed") or e.get("updated_parsed") or e.get("published")
+        )
+        body = ""
+        if e.get("content"):
+            body = _clean(e["content"][0].get("value"))
+        summary = _clean(e.get("summary"))
+        image = None
+        for key in ("media_content", "media_thumbnail"):
+            if e.get(key):
+                image = e[key][0].get("url")
+                break
+        if not image:
+            for link in e.get("links", []):
+                if link.get("type", "").startswith("image"):
+                    image = link.get("href")
+        out.append(
+            {
+                "url": e.get("link"),
+                "title": _clean(e.get("title")),
+                "summary": body or summary,
+                "published_at": published,
+                "image_url": image,
+            }
+        )
+    return out
+
+
+@adapter("sitemap_news")
+def fetch_sitemap_news(source, window_hours):
+    """Google News sitemap: carries <news:title> and <news:publication_date>."""
+    r = _get(source["url"])
+    if r is None:
+        return []
+    root = _parse_xml(r.content)
+    if root is None:
+        return []
+    out = []
+    for url_el in root.findall("sm:url", NS):
+        loc = url_el.findtext("sm:loc", namespaces=NS)
+        news = url_el.find("news:news", NS)
+        if loc is None or news is None:
+            continue
+        title = news.findtext("news:title", namespaces=NS)
+        pub = news.findtext("news:publication_date", namespaces=NS)
+        image = url_el.findtext(
+            "{http://www.google.com/schemas/sitemap-image/1.1}image/"
+            "{http://www.google.com/schemas/sitemap-image/1.1}loc"
+        )
+        out.append(
+            {
+                "url": loc,
+                "title": _clean(title),
+                "summary": "",
+                "published_at": _parse_dt(pub),
+                "image_url": image,
+            }
+        )
+    return out
+
+
+@adapter("sitemap_index")
+def fetch_sitemap_index(source, window_hours):
+    """WordPress-style rolling index: follow the newest matching child sitemap."""
+    r = _get(source["url"])
+    if r is None:
+        return []
+    root = _parse_xml(r.content)
+    if root is None:
+        return []
+    pattern = source.get("child_pattern", "post-sitemap")
+    children = [
+        loc
+        for el in root.findall("sm:sitemap", NS)
+        if (loc := el.findtext("sm:loc", namespaces=NS)) and pattern in loc
+    ]
+    if not children:
+        return []
+
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=window_hours)
+    out = []
+    # Newest posts live in the last child; walk backwards until we fall out of window.
+    for child in reversed(children[-2:]):
+        rc = _get(child)
+        if rc is None:
+            continue
+        croot = _parse_xml(rc.content)
+        if croot is None:
+            continue
+        for url_el in croot.findall("sm:url", NS):
+            loc = url_el.findtext("sm:loc", namespaces=NS)
+            lastmod = _parse_dt(url_el.findtext("sm:lastmod", namespaces=NS))
+            if not loc or (lastmod and lastmod < cutoff):
+                continue
+            out.append(
+                {
+                    "url": loc,
+                    "title": "",  # resolved later from og:title
+                    "summary": "",
+                    "published_at": lastmod,
+                    "image_url": None,
+                }
+            )
+    return out
+
+
+@adapter("gnews")
+def fetch_gnews(source, window_hours):
+    """Google News RSS. `when:1d` is mandatory - without it results are
+    relevance-sorted and include years-old archive pages."""
+    hl, gl = source.get("hl", "fr"), source.get("gl", "MA")
+    query = f"{source['query']} when:{max(1, window_hours // 24)}d"
+    url = (
+        "https://news.google.com/rss/search"
+        f"?q={requests.utils.quote(query)}&hl={hl}&gl={gl}&ceid={gl}:{hl}"
+    )
+    r = _get(url)
+    if r is None:
+        return []
+    feed = feedparser.parse(r.content)
+    out = []
+    for e in feed.entries:
+        title = _clean(e.get("title"))
+        # Google appends " - Publisher" to titles; strip it.
+        publisher = (e.get("source") or {}).get("title")
+        if publisher and title.endswith(f" - {publisher}"):
+            title = title[: -len(publisher) - 3]
+        out.append(
+            {
+                "url": e.get("link"),
+                "title": title,
+                "summary": "",
+                "published_at": _parse_dt(e.get("published_parsed")),
+                "image_url": None,
+                "via_gnews": True,
+            }
+        )
+    return out
+
+
+def fetch_source(source: dict, window_hours: int) -> list[dict]:
+    """Run one source's adapter and normalise the results."""
+    items = get_adapter(source["method"])(source, window_hours)
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=window_hours)
+    now = datetime.now(timezone.utc)
+
+    out = []
+    for it in items:
+        if not it.get("url"):
+            continue
+        pub = it.get("published_at")
+        # Second date gate: `when:1d` has been observed leaking stale items.
+        if pub is None or pub < cutoff or pub > now + timedelta(hours=6):
+            continue
+        it["source_id"] = source["id"]
+        it["source_name"] = source["name"]
+        it["alignment"] = source["alignment"]
+        it["lang"] = source.get("lang", "fr")
+        it["url_hash"] = url_hash(it["url"])
+        out.append(it)
+    return out

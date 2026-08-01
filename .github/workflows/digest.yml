@@ -1,0 +1,77 @@
+name: Build daily digest
+
+on:
+  schedule:
+    # 03:30 UTC — lands before a 05:00 CET read, covering the prior 36h.
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+    inputs:
+      country:
+        description: "Country to build (blank = all configured)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      # One job per country: a failure in Iraq must not stop Morocco shipping.
+      fail-fast: false
+      matrix:
+        country: [morocco]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Build digest
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python pipeline/run.py ${{ matrix.country }} --window 36
+
+      - name: Upload snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: digest-${{ matrix.country }}
+          path: web/data/${{ matrix.country }}.json
+
+  commit:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/digests
+          merge-multiple: true
+
+      - name: Stage snapshots
+        run: |
+          mkdir -p web/data
+          cp /tmp/digests/*.json web/data/ 2>/dev/null || true
+          ls -la web/data
+
+      # Committing the snapshot is what triggers the Vercel redeploy — the
+      # digest is a data file in the repo, so there is no database to run yet.
+      - name: Commit
+        run: |
+          git config user.name  "digest-bot"
+          git config user.email "digest-bot@users.noreply.github.com"
+          git add web/data
+          if git diff --staged --quiet; then
+            echo "No change in digest output."
+          else
+            git commit -m "digest: $(date -u +%Y-%m-%d)"
+            git push
+          fi
