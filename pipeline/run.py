@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from cluster import cluster_age_days, cluster_items, link_crosslingual  # noqa: E402
 from enrich import enrich_all  # noqa: E402
 from fetch import fetch_source  # noqa: E402
+from label import MODEL as LABEL_MODEL  # noqa: E402
 from label import is_excluded, label_clusters  # noqa: E402
 from score import pick_lead, score_cluster  # noqa: E402
 
@@ -45,7 +46,13 @@ def gate_0(items: list[dict], patterns: list[str]) -> tuple[list[dict], list[dic
     return kept, dropped
 
 
-def build(country: str, window: int, do_enrich: bool, effort: str) -> dict:
+def build(
+    country: str,
+    window: int,
+    do_enrich: bool,
+    effort: str,
+    label_budget: int,
+) -> dict:
     cfg = yaml.safe_load((ROOT / "config" / f"{country}.yml").read_text())
     sources = [s for s in cfg["sources"] if s.get("active", True)]
 
@@ -85,11 +92,34 @@ def build(country: str, window: int, do_enrich: bool, effort: str) -> dict:
     clusters.sort(key=len, reverse=True)
     print(f"       {len(clusters)} stories from {len(items)} articles")
 
-    print(f"[5/6] label ({len(clusters)} stories)")
-    labels = label_clusters(clusters, effort=effort)
+    # Pre-score without the LLM. Attention mass, alignment entropy and recency
+    # need no labelling, and they are enough to decide which stories could
+    # plausibly reach the ranked view. Labelling only those cuts LLM spend by
+    # roughly 3x - the long tail of single-outlet items only ever appears in
+    # All headlines, where it needs no summary.
+    now = datetime.now(timezone.utc)
+    pre = [score_cluster(c, now=now)["salience"] for c in clusters]
+    candidates = sorted(range(len(clusters)), key=lambda i: pre[i], reverse=True)[
+        :label_budget
+    ]
+
+    print(f"[5/6] label ({len(candidates)} of {len(clusters)} stories, {LABEL_MODEL})")
+    labelled = label_clusters([clusters[i] for i in candidates], effort=effort)
+    labels = [
+        {
+            "headline_en": (c[0].get("title") or "").strip(),
+            "summary_en": "",
+            "iptc_topic": "politics",
+            "is_press_freedom": False,
+            "beat_relevance": 5,
+            "labelled": False,
+        }
+        for c in clusters
+    ]
+    for slot, i in enumerate(candidates):
+        labels[i] = labelled[slot]
 
     print("[6/6] score + publish")
-    now = datetime.now(timezone.utc)
     stories = []
     for i, (cluster, label) in enumerate(zip(clusters, labels)):
         components = score_cluster(cluster, beat=label["beat_relevance"] / 10.0, now=now)
@@ -170,9 +200,21 @@ def main() -> None:
     ap.add_argument("--window", type=int, default=36)
     ap.add_argument("--no-enrich", action="store_true")
     ap.add_argument("--effort", default="medium")
+    ap.add_argument(
+        "--label-budget",
+        type=int,
+        default=60,
+        help="How many top-ranked stories to send to the labeller.",
+    )
     args = ap.parse_args()
 
-    digest = build(args.country, args.window, not args.no_enrich, args.effort)
+    digest = build(
+        args.country,
+        args.window,
+        not args.no_enrich,
+        args.effort,
+        args.label_budget,
+    )
 
     WEB_DATA.mkdir(parents=True, exist_ok=True)
     out = WEB_DATA / f"{args.country}.json"

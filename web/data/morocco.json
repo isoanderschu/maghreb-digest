@@ -2,18 +2,18 @@
   "country": "morocco",
   "display_name": "Morocco",
   "country_code": "MA",
-  "generated_at": "2026-08-01T21:45:28.849604+00:00",
+  "generated_at": "2026-08-01T22:20:37.013467+00:00",
   "digest_date": "2026-08-01",
   "window_hours": 36,
   "stats": {
-    "articles": 185,
-    "stories": 170,
-    "visible": 170,
+    "articles": 183,
+    "stories": 168,
+    "visible": 168,
     "dropped_gate0": 11,
     "labelled": 0
   },
   "topics": {
-    "politics": 170
+    "politics": 168
   },
   "source_health": [
     {
@@ -29,7 +29,7 @@
     {
       "id": "telquel",
       "name": "TelQuel",
-      "count": 39
+      "count": 37
     },
     {
       "id": "aujourdhui",
@@ -44,7 +44,7 @@
     {
       "id": "le360",
       "name": "Le360",
-      "count": 67
+      "count": 66
     },
     {
       "id": "leconomiste",
@@ -59,7 +59,7 @@
     {
       "id": "snrt",
       "name": "SNRT News",
-      "count": 30
+      "count": 31
     },
     {
       "id": "medi1",
@@ -77,11 +77,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 1.1006,
+      "salience": 1.0974,
       "components": {
         "attention_mass": 1.6094,
         "alignment_entropy": 1.0,
-        "recency": 0.659,
+        "recency": 0.6431,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -140,11 +140,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 1.0701,
+      "salience": 1.0655,
       "components": {
         "attention_mass": 1.3863,
         "alignment_entropy": 1.0,
-        "recency": 0.953,
+        "recency": 0.93,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -193,11 +193,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.9606,
+      "salience": 0.9559,
       "components": {
         "attention_mass": 1.0986,
         "alignment_entropy": 1.0,
-        "recency": 0.9807,
+        "recency": 0.957,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -236,11 +236,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.9296,
+      "salience": 0.9257,
       "components": {
         "attention_mass": 1.0986,
         "alignment_entropy": 1.0,
-        "recency": 0.8259,
+        "recency": 0.806,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -279,11 +279,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.9152,
+      "salience": 0.9138,
       "components": {
         "attention_mass": 1.3863,
         "alignment_entropy": 0.9183,
-        "recency": 0.2804,
+        "recency": 0.2736,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -323,7 +323,7 @@
       ]
     },
     {
-      "id": "mo-20260801-006",
+      "id": "mo-20260801-007",
       "headline_en": "Sebta : Sánchez dénonce les positions « égoïstes » de certains pays européens",
       "summary_en": "",
       "topic": "politics",
@@ -331,11 +331,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.9034,
+      "salience": 0.9,
       "components": {
         "attention_mass": 1.0986,
         "alignment_entropy": 1.0,
-        "recency": 0.6945,
+        "recency": 0.6778,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -366,7 +366,7 @@
       ]
     },
     {
-      "id": "mo-20260801-010",
+      "id": "mo-20260801-008",
       "headline_en": "Le Hamas confirme un accord sur son désarmement à Gaza, un ministre israélien le juge «inacceptable»",
       "summary_en": "",
       "topic": "politics",
@@ -374,11 +374,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.8726,
+      "salience": 0.87,
       "components": {
         "attention_mass": 1.0986,
         "alignment_entropy": 1.0,
-        "recency": 0.5409,
+        "recency": 0.5278,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -417,11 +417,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.8259,
+      "salience": 0.8245,
       "components": {
         "attention_mass": 1.0986,
         "alignment_entropy": 1.0,
-        "recency": 0.3075,
+        "recency": 0.3001,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -452,7 +452,7 @@
       ]
     },
     {
-      "id": "mo-20260801-007",
+      "id": "mo-20260801-010",
       "headline_en": "Sebta : 41 morts et 25.000 migrants déjà renvoyés au Maroc",
       "summary_en": "",
       "topic": "politics",
@@ -460,11 +460,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.816,
+      "salience": 0.8147,
       "components": {
         "attention_mass": 1.0986,
         "alignment_entropy": 1.0,
-        "recency": 0.2575,
+        "recency": 0.2513,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -495,7 +495,7 @@
       ]
     },
     {
-      "id": "mo-20260801-008",
+      "id": "mo-20260801-006",
       "headline_en": "Incendies de forêts : voici la carte des risques établie par l’ANEF pour la période du 1er au 3 août",
       "summary_en": "",
       "topic": "politics",
@@ -503,11 +503,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.8155,
+      "salience": 0.8143,
       "components": {
         "attention_mass": 1.0986,
         "alignment_entropy": 1.0,
-        "recency": 0.2554,
+        "recency": 0.2492,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -538,7 +538,106 @@
       ]
     },
     {
-      "id": "mo-20260801-159",
+      "id": "mo-20260801-011",
+      "headline_en": "أحداث سبتة تجمع الاتحاد الأوروبي",
+      "summary_en": "",
+      "topic": "politics",
+      "is_press_freedom": false,
+      "labelled": false,
+      "excluded": false,
+      "day_n": 1,
+      "salience": 0.5518,
+      "components": {
+        "attention_mass": 0.6931,
+        "alignment_entropy": 0.0,
+        "recency": 0.9975,
+        "burst": 0.0,
+        "beat_affinity": 0.5
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2025/01/EU-union-europeen.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "alignment": "independent",
+          "title": "أحداث سبتة تجمع الاتحاد الأوروبي",
+          "url": "https://www.hespress.com/%d8%a3%d8%ad%d8%af%d8%a7%d8%ab-%d8%b3%d8%a8%d8%aa%d8%a9-%d8%aa%d8%ac%d9%85%d8%b9-%d8%a7%d9%84%d8%a7%d8%aa%d8%ad%d8%a7%d8%af-%d8%a7%d9%84%d8%a3%d9%88%d8%b1%d9%88%d8%a8%d9%8a-1786265.html",
+          "lang": "ar",
+          "published_at": "2026-08-01T22:17:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260801-012",
+      "headline_en": "ارتفاع فواتير الماء والكهرباء",
+      "summary_en": "",
+      "topic": "politics",
+      "is_press_freedom": false,
+      "labelled": false,
+      "excluded": false,
+      "day_n": 1,
+      "salience": 0.5502,
+      "components": {
+        "attention_mass": 0.6931,
+        "alignment_entropy": 0.0,
+        "recency": 0.9896,
+        "burst": 0.0,
+        "beat_affinity": 0.5
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/08/factures-eau.webp",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "alignment": "independent",
+          "title": "ارتفاع فواتير الماء والكهرباء",
+          "url": "https://www.hespress.com/%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d9%81%d9%88%d8%a7%d8%aa%d9%8a%d8%b1-%d8%a7%d9%84%d9%85%d8%a7%d8%a1-%d9%88%d8%a7%d9%84%d9%83%d9%87%d8%b1%d8%a8%d8%a7%d8%a1-2-1786246.html",
+          "lang": "ar",
+          "published_at": "2026-08-01T22:05:30+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260801-013",
+      "headline_en": "برقية ترامب تكشف رهانات واشنطن .. المغرب شريك محوري في أمن الساحل",
+      "summary_en": "",
+      "topic": "politics",
+      "is_press_freedom": false,
+      "labelled": false,
+      "excluded": false,
+      "day_n": 1,
+      "salience": 0.5495,
+      "components": {
+        "attention_mass": 0.6931,
+        "alignment_entropy": 0.0,
+        "recency": 0.986,
+        "burst": 0.0,
+        "beat_affinity": 0.5
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/01/trump-et-mohammed-VI.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "alignment": "independent",
+          "title": "برقية ترامب تكشف رهانات واشنطن .. المغرب شريك محوري في أمن الساحل",
+          "url": "https://www.hespress.com/%d8%a8%d8%b1%d9%82%d9%8a%d8%a9-%d8%aa%d8%b1%d8%a7%d9%85%d8%a8-%d8%aa%d9%83%d8%b4%d9%81-%d8%b1%d9%87%d8%a7%d9%86%d8%a7%d8%aa-%d9%88%d8%a7%d8%b4%d9%86%d8%b7%d9%86-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-1786155.html",
+          "lang": "ar",
+          "published_at": "2026-08-01T22:00:21+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260801-157",
       "headline_en": "MEDI1 LA MATINALE",
       "summary_en": "",
       "topic": "politics",
@@ -546,11 +645,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5515,
+      "salience": 0.5467,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9963,
+        "recency": 0.9722,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -571,7 +670,40 @@
       ]
     },
     {
-      "id": "mo-20260801-011",
+      "id": "mo-20260801-024",
+      "headline_en": "كأس أمم إفريقيا للسيدات.. مالاوي تتغلب على مصر (3-1)",
+      "summary_en": "",
+      "topic": "politics",
+      "is_press_freedom": false,
+      "labelled": false,
+      "excluded": false,
+      "day_n": 1,
+      "salience": 0.5464,
+      "components": {
+        "attention_mass": 0.6931,
+        "alignment_entropy": 0.0,
+        "recency": 0.9709,
+        "burst": 0.0,
+        "beat_affinity": 0.5
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "SNRT News",
+          "alignment": "state",
+          "title": "كأس أمم إفريقيا للسيدات.. مالاوي تتغلب على مصر (3-1)",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5wM0FJa3NDMGh1dTNDOEJGQXd1MTFUQV81cmtpLUpBRlVWb2RPd1RQZU5ZdnFHWFR5X19uMDZlTlVjNGVaV1FJX09NRQ?oc=5",
+          "lang": "ar",
+          "published_at": "2026-08-01T21:38:02+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260801-014",
       "headline_en": "ماركو اليوناني يتعاقد مع العربي",
       "summary_en": "",
       "topic": "politics",
@@ -579,11 +711,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5508,
+      "salience": 0.546,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9929,
+        "recency": 0.969,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -604,7 +736,7 @@
       ]
     },
     {
-      "id": "mo-20260801-049",
+      "id": "mo-20260801-050",
       "headline_en": "Après la crise à Sebta, les opérations de nettoyage et de retour à la normale se poursuivent",
       "summary_en": "",
       "topic": "politics",
@@ -612,11 +744,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5482,
+      "salience": 0.5435,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9797,
+        "recency": 0.9561,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -637,7 +769,7 @@
       ]
     },
     {
-      "id": "mo-20260801-012",
+      "id": "mo-20260801-015",
       "headline_en": "مغربي يصنع الحدث في مونتريال",
       "summary_en": "",
       "topic": "politics",
@@ -645,11 +777,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5466,
+      "salience": 0.5419,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9715,
+        "recency": 0.9481,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -670,7 +802,7 @@
       ]
     },
     {
-      "id": "mo-20260801-013",
+      "id": "mo-20260801-016",
       "headline_en": "أحداث سبتة بعيون الصحف الإسبانية.. سرديات مختلفة لأزمة واحدة معقدة",
       "summary_en": "",
       "topic": "politics",
@@ -678,11 +810,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.546,
+      "salience": 0.5414,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9689,
+        "recency": 0.9456,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -703,7 +835,7 @@
       ]
     },
     {
-      "id": "mo-20260801-104",
+      "id": "mo-20260801-103",
       "headline_en": "Le récit glaçant des rescapés de Sebta, entre peur, violences et désillusion",
       "summary_en": "",
       "topic": "politics",
@@ -711,11 +843,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5441,
+      "salience": 0.5395,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9594,
+        "recency": 0.9363,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -736,7 +868,7 @@
       ]
     },
     {
-      "id": "mo-20260801-032",
+      "id": "mo-20260801-033",
       "headline_en": "مبيعات الأدب الكوري المترجم في الخارج تسجل رقما قياسيا",
       "summary_en": "",
       "topic": "politics",
@@ -744,11 +876,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.543,
+      "salience": 0.5384,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9538,
+        "recency": 0.9308,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -769,7 +901,7 @@
       ]
     },
     {
-      "id": "mo-20260801-014",
+      "id": "mo-20260801-017",
       "headline_en": "تحطم طائرة يخلف قتلى في البيرو",
       "summary_en": "",
       "topic": "politics",
@@ -777,11 +909,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5415,
+      "salience": 0.5369,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9462,
+        "recency": 0.9234,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -802,7 +934,7 @@
       ]
     },
     {
-      "id": "mo-20260801-094",
+      "id": "mo-20260801-093",
       "headline_en": "Diaspo #452 : Depuis des hôtels français à Bouznika… Khadija Kinane redonne sa dignité au métier de femme de ménage",
       "summary_en": "",
       "topic": "politics",
@@ -810,11 +942,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5414,
+      "salience": 0.5368,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9456,
+        "recency": 0.9228,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -835,7 +967,7 @@
       ]
     },
     {
-      "id": "mo-20260801-015",
+      "id": "mo-20260801-018",
       "headline_en": "مشرحة تطوان تستقبل ضحايا جددا",
       "summary_en": "",
       "topic": "politics",
@@ -843,11 +975,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5404,
+      "salience": 0.5358,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9406,
+        "recency": 0.9179,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -868,7 +1000,7 @@
       ]
     },
     {
-      "id": "mo-20260801-105",
+      "id": "mo-20260801-104",
       "headline_en": "Canicule: affluence exceptionnelle sur la plage de Mehdia",
       "summary_en": "",
       "topic": "politics",
@@ -876,11 +1008,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5383,
+      "salience": 0.5339,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9304,
+        "recency": 0.908,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -901,7 +1033,7 @@
       ]
     },
     {
-      "id": "mo-20260801-016",
+      "id": "mo-20260801-019",
       "headline_en": "سدود المغرب تستقبل غشت باستقرار المخزون المائي رغم حرارة الصيف",
       "summary_en": "",
       "topic": "politics",
@@ -909,11 +1041,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5382,
+      "salience": 0.5338,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9299,
+        "recency": 0.9075,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -934,7 +1066,7 @@
       ]
     },
     {
-      "id": "mo-20260801-095",
+      "id": "mo-20260801-094",
       "headline_en": "Mondial 2030 : Fouzi Lekjaa salue le retrait du projet FIFA Forward Entreprise",
       "summary_en": "",
       "topic": "politics",
@@ -942,11 +1074,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5356,
+      "salience": 0.5312,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9165,
+        "recency": 0.8945,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -967,7 +1099,7 @@
       ]
     },
     {
-      "id": "mo-20260801-017",
+      "id": "mo-20260801-020",
       "headline_en": "أحداث سبتة تتحول إلى \"صراع إسباني\"",
       "summary_en": "",
       "topic": "politics",
@@ -975,11 +1107,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5347,
+      "salience": 0.5303,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9121,
+        "recency": 0.8901,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1000,7 +1132,7 @@
       ]
     },
     {
-      "id": "mo-20260801-050",
+      "id": "mo-20260801-051",
       "headline_en": "Assurances : les bénéfices bondissent de 21 % en 2025",
       "summary_en": "",
       "topic": "politics",
@@ -1008,11 +1140,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5332,
+      "salience": 0.5288,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.9046,
+        "recency": 0.8828,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1033,7 +1165,7 @@
       ]
     },
     {
-      "id": "mo-20260801-018",
+      "id": "mo-20260801-021",
       "headline_en": "\"الشمال\" يرحب بحريمات في هولندا",
       "summary_en": "",
       "topic": "politics",
@@ -1041,11 +1173,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5322,
+      "salience": 0.5278,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8995,
+        "recency": 0.8779,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1066,40 +1198,7 @@
       ]
     },
     {
-      "id": "mo-20260801-019",
-      "headline_en": "آخر العائدين من سبتة",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "excluded": false,
-      "day_n": 1,
-      "salience": 0.5312,
-      "components": {
-        "attention_mass": 0.6931,
-        "alignment_entropy": 0.0,
-        "recency": 0.8946,
-        "burst": 0.0,
-        "beat_affinity": 0.5
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/08/derniers-arrivants-.webp",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "alignment": "independent",
-          "title": "آخر العائدين من سبتة",
-          "url": "https://www.hespress.com/%d8%a2%d8%ae%d8%b1-%d8%a7%d9%84%d9%82%d8%a7%d8%af%d9%85%d9%8a%d9%86-%d9%85%d9%86-%d8%b3%d8%a8%d8%aa%d8%a9-1786204.html",
-          "lang": "ar",
-          "published_at": "2026-08-01T19:05:05+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260801-106",
+      "id": "mo-20260801-105",
       "headline_en": "Le Moyen Atlas, terre de sources: un patrimoine naturel au service d’une évasion thérapeutique",
       "summary_en": "",
       "topic": "politics",
@@ -1107,11 +1206,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5311,
+      "salience": 0.5268,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8943,
+        "recency": 0.8727,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1132,40 +1231,7 @@
       ]
     },
     {
-      "id": "mo-20260801-020",
-      "headline_en": "رحلة الموت إلى سبتة المحتلة تكتب مآسٍ جديدة في دفاتر الأمهات المكلومات",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "excluded": false,
-      "day_n": 1,
-      "salience": 0.5306,
-      "components": {
-        "attention_mass": 0.6931,
-        "alignment_entropy": 0.0,
-        "recency": 0.8918,
-        "burst": 0.0,
-        "beat_affinity": 0.5
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/08/ceuta-migrants-fnideq-4.jpeg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "alignment": "independent",
-          "title": "رحلة الموت إلى سبتة المحتلة تكتب مآسٍ جديدة في دفاتر الأمهات المكلومات",
-          "url": "https://www.hespress.com/%d8%b1%d8%ad%d9%84%d8%a9-%d8%a7%d9%84%d9%85%d9%88%d8%aa-%d8%a5%d9%84%d9%89-%d8%b3%d8%a8%d8%aa%d8%a9-%d8%a7%d9%84%d9%85%d8%ad%d8%aa%d9%84%d8%a9-%d8%aa%d9%83%d8%aa%d8%a8-%d9%85%d8%a2%d8%b3%d9%8d-%d8%ac-1786187.html",
-          "lang": "ar",
-          "published_at": "2026-08-01T19:00:39+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260801-160",
+      "id": "mo-20260801-158",
       "headline_en": "Vidéo : Maisons modulaires : simple effet de mode ou révolution de l'habitat au Maroc ? Les explications de Céline Farhat",
       "summary_en": "",
       "topic": "politics",
@@ -1173,11 +1239,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.53,
+      "salience": 0.5257,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8887,
+        "recency": 0.8673,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1198,7 +1264,7 @@
       ]
     },
     {
-      "id": "mo-20260801-168",
+      "id": "mo-20260801-166",
       "headline_en": "Dettes et patrimoines : à 29 ans, il doit 700.000 DH",
       "summary_en": "",
       "topic": "politics",
@@ -1206,11 +1272,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5294,
+      "salience": 0.5251,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8856,
+        "recency": 0.8643,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1231,40 +1297,7 @@
       ]
     },
     {
-      "id": "mo-20260801-021",
-      "headline_en": "الحرب تضيق هامش المناورة أمام ترامب",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "excluded": false,
-      "day_n": 1,
-      "salience": 0.527,
-      "components": {
-        "attention_mass": 0.6931,
-        "alignment_entropy": 0.0,
-        "recency": 0.8735,
-        "burst": 0.0,
-        "beat_affinity": 0.5
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/03/trump-2.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "alignment": "independent",
-          "title": "الحرب تضيق هامش المناورة أمام ترامب",
-          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%ad%d8%b1%d8%a8-%d8%aa%d8%b6%d9%8a%d9%82-%d9%87%d8%a7%d9%85%d8%b4-%d8%a7%d9%84%d9%85%d9%86%d8%a7%d9%88%d8%b1%d8%a9-%d8%a3%d9%85%d8%a7%d9%85-%d8%aa%d8%b1%d8%a7%d9%85%d8%a8-1785993.html",
-          "lang": "ar",
-          "published_at": "2026-08-01T18:30:45+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260801-107",
+      "id": "mo-20260801-106",
       "headline_en": "Festival des Plages Maroc Telecom: Aminux enflamme la scène de M’diq",
       "summary_en": "",
       "topic": "politics",
@@ -1272,11 +1305,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5269,
+      "salience": 0.5227,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8732,
+        "recency": 0.8521,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1297,7 +1330,7 @@
       ]
     },
     {
-      "id": "mo-20260801-044",
+      "id": "mo-20260801-045",
       "headline_en": "الطريق السريع تزنيت - الداخلة، الذي أطلق عليه إسم \"الطريق السريع دونالد ج. ترامب\"، تجسيد جلي للتقدير الكبير المتبادل بين جلالة الملك والرئيس دونالد ج. ترامب",
       "summary_en": "",
       "topic": "politics",
@@ -1305,11 +1338,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.526,
+      "salience": 0.5218,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8685,
+        "recency": 0.8476,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1330,7 +1363,7 @@
       ]
     },
     {
-      "id": "mo-20260801-108",
+      "id": "mo-20260801-107",
       "headline_en": "Retour à la normale à Fnideq, la vie reprend son cours à Bab Sebta",
       "summary_en": "",
       "topic": "politics",
@@ -1338,11 +1371,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5244,
+      "salience": 0.5203,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8609,
+        "recency": 0.8402,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1363,7 +1396,7 @@
       ]
     },
     {
-      "id": "mo-20260801-048",
+      "id": "mo-20260801-049",
       "headline_en": "- SNRTnews",
       "summary_en": "",
       "topic": "politics",
@@ -1371,11 +1404,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5241,
+      "salience": 0.52,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8594,
+        "recency": 0.8387,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1396,7 +1429,7 @@
       ]
     },
     {
-      "id": "mo-20260801-045",
+      "id": "mo-20260801-046",
       "headline_en": "الموانئ المغربية.. رهان استراتيجي عزز موقع المملكة على خارطة التجارة العالمية",
       "summary_en": "",
       "topic": "politics",
@@ -1404,11 +1437,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5204,
+      "salience": 0.5164,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8408,
+        "recency": 0.8205,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1437,11 +1470,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.519,
+      "salience": 0.515,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8338,
+        "recency": 0.8137,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1462,7 +1495,7 @@
       ]
     },
     {
-      "id": "mo-20260801-096",
+      "id": "mo-20260801-095",
       "headline_en": "Maroc - Espagne : Derrière la crise humanitaire à Sebta",
       "summary_en": "",
       "topic": "politics",
@@ -1470,11 +1503,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5175,
+      "salience": 0.5136,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8265,
+        "recency": 0.8065,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1495,7 +1528,7 @@
       ]
     },
     {
-      "id": "mo-20260801-109",
+      "id": "mo-20260801-108",
       "headline_en": "Mehdia: un chantier de 9 millions de dirhams pour sécuriser la route du port",
       "summary_en": "",
       "topic": "politics",
@@ -1503,11 +1536,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5158,
+      "salience": 0.5119,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8178,
+        "recency": 0.7981,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1528,7 +1561,7 @@
       ]
     },
     {
-      "id": "mo-20260801-024",
+      "id": "mo-20260801-025",
       "headline_en": "الجامعة الملكية المغربية لكرة القدم تشيد بقرار إنفانتينو سحب مقترح مشروع FIFA Forward Enterprise",
       "summary_en": "",
       "topic": "politics",
@@ -1536,11 +1569,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5138,
+      "salience": 0.5099,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8075,
+        "recency": 0.788,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1561,7 +1594,7 @@
       ]
     },
     {
-      "id": "mo-20260801-156",
+      "id": "mo-20260801-154",
       "headline_en": "Vidéo : Sénégal : l'impact de la chaleur sur les conditions de travail des commerçants",
       "summary_en": "",
       "topic": "politics",
@@ -1569,11 +1602,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5124,
+      "salience": 0.5085,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8005,
+        "recency": 0.7812,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1594,7 +1627,7 @@
       ]
     },
     {
-      "id": "mo-20260801-166",
+      "id": "mo-20260801-164",
       "headline_en": "Vidéo : Gabon : la coiffure masculine, un levier d'autonomisation pour la femme",
       "summary_en": "",
       "topic": "politics",
@@ -1602,11 +1635,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5124,
+      "salience": 0.5085,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.8005,
+        "recency": 0.7812,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1627,7 +1660,7 @@
       ]
     },
     {
-      "id": "mo-20260801-051",
+      "id": "mo-20260801-052",
       "headline_en": "Quatre candidats à la succession d'Infantino à la tête de la FIFA",
       "summary_en": "",
       "topic": "politics",
@@ -1635,11 +1668,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5115,
+      "salience": 0.5077,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7964,
+        "recency": 0.7772,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1660,7 +1693,7 @@
       ]
     },
     {
-      "id": "mo-20260801-110",
+      "id": "mo-20260801-109",
       "headline_en": "De Khouribga aux studios internationaux: le parcours de Fatima Ezzahra Mahdar, créatrice du premier film d’animation marocain",
       "summary_en": "",
       "topic": "politics",
@@ -1668,11 +1701,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5107,
+      "salience": 0.5069,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7921,
+        "recency": 0.773,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1693,7 +1726,7 @@
       ]
     },
     {
-      "id": "mo-20260801-031",
+      "id": "mo-20260801-032",
       "headline_en": "26 جريحا وإجلاء العشرات جراء الزلزال في جنوب إيطاليا",
       "summary_en": "",
       "topic": "politics",
@@ -1701,11 +1734,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5072,
+      "salience": 0.5034,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7745,
+        "recency": 0.7559,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1726,7 +1759,7 @@
       ]
     },
     {
-      "id": "mo-20260801-027",
+      "id": "mo-20260801-028",
       "headline_en": "رضوان حلحال ينضم إلى فينيزيا الإيطالي بعقد يمتد حتى 2030",
       "summary_en": "",
       "topic": "politics",
@@ -1734,11 +1767,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.507,
+      "salience": 0.5033,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7739,
+        "recency": 0.7552,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1759,7 +1792,7 @@
       ]
     },
     {
-      "id": "mo-20260801-163",
+      "id": "mo-20260801-161",
       "headline_en": "Vidéo : En Cisjordanie occupée, un quotidien empreint de violence et de déplacement",
       "summary_en": "",
       "topic": "politics",
@@ -1767,11 +1800,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5064,
+      "salience": 0.5027,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7705,
+        "recency": 0.752,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1792,7 +1825,7 @@
       ]
     },
     {
-      "id": "mo-20260801-052",
+      "id": "mo-20260801-053",
       "headline_en": "MO: des ambassades américaines mettent en garde les citoyens américains",
       "summary_en": "",
       "topic": "politics",
@@ -1800,11 +1833,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.506,
+      "salience": 0.5023,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7689,
+        "recency": 0.7504,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1825,7 +1858,7 @@
       ]
     },
     {
-      "id": "mo-20260801-111",
+      "id": "mo-20260801-110",
       "headline_en": "Ciné Atlas en redressement judiciaire: le Mauritania de Tanger comme dernier espoir de relance",
       "summary_en": "",
       "topic": "politics",
@@ -1833,11 +1866,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5055,
+      "salience": 0.5018,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7662,
+        "recency": 0.7478,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1858,7 +1891,7 @@
       ]
     },
     {
-      "id": "mo-20260801-053",
+      "id": "mo-20260801-054",
       "headline_en": "Taxonomie : comment le Maroc dessine son économie bas carbone",
       "summary_en": "",
       "topic": "politics",
@@ -1866,11 +1899,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.504,
+      "salience": 0.5004,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7589,
+        "recency": 0.7406,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1891,7 +1924,7 @@
       ]
     },
     {
-      "id": "mo-20260801-043",
+      "id": "mo-20260801-044",
       "headline_en": "الوداد يتحرك لتفادي رحيل نجومه مجانا",
       "summary_en": "",
       "topic": "politics",
@@ -1899,11 +1932,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5039,
+      "salience": 0.5002,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.758,
+        "recency": 0.7397,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1924,7 +1957,7 @@
       ]
     },
     {
-      "id": "mo-20260801-155",
+      "id": "mo-20260801-153",
       "headline_en": "- mapnews.ma",
       "summary_en": "",
       "topic": "politics",
@@ -1932,11 +1965,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.502,
+      "salience": 0.4984,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7487,
+        "recency": 0.7307,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1957,7 +1990,7 @@
       ]
     },
     {
-      "id": "mo-20260801-097",
+      "id": "mo-20260801-096",
       "headline_en": "Le ministre espagnol de l’Intérieur : «le Maroc ne constitue une menace ni pour Ceuta ni pour l’Espagne»",
       "summary_en": "",
       "topic": "politics",
@@ -1965,11 +1998,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5003,
+      "salience": 0.4967,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7401,
+        "recency": 0.7222,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -1990,7 +2023,7 @@
       ]
     },
     {
-      "id": "mo-20260801-113",
+      "id": "mo-20260801-112",
       "headline_en": "La SRM Casablanca-Settat agit pour la protection du littoral à Lalla Meryem",
       "summary_en": "",
       "topic": "politics",
@@ -1998,11 +2031,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.5002,
+      "salience": 0.4966,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7395,
+        "recency": 0.7217,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2023,7 +2056,7 @@
       ]
     },
     {
-      "id": "mo-20260801-114",
+      "id": "mo-20260801-113",
       "headline_en": "Mali: les marchés bio de Bamako misent sur les circuits courts pour séduire les consommateurs",
       "summary_en": "",
       "topic": "politics",
@@ -2031,11 +2064,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4998,
+      "salience": 0.4963,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7379,
+        "recency": 0.7201,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2056,7 +2089,7 @@
       ]
     },
     {
-      "id": "mo-20260801-054",
+      "id": "mo-20260801-055",
       "headline_en": "Le FC Barcelone s'intéresse à Azzedine Ounahi",
       "summary_en": "",
       "topic": "politics",
@@ -2064,11 +2097,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.498,
+      "salience": 0.4945,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7287,
+        "recency": 0.7111,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2089,7 +2122,7 @@
       ]
     },
     {
-      "id": "mo-20260801-115",
+      "id": "mo-20260801-114",
       "headline_en": "Crise migratoire à Sebta: l’Union européenne salue la coopération «rapide» du Maroc",
       "summary_en": "",
       "topic": "politics",
@@ -2097,11 +2130,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4957,
+      "salience": 0.4923,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7174,
+        "recency": 0.7001,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2122,7 +2155,7 @@
       ]
     },
     {
-      "id": "mo-20260801-116",
+      "id": "mo-20260801-115",
       "headline_en": "Carburants: la Russie importe une cargaison d’essence depuis le Maroc pour faire face aux pénuries",
       "summary_en": "",
       "topic": "politics",
@@ -2130,11 +2163,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.495,
+      "salience": 0.4915,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7135,
+        "recency": 0.6963,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2155,7 +2188,7 @@
       ]
     },
     {
-      "id": "mo-20260801-034",
+      "id": "mo-20260801-035",
       "headline_en": "برشلونة يعيد فتح ملف أوناحي لتعويض دي يونغ",
       "summary_en": "",
       "topic": "politics",
@@ -2163,11 +2196,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4948,
+      "salience": 0.4913,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7125,
+        "recency": 0.6953,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2188,7 +2221,7 @@
       ]
     },
     {
-      "id": "mo-20260801-161",
+      "id": "mo-20260801-159",
       "headline_en": "Vidéo : À El Kelaa des Sraghna, un parc éducatif au service de la préservation de la faune sauvage",
       "summary_en": "",
       "topic": "politics",
@@ -2196,11 +2229,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4935,
+      "salience": 0.4901,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7064,
+        "recency": 0.6894,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2221,7 +2254,7 @@
       ]
     },
     {
-      "id": "mo-20260801-055",
+      "id": "mo-20260801-056",
       "headline_en": "Le Roi Mohammed VI félicite le président du Bénin à l'occasion de l'Indépendance du pays",
       "summary_en": "",
       "topic": "politics",
@@ -2229,11 +2262,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4925,
+      "salience": 0.4891,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.7011,
+        "recency": 0.6842,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2254,7 +2287,7 @@
       ]
     },
     {
-      "id": "mo-20260801-033",
+      "id": "mo-20260801-034",
       "headline_en": "برقية تهنئة من جلالة الملك إلى الرئيس السويسري بمناسبة العيد الوطني لبلاده",
       "summary_en": "",
       "topic": "politics",
@@ -2262,11 +2295,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.491,
+      "salience": 0.4877,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6937,
+        "recency": 0.677,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2287,7 +2320,7 @@
       ]
     },
     {
-      "id": "mo-20260801-041",
+      "id": "mo-20260801-042",
       "headline_en": "الرجاء يراهن على قنديل والزيداني ويواصل إعادة بناء تركيبته البشرية",
       "summary_en": "",
       "topic": "politics",
@@ -2295,11 +2328,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.491,
+      "salience": 0.4877,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6937,
+        "recency": 0.677,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2320,7 +2353,7 @@
       ]
     },
     {
-      "id": "mo-20260801-118",
+      "id": "mo-20260801-117",
       "headline_en": "Soutien aux avocats grévistes: la grogne monte à Casablanca face à un montant jugé dérisoire",
       "summary_en": "",
       "topic": "politics",
@@ -2328,11 +2361,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4907,
+      "salience": 0.4874,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6923,
+        "recency": 0.6756,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2353,7 +2386,7 @@
       ]
     },
     {
-      "id": "mo-20260801-165",
+      "id": "mo-20260801-163",
       "headline_en": "Vidéo : Bigot Marseille, un boxeur au service de l'inclusion des personnes en situation de handicap",
       "summary_en": "",
       "topic": "politics",
@@ -2361,11 +2394,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4902,
+      "salience": 0.4868,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6895,
+        "recency": 0.6729,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2386,7 +2419,7 @@
       ]
     },
     {
-      "id": "mo-20260801-119",
+      "id": "mo-20260801-118",
       "headline_en": "Célébration de la Fête du Trône à Libreville: le Maroc rayonne sur l’Afrique",
       "summary_en": "",
       "topic": "politics",
@@ -2394,11 +2427,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4891,
+      "salience": 0.4858,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6841,
+        "recency": 0.6676,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2419,7 +2452,7 @@
       ]
     },
     {
-      "id": "mo-20260801-028",
+      "id": "mo-20260801-029",
       "headline_en": "جلالة الملك يهنئ رئيس جمهورية البنين بذكرى استقلال بلاده",
       "summary_en": "",
       "topic": "politics",
@@ -2427,11 +2460,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4888,
+      "salience": 0.4855,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6828,
+        "recency": 0.6663,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2460,11 +2493,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4875,
+      "salience": 0.4842,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6762,
+        "recency": 0.6599,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2494,7 +2527,7 @@
       ]
     },
     {
-      "id": "mo-20260801-098",
+      "id": "mo-20260801-097",
       "headline_en": "Melilla : Réouverture progressive du poste-frontière de Beni Ansar après deux jours de fermeture en raison de la crise migratoire",
       "summary_en": "",
       "topic": "politics",
@@ -2502,11 +2535,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4862,
+      "salience": 0.483,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6696,
+        "recency": 0.6535,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2527,7 +2560,7 @@
       ]
     },
     {
-      "id": "mo-20260801-099",
+      "id": "mo-20260801-098",
       "headline_en": "Ceuta : 84 morts, les recherches se poursuivent pour retrouver les disparus",
       "summary_en": "",
       "topic": "politics",
@@ -2535,11 +2568,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.486,
+      "salience": 0.4828,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6687,
+        "recency": 0.6526,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2560,7 +2593,7 @@
       ]
     },
     {
-      "id": "mo-20260801-121",
+      "id": "mo-20260801-120",
       "headline_en": "Royal Air Maroc accueille son 13ème Dreamliner et porte sa flotte à un niveau record",
       "summary_en": "",
       "topic": "politics",
@@ -2568,11 +2601,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4856,
+      "salience": 0.4824,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6666,
+        "recency": 0.6505,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2593,7 +2626,7 @@
       ]
     },
     {
-      "id": "mo-20260801-100",
+      "id": "mo-20260801-099",
       "headline_en": "Crise migratoire à Ceuta : le Portugal renforce ses frontières sans suspendre Schengen",
       "summary_en": "",
       "topic": "politics",
@@ -2601,11 +2634,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4854,
+      "salience": 0.4821,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6655,
+        "recency": 0.6494,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2626,7 +2659,7 @@
       ]
     },
     {
-      "id": "mo-20260801-101",
+      "id": "mo-20260801-100",
       "headline_en": "Transfert d’Ayyoub Bouaddi : Le président du LOSC fait monter les enchères",
       "summary_en": "",
       "topic": "politics",
@@ -2634,11 +2667,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4849,
+      "salience": 0.4817,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6632,
+        "recency": 0.6472,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2659,7 +2692,7 @@
       ]
     },
     {
-      "id": "mo-20260801-029",
+      "id": "mo-20260801-030",
       "headline_en": "مركز تفكير إيطالي: الخطاب الملكي أبرز تميز المغرب في محيطه الإقليمي",
       "summary_en": "",
       "topic": "politics",
@@ -2667,11 +2700,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4832,
+      "salience": 0.4801,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6549,
+        "recency": 0.6391,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2692,7 +2725,7 @@
       ]
     },
     {
-      "id": "mo-20260801-102",
+      "id": "mo-20260801-101",
       "headline_en": "Crise migratoire à Ceuta : L’Alliance de gauche met en cause la responsabilité du gouvernement marocain",
       "summary_en": "",
       "topic": "politics",
@@ -2700,11 +2733,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4818,
+      "salience": 0.4787,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6477,
+        "recency": 0.6321,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2725,7 +2758,7 @@
       ]
     },
     {
-      "id": "mo-20260801-117",
+      "id": "mo-20260801-116",
       "headline_en": "Le voisin qui parlait trop",
       "summary_en": "",
       "topic": "politics",
@@ -2733,11 +2766,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4813,
+      "salience": 0.4782,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6454,
+        "recency": 0.6299,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2758,7 +2791,7 @@
       ]
     },
     {
-      "id": "mo-20260801-091",
+      "id": "mo-20260801-090",
       "headline_en": "Fête du trône: un message de félicitations du président Trump sans équivoque sur la marocanité du Sahara et la solidité des liens d’amitié depuis 250 ans",
       "summary_en": "",
       "topic": "politics",
@@ -2766,11 +2799,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4812,
+      "salience": 0.4781,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6449,
+        "recency": 0.6294,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2791,7 +2824,7 @@
       ]
     },
     {
-      "id": "mo-20260801-112",
+      "id": "mo-20260801-111",
       "headline_en": "À Conakry, le 27ème anniversaire de l’accession au Trône de Mohammed VI met à l’honneur une coopération renforcée avec la Guinée",
       "summary_en": "",
       "topic": "politics",
@@ -2799,11 +2832,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4812,
+      "salience": 0.4781,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6449,
+        "recency": 0.6293,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2824,7 +2857,7 @@
       ]
     },
     {
-      "id": "mo-20260801-103",
+      "id": "mo-20260801-102",
       "headline_en": "Commissaire européen aux migrations : «Pas une seule personne» n’est entrée sur le territoire de l’UE via Ceuta",
       "summary_en": "",
       "topic": "politics",
@@ -2832,11 +2865,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4806,
+      "salience": 0.4775,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6419,
+        "recency": 0.6264,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2857,7 +2890,7 @@
       ]
     },
     {
-      "id": "mo-20260801-026",
+      "id": "mo-20260801-027",
       "headline_en": "الأرصاد الجوية تتوقع استمرار الأجواء الحارة و تسجيل زخات رعدية",
       "summary_en": "",
       "topic": "politics",
@@ -2865,11 +2898,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4791,
+      "salience": 0.476,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.634,
+        "recency": 0.6187,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2890,7 +2923,7 @@
       ]
     },
     {
-      "id": "mo-20260801-042",
+      "id": "mo-20260801-043",
       "headline_en": "الرئيس ترامب لجلالة الملك: الولايات المتحدة واضحة في الاعتراف بسيادة المغرب على الصحراء",
       "summary_en": "",
       "topic": "politics",
@@ -2898,11 +2931,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4791,
+      "salience": 0.476,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.634,
+        "recency": 0.6187,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2923,7 +2956,7 @@
       ]
     },
     {
-      "id": "mo-20260801-046",
+      "id": "mo-20260801-047",
       "headline_en": "زابيري يفتح صفحة جديدة في \"الليغا\".. هل يتجنب مصير مواهب مغربية ضاعت في الطريق؟",
       "summary_en": "",
       "topic": "politics",
@@ -2931,11 +2964,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4778,
+      "salience": 0.4748,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6279,
+        "recency": 0.6128,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2956,7 +2989,7 @@
       ]
     },
     {
-      "id": "mo-20260801-120",
+      "id": "mo-20260801-119",
       "headline_en": "Tebboune refuse les indemnités de la France: elle a déjà payé l’Algérie en kilomètres carrés",
       "summary_en": "",
       "topic": "politics",
@@ -2964,11 +2997,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4767,
+      "salience": 0.4737,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.622,
+        "recency": 0.607,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -2997,11 +3030,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.474,
+      "salience": 0.4711,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6089,
+        "recency": 0.5942,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3022,7 +3055,7 @@
       ]
     },
     {
-      "id": "mo-20260801-122",
+      "id": "mo-20260801-121",
       "headline_en": "Niamey: le Maroc célèbre la Fête du Trône et réaffirme l’excellence de ses relations avec le Niger",
       "summary_en": "",
       "topic": "politics",
@@ -3030,11 +3063,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.474,
+      "salience": 0.471,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6086,
+        "recency": 0.5939,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3055,7 +3088,7 @@
       ]
     },
     {
-      "id": "mo-20260801-030",
+      "id": "mo-20260801-031",
       "headline_en": "الأنشطة الملكية",
       "summary_en": "",
       "topic": "politics",
@@ -3063,11 +3096,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4737,
+      "salience": 0.4708,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6072,
+        "recency": 0.5925,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3088,7 +3121,7 @@
       ]
     },
     {
-      "id": "mo-20260801-025",
+      "id": "mo-20260801-026",
       "headline_en": "عبد الحميد صابيري إلى أيوب سبور التركي",
       "summary_en": "",
       "topic": "politics",
@@ -3096,11 +3129,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4728,
+      "salience": 0.4699,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6026,
+        "recency": 0.5881,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3121,7 +3154,7 @@
       ]
     },
     {
-      "id": "mo-20260801-040",
+      "id": "mo-20260801-041",
       "headline_en": "مباركة بوعيدة: خطاب العرش يجسد رؤية إستراتيجية بعيدة المدى لتوطيد مكتسبات المملكة",
       "summary_en": "",
       "topic": "politics",
@@ -3129,11 +3162,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4728,
+      "salience": 0.4699,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.6026,
+        "recency": 0.5881,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3154,7 +3187,7 @@
       ]
     },
     {
-      "id": "mo-20260801-123",
+      "id": "mo-20260801-122",
       "headline_en": "Accords Maroc-UE: la Commission européenne garde la ligne",
       "summary_en": "",
       "topic": "politics",
@@ -3162,11 +3195,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4709,
+      "salience": 0.4681,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5934,
+        "recency": 0.5791,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3187,7 +3220,7 @@
       ]
     },
     {
-      "id": "mo-20260801-047",
+      "id": "mo-20260801-048",
       "headline_en": "عبد الله وزان يغلق ملف ريال مدريد ويرسم مستقبله مع أياكس",
       "summary_en": "",
       "topic": "politics",
@@ -3195,11 +3228,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4704,
+      "salience": 0.4676,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5907,
+        "recency": 0.5765,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3220,7 +3253,7 @@
       ]
     },
     {
-      "id": "mo-20260801-124",
+      "id": "mo-20260801-123",
       "headline_en": "Ciel africain: le top 5 des routes domestiques, intra-africaines et internationales par volume de passagers",
       "summary_en": "",
       "topic": "politics",
@@ -3228,11 +3261,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4696,
+      "salience": 0.4668,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5867,
+        "recency": 0.5726,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3253,7 +3286,7 @@
       ]
     },
     {
-      "id": "mo-20260801-037",
+      "id": "mo-20260801-038",
       "headline_en": "إنفانتينو يتراجع عن مشروع إدخال مستثمرين من القطاع الخاص في فيفا",
       "summary_en": "",
       "topic": "politics",
@@ -3261,11 +3294,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4686,
+      "salience": 0.4658,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5819,
+        "recency": 0.5679,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3286,7 +3319,7 @@
       ]
     },
     {
-      "id": "mo-20260801-036",
+      "id": "mo-20260801-037",
       "headline_en": "سياسة",
       "summary_en": "",
       "topic": "politics",
@@ -3294,11 +3327,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4675,
+      "salience": 0.4647,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.576,
+        "recency": 0.5621,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3319,7 +3352,7 @@
       ]
     },
     {
-      "id": "mo-20260801-125",
+      "id": "mo-20260801-124",
       "headline_en": "Célébration à Malabo, Kinshasa et Abuja de la Fête du Trône: une démonstration d’influence",
       "summary_en": "",
       "topic": "politics",
@@ -3327,11 +3360,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4673,
+      "salience": 0.4646,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5754,
+        "recency": 0.5616,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3352,7 +3385,7 @@
       ]
     },
     {
-      "id": "mo-20260801-126",
+      "id": "mo-20260801-125",
       "headline_en": "Industrie automobile: le «Made in Europe» ouvre une nouvelle négociation stratégique entre Rabat et Bruxelles",
       "summary_en": "",
       "topic": "politics",
@@ -3360,11 +3393,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4655,
+      "salience": 0.4627,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5661,
+        "recency": 0.5524,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3385,7 +3418,7 @@
       ]
     },
     {
-      "id": "mo-20260801-127",
+      "id": "mo-20260801-126",
       "headline_en": "Incendies: renforts dans le Var, le feu contenu en Gironde",
       "summary_en": "",
       "topic": "politics",
@@ -3393,11 +3426,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4652,
+      "salience": 0.4625,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5647,
+        "recency": 0.5511,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3418,7 +3451,7 @@
       ]
     },
     {
-      "id": "mo-20260801-128",
+      "id": "mo-20260801-127",
       "headline_en": "Neuf morts dans une nouvelle attaque russe de missiles balistiques à Kiev",
       "summary_en": "",
       "topic": "politics",
@@ -3426,11 +3459,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4628,
+      "salience": 0.4601,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5527,
+        "recency": 0.5394,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3451,7 +3484,7 @@
       ]
     },
     {
-      "id": "mo-20260801-129",
+      "id": "mo-20260801-128",
       "headline_en": "Météo. Hausse des températures ce samedi 1er août avec des orages prévus sur l’Atlas et l’Oriental",
       "summary_en": "",
       "topic": "politics",
@@ -3459,11 +3492,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4556,
+      "salience": 0.4531,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.5166,
+        "recency": 0.5042,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3484,7 +3517,7 @@
       ]
     },
     {
-      "id": "mo-20260801-169",
+      "id": "mo-20260801-167",
       "headline_en": "Emissions : QUESTIONS D’ACTU - Fête du Trône : le Maroc à l’heure d’un changement d’échelle",
       "summary_en": "",
       "topic": "politics",
@@ -3492,11 +3525,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4422,
+      "salience": 0.44,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.4498,
+        "recency": 0.4389,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3517,7 +3550,7 @@
       ]
     },
     {
-      "id": "mo-20260801-157",
+      "id": "mo-20260801-155",
       "headline_en": "Vidéo : Sebta : désillusion et souffrance, la dure réalité contraint les migrants au retour",
       "summary_en": "",
       "topic": "politics",
@@ -3525,11 +3558,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.433,
+      "salience": 0.4311,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.4038,
+        "recency": 0.3941,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3550,7 +3583,7 @@
       ]
     },
     {
-      "id": "mo-20260801-158",
+      "id": "mo-20260801-156",
       "headline_en": "Vidéo : Guerre au Moyen-Orient : nouvelle série de bombardements entre l'Iran et les Etats-Unis",
       "summary_en": "",
       "topic": "politics",
@@ -3558,11 +3591,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.433,
+      "salience": 0.4311,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.4038,
+        "recency": 0.3941,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3583,7 +3616,7 @@
       ]
     },
     {
-      "id": "mo-20260801-162",
+      "id": "mo-20260801-160",
       "headline_en": "Vidéo : Europe : 430.000 hectares partis en fumée depuis le début de l'année",
       "summary_en": "",
       "topic": "politics",
@@ -3591,11 +3624,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.433,
+      "salience": 0.4311,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.4038,
+        "recency": 0.3941,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3616,7 +3649,7 @@
       ]
     },
     {
-      "id": "mo-20260801-164",
+      "id": "mo-20260801-162",
       "headline_en": "Vidéo : Don de sang : l'Agence marocaine du sang tire la sonnette d'alarme",
       "summary_en": "",
       "topic": "politics",
@@ -3624,11 +3657,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.433,
+      "salience": 0.4311,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.4038,
+        "recency": 0.3941,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3649,7 +3682,7 @@
       ]
     },
     {
-      "id": "mo-20260801-167",
+      "id": "mo-20260801-165",
       "headline_en": "Vidéo : Migrants à Sebta : Pedro Sanchez incrimine les trafiquants d'être humains",
       "summary_en": "",
       "topic": "politics",
@@ -3657,11 +3690,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.433,
+      "salience": 0.4311,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.4038,
+        "recency": 0.3941,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3682,7 +3715,7 @@
       ]
     },
     {
-      "id": "mo-20260801-035",
+      "id": "mo-20260801-036",
       "headline_en": "السفيرة لوداية: العلاقات المغربية الكولومبية مدعوة لاستعادة حيويتها الكاملة وبعدها الاستراتيجي",
       "summary_en": "",
       "topic": "politics",
@@ -3690,11 +3723,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4287,
+      "salience": 0.4269,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3824,
+        "recency": 0.3732,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3715,7 +3748,7 @@
       ]
     },
     {
-      "id": "mo-20260801-039",
+      "id": "mo-20260801-040",
       "headline_en": "خالد حمادة: خطاب العرش دشن مرحلة استراتيجية جديدة ترتكز على الاستقرار",
       "summary_en": "",
       "topic": "politics",
@@ -3723,11 +3756,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.4281,
+      "salience": 0.4263,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3792,
+        "recency": 0.3701,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3748,7 +3781,7 @@
       ]
     },
     {
-      "id": "mo-20260801-038",
+      "id": "mo-20260801-039",
       "headline_en": "خبير جيوسياسي فرنسي: خطاب العرش يكرس الاستقرار والسيادة الاقتصادية كدعامتين للمشروع الوطني",
       "summary_en": "",
       "topic": "politics",
@@ -3756,11 +3789,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 1,
-      "salience": 0.428,
+      "salience": 0.4262,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3787,
+        "recency": 0.3695,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3781,7 +3814,7 @@
       ]
     },
     {
-      "id": "mo-20260801-130",
+      "id": "mo-20260801-129",
       "headline_en": "Détournement de 270 MDH à Tétouan: le procès renvoyé au 16 septembre",
       "summary_en": "",
       "topic": "politics",
@@ -3789,11 +3822,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4244,
+      "salience": 0.4227,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3607,
+        "recency": 0.3521,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3814,7 +3847,7 @@
       ]
     },
     {
-      "id": "mo-20260801-131",
+      "id": "mo-20260801-130",
       "headline_en": "Sebta: rapatriement global et systématique des migrants clandestins",
       "summary_en": "",
       "topic": "politics",
@@ -3822,11 +3855,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4236,
+      "salience": 0.4219,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3568,
+        "recency": 0.3482,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3847,7 +3880,7 @@
       ]
     },
     {
-      "id": "mo-20260801-132",
+      "id": "mo-20260801-131",
       "headline_en": "ENSA d’Agadir: les «points de jury» provoquent des tensions",
       "summary_en": "",
       "topic": "politics",
@@ -3855,11 +3888,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4231,
+      "salience": 0.4214,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3541,
+        "recency": 0.3455,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3880,7 +3913,7 @@
       ]
     },
     {
-      "id": "mo-20260801-133",
+      "id": "mo-20260801-132",
       "headline_en": "Une fraude fiscale et sociale de près de 200 millions de dirhams au sein d’un géant de la conserve",
       "summary_en": "",
       "topic": "politics",
@@ -3888,11 +3921,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.422,
+      "salience": 0.4204,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3489,
+        "recency": 0.3405,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3913,7 +3946,7 @@
       ]
     },
     {
-      "id": "mo-20260801-134",
+      "id": "mo-20260801-133",
       "headline_en": "Fnideq retrouve son calme après une nuit chaotique: retour massif de migrants et dispositif sécuritaire renforcé autour de Bab Sebta",
       "summary_en": "",
       "topic": "politics",
@@ -3921,11 +3954,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4213,
+      "salience": 0.4196,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.345,
+        "recency": 0.3367,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3946,7 +3979,7 @@
       ]
     },
     {
-      "id": "mo-20260801-135",
+      "id": "mo-20260801-134",
       "headline_en": "Guerre des chefs au sein de la majorité: la coalition gouvernementale au bord de l’explosion",
       "summary_en": "",
       "topic": "politics",
@@ -3954,11 +3987,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4202,
+      "salience": 0.4185,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3395,
+        "recency": 0.3313,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -3979,7 +4012,7 @@
       ]
     },
     {
-      "id": "mo-20260801-136",
+      "id": "mo-20260801-135",
       "headline_en": "Salé: les transhumances de dernière minute chamboulent la carte électorale locale",
       "summary_en": "",
       "topic": "politics",
@@ -3987,11 +4020,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4189,
+      "salience": 0.4173,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.333,
+        "recency": 0.325,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4012,7 +4045,7 @@
       ]
     },
     {
-      "id": "mo-20260801-137",
+      "id": "mo-20260801-136",
       "headline_en": "Discours du Trône: pour Badr Zaher Lazrak, l’heure est à la souveraineté économique et à une croissance plus productive",
       "summary_en": "",
       "topic": "politics",
@@ -4020,11 +4053,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.417,
+      "salience": 0.4154,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3235,
+        "recency": 0.3157,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4045,140 +4078,8 @@
       ]
     },
     {
-      "id": "mo-20260801-056",
-      "headline_en": "Ces héritiers qui reprendront les rênes : Youssef Benabbès-Taarji, trois générations à la même table",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "excluded": false,
-      "day_n": 2,
-      "salience": 0.4161,
-      "components": {
-        "attention_mass": 0.6931,
-        "alignment_entropy": 0.0,
-        "recency": 0.319,
-        "burst": 0.0,
-        "beat_affinity": 0.5
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "TelQuel",
-          "alignment": "independent",
-          "title": "Ces héritiers qui reprendront les rênes : Youssef Benabbès-Taarji, trois générations à la même table",
-          "url": "https://telquel.ma/2026/07/31/ces-heritiers-qui-reprendront-les-renes-youssef-benabbes-taarji-trois-generations-a-la-meme-table_2001742",
-          "lang": "fr",
-          "published_at": "2026-07-31T18:20:13+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
       "id": "mo-20260801-057",
-      "headline_en": "Ces héritiers qui reprendront les rênes : Othman Benkirane, l'héritier qui a voulu gagner sa place",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "excluded": false,
-      "day_n": 2,
-      "salience": 0.4157,
-      "components": {
-        "attention_mass": 0.6931,
-        "alignment_entropy": 0.0,
-        "recency": 0.3171,
-        "burst": 0.0,
-        "beat_affinity": 0.5
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "TelQuel",
-          "alignment": "independent",
-          "title": "Ces héritiers qui reprendront les rênes : Othman Benkirane, l'héritier qui a voulu gagner sa place",
-          "url": "https://telquel.ma/2026/07/31/ces-heritiers-qui-reprendront-les-renes-othman-benkirane-lheritier-qui-a-voulu-gagner-sa-place_2001726",
-          "lang": "fr",
-          "published_at": "2026-07-31T18:11:25+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260801-058",
-      "headline_en": "Ces héritiers qui reprendront les rênes : Leyth Zniber, succédera, succédera pas ?",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "excluded": false,
-      "day_n": 2,
-      "salience": 0.4152,
-      "components": {
-        "attention_mass": 0.6931,
-        "alignment_entropy": 0.0,
-        "recency": 0.3148,
-        "burst": 0.0,
-        "beat_affinity": 0.5
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "TelQuel",
-          "alignment": "independent",
-          "title": "Ces héritiers qui reprendront les rênes : Leyth Zniber, succédera, succédera pas ?",
-          "url": "https://telquel.ma/2026/07/31/ces-heritiers-qui-reprendront-les-renes-leyth-zniber-succedera-succedera-pas_2001722",
-          "lang": "fr",
-          "published_at": "2026-07-31T18:01:01+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260801-138",
-      "headline_en": "Revue du web. CAN féminine: le Maroc s’impose face à l’Algérie et se rapproche d’une qualification pour le deuxième tour",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "excluded": false,
-      "day_n": 2,
-      "salience": 0.4146,
-      "components": {
-        "attention_mass": 0.6931,
-        "alignment_entropy": 0.0,
-        "recency": 0.3115,
-        "burst": 0.0,
-        "beat_affinity": 0.5
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/UTPT2X5OKNAU3KOPUZXCTXZNHA.webp?auth=73712ea56d52245c5d7bfd2b631bd5729a92b53c8e127962c774cfa5f0897a24&smart=true&width=1320&height=880",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "alignment": "palace_close",
-          "title": "Revue du web. CAN féminine: le Maroc s’impose face à l’Algérie et se rapproche d’une qualification pour le deuxième tour",
-          "url": "https://fr.le360.ma/societe/revue-du-web-can-feminine-le-maroc-simpose-face-a-lalgerie-et-se-rapproche-dune-qualification-pour_M3NZS6HBVFCLFB6EZ3DETEAVRQ/",
-          "lang": "fr",
-          "published_at": "2026-07-31T17:46:06+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260801-059",
-      "headline_en": "Ces héritiers qui reprendront les rênes : Hamza Kabbaj, l'héritier qui a ouvert la Bourse",
+      "headline_en": "Ces héritiers qui reprendront les rênes : Youssef Benabbès-Taarji, trois générations à la même table",
       "summary_en": "",
       "topic": "politics",
       "is_press_freedom": false,
@@ -4201,17 +4102,17 @@
         {
           "source_name": "TelQuel",
           "alignment": "independent",
-          "title": "Ces héritiers qui reprendront les rênes : Hamza Kabbaj, l'héritier qui a ouvert la Bourse",
-          "url": "https://telquel.ma/2026/07/31/ces-heritiers-qui-prendront-les-renes-hamza-kabbaj-lheritier-qui-a-ouvert-la-bourse_2001706",
+          "title": "Ces héritiers qui reprendront les rênes : Youssef Benabbès-Taarji, trois générations à la même table",
+          "url": "https://telquel.ma/2026/07/31/ces-heritiers-qui-reprendront-les-renes-youssef-benabbes-taarji-trois-generations-a-la-meme-table_2001742",
           "lang": "fr",
-          "published_at": "2026-07-31T17:44:49+00:00",
+          "published_at": "2026-07-31T18:20:13+00:00",
           "is_lead": true
         }
       ]
     },
     {
-      "id": "mo-20260801-060",
-      "headline_en": "Ces héritiers qui reprendront les rênes : Omar Lazraq, la relève par le haut standing",
+      "id": "mo-20260801-058",
+      "headline_en": "Ces héritiers qui reprendront les rênes : Othman Benkirane, l'héritier qui a voulu gagner sa place",
       "summary_en": "",
       "topic": "politics",
       "is_press_freedom": false,
@@ -4222,7 +4123,139 @@
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3092,
+        "recency": 0.3094,
+        "burst": 0.0,
+        "beat_affinity": 0.5
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "TelQuel",
+          "alignment": "independent",
+          "title": "Ces héritiers qui reprendront les rênes : Othman Benkirane, l'héritier qui a voulu gagner sa place",
+          "url": "https://telquel.ma/2026/07/31/ces-heritiers-qui-reprendront-les-renes-othman-benkirane-lheritier-qui-a-voulu-gagner-sa-place_2001726",
+          "lang": "fr",
+          "published_at": "2026-07-31T18:11:25+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260801-059",
+      "headline_en": "Ces héritiers qui reprendront les rênes : Leyth Zniber, succédera, succédera pas ?",
+      "summary_en": "",
+      "topic": "politics",
+      "is_press_freedom": false,
+      "labelled": false,
+      "excluded": false,
+      "day_n": 2,
+      "salience": 0.4137,
+      "components": {
+        "attention_mass": 0.6931,
+        "alignment_entropy": 0.0,
+        "recency": 0.3072,
+        "burst": 0.0,
+        "beat_affinity": 0.5
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "TelQuel",
+          "alignment": "independent",
+          "title": "Ces héritiers qui reprendront les rênes : Leyth Zniber, succédera, succédera pas ?",
+          "url": "https://telquel.ma/2026/07/31/ces-heritiers-qui-reprendront-les-renes-leyth-zniber-succedera-succedera-pas_2001722",
+          "lang": "fr",
+          "published_at": "2026-07-31T18:01:01+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260801-137",
+      "headline_en": "Revue du web. CAN féminine: le Maroc s’impose face à l’Algérie et se rapproche d’une qualification pour le deuxième tour",
+      "summary_en": "",
+      "topic": "politics",
+      "is_press_freedom": false,
+      "labelled": false,
+      "excluded": false,
+      "day_n": 2,
+      "salience": 0.4131,
+      "components": {
+        "attention_mass": 0.6931,
+        "alignment_entropy": 0.0,
+        "recency": 0.304,
+        "burst": 0.0,
+        "beat_affinity": 0.5
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/UTPT2X5OKNAU3KOPUZXCTXZNHA.webp?auth=73712ea56d52245c5d7bfd2b631bd5729a92b53c8e127962c774cfa5f0897a24&smart=true&width=1320&height=880",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "alignment": "palace_close",
+          "title": "Revue du web. CAN féminine: le Maroc s’impose face à l’Algérie et se rapproche d’une qualification pour le deuxième tour",
+          "url": "https://fr.le360.ma/societe/revue-du-web-can-feminine-le-maroc-simpose-face-a-lalgerie-et-se-rapproche-dune-qualification-pour_M3NZS6HBVFCLFB6EZ3DETEAVRQ/",
+          "lang": "fr",
+          "published_at": "2026-07-31T17:46:06+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260801-060",
+      "headline_en": "Ces héritiers qui reprendront les rênes : Hamza Kabbaj, l'héritier qui a ouvert la Bourse",
+      "summary_en": "",
+      "topic": "politics",
+      "is_press_freedom": false,
+      "labelled": false,
+      "excluded": false,
+      "day_n": 2,
+      "salience": 0.413,
+      "components": {
+        "attention_mass": 0.6931,
+        "alignment_entropy": 0.0,
+        "recency": 0.3038,
+        "burst": 0.0,
+        "beat_affinity": 0.5
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "TelQuel",
+          "alignment": "independent",
+          "title": "Ces héritiers qui reprendront les rênes : Hamza Kabbaj, l'héritier qui a ouvert la Bourse",
+          "url": "https://telquel.ma/2026/07/31/ces-heritiers-qui-prendront-les-renes-hamza-kabbaj-lheritier-qui-a-ouvert-la-bourse_2001706",
+          "lang": "fr",
+          "published_at": "2026-07-31T17:44:49+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260801-061",
+      "headline_en": "Ces héritiers qui reprendront les rênes : Omar Lazraq, la relève par le haut standing",
+      "summary_en": "",
+      "topic": "politics",
+      "is_press_freedom": false,
+      "labelled": false,
+      "excluded": false,
+      "day_n": 2,
+      "salience": 0.4126,
+      "components": {
+        "attention_mass": 0.6931,
+        "alignment_entropy": 0.0,
+        "recency": 0.3018,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4243,7 +4276,7 @@
       ]
     },
     {
-      "id": "mo-20260801-061",
+      "id": "mo-20260801-062",
       "headline_en": "Sebta : les réseaux sociaux catalyseur de la vague de hrig vers le nord ?",
       "summary_en": "",
       "topic": "politics",
@@ -4251,11 +4284,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.414,
+      "salience": 0.4125,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3085,
+        "recency": 0.3011,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4276,7 +4309,7 @@
       ]
     },
     {
-      "id": "mo-20260801-062",
+      "id": "mo-20260801-063",
       "headline_en": "Ces héritiers qui reprendront les rênes : Mehdi Alj, le père sort, le fils préside",
       "summary_en": "",
       "topic": "politics",
@@ -4284,11 +4317,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4134,
+      "salience": 0.4119,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3055,
+        "recency": 0.2981,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4309,7 +4342,7 @@
       ]
     },
     {
-      "id": "mo-20260801-063",
+      "id": "mo-20260801-064",
       "headline_en": "Le rappeur Mehdi Black Wind libéré, mais toujours poursuivi",
       "summary_en": "",
       "topic": "politics",
@@ -4317,11 +4350,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4131,
+      "salience": 0.4117,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3043,
+        "recency": 0.297,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4342,7 +4375,7 @@
       ]
     },
     {
-      "id": "mo-20260801-064",
+      "id": "mo-20260801-065",
       "headline_en": "Ces héritiers qui reprendront les rênes : Abla Bouzoubaa, la fille qui apprend sur le chantier",
       "summary_en": "",
       "topic": "politics",
@@ -4350,11 +4383,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.413,
+      "salience": 0.4115,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3036,
+        "recency": 0.2963,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4375,7 +4408,7 @@
       ]
     },
     {
-      "id": "mo-20260801-065",
+      "id": "mo-20260801-066",
       "headline_en": "L’Italie annonce la suspension de l’accord de Schengen avec l’Espagne",
       "summary_en": "",
       "topic": "politics",
@@ -4383,11 +4416,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4126,
+      "salience": 0.4112,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.3019,
+        "recency": 0.2946,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4408,7 +4441,7 @@
       ]
     },
     {
-      "id": "mo-20260801-139",
+      "id": "mo-20260801-138",
       "headline_en": "Rwanda-Maroc: à Kigali, la Fête du Trône célèbre une coopération qui passe aussi par la culture",
       "summary_en": "",
       "topic": "politics",
@@ -4416,11 +4449,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4113,
+      "salience": 0.4099,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2952,
+        "recency": 0.2881,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4441,7 +4474,7 @@
       ]
     },
     {
-      "id": "mo-20260801-140",
+      "id": "mo-20260801-139",
       "headline_en": "L’œil de Gueddar. Sebta et Melilla: un statut intenable",
       "summary_en": "",
       "topic": "politics",
@@ -4449,11 +4482,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4101,
+      "salience": 0.4087,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2891,
+        "recency": 0.2821,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4474,7 +4507,7 @@
       ]
     },
     {
-      "id": "mo-20260801-066",
+      "id": "mo-20260801-067",
       "headline_en": "Témoignage. “Moi Anas*, j’ai tenté Sebta et je remettrai ça”",
       "summary_en": "",
       "topic": "politics",
@@ -4482,11 +4515,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4099,
+      "salience": 0.4085,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.288,
+        "recency": 0.2811,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4507,7 +4540,7 @@
       ]
     },
     {
-      "id": "mo-20260801-141",
+      "id": "mo-20260801-140",
       "headline_en": "Le producteur marocain Zakaria Alaoui raconte les coulisses de «L’Odyssée» au Maroc",
       "summary_en": "",
       "topic": "politics",
@@ -4515,11 +4548,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4099,
+      "salience": 0.4085,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2881,
+        "recency": 0.2812,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4540,7 +4573,7 @@
       ]
     },
     {
-      "id": "mo-20260801-067",
+      "id": "mo-20260801-068",
       "headline_en": "NEET : les grands oubliés des politiques de l'emploi",
       "summary_en": "",
       "topic": "politics",
@@ -4548,11 +4581,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4097,
+      "salience": 0.4084,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2874,
+        "recency": 0.2805,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4573,7 +4606,7 @@
       ]
     },
     {
-      "id": "mo-20260801-068",
+      "id": "mo-20260801-069",
       "headline_en": "Zakaria Kadiri, anthropologue : “Il ne faudrait pas invisibiliser l’hétérogénéité des jeunes NEET”",
       "summary_en": "",
       "topic": "politics",
@@ -4581,11 +4614,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4096,
+      "salience": 0.4082,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2865,
+        "recency": 0.2796,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4606,7 +4639,7 @@
       ]
     },
     {
-      "id": "mo-20260801-069",
+      "id": "mo-20260801-070",
       "headline_en": "Un jeune marocain sur quatre est sans emploi, ni études, ni formation. Et maintenant, on fait quoi ?",
       "summary_en": "",
       "topic": "politics",
@@ -4614,11 +4647,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4094,
+      "salience": 0.408,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2858,
+        "recency": 0.2789,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4639,7 +4672,7 @@
       ]
     },
     {
-      "id": "mo-20260801-070",
+      "id": "mo-20260801-071",
       "headline_en": "Hrig collectif à Fnideq : les raisons d'une volonté d'immigration à tout prix",
       "summary_en": "",
       "topic": "politics",
@@ -4647,11 +4680,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4093,
+      "salience": 0.4079,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2852,
+        "recency": 0.2783,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4672,7 +4705,7 @@
       ]
     },
     {
-      "id": "mo-20260801-142",
+      "id": "mo-20260801-141",
       "headline_en": "Côte d’Ivoire: la communauté marocaine célèbre avec ferveur les 27 ans de règne du Roi Mohammed VI",
       "summary_en": "",
       "topic": "politics",
@@ -4680,11 +4713,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4089,
+      "salience": 0.4076,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2834,
+        "recency": 0.2766,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4705,7 +4738,7 @@
       ]
     },
     {
-      "id": "mo-20260801-143",
+      "id": "mo-20260801-142",
       "headline_en": "Fête du Trône: le Roi reçoit les vœux de la famille des Forces armées royales",
       "summary_en": "",
       "topic": "politics",
@@ -4713,11 +4746,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4086,
+      "salience": 0.4072,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2817,
+        "recency": 0.2749,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4738,7 +4771,7 @@
       ]
     },
     {
-      "id": "mo-20260801-071",
+      "id": "mo-20260801-072",
       "headline_en": "Sebta : ce que TelQuel racontait déjà de cette crise annoncée",
       "summary_en": "",
       "topic": "politics",
@@ -4746,11 +4779,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.408,
+      "salience": 0.4067,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2788,
+        "recency": 0.2721,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4771,7 +4804,7 @@
       ]
     },
     {
-      "id": "mo-20260801-072",
+      "id": "mo-20260801-073",
       "headline_en": "Ce qu'il faut savoir sur la dernière note de l'Office des changes sur les échanges extérieurs",
       "summary_en": "",
       "topic": "politics",
@@ -4779,11 +4812,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4074,
+      "salience": 0.406,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2756,
+        "recency": 0.2689,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4804,7 +4837,7 @@
       ]
     },
     {
-      "id": "mo-20260801-073",
+      "id": "mo-20260801-074",
       "headline_en": "Migration crisis : 41 dead, nearly 50,000 arrivals overwhelm Sebta",
       "summary_en": "",
       "topic": "politics",
@@ -4812,11 +4845,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4067,
+      "salience": 0.4053,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.272,
+        "recency": 0.2654,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4837,7 +4870,7 @@
       ]
     },
     {
-      "id": "mo-20260801-074",
+      "id": "mo-20260801-075",
       "headline_en": "Sebta : la crise migratoire vue de l'international",
       "summary_en": "",
       "topic": "politics",
@@ -4845,11 +4878,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4059,
+      "salience": 0.4046,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2681,
+        "recency": 0.2616,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4870,7 +4903,7 @@
       ]
     },
     {
-      "id": "mo-20260801-092",
+      "id": "mo-20260801-091",
       "headline_en": "Tourisme : 64,89 milliards DH de recettes Voyages à fin juin",
       "summary_en": "",
       "topic": "politics",
@@ -4878,11 +4911,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4042,
+      "salience": 0.4029,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2596,
+        "recency": 0.2533,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4903,7 +4936,7 @@
       ]
     },
     {
-      "id": "mo-20260801-075",
+      "id": "mo-20260801-076",
       "headline_en": "Six things to know About the 2026 moroccan electorate",
       "summary_en": "",
       "topic": "politics",
@@ -4911,11 +4944,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.404,
+      "salience": 0.4028,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2587,
+        "recency": 0.2525,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4936,7 +4969,7 @@
       ]
     },
     {
-      "id": "mo-20260801-076",
+      "id": "mo-20260801-077",
       "headline_en": "Le Boualem et les promesses d’une campagne déjà épuisante",
       "summary_en": "",
       "topic": "politics",
@@ -4944,11 +4977,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4039,
+      "salience": 0.4027,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2583,
+        "recency": 0.2521,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -4969,7 +5002,7 @@
       ]
     },
     {
-      "id": "mo-20260801-145",
+      "id": "mo-20260801-144",
       "headline_en": "Alerte météo. Vague de chaleur, temps chaud et averses orageuses, de vendredi à dimanche dans plusieurs provinces",
       "summary_en": "",
       "topic": "politics",
@@ -4977,11 +5010,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4039,
+      "salience": 0.4027,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2583,
+        "recency": 0.2521,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5002,7 +5035,7 @@
       ]
     },
     {
-      "id": "mo-20260801-146",
+      "id": "mo-20260801-145",
       "headline_en": "Le Maroc renforce sa présence au sein du World Energy Council",
       "summary_en": "",
       "topic": "politics",
@@ -5010,11 +5043,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4029,
+      "salience": 0.4016,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.253,
+        "recency": 0.2469,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5035,7 +5068,7 @@
       ]
     },
     {
-      "id": "mo-20260801-077",
+      "id": "mo-20260801-078",
       "headline_en": "À Sebta, Pedro Sánchez dénonce une \"violation de l'intégrité territoriale\" de l'Espagne par des réseaux criminels",
       "summary_en": "",
       "topic": "politics",
@@ -5043,11 +5076,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4025,
+      "salience": 0.4013,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2512,
+        "recency": 0.2452,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5068,7 +5101,7 @@
       ]
     },
     {
-      "id": "mo-20260801-078",
+      "id": "mo-20260801-079",
       "headline_en": "Fête du Trône : à Tanger, le Maroc réunit 110 MRE de 60 pays",
       "summary_en": "",
       "topic": "politics",
@@ -5076,11 +5109,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4023,
+      "salience": 0.4011,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2501,
+        "recency": 0.2441,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5101,7 +5134,7 @@
       ]
     },
     {
-      "id": "mo-20260801-144",
+      "id": "mo-20260801-143",
       "headline_en": "Marsa Maroc franchira le cap des 10 milliards de dirhams de chiffre d’affaires d’ici 2030, après une décennie de succès boursier",
       "summary_en": "",
       "topic": "politics",
@@ -5109,11 +5142,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4023,
+      "salience": 0.4011,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2501,
+        "recency": 0.2441,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5134,7 +5167,7 @@
       ]
     },
     {
-      "id": "mo-20260801-148",
+      "id": "mo-20260801-147",
       "headline_en": "Festival des plages: plus de 670.000 spectateurs à M’diq à l’occasion des concerts de la Fête du Trône",
       "summary_en": "",
       "topic": "politics",
@@ -5142,11 +5175,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.402,
+      "salience": 0.4008,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2488,
+        "recency": 0.2428,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5167,7 +5200,7 @@
       ]
     },
     {
-      "id": "mo-20260801-149",
+      "id": "mo-20260801-148",
       "headline_en": "L’Aïnouche du jour. Zidane derrière Gleizes, un revers de plus pour Alger",
       "summary_en": "",
       "topic": "politics",
@@ -5175,11 +5208,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.402,
+      "salience": 0.4008,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2485,
+        "recency": 0.2425,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5200,7 +5233,7 @@
       ]
     },
     {
-      "id": "mo-20260801-079",
+      "id": "mo-20260801-080",
       "headline_en": "Ces héritiers qui reprendront les rênes : Soukayna Akhannouch, la PDG d'un empire sous surveillance",
       "summary_en": "",
       "topic": "politics",
@@ -5208,11 +5241,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4017,
+      "salience": 0.4005,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2472,
+        "recency": 0.2413,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5233,7 +5266,7 @@
       ]
     },
     {
-      "id": "mo-20260801-080",
+      "id": "mo-20260801-081",
       "headline_en": "Ces héritiers qui reprendront les rênes : Kenza et Malik Sefrioui, frère et sœur aux commandes",
       "summary_en": "",
       "topic": "politics",
@@ -5241,11 +5274,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.4014,
+      "salience": 0.4002,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2457,
+        "recency": 0.2398,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5266,7 +5299,7 @@
       ]
     },
     {
-      "id": "mo-20260801-081",
+      "id": "mo-20260801-082",
       "headline_en": "Why more than half of single Moroccans say they do not want to marry",
       "summary_en": "",
       "topic": "politics",
@@ -5274,11 +5307,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.401,
+      "salience": 0.3999,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2438,
+        "recency": 0.238,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5299,206 +5332,8 @@
       ]
     },
     {
-      "id": "mo-20260801-082",
-      "headline_en": "Afflux de migrants à Sebta : la France renforce ses contrôles à la frontière espagnole",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "excluded": false,
-      "day_n": 2,
-      "salience": 0.401,
-      "components": {
-        "attention_mass": 0.6931,
-        "alignment_entropy": 0.0,
-        "recency": 0.2436,
-        "burst": 0.0,
-        "beat_affinity": 0.5
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "TelQuel",
-          "alignment": "independent",
-          "title": "Afflux de migrants à Sebta : la France renforce ses contrôles à la frontière espagnole",
-          "url": "https://telquel.ma/instant-t/2026/07/31/afflux-de-migrants-a-sebta-la-france-renforce-ses-controles-a-la-frontiere-espagnole_2001487/",
-          "lang": "fr",
-          "published_at": "2026-07-31T11:52:02+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
       "id": "mo-20260801-083",
-      "headline_en": "Portraits : ces héritiers qui reprendront les rênes",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "excluded": false,
-      "day_n": 2,
-      "salience": 0.401,
-      "components": {
-        "attention_mass": 0.6931,
-        "alignment_entropy": 0.0,
-        "recency": 0.2435,
-        "burst": 0.0,
-        "beat_affinity": 0.5
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "TelQuel",
-          "alignment": "independent",
-          "title": "Portraits : ces héritiers qui reprendront les rênes",
-          "url": "https://telquel.ma/2026/07/31/portraits-ces-heritiers-qui-prendront-les-renes_2001532",
-          "lang": "fr",
-          "published_at": "2026-07-31T11:51:30+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260801-084",
-      "headline_en": "[Archive] Fast-paced life vs. the art of living: Marrakech is in overdrive",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "excluded": false,
-      "day_n": 2,
-      "salience": 0.4009,
-      "components": {
-        "attention_mass": 0.6931,
-        "alignment_entropy": 0.0,
-        "recency": 0.2435,
-        "burst": 0.0,
-        "beat_affinity": 0.5
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "TelQuel",
-          "alignment": "independent",
-          "title": "[Archive] Fast-paced life vs. the art of living: Marrakech is in overdrive",
-          "url": "https://telquel.ma/2026/07/31/archive-fast-paced-life-vs-the-art-of-living-marrakech-is-in-overdrive_2000414",
-          "lang": "fr",
-          "published_at": "2026-07-31T11:51:01+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260801-150",
-      "headline_en": "L’historien Hamid Triki est décédé",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "excluded": false,
-      "day_n": 2,
-      "salience": 0.4007,
-      "components": {
-        "attention_mass": 0.6931,
-        "alignment_entropy": 0.0,
-        "recency": 0.2425,
-        "burst": 0.0,
-        "beat_affinity": 0.5
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/FGNEHLYFYJA4BLZ3MIQZDNWMEQ.jpg?auth=d9661d15cedaeb0e6f77d35f1cb7ca74dab6114b45194006f4b0757c2fcdc4ae&smart=true&width=1448&height=1086",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "alignment": "palace_close",
-          "title": "L’historien Hamid Triki est décédé",
-          "url": "https://fr.le360.ma/culture/lhistorien-hamid-triki-est-decede_WTVYQR6TMVDFREYK7ECN2DU73M/",
-          "lang": "fr",
-          "published_at": "2026-07-31T11:45:05+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260801-151",
-      "headline_en": "Royal Air Maroc: reprise progressive des vols vers l’Afrique centrale",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "excluded": false,
-      "day_n": 2,
-      "salience": 0.4004,
-      "components": {
-        "attention_mass": 0.6931,
-        "alignment_entropy": 0.0,
-        "recency": 0.2409,
-        "burst": 0.0,
-        "beat_affinity": 0.5
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/LG4F2QW3KNGAPARRMQGO3B2MNE.webp?auth=488d92020b76f5eff8be82626a439cdcc202f20e120670990ac1d5f7a32803ec&smart=true&width=2560&height=1707",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "alignment": "palace_close",
-          "title": "Royal Air Maroc: reprise progressive des vols vers l’Afrique centrale",
-          "url": "https://fr.le360.ma/societe/royal-air-maroc-reprise-progressive-des-vols-vers-lafrique-centrale_U54MJRUVMFHFDNWM2XWC3A7M2A/",
-          "lang": "fr",
-          "published_at": "2026-07-31T11:36:00+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260801-152",
-      "headline_en": "Mauritanie-Maroc: célébration du 27e anniversaire de la Fête du Trône, une forte affluence à Nouakchott pour célébrer la fraternité",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "excluded": false,
-      "day_n": 2,
-      "salience": 0.4,
-      "components": {
-        "attention_mass": 0.6931,
-        "alignment_entropy": 0.0,
-        "recency": 0.2389,
-        "burst": 0.0,
-        "beat_affinity": 0.5
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/ME6V6ON4UJDNPJCGMMNTMEFZLE.jpg?auth=8fa26834c8de1b376ea3de714f45e5c91eadda18b1009c8c2e41b8c0a7c067e3&smart=true&width=1920&height=1080",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "alignment": "palace_close",
-          "title": "Mauritanie-Maroc: célébration du 27e anniversaire de la Fête du Trône, une forte affluence à Nouakchott pour célébrer la fraternité",
-          "url": "https://fr.le360.ma/politique/mauritanie-maroc-celebration-du-27e-anniversaire-de-la-fete-du-trone-une-forte-affluence-a_SJ76TSQSJVAMVDDSMVSLOB4LLU/",
-          "lang": "fr",
-          "published_at": "2026-07-31T11:23:51+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260801-085",
-      "headline_en": "Au moins 51 morts à Sebta : plus de 48.000 migrants déjà rentrés au Maroc selon Madrid, Melilla également sous tension",
+      "headline_en": "Afflux de migrants à Sebta : la France renforce ses contrôles à la frontière espagnole",
       "summary_en": "",
       "topic": "politics",
       "is_press_freedom": false,
@@ -5521,6 +5356,204 @@
         {
           "source_name": "TelQuel",
           "alignment": "independent",
+          "title": "Afflux de migrants à Sebta : la France renforce ses contrôles à la frontière espagnole",
+          "url": "https://telquel.ma/instant-t/2026/07/31/afflux-de-migrants-a-sebta-la-france-renforce-ses-controles-a-la-frontiere-espagnole_2001487/",
+          "lang": "fr",
+          "published_at": "2026-07-31T11:52:02+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260801-084",
+      "headline_en": "Portraits : ces héritiers qui reprendront les rênes",
+      "summary_en": "",
+      "topic": "politics",
+      "is_press_freedom": false,
+      "labelled": false,
+      "excluded": false,
+      "day_n": 2,
+      "salience": 0.3998,
+      "components": {
+        "attention_mass": 0.6931,
+        "alignment_entropy": 0.0,
+        "recency": 0.2377,
+        "burst": 0.0,
+        "beat_affinity": 0.5
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "TelQuel",
+          "alignment": "independent",
+          "title": "Portraits : ces héritiers qui reprendront les rênes",
+          "url": "https://telquel.ma/2026/07/31/portraits-ces-heritiers-qui-prendront-les-renes_2001532",
+          "lang": "fr",
+          "published_at": "2026-07-31T11:51:30+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260801-085",
+      "headline_en": "[Archive] Fast-paced life vs. the art of living: Marrakech is in overdrive",
+      "summary_en": "",
+      "topic": "politics",
+      "is_press_freedom": false,
+      "labelled": false,
+      "excluded": false,
+      "day_n": 2,
+      "salience": 0.3998,
+      "components": {
+        "attention_mass": 0.6931,
+        "alignment_entropy": 0.0,
+        "recency": 0.2376,
+        "burst": 0.0,
+        "beat_affinity": 0.5
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "TelQuel",
+          "alignment": "independent",
+          "title": "[Archive] Fast-paced life vs. the art of living: Marrakech is in overdrive",
+          "url": "https://telquel.ma/2026/07/31/archive-fast-paced-life-vs-the-art-of-living-marrakech-is-in-overdrive_2000414",
+          "lang": "fr",
+          "published_at": "2026-07-31T11:51:01+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260801-149",
+      "headline_en": "L’historien Hamid Triki est décédé",
+      "summary_en": "",
+      "topic": "politics",
+      "is_press_freedom": false,
+      "labelled": false,
+      "excluded": false,
+      "day_n": 2,
+      "salience": 0.3996,
+      "components": {
+        "attention_mass": 0.6931,
+        "alignment_entropy": 0.0,
+        "recency": 0.2366,
+        "burst": 0.0,
+        "beat_affinity": 0.5
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/FGNEHLYFYJA4BLZ3MIQZDNWMEQ.jpg?auth=d9661d15cedaeb0e6f77d35f1cb7ca74dab6114b45194006f4b0757c2fcdc4ae&smart=true&width=1448&height=1086",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "alignment": "palace_close",
+          "title": "L’historien Hamid Triki est décédé",
+          "url": "https://fr.le360.ma/culture/lhistorien-hamid-triki-est-decede_WTVYQR6TMVDFREYK7ECN2DU73M/",
+          "lang": "fr",
+          "published_at": "2026-07-31T11:45:05+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260801-150",
+      "headline_en": "Royal Air Maroc: reprise progressive des vols vers l’Afrique centrale",
+      "summary_en": "",
+      "topic": "politics",
+      "is_press_freedom": false,
+      "labelled": false,
+      "excluded": false,
+      "day_n": 2,
+      "salience": 0.3993,
+      "components": {
+        "attention_mass": 0.6931,
+        "alignment_entropy": 0.0,
+        "recency": 0.2351,
+        "burst": 0.0,
+        "beat_affinity": 0.5
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/LG4F2QW3KNGAPARRMQGO3B2MNE.webp?auth=488d92020b76f5eff8be82626a439cdcc202f20e120670990ac1d5f7a32803ec&smart=true&width=2560&height=1707",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "alignment": "palace_close",
+          "title": "Royal Air Maroc: reprise progressive des vols vers l’Afrique centrale",
+          "url": "https://fr.le360.ma/societe/royal-air-maroc-reprise-progressive-des-vols-vers-lafrique-centrale_U54MJRUVMFHFDNWM2XWC3A7M2A/",
+          "lang": "fr",
+          "published_at": "2026-07-31T11:36:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260801-151",
+      "headline_en": "Mauritanie-Maroc: célébration du 27e anniversaire de la Fête du Trône, une forte affluence à Nouakchott pour célébrer la fraternité",
+      "summary_en": "",
+      "topic": "politics",
+      "is_press_freedom": false,
+      "labelled": false,
+      "excluded": false,
+      "day_n": 2,
+      "salience": 0.3989,
+      "components": {
+        "attention_mass": 0.6931,
+        "alignment_entropy": 0.0,
+        "recency": 0.2331,
+        "burst": 0.0,
+        "beat_affinity": 0.5
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/ME6V6ON4UJDNPJCGMMNTMEFZLE.jpg?auth=8fa26834c8de1b376ea3de714f45e5c91eadda18b1009c8c2e41b8c0a7c067e3&smart=true&width=1920&height=1080",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "alignment": "palace_close",
+          "title": "Mauritanie-Maroc: célébration du 27e anniversaire de la Fête du Trône, une forte affluence à Nouakchott pour célébrer la fraternité",
+          "url": "https://fr.le360.ma/politique/mauritanie-maroc-celebration-du-27e-anniversaire-de-la-fete-du-trone-une-forte-affluence-a_SJ76TSQSJVAMVDDSMVSLOB4LLU/",
+          "lang": "fr",
+          "published_at": "2026-07-31T11:23:51+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260801-086",
+      "headline_en": "Au moins 51 morts à Sebta : plus de 48.000 migrants déjà rentrés au Maroc selon Madrid, Melilla également sous tension",
+      "summary_en": "",
+      "topic": "politics",
+      "is_press_freedom": false,
+      "labelled": false,
+      "excluded": false,
+      "day_n": 2,
+      "salience": 0.3987,
+      "components": {
+        "attention_mass": 0.6931,
+        "alignment_entropy": 0.0,
+        "recency": 0.2321,
+        "burst": 0.0,
+        "beat_affinity": 0.5
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "TelQuel",
+          "alignment": "independent",
           "title": "Au moins 51 morts à Sebta : plus de 48.000 migrants déjà rentrés au Maroc selon Madrid, Melilla également sous tension",
           "url": "https://telquel.ma/2026/07/31/au-moins-24-morts-a-sebta-pres-de-50-000-entrees-selon-madrid-melilla-egalement-sous-tension_2001431",
           "lang": "fr",
@@ -5530,7 +5563,7 @@
       ]
     },
     {
-      "id": "mo-20260801-086",
+      "id": "mo-20260801-087",
       "headline_en": "[Tribune] La démocratie des notables",
       "summary_en": "",
       "topic": "politics",
@@ -5538,11 +5571,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.3997,
+      "salience": 0.3985,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2371,
+        "recency": 0.2313,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5563,7 +5596,7 @@
       ]
     },
     {
-      "id": "mo-20260801-087",
+      "id": "mo-20260801-088",
       "headline_en": "Samir Lyoubi : une immersion picturale au cœur de l'art contemporain",
       "summary_en": "",
       "topic": "politics",
@@ -5571,11 +5604,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.3996,
+      "salience": 0.3985,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2368,
+        "recency": 0.2311,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5596,7 +5629,7 @@
       ]
     },
     {
-      "id": "mo-20260801-153",
+      "id": "mo-20260801-152",
       "headline_en": "Glaces et sorbets: un bonheur qui fond sur la langue",
       "summary_en": "",
       "topic": "politics",
@@ -5604,11 +5637,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.3993,
+      "salience": 0.3981,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.235,
+        "recency": 0.2293,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5629,7 +5662,7 @@
       ]
     },
     {
-      "id": "mo-20260801-093",
+      "id": "mo-20260801-092",
       "headline_en": "Formation professionnelle : L’offre se diversifie",
       "summary_en": "",
       "topic": "politics",
@@ -5637,11 +5670,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.399,
+      "salience": 0.3978,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2335,
+        "recency": 0.2278,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5662,7 +5695,7 @@
       ]
     },
     {
-      "id": "mo-20260801-088",
+      "id": "mo-20260801-089",
       "headline_en": "Sebta : Madrid envoie des renforts et équipements sur le terrain",
       "summary_en": "",
       "topic": "politics",
@@ -5670,11 +5703,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.3988,
+      "salience": 0.3977,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2328,
+        "recency": 0.2272,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5695,7 +5728,7 @@
       ]
     },
     {
-      "id": "mo-20260801-147",
+      "id": "mo-20260801-146",
       "headline_en": "Crise entre Fnideq et Sebta: le retour des migrants amorcé",
       "summary_en": "",
       "topic": "politics",
@@ -5703,11 +5736,11 @@
       "labelled": false,
       "excluded": false,
       "day_n": 2,
-      "salience": 0.3988,
+      "salience": 0.3976,
       "components": {
         "attention_mass": 0.6931,
         "alignment_entropy": 0.0,
-        "recency": 0.2326,
+        "recency": 0.2269,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -5723,105 +5756,6 @@
           "url": "https://fr.le360.ma/societe/crise-entre-fnideq-et-sebta-le-retour-des-migrants-amorce_U5GHYHAKWBFUFOXKCUV5CRG7V4/",
           "lang": "fr",
           "published_at": "2026-07-31T10:45:02+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260801-089",
-      "headline_en": "La Fifa maintient son plan d'ouverture aux investisseurs privés",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "excluded": false,
-      "day_n": 2,
-      "salience": 0.3973,
-      "components": {
-        "attention_mass": 0.6931,
-        "alignment_entropy": 0.0,
-        "recency": 0.2254,
-        "burst": 0.0,
-        "beat_affinity": 0.5
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "TelQuel",
-          "alignment": "independent",
-          "title": "La Fifa maintient son plan d'ouverture aux investisseurs privés",
-          "url": "https://telquel.ma/instant-t/2026/07/31/la-fifa-maintient-son-plan-douverture-aux-investisseurs-prives_2001441/",
-          "lang": "fr",
-          "published_at": "2026-07-31T10:00:22+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260801-154",
-      "headline_en": "Guercif: achevé à 90%, le barrage Targa Ou Madi se prépare à sa mise en eau",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "excluded": false,
-      "day_n": 2,
-      "salience": 0.3973,
-      "components": {
-        "attention_mass": 0.6931,
-        "alignment_entropy": 0.0,
-        "recency": 0.2254,
-        "burst": 0.0,
-        "beat_affinity": 0.5
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/MPGLMP3OIJGL7KO2PBDNCRK6T4.jfif?auth=b3e356bcdcf773a7370d569f0d36b21eeef17d5a66cdb37c41c96389288d4e45&smart=true&width=1280&height=960",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "alignment": "palace_close",
-          "title": "Guercif: achevé à 90%, le barrage Targa Ou Madi se prépare à sa mise en eau",
-          "url": "https://fr.le360.ma/societe/guercif-acheve-a-90-le-barrage-targa-ou-madi-se-prepare-a-sa-mise-en-eau_MOGPVETFCFF6TNOR4SGLATA6FE/",
-          "lang": "fr",
-          "published_at": "2026-07-31T10:00:12+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260801-090",
-      "headline_en": "Pourquoi le prix de la mémoire n’est pas près de baisser",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "excluded": false,
-      "day_n": 2,
-      "salience": 0.3969,
-      "components": {
-        "attention_mass": 0.6931,
-        "alignment_entropy": 0.0,
-        "recency": 0.2231,
-        "burst": 0.0,
-        "beat_affinity": 0.5
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "TelQuel",
-          "alignment": "independent",
-          "title": "Pourquoi le prix de la mémoire n’est pas près de baisser",
-          "url": "https://telquel.ma/2026/07/31/pourquoi-le-prix-de-la-memoire-nest-pas-pret-de-baisser_2001310",
-          "lang": "fr",
-          "published_at": "2026-07-31T09:45:12+00:00",
           "is_lead": true
         }
       ]

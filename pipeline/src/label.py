@@ -42,8 +42,21 @@ IPTC_TOPICS = [
 # than dropped at ingest, so a misclassification is recoverable.
 EXCLUDED_TOPICS = {"sport", "lifestyle and leisure", "weather"}
 
-MODEL = "claude-opus-5"
+# Haiku is the right tier for this job: short summarisation plus a fixed-enum
+# classification, with the schema doing the structural work. Roughly 5x cheaper
+# than Opus on input and output.
+#
+# Note Haiku 4.5 does NOT accept `output_config.effort` (it 400s), and its
+# thinking config uses the older budget_tokens form - so we send neither, which
+# is also what we want for a bounded extraction task.
+MODEL = os.getenv("DIGEST_LABEL_MODEL", "claude-haiku-4-5")
+EFFORT_CAPABLE = ("opus-5", "opus-4", "sonnet-5", "fable")
 BATCH_SIZE = 12
+
+# Only the first few articles of a story, truncated: the labeller needs enough
+# to identify and summarise the event, not the full text of every report.
+MAX_ARTICLES_PER_STORY = 3
+MAX_CHARS_PER_ARTICLE = 700
 
 SCHEMA = {
     "type": "object",
@@ -119,13 +132,15 @@ def _client():
 
 def _story_payload(idx: int, cluster: list[dict]) -> dict:
     articles = []
-    for it in cluster[:6]:
+    for it in cluster[:MAX_ARTICLES_PER_STORY]:
         articles.append(
             {
                 "source": it.get("source_name"),
                 "lang": it.get("lang"),
                 "title": it.get("title"),
-                "text": (it.get("body") or it.get("summary") or "")[:1200],
+                "text": (it.get("body") or it.get("summary") or "")[
+                    :MAX_CHARS_PER_ARTICLE
+                ],
             }
         )
     return {"id": idx, "articles": articles}
@@ -157,16 +172,19 @@ def label_clusters(clusters: list[list[dict]], effort: str = "medium") -> list[d
         batch = clusters[start : start + BATCH_SIZE]
         payload = [_story_payload(start + i, c) for i, c in enumerate(batch)]
         try:
+            output_config: dict = {
+                "format": {"type": "json_schema", "schema": SCHEMA}
+            }
+            # `effort` is rejected outright by Haiku 4.5; only send it to the
+            # model families that accept it.
+            if any(tag in MODEL for tag in EFFORT_CAPABLE):
+                output_config["effort"] = effort
+
             response = client.messages.create(
                 model=MODEL,
-                # Thinking is on by default on Opus 5 and max_tokens caps
-                # thinking + output together, so leave real headroom here.
-                max_tokens=16000,
+                max_tokens=8000,
                 system=SYSTEM,
-                output_config={
-                    "effort": effort,
-                    "format": {"type": "json_schema", "schema": SCHEMA},
-                },
+                output_config=output_config,
                 messages=[
                     {
                         "role": "user",
