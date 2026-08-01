@@ -22,7 +22,12 @@ import yaml
 ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from cluster import cluster_age_days, cluster_items, link_crosslingual  # noqa: E402
+from cluster import (  # noqa: E402
+    cluster_age_days,
+    cluster_items,
+    link_crosslingual,
+    merge_by_english,
+)
 from enrich import enrich_all  # noqa: E402
 from fetch import fetch_source  # noqa: E402
 from label import MODEL as LABEL_MODEL  # noqa: E402
@@ -53,6 +58,7 @@ def build(
     do_enrich: bool,
     effort: str,
     label_budget: int,
+    enrich_deadline: float,
 ) -> dict:
     cfg = yaml.safe_load((ROOT / "config" / f"{country}.yml").read_text())
     sources = [s for s in cfg["sources"] if s.get("active", True)]
@@ -69,7 +75,9 @@ def build(
             print(f"       {source['id']:14s} {len(items):4d}")
 
     kept, dropped = gate_0(raw, cfg.get("exclude_url_patterns", []))
-    kept, junk = partition(kept)
+    # Pre-enrichment pass: cheap, and stops us paying to enrich obvious junk.
+    # Items with no title yet (sitemap sources) are deferred to the second pass.
+    kept, junk = partition(kept, pre_enrich=True)
     junk_total = sum(len(v) for v in junk.values())
     summary = ", ".join(f"{k} {len(v)}" for k, v in sorted(junk.items()))
     print(
@@ -86,13 +94,20 @@ def build(
 
     if do_enrich:
         print(f"[3/6] enrich {len(items)} article pages")
-        items = enrich_all(items)
+        items = enrich_all(items, deadline_seconds=enrich_deadline)
     else:
         print("[3/6] enrich skipped (--no-enrich)")
         for it in items:
             it.setdefault("body", it.get("summary", ""))
 
-    items = [it for it in items if (it.get("title") or "").strip()]
+    # Second pass, now that sitemap sources have their og:title.
+    items, junk2 = partition(items)
+    for reason, rows in junk2.items():
+        junk.setdefault(reason, []).extend(rows)
+        junk_total += len(rows)
+    if junk2:
+        extra = ", ".join(f"{k} {len(v)}" for k, v in sorted(junk2.items()))
+        print(f"       post-enrich junk: {extra}")
 
     print("[4/6] cluster")
     clusters = link_crosslingual(cluster_items(items))
@@ -125,6 +140,12 @@ def build(
     ]
     for slot, i in enumerate(candidates):
         labels[i] = labelled[slot]
+
+    # Bridge Arabic and French clusters of the same event using the English
+    # headlines just produced. No-op without an API key.
+    clusters, labels, merges = merge_by_english(clusters, labels)
+    if merges:
+        print(f"       merged {merges} cross-language pair(s) via English labels")
 
     print("[6/6] score + publish")
     stories = []
@@ -230,6 +251,15 @@ def main() -> None:
         default=60,
         help="How many top-ranked stories to send to the labeller.",
     )
+    ap.add_argument(
+        "--enrich-deadline",
+        type=float,
+        default=150.0,
+        help=(
+            "Wall-clock budget for article enrichment. Anything not enriched "
+            "keeps its feed-level data. CI can afford more than a laptop."
+        ),
+    )
     args = ap.parse_args()
 
     digest = build(
@@ -238,6 +268,7 @@ def main() -> None:
         not args.no_enrich,
         args.effort,
         args.label_budget,
+        args.enrich_deadline,
     )
 
     WEB_DATA.mkdir(parents=True, exist_ok=True)

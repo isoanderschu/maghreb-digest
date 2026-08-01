@@ -188,3 +188,97 @@ def cluster_age_days(cluster: list[dict], now: datetime | None = None) -> int:
     if not dates:
         return 1
     return max(1, (now - min(dates)).days + 1)
+
+
+def merge_by_english(
+    clusters: list[list[dict]],
+    labels: list[dict],
+    threshold: float = 0.42,
+) -> tuple[list[list[dict]], list[dict], int]:
+    """Merge same-event clusters across languages using their English labels.
+
+    Arabic and French clusters of one event never merge in Stage 1, because
+    sparse features share no vocabulary across scripts. That is the largest
+    remaining quality gap: on a real Morocco day every one of 41 Arabic stories
+    and 127 French ones sat in a single-language cluster, so the Trump message,
+    the Ceuta death toll and the tourism figures each appeared twice and had
+    their attention mass split in half.
+
+    Offline bridging was tried and rejected. Latin script inside Arabic titles
+    (3/43, all branding), shared numerals (1 match, a false positive), and
+    consonant-skeleton transliteration were all measured; the skeleton method
+    reached only ~25% precision, merging a Trump telegram with an unrelated
+    Gaza story. A wrong merge invents a connection between unrelated events,
+    which is worse for a researcher than showing a story twice.
+
+    So the bridge is the English headline the labeller already writes. It costs
+    nothing extra, it is real translation rather than a phonetic guess, and it
+    runs in one language so ordinary TF-IDF applies. Stories without a label
+    are left alone rather than guessed at.
+    """
+    labelled = [
+        i
+        for i, lab in enumerate(labels)
+        if lab.get("labelled") and (lab.get("headline_en") or "").strip()
+    ]
+    if len(labelled) < 2:
+        return clusters, labels, 0
+
+    texts = [
+        f"{labels[i]['headline_en']} {labels[i].get('summary_en', '')}"
+        for i in labelled
+    ]
+    try:
+        matrix = TfidfVectorizer(sublinear_tf=True, min_df=1).fit_transform(texts)
+    except ValueError:
+        return clusters, labels, 0
+    sim = cosine_similarity(matrix)
+
+    parent = list(range(len(labelled)))
+
+    def find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    merges = 0
+    for a in range(len(labelled)):
+        for b in range(a + 1, len(labelled)):
+            if sim[a, b] < threshold:
+                continue
+            ca, cb = clusters[labelled[a]], clusters[labelled[b]]
+            # Only bridge ACROSS languages. Same-language merging is Stage 1's
+            # job, where the sharper sparse features already decided.
+            if {i.get("lang") for i in ca} & {i.get("lang") for i in cb}:
+                continue
+            ra, rb = find(a), find(b)
+            if ra != rb:
+                parent[max(ra, rb)] = min(ra, rb)
+                merges += 1
+
+    if not merges:
+        return clusters, labels, 0
+
+    groups: dict[int, list[int]] = {}
+    for k in range(len(labelled)):
+        groups.setdefault(find(k), []).append(k)
+
+    out_clusters, out_labels, absorbed = [], [], set()
+    for root, members in groups.items():
+        idxs = [labelled[m] for m in members]
+        absorbed.update(idxs)
+        merged: list[dict] = []
+        for i in idxs:
+            merged.extend(clusters[i])
+        # Keep the label of the largest contributing cluster - it saw the most
+        # sources and is the best-evidenced summary.
+        best = max(idxs, key=lambda i: len(clusters[i]))
+        out_clusters.append(merged)
+        out_labels.append(labels[best])
+
+    for i, cluster in enumerate(clusters):
+        if i not in absorbed:
+            out_clusters.append(cluster)
+            out_labels.append(labels[i])
+    return out_clusters, out_labels, merges

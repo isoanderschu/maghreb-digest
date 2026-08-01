@@ -11,15 +11,39 @@ from __future__ import annotations
 
 import json
 import re
+import threading
 import time
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import TimeoutError as FuturesTimeoutError
+from urllib.parse import urlparse
 
 import requests
 
 from fetch import HEADERS, TIMEOUT, _clean, _get
 
-MAX_WORKERS = 5
+# Concurrency is capped PER HOST rather than globally. A single global pool of
+# 5 could put all 5 workers on one publisher at once - slow (that host
+# serialises us) and impolite - while leaving the other six idle. Capping at 2
+# per host lets us run more total workers and still never hit any one
+# publisher harder than a couple of parallel reads.
+MAX_WORKERS = 12
+PER_HOST = 2
 BODY_LIMIT = 4000
+# A daily cron must finish. Enrichment only adds body text and images on top of
+# the feed, so it is the right thing to time-box.
+DEADLINE_SECONDS = 150.0
+
+_host_locks: dict[str, threading.Semaphore] = defaultdict(
+    lambda: threading.Semaphore(PER_HOST)
+)
+_locks_guard = threading.Lock()
+
+
+def _host_gate(url: str) -> threading.Semaphore:
+    host = urlparse(url).netloc.lower()
+    with _locks_guard:
+        return _host_locks[host]
 
 
 def _meta(html: str, *names: str) -> str | None:
@@ -197,22 +221,61 @@ def enrich_item(item: dict) -> dict:
     return item
 
 
-def enrich_all(items: list[dict], verbose: bool = True) -> list[dict]:
-    """Enrich in parallel. Politeness: modest worker count, small stagger."""
-    out = []
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-        futures = {}
-        for i, it in enumerate(items):
-            if i % MAX_WORKERS == 0:
-                time.sleep(0.15)
-            futures[pool.submit(enrich_item, it)] = it
-        done = 0
-        for fut in as_completed(futures):
-            done += 1
-            try:
-                out.append(fut.result())
-            except Exception:
-                out.append(futures[fut])
-            if verbose and done % 25 == 0:
-                print(f"    enriched {done}/{len(items)}", flush=True)
-    return out
+def _enrich_guarded(item: dict) -> dict:
+    gate = _host_gate(item.get("url") or "")
+    with gate:
+        return enrich_item(item)
+
+
+def enrich_all(
+    items: list[dict],
+    verbose: bool = True,
+    deadline_seconds: float = DEADLINE_SECONDS,
+) -> list[dict]:
+    """Enrich in parallel, at most PER_HOST concurrent requests per publisher.
+
+    Bounded by a wall-clock deadline. Enrichment is an ENHANCEMENT - it adds
+    body text and images on top of what the feed already gave us - so a slow
+    publisher must never hold up the digest. Anything not enriched by the
+    deadline keeps its feed-level data and still appears, and the run says how
+    many rather than hiding it.
+
+    The deadline is enforced by `as_completed(timeout=...)`, not by checking the
+    clock inside the loop: that check only runs when a future completes, so a
+    batch of simultaneously-stalled requests would sail straight past it. Since
+    a running thread cannot be interrupted, the real bound on the tail is the
+    per-request timeout in fetch.py, and shutdown must not wait on stragglers.
+
+    enrich_item mutates and returns the same dict, so `items` is always the
+    complete result set; the deadline only decides how many got filled in.
+    """
+    started = time.monotonic()
+    filled = 0
+    pool = ThreadPoolExecutor(max_workers=MAX_WORKERS)
+    try:
+        futures = [pool.submit(_enrich_guarded, it) for it in items]
+        try:
+            for fut in as_completed(futures, timeout=deadline_seconds):
+                try:
+                    fut.result()
+                    filled += 1
+                except Exception:
+                    pass  # item keeps its feed-level data
+                if verbose and filled and filled % 50 == 0:
+                    print(f"    enriched {filled}/{len(items)}", flush=True)
+        except FuturesTimeoutError:
+            pass
+    finally:
+        # cancel_futures drops the queued ones; already-running threads finish
+        # on their own request timeout, and we do not block on them.
+        pool.shutdown(wait=False, cancel_futures=True)
+
+    if verbose:
+        skipped = len(items) - filled
+        note = f", {skipped} kept feed-level data" if skipped else ""
+        print(
+            f"    enriched {filled}/{len(items)} in "
+            f"{time.monotonic() - started:.0f}s{note}",
+            flush=True,
+        )
+    return items

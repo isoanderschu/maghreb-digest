@@ -1,98 +1,153 @@
 # Maghreb & Iraq — daily digest
 
 A daily digest of **domestic affairs and public discourse** in Morocco, Algeria,
-Tunisia and Iraq. Built to answer one question per country: *what is this
-country arguing about today.*
+Tunisia and Iraq. One question per country: *what is this country arguing about
+today.*
 
-Morocco is the pilot; the pipeline is per-country by design, so each additional
+Morocco is the pilot. The pipeline is per-country by design, so each additional
 country is a config file.
 
 ## How it works
 
 ```
-GitHub Actions (cron)
-  fetch → gate → enrich → cluster → score → label → publish
-                                                      ↓
-                                        web/data/<country>.json   (committed)
-                                                      ↓
-                                        Next.js on Vercel (redeploys on commit)
+GitHub Actions (cron 03:30 UTC)
+  fetch → gate → junk filter → enrich → cluster → score → label → merge → publish
+                                                                            ↓
+                                                    web/data/<country>.json  (committed)
+                                                                            ↓
+                                                    Next.js on Vercel (redeploys on commit)
 ```
 
-The digest is a **frozen JSON snapshot**, not a page. The website renders it;
-an email renderer can later render the same file. That is what keeps email
-cheap to add.
-
-## Layout
-
-| Path | What |
-|---|---|
-| `pipeline/config/<country>.yml` | Sources, alignments, URL exclusions |
-| `pipeline/src/fetch.py` | Adapters: `rss`, `sitemap_news`, `sitemap_index`, `gnews` |
-| `pipeline/src/enrich.py` | Article-page fetch → title, description, image, body |
-| `pipeline/src/cluster.py` | TF-IDF similarity graph → Louvain communities |
-| `pipeline/src/score.py` | Salience components, stored separately |
-| `pipeline/src/label.py` | Claude: English headline + summary, IPTC topic, beat score |
-| `web/` | Next.js reader |
+The digest is a **frozen JSON snapshot**, not a page. The website renders it; an
+email renderer can later render the same file. That is what keeps email cheap.
 
 ## Running it
 
 ```bash
 pip install -r pipeline/requirements.txt
-python pipeline/run.py morocco --window 36          # full run
-python pipeline/run.py morocco --no-enrich          # fast, skips page fetches
+python pipeline/run.py morocco --window 48        # full run
+python pipeline/run.py morocco --no-enrich        # fast, skips page fetches
 
 cd web && npm install && npm run dev
 ```
 
-`ANTHROPIC_API_KEY` is optional. Without it the pipeline still publishes —
-stories fall back to their lead headline with no English summary.
+`ANTHROPIC_API_KEY` is optional but does a lot — see *What the key unlocks*.
 
-## Design notes
+---
 
-**Clustering** follows the TDT literature (Miranda et al., EMNLP 2018; Linger &
-Hajblum 2020): sparse TF-IDF rather than dense embeddings, because an *event* is
-individuated by its named entities and dense embeddings capture topical
-similarity, which would merge two unrelated protests.
+## Relevance is handled at intake, not by filtering text
+
+The curated source list is the real filter. Where an outlet exposes structure,
+we narrow the intake instead of filtering afterwards:
+
+| Outlet | Mechanism |
+|---|---|
+| Hespress AR/FR | **per-section feeds** — politique, economie, societe, regions, faits-divers |
+| Le360 | section is in the URL path; allowlist applied structurally |
+| TelQuel | `<category>` tags in the feed |
+| L'Économiste | business by construction |
+
+Hespress section feeds carry 10–12 items *each*, against 10 for the whole mixed
+feed — so this both drops sport and roughly triples relevant volume
+(`hespress_ar` went 12 → 46).
+
+**Why not keyword filters.** Measured on a real Morocco day, they misfire badly
+in these languages. حفل means both "party" and "ceremony", so the King's
+allegiance ceremony — the biggest political story that day — scored as
+entertainment. "recettes" is both "recipes" and "revenues", so tourism revenue
+data scored as lifestyle. "Ciné Atlas en redressement judiciaire" is a company
+entering receivership, not a film story.
+
+`src/quality.py` does filter on text, but only for **feed artefacts**, never
+topics: daily weather templates, broadcaster programme grids, and the section
+and pagination pages Google News indexes alongside real SNRT articles. Every
+pattern was verified at 100% precision on a 302-article sample. An early version
+used `re.I` and swallowed two real TelQuel headlines, which is why the TV rule is
+case-sensitive.
+
+## Clustering
+
+Follows the TDT literature (Miranda et al., EMNLP 2018; Linger & Hajblum 2020):
+**sparse TF-IDF, not dense embeddings**, because an *event* is individuated by
+its named entities, while dense embeddings capture topical similarity and would
+merge two unrelated protests.
 
 The edge threshold is **two-tier**, split on whether a pair spans different
-outlets. Measured on real data, the band between the two values holds both
-genuine cross-outlet matches and spurious same-outlet ones (a paper's portrait
-series sharing a title template). Outlet identity separates them: an event is
-what multiple outlets independently decide to cover.
+outlets (0.22 cross, 0.40 same). The band between them holds both genuine
+cross-outlet matches and spurious same-outlet ones — a paper's portrait series
+sharing a title template. Outlet identity separates them: an event is what
+several outlets independently decide to cover.
 
-**Ranking** is attention mass over *distinct outlets* (not articles, so a wire
-pickup doesn't inflate), alignment entropy, recency, and LLM beat-relevance.
-Components are stored separately so weights are re-tunable without re-running
-the pipeline. Burst detection is stubbed until enough history exists to define a
-per-country baseline — it reports 0 rather than being approximated.
+**Cross-lingual is the largest remaining gap.** Arabic and French clusters of one
+event never merge in stage 1, because sparse features share no vocabulary across
+scripts. Three offline bridges were built and measured, then rejected:
 
-**Nothing is filtered on content at ingest.** The curated source list is the
-real filter; the URL pre-filter is structural only (`/sport/`, `/horoscope/`)
-and logs what it drops. Topic exclusion happens at render, so a
-misclassification is recoverable.
+| Approach | Result |
+|---|---|
+| Latin script inside Arabic titles | 3/43, all branding |
+| Shared numerals | 1 match, a false positive |
+| Consonant-skeleton transliteration | ~25% precision — merged a Trump telegram with an unrelated Gaza story |
 
-## Known gaps
+A wrong merge invents a connection between unrelated events, which is worse for
+a researcher than showing a story twice. So the bridge is the English headline
+the labeller already writes (`merge_by_english`): real translation rather than a
+phonetic guess, free, and it runs in one language so ordinary TF-IDF applies.
 
-- Burst scoring inactive (needs weeks of per-country volume history).
-- Cross-lingual linking is wired but inert — needs a multilingual embedding key,
-  so Arabic and French clusters of the same event currently stay separate.
-- Cluster-merge weights are cold-start guesses, not fitted.
+## Ranking
+
+`attention_mass` (distinct outlets, log-damped, so a wire pickup doesn't
+inflate) + `recency` + `beat_affinity`. Components are stored separately so
+weights are re-tunable without re-running the pipeline.
+
+Then **MMR diversification**. Throne Day fragmented into five legitimately
+distinct sub-events and took five of the top thirteen slots. Merging them would
+be wrong; crowding out the rest of the country's news is also wrong.
+
+`corroboration_only` sources (Google-News-only outlets) may join a story and add
+attention mass, but a cluster made *only* of them never reaches the ranked view.
+Google News exposes no section metadata, so their sport and foreign copy cannot
+be filtered structurally — and anything a state broadcaster reports that matters
+is also carried by an outlet we can filter and enrich.
+
+## What the API key unlocks
+
+Without `ANTHROPIC_API_KEY` the digest still publishes, but three things are off:
+
+1. **English headlines and summaries** — stories fall back to the lead
+   article's original-language headline.
+2. **IPTC topic filtering** — the designed mechanism for removing sport and
+   entertainment that intake filters can't reach (notably SNRT's).
+3. **Cross-lingual merging** — see above.
+
+Labelling uses Haiku 4.5 on the top 60 stories by pre-LLM score: ~$0.06 per
+country per day.
+
+## Performance
+
+Fetch ~4s. Enrichment is bounded by a **wall-clock deadline** — it only adds body
+text and images on top of the feed, so a slow publisher must never hold up the
+digest; anything unenriched keeps its feed-level data and the run reports how
+many. Per-host concurrency is capped at 2 so we never hammer one publisher.
+
+The Google News URL resolver is **self-disabling**: Google removed the publisher
+URL from the article page (the `data-n-a-sg` markers are gone and no non-Google
+URL survives in the payload; consent cookies don't help), so it probes three
+times and switches off, saving ~114 dead round trips per run.
 
 ## To do
 
 **Editorial line.** Each outlet can be tagged with where it sits politically
-(state / palace-close / independent / critical / diaspora). That enables a real
-measurement: the entropy of the editorial-line mix covering a story separates an
-*announcement* (one camp talking) from an *argument* (several camps engaged) —
-the thing no commercial product computes.
-
-It is **switched off in this version**: the tags are still in `config/*.yml` and
-the signal is still computed, but it is weighted 0 and hidden in the UI. The
-measurement is only as good as the tags, and the current ones are an outsider's
-guess. Turning it on means sourcing the tags from someone who knows these
-outlets, then changing one weight in `pipeline/src/score.py`.
+(state / palace-close / independent / critical / diaspora). That enables the
+entropy of the editorial-line mix covering a story, which separates an
+*announcement* (one camp talking) from an *argument* (several camps engaged).
+**Switched off in this version**: tags are still in `config/*.yml` and the signal
+is still computed, but weighted 0 and hidden. It is only as good as the tags, and
+the current ones are an outsider's guess. Turning it on means sourcing them from
+someone who knows these outlets, then changing one weight in `score.py`.
 
 **Other open items**
-- English summaries: currently one per story. Possibly redundant once the story
-  headline is in English — worth deciding before wiring the API key.
-- Burst scoring, cross-lingual linking, fitted merge weights (above).
+- English summaries: possibly redundant once the story headline is in English.
+  Worth deciding after seeing one real labelled day.
+- Burst scoring: inactive until there is enough history for a per-country baseline.
+- Cluster-merge weights are cold-start guesses, not fitted.
+- MAP is disabled — Cloudflare-blocked and barely indexed by Google News.

@@ -37,7 +37,9 @@ jobs:
       - name: Build digest
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python pipeline/run.py ${{ matrix.country }} --window 36
+        run: |
+          python pipeline/run.py ${{ matrix.country }} \
+            --window 36 --enrich-deadline 420
 
       - name: Upload snapshot
         uses: actions/upload-artifact@v4

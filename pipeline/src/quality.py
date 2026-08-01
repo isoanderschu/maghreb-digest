@@ -39,31 +39,54 @@ INDEX_PAGE = re.compile(r"(\bPage\s+\d+\b|^\s*[-–—]\s*\S+\s*$)")
 
 # A real headline is a sentence. Bare section names ("مجتمع", "رياضة") arrive as
 # titles from search-derived feeds.
+#
+# Scoped to search-derived sources on purpose. Every observed too_short /
+# index_page / tv_listing drop came from a Google News feed, which indexes an
+# outlet's section and pagination pages alongside its articles. A publisher's
+# own RSS never does that - and Arabic headlines are compact, so a global
+# 22-character floor would risk deleting real short ones like "استقالة الوزير".
 MIN_TITLE_CHARS = 22
 
 REASONS = ("weather", "tv_listing", "index_page", "too_short")
 
 
-def junk_reason(item: dict) -> str | None:
-    """Why this item is not a news story, or None if it looks like one."""
+def junk_reason(item: dict, pre_enrich: bool = False) -> str | None:
+    """Why this item is not a news story, or None if it looks like one.
+
+    `pre_enrich` guards a real trap: sitemap sources legitimately arrive with an
+    EMPTY title, because the title is read from og:title during enrichment.
+    Judging those before enrichment deleted L'Économiste in its entirety - a
+    whole source vanishing silently. Empty titles are therefore deferred to the
+    post-enrichment pass rather than dropped.
+    """
     title = (item.get("title") or "").strip()
-    if len(title) < MIN_TITLE_CHARS:
-        return "too_short"
-    if INDEX_PAGE.search(title):
-        return "index_page"
-    if TV_LISTING.match(title):
-        return "tv_listing"
+    if not title:
+        return None if pre_enrich else "too_short"
+
+    # Weather templates come from publishers' own feeds, so this one is global.
     if WEATHER.search(title):
         return "weather"
+
+    # The rest are search-feed artefacts only. Specific reasons are checked
+    # before the length fallback so the audit log says *why*, not just "short".
+    if item.get("via_gnews"):
+        if INDEX_PAGE.search(title):
+            return "index_page"
+        if TV_LISTING.match(title):
+            return "tv_listing"
+        if len(title) < MIN_TITLE_CHARS:
+            return "too_short"
     return None
 
 
-def partition(items: list[dict]) -> tuple[list[dict], dict[str, list[dict]]]:
+def partition(
+    items: list[dict], pre_enrich: bool = False
+) -> tuple[list[dict], dict[str, list[dict]]]:
     """Split into (kept, {reason: dropped}). Nothing is discarded silently."""
     kept: list[dict] = []
     dropped: dict[str, list[dict]] = {r: [] for r in REASONS}
     for it in items:
-        reason = junk_reason(it)
+        reason = junk_reason(it, pre_enrich=pre_enrich)
         if reason:
             dropped[reason].append(it)
         else:

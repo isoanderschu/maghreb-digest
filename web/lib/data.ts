@@ -36,6 +36,7 @@ export type Digest = {
   window_hours: number;
   stats: Record<string, number>;
   topics: Record<string, number>;
+  junk_dropped?: Record<string, number>;
   source_health: { id: string; name: string; count: number }[];
   stories: Story[];
 };

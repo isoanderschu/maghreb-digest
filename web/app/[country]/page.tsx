@@ -91,10 +91,33 @@ export default async function CountryPage({
       </details>
 
       <div className="health">
-        <strong>Source health.</strong>{" "}
+        <strong>What was filtered.</strong>{" "}
+        {digest.stats.dropped_junk ?? 0} items dropped as non-articles
+        {digest.junk_dropped && Object.keys(digest.junk_dropped).length > 0 && (
+          <>
+            {" ("}
+            {Object.entries(digest.junk_dropped)
+              .map(([k, v]) => `${k.replace(/_/g, " ")} ${v}`)
+              .join(", ")}
+            {")"}
+          </>
+        )}
+        {(digest.stats.dropped_gate0 ?? 0) > 0 &&
+          `, ${digest.stats.dropped_gate0} on URL section`}
+        {(digest.stats.corroboration_only ?? 0) > 0 && (
+          <>
+            {`, ${digest.stats.corroboration_only} kept out of the ranked view as `}
+            corroboration-only sources (Google-News-only outlets, which carry no
+            section metadata to filter sport or foreign copy)
+          </>
+        )}
+        .
+        <div style={{ marginTop: 6 }}>
+          <strong>Source health.</strong>{" "}
         {digest.source_health
           .map((s) => `${s.name} ${s.count}`)
           .join(" · ")}
+        </div>
         {failed.length > 0 && (
           <div className="bad" style={{ marginTop: 6 }}>
             Returned nothing this run: {failed.map((s) => s.name).join(", ")}
