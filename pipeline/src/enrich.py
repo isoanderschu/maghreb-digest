@@ -112,6 +112,12 @@ def enrich_item(item: dict) -> dict:
             item["url"] = url = resolved
             item["resolved"] = True
 
+    # Measured: fetching a Cloudflare-blocked host costs ~40s per article and
+    # returns nothing. Skipping it took the Morocco run from >15min to ~1min.
+    if item.get("enrich_mode") == "resolve_only":
+        item.setdefault("body", item.get("summary", ""))
+        return item
+
     r = _get(url)
     if r is None:
         return item

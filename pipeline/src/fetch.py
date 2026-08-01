@@ -274,5 +274,12 @@ def fetch_source(source: dict, window_hours: int) -> list[dict]:
         it["alignment"] = source["alignment"]
         it["lang"] = source.get("lang", "fr")
         it["url_hash"] = url_hash(it["url"])
+        # Tier-C sources are on the Google News fallback precisely because
+        # their own site is unreachable (Cloudflare, or a JS-only SPA), so
+        # fetching the resolved page is guaranteed to fail - it just fails
+        # slowly. Resolve the link for the reader, then stop.
+        it["enrich_mode"] = source.get(
+            "enrich", "resolve_only" if source["method"] == "gnews" else "full"
+        )
         out.append(it)
     return out
