@@ -29,6 +29,17 @@ WEATHER = re.compile(
     re.I,
 )
 
+# Twice-daily market open/close bulletins. Same class as weather: one template
+# republished every session. Deliberately a CONJUNCTION - the index name plus a
+# session verb - so a real story about the exchange (a listing, a suspension, a
+# scandal) is not swallowed with the routine.
+MARKET_BULLETIN = re.compile(
+    r"(bourse de casablanca|\bmasi\b|بورصة الدار البيضاء|مؤشر مازي)"
+    r"(?=.*(d[ée]marre|finit|cl[ôo]ture|ouvre|termine|en hausse|en baisse"
+    r"|dans le (vert|rouge)|يفتتح|يختتم|يغلق|ارتفاع|انخفاض))",
+    re.I | re.S,
+)
+
 # Broadcaster programme grid entries, e.g. "MEDI1 LA MATINALE". Case-SENSITIVE:
 # an earlier version used re.I and swallowed two real TelQuel headlines.
 TV_LISTING = re.compile(r"^[A-Z0-9][A-Z0-9 '\-·:]{7,}$")
@@ -47,7 +58,7 @@ INDEX_PAGE = re.compile(r"(\bPage\s+\d+\b|^\s*[-–—]\s*\S+\s*$)")
 # 22-character floor would risk deleting real short ones like "استقالة الوزير".
 MIN_TITLE_CHARS = 22
 
-REASONS = ("weather", "tv_listing", "index_page", "too_short")
+REASONS = ("weather", "market_bulletin", "tv_listing", "index_page", "too_short")
 
 
 def junk_reason(item: dict, pre_enrich: bool = False) -> str | None:
@@ -63,9 +74,11 @@ def junk_reason(item: dict, pre_enrich: bool = False) -> str | None:
     if not title:
         return None if pre_enrich else "too_short"
 
-    # Weather templates come from publishers' own feeds, so this one is global.
+    # Recurring templates from publishers' own feeds, so these are global.
     if WEATHER.search(title):
         return "weather"
+    if MARKET_BULLETIN.search(title):
+        return "market_bulletin"
 
     # The rest are search-feed artefacts only. Specific reasons are checked
     # before the length fallback so the audit log says *why*, not just "short".
