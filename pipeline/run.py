@@ -150,7 +150,9 @@ def build(
     print("[6/6] score + publish")
     stories = []
     for i, (cluster, label) in enumerate(zip(clusters, labels)):
-        components = score_cluster(cluster, beat=label["beat_relevance"] / 10.0, now=now)
+        # An LLM label supersedes the heuristic; None falls back to beat.py.
+        beat = label["beat_relevance"] / 10.0 if label.get("labelled") else None
+        components = score_cluster(cluster, beat=beat, now=now)
         lead = pick_lead(cluster)
         articles = sorted(
             cluster,

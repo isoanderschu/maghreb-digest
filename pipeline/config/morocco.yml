@@ -71,11 +71,25 @@ sources:
       from_url: true
       exclude: [sports, sport, culture, monde, tourisme, medias-tv, lifestyle, people]
 
+  # L'Économiste put Cloudflare up mid-development: its sitemap worked and then
+  # started returning a 403 challenge. Routed via Google News instead.
+  #
+  # Not corroboration_only, unlike the other Google News sources - but not for
+  # the reason first assumed. "A business daily is topically pre-filtered by
+  # construction" turned out to be false the moment it was checked: this feed
+  # carries "Art & Culture Week-End" and Mediterranean Games athletics too.
+  #
+  # It stays promotable because the beat heuristic already scores culture and
+  # sport at 0.00, so they sink on their own, while its economic reporting -
+  # which is a third of what she actually reads - scores well. SNRT and Medi1
+  # differ in that their sport arrives with no counterweight: they contribute
+  # no economic reporting to promote, only noise to suppress.
   - id: leconomiste
     name: L'Économiste
-    method: sitemap_index
-    url: https://www.leconomiste.com/sitemap_index.xml
-    child_pattern: post-sitemap
+    method: gnews
+    query: site:leconomiste.com
+    hl: fr
+    gl: MA
     lang: fr
     alignment: independent
 

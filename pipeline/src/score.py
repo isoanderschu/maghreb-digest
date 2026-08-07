@@ -22,10 +22,23 @@ from datetime import datetime, timezone
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
+from beat import beat_score
+
+# Tuned against three live Morocco days. At attention 0.50 the ranking is
+# dominated by whatever every outlet covers out of obligation - royal protocol,
+# or a migration story she explicitly does not want. At beat 0.50 attention
+# stops mattering at all and the corroboration signal, the thing that
+# distinguishes this from a keyword dump, disappears. 0.40/0.20/0.40 keeps both:
+# genuine arguments surface (a bar association blaming the government for case
+# backlogs, union law returning to the agenda) while a well-corroborated story
+# still reaches the page.
+#
+# Revisit once the LLM supplies beat_relevance - these weights are balanced
+# against the heuristic in beat.py, which is coarser than a real label.
 WEIGHTS = {
-    "attention_mass": 0.50,
-    "recency": 0.25,
-    "beat_affinity": 0.25,
+    "attention_mass": 0.40,
+    "recency": 0.20,
+    "beat_affinity": 0.40,
     "alignment_entropy": 0.0,  # parked - see README "Editorial line"
     "burst": 0.0,              # activate once history exists
 }
@@ -36,8 +49,17 @@ WEIGHTS = {
 DEFAULT_AUTHORITY = 1.0
 
 
+# Normalisation reference. Every component must land in [0, 1] or the weights
+# lie about their own influence: raw log1p spans 0.69 (one outlet) to 2.20
+# (eight), so a 0.50-weighted attention term was actually 3x more influential
+# than a 0.25-weighted beat term. That is precisely why royal protocol - which
+# every outlet covers by obligation - buried a 270m-dirham embezzlement trial
+# at rank 84.
+REFERENCE_OUTLETS = 8
+
+
 def attention_mass(cluster: list[dict], authority: dict[str, float] | None = None) -> float:
-    """Log-damped sum of authority over DISTINCT outlets.
+    """Log-damped sum of authority over DISTINCT outlets, normalised to [0, 1].
 
     Distinct outlets, not articles: a wire story republished across ten sites is
     one outlet's editorial judgement repeated, not ten.
@@ -45,7 +67,8 @@ def attention_mass(cluster: list[dict], authority: dict[str, float] | None = Non
     authority = authority or {}
     outlets = {it["source_id"] for it in cluster}
     total = sum(authority.get(o, DEFAULT_AUTHORITY) for o in outlets)
-    return math.log1p(total)
+    lo, hi = math.log1p(1), math.log1p(REFERENCE_OUTLETS)
+    return min(1.0, max(0.0, (math.log1p(total) - lo) / (hi - lo)))
 
 
 def alignment_entropy(cluster: list[dict]) -> float:
@@ -97,9 +120,13 @@ def score_cluster(
     cluster: list[dict],
     authority: dict[str, float] | None = None,
     baseline: float | None = None,
-    beat: float = 0.0,
+    beat: float | None = None,
     now: datetime | None = None,
 ) -> dict:
+    """Score one cluster. `beat` None means "no LLM label", in which case the
+    heuristic in beat.py stands in - see the asymmetry argument there."""
+    if beat is None:
+        beat = beat_score(cluster)
     components = {
         "attention_mass": attention_mass(cluster, authority),
         "alignment_entropy": alignment_entropy(cluster),
