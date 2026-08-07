@@ -292,24 +292,57 @@ def _section_of(item: dict, spec: dict) -> str | None:
     return item.get("section")
 
 
+# Applied to EVERY source, not just the one we happened to inspect closely.
+# A story carrying any of these signals is her beat regardless of what else it
+# is tagged or filed under: a Spanish party opposing Morocco's World Cup bid
+# over Ceuta is tagged both `sport` and `politique`, and the political reading
+# is the one that matters.
+DEFAULT_PROTECT = {
+    "politique", "politics", "économie", "economie", "économie & entreprise",
+    "economy", "société", "societe", "society", "justice", "juridique",
+    "regions", "régions", "faits-divers", "environnement", "sante", "santé",
+    "education", "éducation", "emploi", "social", "medias", "médias",
+    "سياسة", "اقتصاد", "مجتمع", "قضاء", "جهات", "حوادث", "بيئة", "صحة", "تعليم",
+}
+
+
+def _labels_of(item: dict, spec: dict) -> set[str]:
+    """Every section-ish label we know for an item: feed categories, the URL
+    path segment, and any section stamped on it at fetch time."""
+    labels = {c.lower() for c in (item.get("categories") or [])}
+    seg = url_section(item.get("url") or "")
+    if seg:
+        labels.add(seg)
+    if item.get("section"):
+        labels.add(str(item["section"]).lower())
+    return labels
+
+
 def _section_allowed(item: dict, spec: dict) -> bool:
-    """Allow/deny on section. Absent section is always allowed - we never drop
-    an item just because the outlet gave us no metadata."""
+    """Inclusion is checked BEFORE exclusion, for every source.
+
+    Order matters and is deliberate: look for a reason to keep an article
+    first, and only then for a reason to drop it. Free-form tags mean one story
+    carries several labels, so an `sport` tag alongside `politique` must not
+    decide the outcome. Absent metadata is always allowed - we never drop an
+    item just because the outlet told us nothing.
+    """
     include = {s.lower() for s in spec.get("include", [])}
     exclude = {s.lower() for s in spec.get("exclude", [])}
-    if spec.get("from_feed_category"):
-        cats = {c.lower() for c in (item.get("categories") or [])}
-        if not cats:
-            return True
-        if exclude and cats & exclude:
-            return False
-        return not include or bool(cats & include)
-    section = _section_of(item, spec)
-    if section is None:
+    protect = {s.lower() for s in spec.get("protect", [])} | DEFAULT_PROTECT
+
+    labels = _labels_of(item, spec)
+    if not labels:
         return True
-    if exclude and section in exclude:
+    # 1. INCLUDE: any relevant label keeps the article, whatever else it carries.
+    if labels & protect:
+        return True
+    if include and labels & include:
+        return True
+    # 2. EXCLUDE: only now do we look for a reason to drop it.
+    if exclude and labels & exclude:
         return False
-    return not include or section in include
+    return not include
 
 
 def fetch_source(source: dict, window_hours: int) -> list[dict]:

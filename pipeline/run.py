@@ -16,6 +16,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 import yaml
 
@@ -41,14 +42,25 @@ WEB_DATA = ROOT.parent / "web" / "data"
 def gate_0(items: list[dict], patterns: list[str]) -> tuple[list[dict], list[dict]]:
     """Structural pre-filter on URL and subdomain only.
 
-    Deliberately never matches on content: a keyword filter would need every
-    phrasing across Arabic, French and English, and would silently swallow real
-    stories. Everything dropped here is returned so it can be audited.
+    Matches whole path SEGMENTS, not substrings. As a substring filter this
+    dropped "recettes-fiscales-en-hausse" - tax revenues - because "recettes"
+    is both recipes and revenues, the exact ambiguity that makes content
+    keywords unsafe in French. Segment matching also means a pattern like
+    `sport` cannot fire inside `transport`.
+
+    Deliberately never matches on the headline. Everything dropped here is
+    returned so it can be audited.
     """
     kept, dropped = [], []
     for it in items:
         url = (it.get("url") or "").lower()
-        (dropped if any(p in url for p in patterns) else kept).append(it)
+        host = urlparse(url).netloc
+        segments = {s for s in urlparse(url).path.split("/") if s}
+        hit = any(
+            (p in host) if "." in p else (p.strip("/") in segments)
+            for p in patterns
+        )
+        (dropped if hit else kept).append(it)
     return kept, dropped
 
 

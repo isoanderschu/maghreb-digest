@@ -22,6 +22,7 @@ see link_crosslingual().
 from __future__ import annotations
 
 import math
+import re
 from datetime import datetime, timezone
 
 import networkx as nx
@@ -53,6 +54,65 @@ SIGMA_HOURS = 72.0
 # outlets rather than articles.
 EDGE_THRESHOLD_CROSS = 0.22
 EDGE_THRESHOLD_SAME = 0.40
+
+
+# Borderline edges must rest on a DISCRIMINATIVE shared term, not generic
+# vocabulary. Measured failure: a wheat-import story joined a migration cluster
+# on a single 0.238 edge whose only shared words were "Le Maroc" and "le
+# retour". The two-tier threshold cannot see that, because cosine similarity
+# does not care whether the overlap is a named entity or a stopword-adjacent
+# noun - and with only ~150 documents in a daily window, IDF is too unstable to
+# damp common words on its own.
+#
+# This is the literature's premise made explicit: an event is individuated by
+# its named entities, so an edge that shares none is not evidence of an event.
+STRONG_EDGE = 0.35          # above this, similarity speaks for itself
+MAX_DF_RATIO = 0.06         # a term in >6% of the day's articles is not specific
+MAX_DF_ARABIC = 3           # Arabic has no case, so lean harder on rarity
+# Latin can demand a capitalised token, which is strong evidence on its own.
+# Arabic cannot, so one shared rare term is too weak there: "إطلاق" (launch)
+# merged a doctors' digital-platform story with a Ryanair route announcement.
+# Two independent shared terms is the substitute for the missing case signal.
+MIN_SHARED_TERMS = {"ar": 2}
+MIN_TERM_LEN = 5
+
+
+def _rare_terms(items: list[dict], lang: str) -> list[set[str]]:
+    """Per-item set of terms specific enough to individuate an event.
+
+    Document frequency alone is not enough at this corpus size. Measured: with
+    149 articles in the window, "retour" appeared in 7 of them and so counted as
+    "rare", which was exactly the term holding the wheat-import story inside the
+    migration cluster. A common noun is not a named entity; IDF cannot tell them
+    apart on a single day's news.
+
+    So for Latin scripts a term must LOOK like a name - capitalised in the
+    original, or carrying a digit - as well as being rare. Arabic has no case
+    distinction, so there we simply demand greater rarity.
+    """
+    import collections
+
+    raw_tokens, cand = [], []
+    for it in items:
+        text = f"{it.get('title') or ''} {(it.get('summary') or '')[:300]}"
+        words = re.findall(r"[\w\u0600-\u06ff]+", text)
+        raw_tokens.append({w.lower() for w in words if len(w) >= MIN_TERM_LEN})
+        if lang == "ar":
+            cand.append({w for w in words if len(w) >= MIN_TERM_LEN})
+        else:
+            # Proper nouns and figures: "Trump", "Coopération", "2027".
+            cand.append({
+                w.lower() for w in words
+                if len(w) >= MIN_TERM_LEN
+                and (w[:1].isupper() or any(c.isdigit() for c in w))
+            })
+
+    df = collections.Counter(t for toks in raw_tokens for t in toks)
+    cutoff = (
+        MAX_DF_ARABIC if lang == "ar"
+        else max(2, int(len(items) * MAX_DF_RATIO))
+    )
+    return [{t for t in c if df[t.lower()] <= cutoff} for c in cand]
 
 
 def _time_factor(a: datetime, b: datetime) -> float:
@@ -123,6 +183,7 @@ def cluster_items(items: list[dict]) -> list[list[dict]]:
             clusters.extend([[it] for it in group])
             continue
 
+        rare = _rare_terms(group, lang)
         g = nx.Graph()
         g.add_nodes_from(range(len(group)))
         for i in range(len(group)):
@@ -132,6 +193,11 @@ def cluster_items(items: list[dict]) -> list[list[dict]]:
                 score = sim[i, j]
                 if score < threshold:
                     continue
+                # Below STRONG_EDGE, demand specific shared terms.
+                if score < STRONG_EDGE:
+                    need = MIN_SHARED_TERMS.get(lang, 1)
+                    if len(rare[i] & rare[j]) < need:
+                        continue
                 pi, pj = group[i].get("published_at"), group[j].get("published_at")
                 if pi and pj:
                     score *= _time_factor(pi, pj)

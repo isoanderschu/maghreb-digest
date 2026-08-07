@@ -43,7 +43,13 @@ sources:
     # <category> tags, which fetch.py reads instead.
     sections:
       from_feed_category: true
-      exclude: [culture, sport, sports, lifestyle, "art de vivre", people]
+      exclude: [culture, sport, sports, lifestyle, "art de vivre", people, football]
+      # TelQuel's <category> values are free-form TAGS, not sections, so one
+      # article carries several. A story can be tagged both `sport` and
+      # `politique` - e.g. a Spanish party opposing Morocco co-hosting the World
+      # Cup over Ceuta. Those were being dropped as sport. An explicit political
+      # tag now wins over an exclusion tag.
+      protect: [politique, "économie & entreprise", economie, société, societe, justice]
 
   - id: aujourdhui
     name: Aujourd'hui le Maroc
@@ -74,16 +80,11 @@ sources:
   # L'Économiste put Cloudflare up mid-development: its sitemap worked and then
   # started returning a 403 challenge. Routed via Google News instead.
   #
-  # Not corroboration_only, unlike the other Google News sources - but not for
-  # the reason first assumed. "A business daily is topically pre-filtered by
-  # construction" turned out to be false the moment it was checked: this feed
-  # carries "Art & Culture Week-End" and Mediterranean Games athletics too.
-  #
-  # It stays promotable because the beat heuristic already scores culture and
-  # sport at 0.00, so they sink on their own, while its economic reporting -
-  # which is a third of what she actually reads - scores well. SNRT and Medi1
-  # differ in that their sport arrives with no counterweight: they contribute
-  # no economic reporting to promote, only noise to suppress.
+  # Its own sitemap is Cloudflare-blocked, so this comes via Google News, which
+  # also yields far more (44 items vs 6). Note the feed is NOT purely business -
+  # it carries "Art & Culture Week-End" and Mediterranean Games athletics - but
+  # the beat score sinks those at 0.00 while its economic reporting, about a
+  # third of what she actually reads, scores well.
   - id: leconomiste
     name: L'Économiste
     method: gnews
@@ -97,12 +98,16 @@ sources:
   #      metadata, no images, and their links no longer resolve to the
   #      publisher (Google removed the URL from the article page).
   #
-  #      `corroboration_only` means these may JOIN a story and add to its
-  #      attention mass, but a cluster made ONLY of them never reaches the
-  #      ranked view - it stays in All headlines. Rationale: Google News gives
-  #      no section metadata, so their sport and foreign copy cannot be filtered
-  #      structurally, and anything a state broadcaster reports that genuinely
-  #      matters is also carried by an outlet we can filter and enrich.
+  #      These were briefly marked `corroboration_only` (allowed to join a story
+  #      but never to introduce one). That was a blunt answer to a filtering
+  #      limitation - Google News exposes no sections, so their sport could not
+  #      be excluded structurally - and it is no longer needed: with a beat score
+  #      and normalised attention, every one of their sport and culture items
+  #      scores 0.00 and sinks on its own, while suppressing whole sources also
+  #      threw away their genuine exclusives.
+  #
+  #      Note the flag was never about flagging state media as such. Which
+  #      outlets are government-run is obvious to the reader.
   - id: snrt
     name: SNRT News
     method: gnews
@@ -111,7 +116,6 @@ sources:
     gl: MA
     lang: ar
     alignment: state
-    corroboration_only: true
 
   - id: medi1
     name: Medi1 TV
@@ -121,7 +125,6 @@ sources:
     gl: MA
     lang: fr
     alignment: state
-    corroboration_only: true
 
   # MAP returns ~1 usable item/day: Cloudflare-blocked and barely indexed by
   # Google News. Off until there is a working route to it.
@@ -135,16 +138,18 @@ sources:
     alignment: state
     active: false
 
-# Gate 0 - structural pre-filter on URL only, never on content wording.
-# Everything dropped here is counted and reported in the run output.
+# Gate 0 - structural pre-filter on the URL only, never on wording.
+# Matched as whole path SEGMENTS. `/recettes` was removed: as a substring it
+# dropped "recettes-fiscales-en-hausse" (tax revenues), because recettes is both
+# recipes and revenues - the same French ambiguity that makes content keywords
+# unsafe. Culture and lifestyle are handled by section intake anyway.
 exclude_url_patterns:
-  - /sport
-  - /sports
-  - /football
-  - /people/
-  - /horoscope
-  - /cuisine
-  - /recettes
-  - /lifestyle
-  - /videos/
+  - sport
+  - sports
+  - football
+  - people
+  - horoscope
+  - cuisine
+  - lifestyle
+  - videos
   - sport.le360.ma

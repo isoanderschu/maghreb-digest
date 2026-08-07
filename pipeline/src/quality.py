@@ -25,8 +25,23 @@ WEATHER = re.compile(
     r"|m[ée]t[ée]o\s*[.:]"
     r"|نشرة إنذارية"
     r"|أحوال الطقس"
-    r"|درجات الحرارة المرتقبة)",
+    r"|درجات الحرارة المرتقبة"
+    r"|توقعات (الطقس|طقس)"
+    r"|الأحوال الجوية)",
     re.I,
+)
+
+# Heat-wave and shower bulletins name a day or a day range - that is the
+# forecast signature. A CONJUNCTION, because "vague de chaleur" also appears in
+# real stories (deaths, power cuts, crop damage) that she should see; only the
+# dated forecast form is routine.
+FORECAST_WINDOW = re.compile(
+    r"(vague de chaleur|averses orageuses|temps chaud|chergui"
+    r"|موجة حرارة|أمطار رعدية|طقس اليوم)"
+    r"(?=.*(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche"
+    r"|jusqu.[aà]|de \w+ [aà] \w+|ce week-end"
+    r"|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت|الأحد|اليوم|غدا))",
+    re.I | re.S,
 )
 
 # Twice-daily market open/close bulletins. Same class as weather: one template
@@ -79,6 +94,8 @@ def junk_reason(item: dict, pre_enrich: bool = False) -> str | None:
         return "weather"
     if MARKET_BULLETIN.search(title):
         return "market_bulletin"
+    if FORECAST_WINDOW.search(title):
+        return "weather"
 
     # The rest are search-feed artefacts only. Specific reasons are checked
     # before the length fallback so the audit log says *why*, not just "short".
