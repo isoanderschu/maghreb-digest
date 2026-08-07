@@ -45,7 +45,7 @@ we narrow the intake instead of filtering afterwards:
 | Hespress AR/FR | **per-section feeds** — politique, economie, societe, regions, faits-divers |
 | Le360 | section is in the URL path; allowlist applied structurally |
 | TelQuel | `<category>` tags in the feed |
-| L'Économiste | business by construction |
+| L'Économiste | Google News (it put Cloudflare up mid-development); the beat heuristic sinks its culture and sport |
 
 Hespress section feeds carry 10–12 items *each*, against 10 for the whole mixed
 feed — so this both drops sport and roughly triples relevant volume
@@ -127,7 +127,26 @@ country per day.
 Fetch ~4s. Enrichment is bounded by a **wall-clock deadline** — it only adds body
 text and images on top of the feed, so a slow publisher must never hold up the
 digest; anything unenriched keeps its feed-level data and the run reports how
-many. Per-host concurrency is capped at 2 so we never hammer one publisher.
+many. Both CI jobs also carry `timeout-minutes`.
+
+**Politeness is structural, not lock-based.** Each host gets `PER_HOST` tasks
+that walk their own slice sequentially. The first version used a per-host
+semaphore over a shared pool, and a `faulthandler` stack dump of a stuck run
+showed why that was wrong: 8 of 12 workers were parked in `threading.acquire`
+while only 3 were doing network I/O. It also defeated the deadline — a thread
+blocked on `acquire` cannot be cancelled, so the pool never drained.
+
+**Honest status:** enrichment wall-clock on a laptop still runs longer than the
+deadline nominally allows, and the cause is not yet isolated. Four hypotheses
+were measured and rejected: `trafilatura` (0.02s on 72KB), the `og:meta` regexes
+(0.00s even on 431KB pages), charset detection (headers declare utf-8), and
+orphaned processes from earlier test runs. The lock contention above was real and
+is fixed, but it was not the whole story.
+
+This is a wall-clock inefficiency, not a correctness problem: the digest is
+written correctly, unenriched items degrade to feed-level data, and the cron has
+completed successfully every day since 2 Aug. Worth another look with a sampling
+profiler.
 
 The Google News URL resolver is **self-disabling**: Google removed the publisher
 URL from the article page (the `data-n-a-sg` markers are gone and no non-Google
