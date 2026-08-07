@@ -17,6 +17,10 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Hard ceiling. The pipeline degrades gracefully on its own - unenriched
+    # items keep their feed-level data - but a runaway job should never sit in
+    # the queue burning minutes.
+    timeout-minutes: 20
     strategy:
       # One job per country: a failure in Iraq must not stop Morocco shipping.
       fail-fast: false
@@ -50,6 +54,7 @@ jobs:
   commit:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
