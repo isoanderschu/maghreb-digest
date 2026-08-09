@@ -196,17 +196,38 @@ def _story_payload(idx: int, cluster: list[dict]) -> dict:
     return {"id": idx, "articles": articles}
 
 
+def _judgement_version() -> str:
+    """Fingerprint of everything that decides what a label MEANS.
+
+    Without this the cache is a trap. A first version keyed only on article URLs,
+    so when the prompt was corrected - it had been contradicting itself and
+    marking foreign-affairs stories off_beat - the next run happily reused 23
+    stale verdicts made under the broken prompt. The bad judgements would have
+    persisted for as long as those stories stayed in the window.
+
+    Any edit to the prompt, the relevance levels or the schema now invalidates
+    every cached label automatically.
+    """
+    material = json.dumps(
+        [SYSTEM, BEAT_LEVELS, SCHEMA, MODEL, MAX_ARTICLES_PER_STORY,
+         MAX_CHARS_PER_ARTICLE],
+        sort_keys=True, ensure_ascii=False,
+    )
+    return hashlib.sha256(material.encode()).hexdigest()[:8]
+
+
 def _fingerprint(cluster: list[dict]) -> str:
     """Identity of a story's *inputs*, so an unchanged story is not re-labelled.
 
     Stories persist across days. Without this, a story on its fourth day is sent
     to the model four times with byte-identical input. Keyed on the set of
-    article URLs: if a new report joins the cluster the fingerprint changes and
+    article URLs - if a new report joins the cluster the fingerprint changes and
     the story is relabelled, which is exactly when the headline should be
-    revisited.
+    revisited - plus the judgement version above.
     """
     urls = sorted(it.get("url") or "" for it in cluster)
-    return hashlib.sha256("\n".join(urls).encode()).hexdigest()[:16]
+    body = "\n".join(urls)
+    return f"{_judgement_version()}-{hashlib.sha256(body.encode()).hexdigest()[:16]}"
 
 
 def _load_cache(path: Path) -> dict:
