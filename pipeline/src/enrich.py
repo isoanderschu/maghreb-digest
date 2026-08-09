@@ -221,10 +221,20 @@ def enrich_item(item: dict) -> dict:
     return item
 
 
-def _drain(batch: list[dict]) -> int:
-    """Enrich a host's slice sequentially. Returns how many succeeded."""
+def _drain(batch: list[dict], deadline_at: float) -> int:
+    """Enrich a host's slice sequentially. Returns how many succeeded.
+
+    Checks the deadline BEFORE each item. The as_completed timeout in
+    enrich_all only stops the *caller* waiting - the worker threads themselves
+    are not interruptible and kept fetching long past it (a GitHub runner hit
+    697s against a 420s deadline, because publishers answer a datacenter IP far
+    slower than a residential one). Checking here bounds the overshoot to one
+    in-flight request instead of a whole slice.
+    """
     filled = 0
     for item in batch:
+        if time.monotonic() >= deadline_at:
+            break  # remaining items keep their feed-level data
         try:
             enrich_item(item)
             filled += 1
@@ -262,15 +272,26 @@ def enrich_all(
         if group[offset::PER_HOST]
     ]
 
+    deadline_at = started + deadline_seconds
     filled = 0
+    counted: set = set()
     pool = ThreadPoolExecutor(max_workers=max(1, len(batches)))
     try:
-        futures = [pool.submit(_drain, b) for b in batches]
+        futures = [pool.submit(_drain, b, deadline_at) for b in batches]
         try:
-            for fut in as_completed(futures, timeout=deadline_seconds):
+            # The +30 grace exists because _drain now enforces the deadline
+            # itself; this outer timeout is only the backstop for a single
+            # request hanging past it.
+            for fut in as_completed(futures, timeout=deadline_seconds + 30):
                 filled += fut.result()
+                counted.add(fut)
         except FuturesTimeoutError:
-            filled += sum(f.result() for f in futures if f.done())
+            # Only futures as_completed had NOT already yielded - a previous
+            # version re-summed every done future here and reported
+            # "enriched 398/210, -188 kept feed-level data".
+            for f in futures:
+                if f.done() and not f.cancelled() and f not in counted:
+                    filled += f.result()
     finally:
         pool.shutdown(wait=False, cancel_futures=True)
 

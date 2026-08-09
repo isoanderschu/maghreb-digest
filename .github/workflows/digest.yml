@@ -19,8 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     # Hard ceiling. The pipeline degrades gracefully on its own - unenriched
     # items keep their feed-level data - but a runaway job should never sit in
-    # the queue burning minutes.
-    timeout-minutes: 20
+    # the queue burning minutes. 30 rather than 20: the 48h window carries
+    # ~210 articles, and publishers answer a datacenter IP several times
+    # slower than a residential one.
+    timeout-minutes: 30
     strategy:
       # One job per country: a failure in Iraq must not stop Morocco shipping.
       fail-fast: false
@@ -55,9 +57,13 @@ jobs:
       - name: Build digest
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Unbuffered stdout: the 48h run that hit the job timeout produced
+          # its entire log in one flush at minute 12, leaving no way to see
+          # which stage was stuck.
+          PYTHONUNBUFFERED: "1"
         run: |
           python pipeline/run.py ${{ matrix.country }} \
-            --window 48 --enrich-deadline 420
+            --window 48 --enrich-deadline 300
 
       - name: Upload snapshot
         uses: actions/upload-artifact@v4

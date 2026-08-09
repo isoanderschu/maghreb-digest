@@ -364,6 +364,19 @@ def fetch_source(source: dict, window_hours: int) -> list[dict]:
                 items.append(it)
     else:
         items = get_adapter(source["method"])(source, window_hours)
+        # A direct route that works from one network can return nothing from
+        # another: L'Economiste's sitemap answers a residential IP and serves
+        # a Cloudflare challenge to GitHub's runners. `fallback_method` names
+        # a second adapter to try when the primary yields zero items.
+        if not items and source.get("fallback_method"):
+            fb = {**source, "method": source["fallback_method"]}
+            items = get_adapter(fb["method"])(fb, window_hours)
+            if items:
+                print(
+                    f"       {source['id']}: primary {source['method']} empty, "
+                    f"fell back to {fb['method']} ({len(items)} items)",
+                    flush=True,
+                )
         if spec:
             items = [it for it in items if _section_allowed(it, spec)]
         for it in items:
@@ -394,8 +407,13 @@ def fetch_source(source: dict, window_hours: int) -> list[dict]:
         # their own site is unreachable (Cloudflare, or a JS-only SPA), so
         # fetching the resolved page is guaranteed to fail - it just fails
         # slowly. Resolve the link for the reader, then stop.
+        #
+        # Keyed on the ITEM's via_gnews flag, not the source's configured
+        # method: when a direct source falls back to gnews mid-run, its items
+        # are Google News links and page-fetching them is the slow failure
+        # this mode exists to avoid.
         it["enrich_mode"] = source.get(
-            "enrich", "resolve_only" if source["method"] == "gnews" else "full"
+            "enrich", "resolve_only" if it.get("via_gnews") else "full"
         )
         out.append(it)
     return out

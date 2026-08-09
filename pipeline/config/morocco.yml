@@ -102,6 +102,13 @@ sources:
     method: sitemap_index
     url: https://leconomiste.com/sitemap_index.xml
     child_pattern: post-sitemap
+    # The sitemap answers a residential IP but serves GitHub's runners a
+    # Cloudflare challenge (observed: 6 items locally, 0 in CI). When the
+    # primary route returns nothing, fall through to Google News.
+    fallback_method: gnews
+    query: site:leconomiste.com
+    hl: fr
+    gl: MA
     lang: fr
     alignment: independent
 
