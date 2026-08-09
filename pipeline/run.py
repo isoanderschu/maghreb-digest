@@ -32,7 +32,12 @@ from cluster import (  # noqa: E402
 from enrich import enrich_all  # noqa: E402
 from fetch import fetch_source  # noqa: E402
 from label import MODEL as LABEL_MODEL  # noqa: E402
-from label import beat_weight, is_excluded, label_clusters  # noqa: E402
+from label import (  # noqa: E402
+    beat_weight,
+    is_excluded,
+    summarise_clusters,
+    triage_clusters,
+)
 from quality import partition  # noqa: E402
 from score import diversify, pick_lead, score_cluster  # noqa: E402
 
@@ -126,43 +131,81 @@ def build(
     clusters.sort(key=len, reverse=True)
     print(f"       {len(clusters)} stories from {len(items)} articles")
 
-    # Pre-score without the LLM. Attention mass, alignment entropy and recency
-    # need no labelling, and they are enough to decide which stories could
-    # plausibly reach the ranked view. Labelling only those cuts LLM spend by
-    # roughly 3x - the long tail of single-outlet items only ever appears in
-    # All headlines, where it needs no summary.
-    now = datetime.now(timezone.utc)
-    pre = [score_cluster(c, now=now)["salience"] for c in clusters]
-    candidates = sorted(range(len(clusters)), key=lambda i: pre[i], reverse=True)[
-        :label_budget
-    ]
-
-    print(f"[5/6] label ({len(candidates)} of {len(clusters)} stories, {LABEL_MODEL})")
-    labelled = label_clusters(
-        [clusters[i] for i in candidates],
+    # ---- The labelling cascade. Two passes, cheapest first.
+    #
+    # Pass 1 (triage) runs on EVERY story, titles only. This is deliberate and
+    # load-bearing: the English headlines it produces are what cross-language
+    # merging matches on. A previous design labelled only the top ~24 stories,
+    # which meant 80% of stories could never merge across languages - measured
+    # on a real day, 5 of 8 same-event Arabic/French pairs were lost exactly
+    # this way, and every one of them was a guaranteed multi-outlet cluster.
+    print(f"[5/6] label ({LABEL_MODEL})")
+    triaged = triage_clusters(
+        clusters,
+        cache_path=ROOT / "cache" / f"triage-{country}.json",
         effort=effort,
-        # Committed alongside the digest, so a persistent story is labelled once
-        # rather than once per day it stays alive.
-        cache_path=ROOT / "cache" / f"labels-{country}.json",
     )
     labels = [
         {
-            "headline_en": (c[0].get("title") or "").strip(),
+            "headline_en": (t or {}).get("headline_en")
+            or (c[0].get("title") or "").strip(),
             "summary_en": "",
             "iptc_topic": "politics",
-            "beat_relevance": None,
-            "labelled": False,
+            "beat_relevance": (t or {}).get("beat_relevance"),
+            "labelled": bool(t),
         }
-        for c in clusters
+        for c, t in zip(clusters, triaged)
     ]
-    for slot, i in enumerate(candidates):
-        labels[i] = labelled[slot]
+    n_triaged = sum(1 for t in triaged if t)
+    print(f"       triaged {n_triaged} of {len(clusters)} stories")
 
     # Bridge Arabic and French clusters of the same event using the English
     # headlines just produced. No-op without an API key.
     clusters, labels, merges = merge_by_english(clusters, labels)
     if merges:
         print(f"       merged {merges} cross-language pair(s) via English labels")
+
+    # Within a merged story, a newsroom that published the same piece in both
+    # languages contributes one copy: the French one, per the reader's
+    # preference. Arabic-only stories are untouched - dropping those would lose
+    # coverage, and triage has already given them an English headline.
+    dropped_ar = 0
+    for k, cluster in enumerate(clusters):
+        fr_rooms = {a.get("newsroom") for a in cluster if a.get("lang") == "fr"}
+        kept = [
+            a
+            for a in cluster
+            if not (a.get("lang") == "ar" and a.get("newsroom") in fr_rooms)
+        ]
+        if kept and len(kept) < len(cluster):
+            dropped_ar += len(cluster) - len(kept)
+            clusters[k] = kept
+    if dropped_ar:
+        print(f"       dropped {dropped_ar} Arabic duplicate(s) of same-newsroom French copies")
+
+    # Pass 2 (summaries + topics) only for stories that can reach the ranked
+    # view: salience-ranked, off_beat excluded. The long tail appears only in
+    # All headlines, which is deliberately left untranslated.
+    now = datetime.now(timezone.utc)
+    sal = [
+        score_cluster(c, beat=beat_weight(lab), now=now)["salience"]
+        for c, lab in zip(clusters, labels)
+    ]
+    candidates = [
+        i
+        for i in sorted(range(len(clusters)), key=lambda i: sal[i], reverse=True)
+        if not is_excluded(labels[i])
+    ][:label_budget]
+    summaries = summarise_clusters(
+        [clusters[i] for i in candidates],
+        cache_path=ROOT / "cache" / f"summaries-{country}.json",
+        effort=effort,
+    )
+    for slot, i in enumerate(candidates):
+        if summaries[slot]:
+            labels[i]["summary_en"] = summaries[slot].get("summary_en", "")
+            labels[i]["iptc_topic"] = summaries[slot].get("iptc_topic", "politics")
+    print(f"       summarised {sum(1 for s in summaries if s)} of {len(candidates)} candidates")
 
     print("[6/6] score + publish")
     stories = []
@@ -214,6 +257,7 @@ def build(
                 "articles": [
                     {
                         "source_name": a.get("source_name"),
+                        "newsroom": a.get("newsroom"),
                         "alignment": a.get("alignment"),
                         "title": a.get("title"),
                         "url": a.get("url"),
@@ -280,13 +324,14 @@ def main() -> None:
     ap.add_argument(
         "--label-budget",
         type=int,
-        default=24,
+        default=16,
         help=(
-            "How many top-ranked stories to send to the labeller. The country "
-            "page renders 14, so 24 leaves ranking headroom for the LLM beat "
-            "score to reorder the top. Everything below that appears only in the "
-            "All-headlines list, which is deliberately left untranslated - "
-            "labelling it would cost several times the whole digest."
+            "How many top-ranked stories get English summaries and topics "
+            "(pass 2). Every story already gets an English headline and beat "
+            "level from triage (pass 1), and ranking is settled before this "
+            "budget applies - so 16 comfortably covers the 14 the country page "
+            "renders. The long tail appears only in All headlines, which is "
+            "deliberately left untranslated."
         ),
     )
     ap.add_argument(

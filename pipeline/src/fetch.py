@@ -382,6 +382,9 @@ def fetch_source(source: dict, window_hours: int) -> list[dict]:
             continue
         it["source_id"] = source["id"]
         it["source_name"] = source["name"]
+        # One editorial organisation may publish under several feeds (Hespress
+        # AR + FR). Cluster size and outlet counts use this, not the feed name.
+        it["newsroom"] = source.get("newsroom", source["id"])
         it["alignment"] = source["alignment"]
         it["lang"] = source.get("lang", "fr")
         it["url_hash"] = url_hash(it["url"])

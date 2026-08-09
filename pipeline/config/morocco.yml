@@ -15,8 +15,15 @@ languages: [ar, fr, en]
 sources:
   # ---- Hespress: per-section feeds (10-12 items EACH, vs 10 for the mixed
   #      feed) - so this both drops sport and roughly triples relevant volume.
+  #
+  #      `newsroom` marks that the Arabic and French editions are ONE outlet.
+  #      Measured on a real day, 5 of 8 same-event pairs in the whole corpus
+  #      were Hespress AR <-> Hespress FR - the same newsroom writing the same
+  #      story twice. Counting that as "2 outlets" inflates every cluster, and
+  #      the reader does not need the Arabic copy when the French one exists.
   - id: hespress_ar
     name: Hespress
+    newsroom: hespress
     method: rss
     lang: ar
     alignment: independent
@@ -26,6 +33,7 @@ sources:
 
   - id: hespress_fr
     name: Hespress FR
+    newsroom: hespress
     method: rss
     lang: fr
     alignment: independent
@@ -58,10 +66,15 @@ sources:
     lang: fr
     alignment: independent
 
+  # Yabiladi's own RSS broke at source in Aug 2026: /rss returns exactly one
+  # item and /feed returns zero, while the site publishes normally. Verified
+  # live, not our parser. Google News is the fallback until their feed heals.
   - id: yabiladi
     name: Yabiladi
-    method: rss
-    url: https://www.yabiladi.com/rss
+    method: gnews
+    query: site:yabiladi.com
+    hl: fr
+    gl: MA
     lang: fr
     alignment: diaspora
 
@@ -77,20 +90,18 @@ sources:
       from_url: true
       exclude: [sports, sport, culture, monde, tourisme, medias-tv, lifestyle, people]
 
-  # L'Économiste put Cloudflare up mid-development: its sitemap worked and then
-  # started returning a 403 challenge. Routed via Google News instead.
-  #
-  # Its own sitemap is Cloudflare-blocked, so this comes via Google News, which
-  # also yields far more (44 items vs 6). Note the feed is NOT purely business -
-  # it carries "Art & Culture Week-End" and Mediterranean Games athletics - but
-  # the beat score sinks those at 0.00 while its economic reporting, about a
-  # third of what she actually reads, scores well.
+  # L'Économiste's Cloudflare challenge (which forced a Google News detour
+  # mid-development) is gone again: the WordPress sitemap index answers 200 with
+  # post-sitemap214.xml fresh to the hour. Direct beats Google News decisively
+  # here, because Google News URLs no longer resolve to the publisher - which
+  # means no body text, no image, and title-only clustering input. Re-verify
+  # with pipeline/audit.py if this source goes quiet: the likely cause is the
+  # challenge coming back, and the fallback is gnews (config in git history).
   - id: leconomiste
     name: L'Économiste
-    method: gnews
-    query: site:leconomiste.com
-    hl: fr
-    gl: MA
+    method: sitemap_index
+    url: https://leconomiste.com/sitemap_index.xml
+    child_pattern: post-sitemap
     lang: fr
     alignment: independent
 
@@ -108,15 +119,24 @@ sources:
   #
   #      Note the flag was never about flagging state media as such. Which
   #      outlets are government-run is obvious to the reader.
+  # SNRT turned out to have a real RSS feed all along - 50 items with
+  # 1,286-char summaries - while we were reading it through Google News, which
+  # yields titles only and links that no longer resolve to the publisher.
+  # Direct RSS restores bodies, real URLs and og:image. Its output is genuinely
+  # sport-heavy (that is SNRT's editorial mix, not a filtering bug); triage
+  # sinks those.
   - id: snrt
     name: SNRT News
-    method: gnews
-    query: site:snrtnews.com
-    hl: ar
-    gl: MA
+    method: rss
+    url: https://snrtnews.com/rss.xml
     lang: ar
     alignment: state
 
+  # Medi1 is an Angular SPA with an empty RSS and a "sitemap-news.xml" that
+  # serves the app shell HTML. Google News is the only structured route in, and
+  # what it carries is ~90% foreign video segments (Senegal, Ebola, Dubai...).
+  # Kept because it costs almost nothing and occasionally carries a domestic
+  # item; triage marks the foreign copy off_beat. A real fix needs Playwright.
   - id: medi1
     name: Medi1 TV
     method: gnews

@@ -65,7 +65,9 @@ def attention_mass(cluster: list[dict], authority: dict[str, float] | None = Non
     one outlet's editorial judgement repeated, not ten.
     """
     authority = authority or {}
-    outlets = {it["source_id"] for it in cluster}
+    # Newsroom, not feed: Hespress AR + Hespress FR is one editorial judgement,
+    # not two independent confirmations.
+    outlets = {it.get("newsroom") or it["source_id"] for it in cluster}
     total = sum(authority.get(o, DEFAULT_AUTHORITY) for o in outlets)
     lo, hi = math.log1p(1), math.log1p(REFERENCE_OUTLETS)
     return min(1.0, max(0.0, (math.log1p(total) - lo) / (hi - lo)))
@@ -112,7 +114,7 @@ def burst(cluster: list[dict], baseline: float | None = None) -> float:
     """
     if baseline is None:
         return 0.0
-    outlets = len({it["source_id"] for it in cluster})
+    outlets = len({it.get("newsroom") or it["source_id"] for it in cluster})
     return max(0.0, math.log1p(outlets / baseline)) if baseline > 0 else 0.0
 
 

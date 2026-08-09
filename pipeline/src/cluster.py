@@ -52,8 +52,17 @@ SIGMA_HOURS = 72.0
 # repetition *within* one outlet is as likely to be a template or a standing
 # series. This is the same logic the ranking uses when it counts distinct
 # outlets rather than articles.
+#
+# But 0.40 was too strict: a prolific outlet's own two angles on one event
+# never merged (SNRT wrote three takes on the Colombia recognition; two joined
+# only below 0.33). A threshold sweep on a full real corpus showed why 0.28:
+# raising it breaks TRUE same-outlet merges (the SNRT Colombia triple, at 0.33)
+# BEFORE it removes the false ones (two SNRT sport pairs sharing tournament
+# vocabulary survive even 0.36). So 0.28 takes the true merges and accepts the
+# sport noise, which triage marks off_beat anyway. Template noise (currency
+# updates, forecasts) is already removed by the junk filter upstream.
 EDGE_THRESHOLD_CROSS = 0.22
-EDGE_THRESHOLD_SAME = 0.40
+EDGE_THRESHOLD_SAME = 0.28
 
 
 # Borderline edges must rest on a DISCRIMINATIVE shared term, not generic

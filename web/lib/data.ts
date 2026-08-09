@@ -3,6 +3,8 @@ import path from "node:path";
 
 export type Article = {
   source_name: string;
+  /** Editorial organisation. Hespress AR and FR share one - see outletCount. */
+  newsroom: string | null;
   alignment: Alignment;
   title: string;
   url: string;
@@ -83,7 +85,9 @@ export function availableCountries(): string[] {
 }
 
 export function outletCount(story: Story): number {
-  return new Set(story.articles.map((a) => a.source_name)).size;
+  // Newsrooms, not feeds: Hespress's Arabic and French editions are one
+  // outlet's judgement, and counting them twice inflated every cluster.
+  return new Set(story.articles.map((a) => a.newsroom ?? a.source_name)).size;
 }
 
 /** Ranked view, ordered by how many outlets carried the story.
