@@ -3,7 +3,21 @@
 Her beat is domestic affairs and public discourse: a corrupt politician
 arrested, a school collapsing, a journalist arrested, a call to demonstrate -
 plus, per the Factiva calibration, a heavy skew toward economy and institutions.
-Explicitly NOT her beat: migration and foreign policy.
+
+ON MIGRATION. The brief said "not migration," and a first version implemented
+that as a keyword penalty on migrant/migration/harraga/الهجرة. That was wrong and
+it was removed. The rule caught "the return of unaccompanied minors from Sebta is
+a question of principle based on royal instructions" - a story about Moroccan
+institutions, royal instruction and the state's duty to its own minor nationals,
+argued over by Moroccan parties and Spain's Vox. Domestic politics, in her beat,
+demoted for containing the word "migrants."
+
+What the brief meant is a FRAMING, not a topic: arrival tallies and EU
+readmission diplomacy written from Madrid or Brussels are not her beat; Morocco
+arguing with itself about migration is. No term list can separate those, so none
+is used. The institutional conjunction below does it instead - a domestic row
+satisfies ACTORS + ARGUMENT, a bare boat-tally wire item satisfies nothing and
+stays low on its own merits. Same reasoning as the police-blotter fix below.
 
 Why a term list is acceptable here when it was rejected for filtering:
 
@@ -52,9 +66,18 @@ ACTORS = _rx(
     r"maire", r"wali\b", r"gouverneur", r"conseil communal", r"parti\b", r"syndicat",
     r"cour des comptes", r"directeur général", r"pdg\b", r"office national",
     r"ministériel", r"conseil de la concurrence", r"agence nationale",
+    # The palace. Omitting this was a real gap: in Morocco the monarchy is the
+    # central political institution, and a story whose only institutional anchor
+    # was "hautes instructions royales" scored zero. Terms are kept specific -
+    # bare "royal" would match Royal Air Maroc and the Académie Royale, and
+    # "royaume" appears in boilerplate on every page.
+    r"\broi\b", r"hautes instructions", r"instructions royales", r"discours royal",
+    r"palais royal", r"cabinet royal", r"\bdahir\b", r"Mohammed VI",
     r"وزير", r"وزارة", r"الحكومة", r"البرلمان", r"نائب", r"منتخب", r"عامل الإقليم",
     r"والي", r"مجلس جماعي", r"حزب", r"نقابة", r"المجلس الأعلى للحسابات", r"مدير عام",
     r"مؤسسة عمومية", r"المكتب الوطني",
+    r"الملك", r"التعليمات الملكية", r"تعليمات ملكية", r"الخطاب الملكي",
+    r"الديوان الملكي", r"ظهير",
 )
 
 # Where a story is being heard. Present in almost every crime report, so it
@@ -132,13 +155,9 @@ ECONOMY = _rx(
     r"الصادرات", r"الاستثمار", r"النمو", r"إصلاح",
 )
 
-# Explicitly out of scope per the brief. Down-weighted, never filtered - the
-# distinction between demoting and deleting is the whole point.
-OUT_OF_SCOPE = _rx(
-    r"migrant", r"migration", r"migratoire", r"clandestin", r"harraga",
-    r"traversée", r"pateras?", r"immigration",
-    r"مهاجر", r"الهجرة", r"الحراقة", r"قوارب",
-)
+# There is deliberately NO out-of-scope term list. See the module docstring on
+# migration: a topic keyword cannot tell a Moroccan institutional argument from
+# foreign wire copy, and the conjunction below already makes that distinction.
 
 
 def beat_score(cluster: list[dict]) -> float:
@@ -171,8 +190,5 @@ def beat_score(cluster: list[dict]) -> float:
     # government business is still her beat.
     elif institutional:
         score += 0.12
-
-    if OUT_OF_SCOPE.search(text):
-        score -= 0.45
 
     return max(0.0, min(1.0, score))

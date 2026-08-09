@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Shell from "@/components/Shell";
+import SourceMark from "@/components/SourceMark";
 import StoryBlock from "@/components/StoryBlock";
 import {
   availableCountries,
@@ -22,7 +23,7 @@ export default async function CountryPage({
   if (!digest) notFound();
 
   const available = availableCountries();
-  const ranked = rankedStories(digest, 10);
+  const ranked = rankedStories(digest, 14);
   const rankedIds = new Set(ranked.map((s) => s.id));
 
   // Everything ingested today, flat and unranked — the completeness backstop
@@ -45,14 +46,16 @@ export default async function CountryPage({
       <div className="section-head">
         <h2>What&rsquo;s being discussed</h2>
         <span className="note">
-          ranked by outlet spread, alignment entropy and recency
+ordered by how many outlets carried it
         </span>
       </div>
 
       {ranked.length === 0 ? (
         <p className="empty">No stories passed the filters for this window.</p>
       ) : (
-        ranked.map((story) => <StoryBlock key={story.id} story={story} />)
+        ranked.map((story, i) => (
+          <StoryBlock key={story.id} story={story} featured={i === 0} />
+        ))
       )}
 
       <div className="section-head">
@@ -68,7 +71,10 @@ export default async function CountryPage({
         <div>
           {allHeadlines.map(({ article, story }) => (
             <div className="headline-row" key={article.url}>
-              <span className="who">{article.source_name}</span>
+              <span className="who">
+                <SourceMark sourceName={article.source_name} size={15} />
+                {article.source_name}
+              </span>
               <span className="what">
                 <a
                   href={article.url}

@@ -81,9 +81,50 @@ export function availableCountries(): string[] {
     .map((f) => f.replace(/\.json$/, ""));
 }
 
-/** Ranked view: the ~10 stories worth 3-4 minutes of attention. */
+export function outletCount(story: Story): number {
+  return new Set(story.articles.map((a) => a.source_name)).size;
+}
+
+/** Ranked view, ordered by how many outlets carried the story.
+ *
+ *  Breadth of coverage is the primary sort: a story four papers ran is the one
+ *  the country is actually talking about. Salience (beat relevance, recency)
+ *  breaks ties within a tier, so the single-outlet stories are still ordered by
+ *  how much they matter to her rather than arbitrarily.
+ */
 export function rankedStories(digest: Digest, limit = 10): Story[] {
-  return digest.stories.filter((s) => !s.excluded).slice(0, limit);
+  return digest.stories
+    .filter((s) => !s.excluded)
+    .sort(
+      (a, b) => outletCount(b) - outletCount(a) || b.salience - a.salience,
+    )
+    .slice(0, limit);
+}
+
+/** Outlet logos, fetched at build time by pipeline/fetch_logos.py. Absent means
+ *  we could only find a blurry 16px icon, and a lettermark reads better. */
+let logoCache: Record<string, string> | null = null;
+export function logoFor(sourceName: string): string | null {
+  if (logoCache === null) {
+    const file = path.join(process.cwd(), "public", "logos", "manifest.json");
+    logoCache = fs.existsSync(file)
+      ? (JSON.parse(fs.readFileSync(file, "utf8")) as Record<string, string>)
+      : {};
+  }
+  const name = logoCache[sourceName];
+  return name ? `/logos/${name}` : null;
+}
+
+/** Stable colour for a lettermark, so an outlet always looks the same. */
+export function lettermark(sourceName: string): { text: string; hue: number } {
+  const words = sourceName.replace(/[^\p{L}\s]/gu, " ").trim().split(/\s+/);
+  const text =
+    words.length > 1
+      ? (words[0][0] + words[1][0]).toUpperCase()
+      : sourceName.slice(0, 2).toUpperCase();
+  let hash = 0;
+  for (const ch of sourceName) hash = (hash * 31 + ch.charCodeAt(0)) % 360;
+  return { text, hue: hash };
 }
 
 export function relativeTime(iso: string | null): string {

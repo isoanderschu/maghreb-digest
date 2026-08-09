@@ -10,13 +10,12 @@ import {
 export default function TopPage() {
   const available = availableCountries();
 
-  // Top 2 per country. This deliberately avoids ever comparing a Tunisian
-  // salience score to an Iraqi one: the countries publish at very different
-  // volumes, so a single global sort would bury the quieter ones.
+  // Per country, never pooled. The countries publish at very different volumes,
+  // so one global sort would bury the quieter ones entirely.
   const sections = COUNTRIES.filter((c) => available.includes(c.slug)).map(
     (c) => {
       const digest = getDigest(c.slug)!;
-      return { country: c, digest, stories: rankedStories(digest, 2) };
+      return { country: c, digest, stories: rankedStories(digest, 6) };
     },
   );
 
@@ -56,7 +55,9 @@ export default function TopPage() {
           {stories.length === 0 ? (
             <p className="empty">Nothing surfaced for {country.name} today.</p>
           ) : (
-            stories.map((s) => <StoryBlock key={s.id} story={s} />)
+            stories.map((s, i) => (
+              <StoryBlock key={s.id} story={s} featured={i === 0} />
+            ))
           )}
         </section>
       ))}

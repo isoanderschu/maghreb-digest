@@ -1,86 +1,91 @@
-import { relativeTime, type Article, type Story } from "@/lib/data";
+import SourceMark from "@/components/SourceMark";
+import Thumb from "@/components/Thumb";
+import { outletCount, relativeTime, type Article, type Story } from "@/lib/data";
 
 function isRTL(lang: string) {
   return lang === "ar";
 }
 
-function SourceRow({ article }: { article: Article }) {
+function SourceRow({
+  article,
+  lead = false,
+}: {
+  article: Article;
+  lead?: boolean;
+}) {
   return (
-    <div className="src">
-      <div className="src-meta">
+    <a
+      className={lead ? "src src-lead" : "src"}
+      href={article.url}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span className="src-meta">
+        <SourceMark sourceName={article.source_name} size={lead ? 20 : 17} />
         <span className="src-name">{article.source_name}</span>
         {article.published_at && (
           <>
-            <span>·</span>
+            <span className="sep">·</span>
             <time dateTime={article.published_at}>
               {relativeTime(article.published_at)}
             </time>
           </>
         )}
-      </div>
+      </span>
       {/* Headline stays in the source language; the English summary above is
           what makes the story scannable. */}
-      <a
-        className="src-title"
-        href={article.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        dir={isRTL(article.lang) ? "rtl" : "ltr"}
-      >
+      <span className="src-title" dir={isRTL(article.lang) ? "rtl" : "ltr"}>
         {article.title}
-      </a>
-    </div>
+      </span>
+    </a>
   );
 }
 
-export default function StoryBlock({ story }: { story: Story }) {
+export default function StoryBlock({
+  story,
+  featured = false,
+}: {
+  story: Story;
+  featured?: boolean;
+}) {
   const lead = story.articles.find((a) => a.is_lead) ?? story.articles[0];
   const rest = story.articles.filter((a) => a !== lead);
-  const visible = rest.slice(0, 3);
-  const hidden = rest.slice(3);
-  const outlets = new Set(story.articles.map((a) => a.source_name)).size;
+  const shown = rest.slice(0, featured ? 4 : 3);
+  const hidden = rest.slice(shown.length);
+  const outlets = outletCount(story);
 
   return (
-    <article className="story">
+    <article className={featured ? "story story-featured" : "story"}>
       <div className="story-head">
         <h3>{story.headline_en || lead.title}</h3>
-        {story.day_n > 1 && <span className="badge">day {story.day_n}</span>}
-        {story.is_press_freedom && (
-          <span className="badge press">press freedom</span>
-        )}
+        <div className="tags">
+          {outlets > 1 && (
+            <span className="badge badge-count">{`${outlets} outlets`}</span>
+          )}
+          {story.day_n > 1 && <span className="badge">day {story.day_n}</span>}
+          {story.is_press_freedom && (
+            <span className="badge press">press freedom</span>
+          )}
+        </div>
       </div>
 
-      {story.summary_en ? (
-        <p className="summary">{story.summary_en}</p>
-      ) : (
-        <p className="summary missing">
-          No English summary — labelling did not run for this story.
-        </p>
-      )}
+      {story.summary_en && <p className="summary">{story.summary_en}</p>}
 
       <div className="story-body">
         {story.image_url && (
-          /* Plain <img>: these are arbitrary publisher hosts, so next/image
-             would need every domain whitelisted up front. */
-          <img
-            className="thumb"
-            src={story.image_url}
-            alt=""
-            loading="lazy"
-            referrerPolicy="no-referrer"
-          />
+          <Thumb src={story.image_url} href={lead.url} featured={featured} />
         )}
         <div className="sources">
-          <SourceRow article={lead} />
-          {visible.map((a) => (
+          <SourceRow article={lead} lead />
+          {shown.map((a) => (
             <SourceRow key={a.url} article={a} />
           ))}
           {hidden.length > 0 && (
-            <details>
-              <summary className="src-meta" style={{ cursor: "pointer" }}>
+            <details className="more">
+              <summary>
                 {hidden.length} more {hidden.length === 1 ? "report" : "reports"}
               </summary>
-              <div className="sources" style={{ marginTop: 11 }}>
+              <div className="sources">
                 {hidden.map((a) => (
                   <SourceRow key={a.url} article={a} />
                 ))}
@@ -88,13 +93,6 @@ export default function StoryBlock({ story }: { story: Story }) {
             </details>
           )}
         </div>
-      </div>
-
-      <div className="story-foot">
-        <span>
-          {outlets} {outlets === 1 ? "outlet" : "outlets"}
-        </span>
-        <span>{story.topic}</span>
       </div>
     </article>
   );
