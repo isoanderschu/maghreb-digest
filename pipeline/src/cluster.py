@@ -270,8 +270,8 @@ def merge_by_english(
     labels: list[dict],
     threshold: float = 0.42,
     adjudicate_fn=None,
-    adjudicate_floor: float = 0.15,
-    adjudicate_cap: int = 60,
+    adjudicate_floor: float = 0.10,
+    adjudicate_cap: int = 100,
 ) -> tuple[list[list[dict]], list[dict], int]:
     """Merge same-event clusters across languages using their English labels.
 
@@ -328,11 +328,15 @@ def merge_by_english(
             if score < adjudicate_floor:
                 continue
             ca, cb = clusters[labelled[a]], clusters[labelled[b]]
-            # Only bridge ACROSS languages. Same-language merging is Stage 1's
-            # job, where the sharper sparse features already decided.
-            if {i.get("lang") for i in ca} & {i.get("lang") for i in cb}:
-                continue
-            if score >= threshold:
+            cross_lang = not (
+                {i.get("lang") for i in ca} & {i.get("lang") for i in cb}
+            )
+            if score >= threshold and cross_lang:
+                # Auto-merge stays cross-language only. A same-language pair
+                # this similar in ENGLISH but unmerged by Stage 1's sharper
+                # original-language features is suspicious, not obvious - two
+                # different "Interior Ministry investigates X" stories read
+                # nearly alike once translated. Those go to the judge instead.
                 ra, rb = find(a), find(b)
                 if ra != rb:
                     parent[max(ra, rb)] = min(ra, rb)
@@ -347,11 +351,28 @@ def merge_by_english(
     # go to the LLM for a same-event verdict - the adjudication role the TDT
     # literature reserves for it. Highest-similarity first, capped so a freak
     # day cannot run up a bill.
+    #
+    # Same-language pairs are deliberately IN this band (a real 3-outlet story
+    # - a Larache woman prosecuted over Ceuta rumours - sat split because its
+    # Le360/Yabiladi pair was French/French and the old cross-language-only
+    # rule never showed it to the judge). And each side carries its original
+    # title alongside the English one: the judge could not know that "Larache"
+    # and "Al-Araiesh" are one city from English transliterations alone, but
+    # العرائش in the original settles it.
     if adjudicate_fn and borderline:
         borderline.sort(key=lambda t: -t[2])
         borderline = borderline[:adjudicate_cap]
-        texts_of = lambda k: labels[labelled[k]]["headline_en"]  # noqa: E731
-        verdicts = adjudicate_fn([(texts_of(a), texts_of(b)) for a, b, _ in borderline])
+
+        def evidence(k: int) -> dict:
+            lead = clusters[labelled[k]][0]
+            return {
+                "en": labels[labelled[k]]["headline_en"],
+                "orig": (lead.get("title") or "")[:140],
+            }
+
+        verdicts = adjudicate_fn(
+            [(evidence(a), evidence(b)) for a, b, _ in borderline]
+        )
         for (a, b, _), same in zip(borderline, verdicts):
             if same:
                 ra, rb = find(a), find(b)

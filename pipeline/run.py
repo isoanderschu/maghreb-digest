@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Daily digest pipeline for one country.
 
-    python run.py morocco [--window 36] [--no-enrich] [--effort low]
+    python run.py morocco [--window 48] [--no-enrich] [--effort low]
 
 Writes a frozen JSON snapshot to web/data/<country>.json. The web app and (later)
 the email renderer both read that snapshot - the digest is a data structure, not
@@ -322,7 +322,7 @@ def _iso(dt) -> str | None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("country")
-    ap.add_argument("--window", type=int, default=36)
+    ap.add_argument("--window", type=int, default=48)
     ap.add_argument("--no-enrich", action="store_true")
     ap.add_argument("--effort", default="medium")
     ap.add_argument(

@@ -131,8 +131,10 @@ TRIAGE_SYSTEM = f"""You triage news stories for a daily digest.
 For each story return:
 - headline_en: TRANSLATE the first title into natural English. Convey the same \
 meaning rather than the same words - fix what does not survive a literal \
-rendering, keep names and places. Do NOT invent a new headline, do NOT \
-summarise, do NOT add facts the title does not state.
+rendering, keep names and places. Render place and institution names in their \
+STANDARD Latin form (Larache, not Al-Araiesh; Tetouan, not Tittawin) so the \
+same place reads identically across stories. Do NOT invent a new headline, do \
+NOT summarise, do NOT add facts the title does not state.
 - beat_relevance: 'central' - she would want this near the top. 'relevant' - \
 worth her time, which includes anything involving her country's institutions, \
 economy or foreign relations. 'marginal' - domestic but minor. 'off_beat' - \
@@ -412,16 +414,22 @@ def summarise_clusters(
     )
 
 
-ADJUDICATE_SYSTEM = """You match news stories across languages. Each pair gives \
-two English headlines - translations of Arabic or French headlines published in \
-the same country on the same day.
+ADJUDICATE_SYSTEM = """You match news stories. Each pair gives two headlines \
+published in the same country within the same two days, each as an English \
+translation plus the original Arabic or French title.
 
-Decide whether the two headlines report the SAME EVENT: the same concrete \
-happening, with the same actors, the same action and the same occasion. The \
-same broad theme is NOT enough - two different protests are two events, two \
-different statements about migration are two events. When unsure, say false: a \
-wrong merge invents a connection between unrelated events, which is worse for a \
-researcher than showing a story twice."""
+Decide whether the two report the SAME EVENT: the same concrete happening, with \
+the same actors, the same action and the same occasion. The same broad theme is \
+NOT enough - two different protests are two events, two different statements \
+about migration are two events.
+
+Use the original titles to resolve names: Arabic and Latin renderings of one \
+place or person often differ (Al-Araiesh and Larache are the same city, Sebta \
+and Ceuta the same enclave), so do not treat a transliteration difference as a \
+different location.
+
+When genuinely unsure, say false: a wrong merge invents a connection between \
+unrelated events, which is worse for a researcher than showing a story twice."""
 
 ADJUDICATE_SCHEMA = {
     "type": "object",
@@ -444,15 +452,20 @@ ADJUDICATE_SCHEMA = {
 }
 
 
-def adjudicate_pairs(pairs: list[tuple[str, str]]) -> list[bool]:
-    """Same-event verdicts for borderline cross-language pairs.
+def adjudicate_pairs(pairs: list[tuple[dict, dict]]) -> list[bool]:
+    """Same-event verdicts for borderline story pairs.
 
     TF-IDF over the English headlines auto-merges obvious matches, but real
     pairs phrase one event differently enough to land below any safe threshold
     ("Colombia recognises Moroccan sovereignty over its Sahara" vs "Colombia
     joins supporters of Moroccan Sahara amid blow to Algeria and Polisario"
     scored 0.24). This is the adjudication step the clustering literature keeps
-    the LLM for: only the ~30 borderline pairs per day, ~50 tokens each.
+    the LLM for: the ~50-100 borderline pairs per day, ~80 tokens each.
+
+    Each side is {"en": ..., "orig": ...}. The original titles matter: a real
+    3-outlet story stayed split because its English translations rendered one
+    city as "Larache" and "Al-Araiesh", and headline-only judging read those as
+    different places.
 
     Returns False on any failure - a missed merge shows a story twice, which is
     the recoverable direction.
