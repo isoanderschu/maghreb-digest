@@ -133,7 +133,10 @@ money, or someone's rights at stake:
 - SPORT: a league match report or a transfer rumour is not her beat. World Cup \
 2030 construction contracts and expropriations, stadium budgets, federation \
 corruption, or violence and policing around a match ARE.
-- MIGRATION AND FOREIGN AFFAIRS: always in scope.
+- MIGRATION AND FOREIGN AFFAIRS: ALWAYS in scope, without exception. Another \
+state recognising Moroccan sovereignty, a bilateral agreement, an export deal, a \
+diplomatic row - all of these are her beat. Never mark a story off_beat for being \
+about other countries.
 - CULTURE: a festival line-up is not her beat. A banned film, a prosecuted \
 writer, a censored exhibition, or a cultural institution in financial collapse \
 ARE.
@@ -154,9 +157,12 @@ story about expropriations for a stadium is politics, not sport. A story about a
 prosecuted novelist is crime, law and justice, not arts. A story about journalists \
 being detained is crime, law and justice.
 - beat_relevance: how central this is to her beat. 'central' - she would want \
-this near the top. 'relevant' - worth her time. 'marginal' - domestic but minor, \
-or only loosely an argument. 'off_beat' - a match report, a festival listing, a \
-forecast, a celebrity item, or foreign wire copy with no domestic argument in it.
+this near the top. 'relevant' - worth her time, which includes anything involving \
+her country's institutions, economy or foreign relations. 'marginal' - domestic \
+but minor. 'off_beat' - reserve this for the genuinely irrelevant: a match report \
+or transfer rumour, a festival or TV listing, a weather forecast, a celebrity or \
+human-interest item, a routine police blotter entry with no institution involved. \
+Being about another country is NEVER a reason for off_beat.
 
 Base everything strictly on the supplied text. If the sources are thin, write \
 less rather than inventing detail."""

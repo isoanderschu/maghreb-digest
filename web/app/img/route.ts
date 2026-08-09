@@ -69,9 +69,13 @@ export async function GET(request: NextRequest) {
         Referer: `${url.protocol}//${url.hostname}/`,
         Accept: "image/avif,image/webp,image/jpeg,image/png,*/*;q=0.8",
       },
-      // Vercel caches this at the edge, so a given thumbnail is fetched once
-      // per day rather than once per reader.
-      next: { revalidate: 86_400 },
+      // Deliberately NOT using `next: { revalidate }`. Next's Data Cache is
+      // meant for serialisable data, and routing multi-hundred-kilobyte binaries
+      // through it is a production-only failure mode we cannot reproduce
+      // locally. Edge caching is what actually matters here and it comes from
+      // the Cache-Control header below, which the CDN honours.
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000),
     });
 
     const type = upstream.headers.get("content-type") ?? "";

@@ -2,11 +2,17 @@
 
 import { useState } from "react";
 
-/** Story thumbnail, routed through our own /img proxy.
+/** Story thumbnail.
  *
- *  Client component purely so a failed image can remove itself. A publisher
- *  pulling an image, or an occasional 502 from the proxy, previously left a
- *  grey rectangle holding open a 176px column — worse than no image at all.
+ *  Loads through our own /img proxy first, so the reader's browser does not
+ *  announce her IP and reading habits to nine publishers on every page view.
+ *
+ *  If the proxy fails, it falls back to the publisher URL directly rather than
+ *  showing nothing. That trade is deliberate: a proxy failure is invisible to us
+ *  in production, and a page with no pictures is a worse outcome than a page
+ *  where a few images were fetched directly. Only if BOTH fail does the image
+ *  remove itself, because an empty grey rectangle holding open a column reads
+ *  worse than no image at all.
  */
 export default function Thumb({
   src,
@@ -17,8 +23,8 @@ export default function Thumb({
   href: string;
   featured?: boolean;
 }) {
-  const [failed, setFailed] = useState(false);
-  if (failed) return null;
+  const [stage, setStage] = useState<"proxy" | "direct" | "failed">("proxy");
+  if (stage === "failed") return null;
 
   return (
     <a
@@ -31,10 +37,13 @@ export default function Thumb({
     >
       <img
         className="thumb"
-        src={`/img?u=${encodeURIComponent(src)}`}
+        src={stage === "proxy" ? `/img?u=${encodeURIComponent(src)}` : src}
         alt=""
         loading={featured ? "eager" : "lazy"}
-        onError={() => setFailed(true)}
+        // Keep the direct fallback from leaking a referrer header to the
+        // publisher; it still sees the IP, but not which page sent her.
+        referrerPolicy="no-referrer"
+        onError={() => setStage(stage === "proxy" ? "direct" : "failed")}
       />
     </a>
   );
