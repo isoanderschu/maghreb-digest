@@ -217,12 +217,22 @@ def build(
         # An LLM label supersedes the heuristic; None falls back to beat.py.
         beat = beat_weight(label)
         components = score_cluster(cluster, beat=beat, now=now)
-        lead = pick_lead(cluster)
-        articles = sorted(
-            cluster,
-            key=lambda it: it.get("published_at") or now,
-            reverse=True,
-        )
+        # Google News can serve one article under two URLs, so the url_hash
+        # dedupe upstream misses it and the same Yabiladi headline rendered
+        # twice inside a story. Same outlet + same title = one row. Dedupe
+        # BEFORE picking the lead, so the lead is always a surviving row.
+        seen_rows: set = set()
+        deduped = []
+        for a in sorted(
+            cluster, key=lambda it: it.get("published_at") or now, reverse=True
+        ):
+            key = (a.get("source_name"), (a.get("title") or "").strip())
+            if key in seen_rows:
+                continue
+            seen_rows.add(key)
+            deduped.append(a)
+        lead = pick_lead(deduped)
+        articles = deduped
         stories.append(
             {
                 "id": f"{country[:2]}-{now:%Y%m%d}-{i:03d}",
