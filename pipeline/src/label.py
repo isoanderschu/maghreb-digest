@@ -40,9 +40,36 @@ IPTC_TOPICS = [
     "weather",
 ]
 
-# Hidden by default at render time. Deliberately *classified and hidden* rather
-# than dropped at ingest, so a misclassification is recoverable.
-EXCLUDED_TOPICS = {"sport", "lifestyle and leisure", "weather"}
+# How central a story is to her beat. An ordinal set rather than a 0-10 integer:
+# fine-grained *labels* measurably outperform both binary yes/no and raw numeric
+# scores for this kind of pointwise relevance judgement (Zhuang et al., NAACL
+# 2024), because a model asked for a number produces noisy, poorly-calibrated
+# output on partially-relevant documents.
+BEAT_LEVELS = ["central", "relevant", "marginal", "off_beat"]
+
+# What the label is worth as a ranking signal, and whether it reaches the ranked
+# view at all.
+BEAT_WEIGHT = {"central": 1.0, "relevant": 0.7, "marginal": 0.35, "off_beat": 0.0}
+
+# There is deliberately NO excluded-topic list.
+#
+# A previous version hid the topics `sport`, `lifestyle and leisure`, `weather`
+# and the whole `arts, culture, entertainment and media` branch. Every one of
+# those was wrong, for the same reason: the SUBJECT of a story does not decide
+# whether it is her beat, the FRAMING does. A league match report is not her
+# beat; World Cup 2030 expropriations, stadium budgets and federation corruption
+# are. A festival programme is not; a prosecuted writer is. A forecast is not; a
+# flood death toll is.
+#
+# Worse, hiding the arts/media branch created a bug we then patched inside the
+# prompt: press-freedom stories live under `mass media`, inside the branch we
+# were hiding, so the prompt had to carry a paragraph instructing the model to
+# set a rescue flag. Fixing our own filtering bug by spending prompt tokens is
+# the wrong shape of solution.
+#
+# Relevance now does this job on its own: `off_beat` keeps a story out of the
+# ranked view, and it stays in All headlines either way. One mechanism, based on
+# judgement rather than taxonomy.
 
 # Haiku is the right tier for this job: short summarisation plus a fixed-enum
 # classification, with the schema doing the structural work. Roughly 5x cheaper
@@ -75,15 +102,13 @@ SCHEMA = {
                     "headline_en": {"type": "string"},
                     "summary_en": {"type": "string"},
                     "iptc_topic": {"type": "string", "enum": IPTC_TOPICS},
-                    "is_press_freedom": {"type": "boolean"},
-                    "beat_relevance": {"type": "integer"},
+                    "beat_relevance": {"type": "string", "enum": BEAT_LEVELS},
                 },
                 "required": [
                     "id",
                     "headline_en",
                     "summary_en",
                     "iptc_topic",
-                    "is_press_freedom",
                     "beat_relevance",
                 ],
                 "additionalProperties": False,
@@ -100,37 +125,41 @@ political scientist who works on North Africa at a German research institute.
 Her beat is DOMESTIC AFFAIRS AND PUBLIC DISCOURSE - what a country is arguing \
 about. Her own examples: a corrupt politician arrested, a school building \
 collapsing, a journalist arrested, an LGBT scandal, a call to demonstrate or \
-take up arms. Her actual reading also skews heavily toward ECONOMY AND \
-INSTITUTIONS - roughly a third of what she read in her previous service was \
-economic and financial news. Weight that accordingly.
+take up arms. Her reading also skews heavily toward ECONOMY AND INSTITUTIONS.
 
-NOT her beat: sport, celebrity, lifestyle, routine weather. Wildfires and \
-disasters ARE in scope.
-
-MIGRATION AND FOREIGN AFFAIRS ARE A QUESTION OF FRAMING, NOT TOPIC. A country \
-arguing with itself is in scope even when the subject is migration or another \
-state: the state's duty to its own nationals, who organised a border crossing, a \
-human-rights council investigating, parties or parliament rowing about it. What \
-is NOT in scope is the same subject as foreign wire copy - arrival tallies, \
-readmission diplomacy or another country's domestic politics, written from \
-Madrid or Brussels with no domestic argument in it. Judge by whether people in \
-the country are arguing, not by the nouns in the headline.
+JUDGE BY FRAMING, NOT BY SUBJECT. No subject is out of scope in itself. What \
+decides it is whether there is a public argument, a public institution, public \
+money, or someone's rights at stake:
+- SPORT: a league match report or a transfer rumour is not her beat. World Cup \
+2030 construction contracts and expropriations, stadium budgets, federation \
+corruption, or violence and policing around a match ARE.
+- MIGRATION AND FOREIGN AFFAIRS: always in scope.
+- CULTURE: a festival line-up is not her beat. A banned film, a prosecuted \
+writer, a censored exhibition, or a cultural institution in financial collapse \
+ARE.
+- WEATHER: a forecast is not her beat. A flood, a heatwave death toll, a \
+wildfire or an evacuation ARE.
 
 For each story return:
-- headline_en: a specific English headline for the STORY, not a translation of \
-one article. Name the actors and the place. No clickbait, no hedging.
+- headline_en: TRANSLATE the lead article's own headline into natural English. \
+Convey the same meaning rather than the same words - fix what does not survive a \
+literal rendering, keep names and places. Do NOT invent a new headline, do NOT \
+summarise, do NOT add facts the headline does not state. The summary field does \
+the summarising.
 - summary_en: AT MOST 2 sentences and AT MOST 240 characters. Say what happened \
 and why it matters domestically. If the headline already says it, return an empty \
 string rather than padding. Do not editorialise or speculate beyond the sources.
-- iptc_topic: the single best-fitting IPTC top-level topic.
-- is_press_freedom: true if this concerns journalists, media regulation, or \
-press freedom. Set this even when iptc_topic is 'arts, culture, entertainment \
-and media', so the story is not filtered out with entertainment.
-- beat_relevance: 0-10 against the beat described above.
+- iptc_topic: prefer the topic of the ARGUMENT over the topic of the setting. A \
+story about expropriations for a stadium is politics, not sport. A story about a \
+prosecuted novelist is crime, law and justice, not arts. A story about journalists \
+being detained is crime, law and justice.
+- beat_relevance: how central this is to her beat. 'central' - she would want \
+this near the top. 'relevant' - worth her time. 'marginal' - domestic but minor, \
+or only loosely an argument. 'off_beat' - a match report, a festival listing, a \
+forecast, a celebrity item, or foreign wire copy with no domestic argument in it.
 
-Headlines and summaries in English. Base everything strictly on the supplied \
-text; if the sources are thin, write a shorter summary rather than inventing \
-detail."""
+Base everything strictly on the supplied text. If the sources are thin, write \
+less rather than inventing detail."""
 
 
 def _client():
@@ -203,8 +232,9 @@ def label_clusters(
             "headline_en": (c[0].get("title") or "").strip(),
             "summary_en": "",
             "iptc_topic": "politics",
-            "is_press_freedom": False,
-            "beat_relevance": 5,
+            # Unlabelled: claim nothing about relevance. beat.py scores it, and
+            # `marginal` would otherwise silently override that heuristic.
+            "beat_relevance": None,
             "labelled": False,
         }
         for c in clusters
@@ -288,12 +318,21 @@ def _prune_cache(cache: dict, live: list[str], keep: int = 4000) -> dict:
     return kept
 
 
+def beat_weight(label: dict) -> float | None:
+    """The label's relevance as a 0-1 ranking signal, or None if unlabelled.
+
+    None means "no opinion", which lets beat.py's heuristic stand rather than
+    overwriting it with a made-up middle value.
+    """
+    level = label.get("beat_relevance")
+    return BEAT_WEIGHT.get(level) if level else None
+
+
 def is_excluded(label: dict) -> bool:
-    """Hidden-by-default check, applied at render time rather than at ingest."""
-    topic = label.get("iptc_topic", "")
-    if label.get("is_press_freedom"):
-        return False
-    if topic in EXCLUDED_TOPICS:
-        return True
-    # Keep `mass media` but drop the arts/entertainment side of that branch.
-    return topic == "arts, culture, entertainment and media"
+    """Kept out of the ranked view - never out of All headlines.
+
+    Only an explicit `off_beat` judgement hides a story. Topic plays no part:
+    see the note on BEAT_LEVELS for why subject-based exclusion was removed.
+    An unlabelled story is never hidden, because we have no judgement on it.
+    """
+    return label.get("beat_relevance") == "off_beat"

@@ -16,7 +16,7 @@ export type Story = {
   headline_en: string;
   summary_en: string;
   topic: string;
-  is_press_freedom: boolean;
+  beat_relevance: "central" | "relevant" | "marginal" | "off_beat" | null;
   labelled: boolean;
   excluded: boolean;
   day_n: number;

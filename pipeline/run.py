@@ -32,7 +32,7 @@ from cluster import (  # noqa: E402
 from enrich import enrich_all  # noqa: E402
 from fetch import fetch_source  # noqa: E402
 from label import MODEL as LABEL_MODEL  # noqa: E402
-from label import is_excluded, label_clusters  # noqa: E402
+from label import beat_weight, is_excluded, label_clusters  # noqa: E402
 from quality import partition  # noqa: E402
 from score import diversify, pick_lead, score_cluster  # noqa: E402
 
@@ -150,8 +150,7 @@ def build(
             "headline_en": (c[0].get("title") or "").strip(),
             "summary_en": "",
             "iptc_topic": "politics",
-            "is_press_freedom": False,
-            "beat_relevance": 5,
+            "beat_relevance": None,
             "labelled": False,
         }
         for c in clusters
@@ -169,7 +168,7 @@ def build(
     stories = []
     for i, (cluster, label) in enumerate(zip(clusters, labels)):
         # An LLM label supersedes the heuristic; None falls back to beat.py.
-        beat = label["beat_relevance"] / 10.0 if label.get("labelled") else None
+        beat = beat_weight(label)
         components = score_cluster(cluster, beat=beat, now=now)
         lead = pick_lead(cluster)
         articles = sorted(
@@ -183,7 +182,7 @@ def build(
                 "headline_en": label["headline_en"],
                 "summary_en": label["summary_en"],
                 "topic": label["iptc_topic"],
-                "is_press_freedom": label["is_press_freedom"],
+                "beat_relevance": label.get("beat_relevance"),
                 "labelled": label.get("labelled", False),
                 # A story sourced only from corroboration-only outlets stays
                 # out of the ranked view but remains in All headlines.

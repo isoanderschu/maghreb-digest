@@ -97,9 +97,6 @@ export default function StoryBlock({
             <span className="badge badge-count">{`${outlets} outlets`}</span>
           )}
           {since && <span className="when">{since}</span>}
-          {story.is_press_freedom && (
-            <span className="badge press">press freedom</span>
-          )}
         </div>
       </div>
 

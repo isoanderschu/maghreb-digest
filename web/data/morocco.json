@@ -2,35 +2,35 @@
   "country": "morocco",
   "display_name": "Morocco",
   "country_code": "MA",
-  "generated_at": "2026-08-09T11:42:58.235767+00:00",
+  "generated_at": "2026-08-09T12:45:52.679655+00:00",
   "digest_date": "2026-08-09",
   "window_hours": 36,
   "stats": {
-    "articles": 119,
-    "stories": 115,
-    "visible": 115,
+    "articles": 122,
+    "stories": 118,
+    "visible": 118,
     "corroboration_only": 0,
     "dropped_gate0": 1,
-    "dropped_junk": 17,
+    "dropped_junk": 18,
     "labelled": 0
   },
   "topics": {
-    "politics": 115
+    "politics": 118
   },
   "junk_dropped": {
     "weather": 8,
-    "too_short": 9
+    "too_short": 10
   },
   "source_health": [
     {
       "id": "hespress_ar",
       "name": "Hespress",
-      "count": 41
+      "count": 43
     },
     {
       "id": "hespress_fr",
       "name": "Hespress FR",
-      "count": 24
+      "count": 23
     },
     {
       "id": "telquel",
@@ -65,26 +65,26 @@
     {
       "id": "medi1",
       "name": "Medi1 TV",
-      "count": 12
+      "count": 15
     }
   ],
   "stories": [
     {
-      "id": "mo-20260809-024",
+      "id": "mo-20260809-026",
       "headline_en": "\"جولة شتنبر\" للحوار الاجتماعي تثير الخلافات بخصوص الفاعل الحكومي",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T11:00:16+00:00",
-      "salience": 0.3914,
+      "salience": 0.3884,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3571,
+        "recency": 0.3419,
         "burst": 0.0,
         "beat_affinity": 0.8
       },
@@ -105,21 +105,91 @@
       ]
     },
     {
+      "id": "mo-20260809-030",
+      "headline_en": "\"الداخلية\" تتعقب تحركات انتخابية مبكرة",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-09T12:31:18+00:00",
+      "salience": 0.386,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9899,
+        "burst": 0.0,
+        "beat_affinity": 0.47
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2025/09/elections-sans-corrompus-2.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "alignment": "independent",
+          "title": "\"الداخلية\" تتعقب تحركات انتخابية مبكرة",
+          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%af%d8%a7%d8%ae%d9%84%d9%8a%d8%a9-%d8%aa%d8%aa%d8%b9%d9%82%d8%a8-%d8%aa%d8%ad%d8%b1%d9%83%d8%a7%d8%aa-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8%d9%8a%d8%a9-%d9%85%d8%a8%d9%83%d8%b1%d8%a9-1789692.html",
+          "lang": "ar",
+          "published_at": "2026-08-09T12:31:18+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-018",
+      "headline_en": "طلبة الأقسام التحضيرية يطالبون بلائحة انتظار وطنية لتعويض المقاعد الشاغرة",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-09T12:00:59+00:00",
+      "salience": 0.3819,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9693,
+        "burst": 0.0,
+        "beat_affinity": 0.47
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2025/06/baccalaureat-1-1.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "alignment": "independent",
+          "title": "طلبة الأقسام التحضيرية يطالبون بلائحة انتظار وطنية لتعويض المقاعد الشاغرة",
+          "url": "https://www.hespress.com/%d8%b7%d9%84%d8%a8%d8%a9-%d8%a7%d9%84%d8%a3%d9%82%d8%b3%d8%a7%d9%85-%d8%a7%d9%84%d8%aa%d8%ad%d8%b6%d9%8a%d8%b1%d9%8a%d8%a9-%d9%8a%d8%b7%d8%a7%d9%84%d8%a8%d9%88%d9%86-%d8%a8%d9%84%d8%a7%d8%a6%d8%ad-1789686.html",
+          "lang": "ar",
+          "published_at": "2026-08-09T12:00:59+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
       "id": "mo-20260809-065",
       "headline_en": "Mondial 2030 : la croisade politique contre le Maroc se heurte aux faits",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T07:36:44+00:00",
-      "salience": 0.382,
+      "salience": 0.3794,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3101,
+        "recency": 0.2968,
         "burst": 0.0,
         "beat_affinity": 0.8
       },
@@ -140,56 +210,21 @@
       ]
     },
     {
-      "id": "mo-20260809-033",
-      "headline_en": "أسواق القرب المغلقة تستنفر الداخلية .. أبحاث في مشاريع بملايير الدراهم",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-08T15:00:18+00:00",
-      "salience": 0.3524,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4219,
-        "burst": 0.0,
-        "beat_affinity": 0.67
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/08/marche-proche.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "alignment": "independent",
-          "title": "أسواق القرب المغلقة تستنفر الداخلية .. أبحاث في مشاريع بملايير الدراهم",
-          "url": "https://www.hespress.com/%d8%a3%d8%b3%d9%88%d8%a7%d9%82-%d8%a7%d9%84%d9%82%d8%b1%d8%a8-%d8%a7%d9%84%d9%85%d8%ba%d9%84%d9%82%d8%a9-%d8%aa%d8%b3%d8%aa%d9%86%d9%81%d8%b1-%d8%a7%d9%84%d8%af%d8%a7%d8%ae%d9%84%d9%8a%d8%a9-%d8%a3-1788760.html",
-          "lang": "ar",
-          "published_at": "2026-08-08T15:00:18+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-077",
+      "id": "mo-20260809-076",
       "headline_en": "Tarification des soins : les médecins du privé réclament une révision devenue urgente",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T09:30:28+00:00",
-      "salience": 0.3471,
+      "salience": 0.3442,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3355,
+        "recency": 0.3212,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -210,21 +245,21 @@
       ]
     },
     {
-      "id": "mo-20260809-038",
+      "id": "mo-20260809-040",
       "headline_en": "تفكيك عصابة بين المغرب وإسبانيا",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T11:42:48+00:00",
-      "salience": 0.3416,
+      "salience": 0.3384,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3678,
+        "recency": 0.3521,
         "burst": 0.0,
         "beat_affinity": 0.67
       },
@@ -245,21 +280,21 @@
       ]
     },
     {
-      "id": "mo-20260809-091",
+      "id": "mo-20260809-090",
       "headline_en": "Trois dirhams de trop? Ce que cache la bataille des chiffres sur le gasoil",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-08-08T12:39:39+00:00",
-      "salience": 0.3565,
+      "salience": 0.3533,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3826,
+        "recency": 0.3663,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -284,17 +319,17 @@
       "headline_en": "La Colombie reconnaît la souveraineté du Maroc sur son Sahara",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T09:16:58+00:00",
-      "salience": 0.3718,
+      "salience": 0.3684,
       "components": {
         "attention_mass": 0.6092,
         "alignment_entropy": 0.8113,
-        "recency": 0.4005,
+        "recency": 0.3834,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -302,7 +337,7 @@
         "independent",
         "palace_close"
       ],
-      "image_url": "https://aujourdhui.ma/wp-content/uploads/2026/08/maroc-colmombie-large.jpg",
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/08/colombie_sahara.jpg",
       "articles": [
         {
           "source_name": "Aujourd'hui le Maroc",
@@ -311,7 +346,7 @@
           "url": "https://aujourdhui.ma/actualite/sahara-marocain-la-colombie-annonce-un-changement-de-sa-position-et-reconnait-la-souverainete-du-maroc-sur-son-sahara",
           "lang": "fr",
           "published_at": "2026-08-08T13:45:12+00:00",
-          "is_lead": true
+          "is_lead": false
         },
         {
           "source_name": "TelQuel",
@@ -329,7 +364,7 @@
           "url": "https://fr.hespress.com/484552-la-colombie-reconnait-la-souverainete-du-maroc-sur-son-sahara.html",
           "lang": "fr",
           "published_at": "2026-08-08T09:17:52+00:00",
-          "is_lead": false
+          "is_lead": true
         },
         {
           "source_name": "Le360",
@@ -343,56 +378,21 @@
       ]
     },
     {
-      "id": "mo-20260809-019",
-      "headline_en": "رؤساء الجامعات يحسمون الجدل حول رسوم التوقيت الميسر للموظفين",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-09T03:00:15+00:00",
-      "salience": 0.3191,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.6956,
-        "burst": 0.0,
-        "beat_affinity": 0.45
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2024/02/Universite-Mohammed-V-de-Rabat-UM5R-Faculte-des-Lettres-et-des-Sciences-Humaines.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "alignment": "independent",
-          "title": "رؤساء الجامعات يحسمون الجدل حول رسوم التوقيت الميسر للموظفين",
-          "url": "https://www.hespress.com/%d8%b1%d8%a4%d8%b3%d8%a7%d8%a1-%d8%a7%d9%84%d8%ac%d8%a7%d9%85%d8%b9%d8%a7%d8%aa-%d9%8a%d8%ad%d8%b3%d9%85%d9%88%d9%86-%d8%a7%d9%84%d8%ac%d8%af%d9%84-%d8%ad%d9%88%d9%84-%d8%b1%d8%b3%d9%88%d9%85-%d8%a7-1789524.html",
-          "lang": "ar",
-          "published_at": "2026-08-09T03:00:15+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-079",
+      "id": "mo-20260809-078",
       "headline_en": "57 arrestations dans le démantèlement d’un réseau criminel opérant entre le Maroc et l'Espagne",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T17:07:01+00:00",
-      "salience": 0.3601,
+      "salience": 0.3562,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4607,
+        "recency": 0.441,
         "burst": 0.0,
         "beat_affinity": 0.67
       },
@@ -413,21 +413,91 @@
       ]
     },
     {
-      "id": "mo-20260809-015",
+      "id": "mo-20260809-021",
+      "headline_en": "رؤساء الجامعات يحسمون الجدل حول رسوم التوقيت الميسر للموظفين",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-09T03:00:15+00:00",
+      "salience": 0.3132,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.6659,
+        "burst": 0.0,
+        "beat_affinity": 0.45
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2024/02/Universite-Mohammed-V-de-Rabat-UM5R-Faculte-des-Lettres-et-des-Sciences-Humaines.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "alignment": "independent",
+          "title": "رؤساء الجامعات يحسمون الجدل حول رسوم التوقيت الميسر للموظفين",
+          "url": "https://www.hespress.com/%d8%b1%d8%a4%d8%b3%d8%a7%d8%a1-%d8%a7%d9%84%d8%ac%d8%a7%d9%85%d8%b9%d8%a7%d8%aa-%d9%8a%d8%ad%d8%b3%d9%85%d9%88%d9%86-%d8%a7%d9%84%d8%ac%d8%af%d9%84-%d8%ad%d9%88%d9%84-%d8%b1%d8%b3%d9%88%d9%85-%d8%a7-1789524.html",
+          "lang": "ar",
+          "published_at": "2026-08-09T03:00:15+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-035",
+      "headline_en": "أسواق القرب المغلقة تستنفر الداخلية .. أبحاث في مشاريع بملايير الدراهم",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-08T15:00:18+00:00",
+      "salience": 0.3488,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4039,
+        "burst": 0.0,
+        "beat_affinity": 0.67
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/08/marche-proche.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "alignment": "independent",
+          "title": "أسواق القرب المغلقة تستنفر الداخلية .. أبحاث في مشاريع بملايير الدراهم",
+          "url": "https://www.hespress.com/%d8%a3%d8%b3%d9%88%d8%a7%d9%82-%d8%a7%d9%84%d9%82%d8%b1%d8%a8-%d8%a7%d9%84%d9%85%d8%ba%d9%84%d9%82%d8%a9-%d8%aa%d8%b3%d8%aa%d9%86%d9%81%d8%b1-%d8%a7%d9%84%d8%af%d8%a7%d8%ae%d9%84%d9%8a%d8%a9-%d8%a3-1788760.html",
+          "lang": "ar",
+          "published_at": "2026-08-08T15:00:18+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-016",
       "headline_en": "احتقان النقل الحضري يعيد مطلب تقنين التطبيقات الذكية إلى الواجهة بالمغرب",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T09:00:27+00:00",
-      "salience": 0.2657,
+      "salience": 0.2629,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3286,
+        "recency": 0.3146,
         "burst": 0.0,
         "beat_affinity": 0.5
       },
@@ -452,17 +522,17 @@
       "headline_en": "صفعة جديدة للجزائر والبوليساريو .. كولومبيا تلتحق بداعمي مغربية الصحراء",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T10:00:19+00:00",
-      "salience": 0.2705,
+      "salience": 0.2656,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.5733,
+        "recency": 0.5488,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -493,56 +563,21 @@
       ]
     },
     {
-      "id": "mo-20260809-008",
-      "headline_en": "بنعلي: أدوار الأحزاب وطنية حاسمة",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-08T09:50:30+00:00",
-      "salience": 0.256,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3402,
-        "burst": 0.0,
-        "beat_affinity": 0.47
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/08/mustapha-benali-2-1.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "alignment": "independent",
-          "title": "بنعلي: أدوار الأحزاب وطنية حاسمة",
-          "url": "https://www.hespress.com/%d8%a8%d9%86%d8%b9%d9%84%d9%8a-%d8%a3%d8%af%d9%88%d8%a7%d8%b1-%d8%a7%d9%84%d8%a3%d8%ad%d8%b2%d8%a7%d8%a8-%d9%88%d8%b7%d9%86%d9%8a%d8%a9-%d8%ad%d8%a7%d8%b3%d9%85%d8%a9-1789162.html",
-          "lang": "ar",
-          "published_at": "2026-08-08T09:50:30+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
       "id": "mo-20260809-066",
       "headline_en": "Banques : le déficit de liquidité s'allège à 134,3 MMDH du 29 juillet au 5 août",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T02:08:06+00:00",
-      "salience": 0.2742,
+      "salience": 0.2684,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6708,
+        "recency": 0.6422,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -563,21 +598,21 @@
       ]
     },
     {
-      "id": "mo-20260809-039",
+      "id": "mo-20260809-041",
       "headline_en": "تفكيك \"مصنع ماحيا\" قرب شاطئ أكلو",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T01:42:26+00:00",
-      "salience": 0.3165,
+      "salience": 0.3144,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2424,
+        "recency": 0.2321,
         "burst": 0.0,
         "beat_affinity": 0.67
       },
@@ -598,56 +633,56 @@
       ]
     },
     {
-      "id": "mo-20260809-055",
-      "headline_en": "المنتخب المغربي النسوي .. تطور ومسار متصاعد نحو القمة",
+      "id": "mo-20260809-002",
+      "headline_en": "مشروع أمريكي جديد ضد البوليساريو",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-08-09T11:37:09+00:00",
-      "salience": 0.2472,
+      "first_published": "2026-08-09T11:51:14+00:00",
+      "salience": 0.2406,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.996,
+        "recency": 0.9628,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
       "alignments": [
-        "state"
+        "independent"
       ],
-      "image_url": null,
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/03/Polisario-projet-terroriste.jpeg",
       "articles": [
         {
-          "source_name": "SNRT News",
-          "alignment": "state",
-          "title": "المنتخب المغربي النسوي .. تطور ومسار متصاعد نحو القمة",
-          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9BbDVmcUpOQ3U4SXlVZkx5eEhVa3pVc3NOakNVMzl0TUpZb1VPOGpYT05NNFRROXVHMTVPR1BIN3pxQ0x0d3BseUVwVQ?oc=5",
+          "source_name": "Hespress",
+          "alignment": "independent",
+          "title": "مشروع أمريكي جديد ضد البوليساريو",
+          "url": "https://www.hespress.com/%d9%85%d8%b4%d8%b1%d9%88%d8%b9-%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d9%8a-%d8%ac%d8%af%d9%8a%d8%af-%d8%b6%d8%af-%d8%a7%d9%84%d8%a8%d9%88%d9%84%d9%8a%d8%b3%d8%a7%d8%b1%d9%8a%d9%88-1789680.html",
           "lang": "ar",
-          "published_at": "2026-08-09T11:37:09+00:00",
+          "published_at": "2026-08-09T11:51:14+00:00",
           "is_lead": true
         }
       ]
     },
     {
-      "id": "mo-20260809-003",
+      "id": "mo-20260809-004",
       "headline_en": "السغروشني: مراجعة العطل الرسمية تستوجب نقاشات اقتصادية واجتماعية",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T20:00:01+00:00",
-      "salience": 0.2439,
+      "salience": 0.2395,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5195,
+        "recency": 0.4973,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -668,21 +703,56 @@
       ]
     },
     {
-      "id": "mo-20260809-022",
+      "id": "mo-20260809-055",
+      "headline_en": "المنتخب المغربي النسوي .. تطور ومسار متصاعد نحو القمة",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-09T11:37:09+00:00",
+      "salience": 0.2387,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9534,
+        "burst": 0.0,
+        "beat_affinity": 0.12
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "SNRT News",
+          "alignment": "state",
+          "title": "المنتخب المغربي النسوي .. تطور ومسار متصاعد نحو القمة",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9BbDVmcUpOQ3U4SXlVZkx5eEhVa3pVc3NOakNVMzl0TUpZb1VPOGpYT05NNFRROXVHMTVPR1BIN3pxQ0x0d3BseUVwVQ?oc=5",
+          "lang": "ar",
+          "published_at": "2026-08-09T11:37:09+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-024",
       "headline_en": "الخلافات تؤجل تنزيل مرسوم \"الخدمات المجانية\" في المدارس الخصوصية",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T17:00:03+00:00",
-      "salience": 0.2797,
+      "salience": 0.2758,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4585,
+        "recency": 0.4389,
         "burst": 0.0,
         "beat_affinity": 0.47
       },
@@ -703,21 +773,21 @@
       ]
     },
     {
-      "id": "mo-20260809-007",
+      "id": "mo-20260809-008",
       "headline_en": "بين الأندية والرقعة السياسية .. أسماء تخوض الانتخابات بـ\"روح رياضية\"",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T13:00:18+00:00",
-      "salience": 0.2656,
+      "salience": 0.2623,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3882,
+        "recency": 0.3716,
         "burst": 0.0,
         "beat_affinity": 0.47
       },
@@ -738,21 +808,21 @@
       ]
     },
     {
-      "id": "mo-20260809-013",
+      "id": "mo-20260809-014",
       "headline_en": "ارتفاع طفيف للدرهم بسوق الصرف",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-08-08T12:29:00+00:00",
-      "salience": 0.216,
+      "salience": 0.2127,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3798,
+        "recency": 0.3636,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -773,21 +843,21 @@
       ]
     },
     {
-      "id": "mo-20260809-082",
+      "id": "mo-20260809-081",
       "headline_en": "À Bouznika, les enfants de la famille de la Sûreté nationale profitent pleinement de leurs vacances",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T11:30:00+00:00",
-      "salience": 0.2462,
+      "salience": 0.2377,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.991,
+        "recency": 0.9487,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -808,21 +878,56 @@
       ]
     },
     {
-      "id": "mo-20260809-011",
+      "id": "mo-20260809-009",
+      "headline_en": "بنعلي: أدوار الأحزاب وطنية حاسمة",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-08T09:50:30+00:00",
+      "salience": 0.2531,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3257,
+        "burst": 0.0,
+        "beat_affinity": 0.47
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/08/mustapha-benali-2-1.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "alignment": "independent",
+          "title": "بنعلي: أدوار الأحزاب وطنية حاسمة",
+          "url": "https://www.hespress.com/%d8%a8%d9%86%d8%b9%d9%84%d9%8a-%d8%a3%d8%af%d9%88%d8%a7%d8%b1-%d8%a7%d9%84%d8%a3%d8%ad%d8%b2%d8%a7%d8%a8-%d9%88%d8%b7%d9%86%d9%8a%d8%a9-%d8%ad%d8%a7%d8%b3%d9%85%d8%a9-1789162.html",
+          "lang": "ar",
+          "published_at": "2026-08-08T09:50:30+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-012",
       "headline_en": "التعاون يتقوى بين الرباط وسانتياغو",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T14:02:30+00:00",
-      "salience": 0.2691,
+      "salience": 0.2656,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4053,
+        "recency": 0.388,
         "burst": 0.0,
         "beat_affinity": 0.47
       },
@@ -843,21 +948,56 @@
       ]
     },
     {
-      "id": "mo-20260809-083",
+      "id": "mo-20260809-110",
+      "headline_en": "Vidéo : Monténégro : quand l’art monumental renoue avec ses origines",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-09T12:33:05+00:00",
+      "salience": 0.1982,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9912,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Medi1 TV",
+          "alignment": "state",
+          "title": "Vidéo : Monténégro : quand l’art monumental renoue avec ses origines",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxONC02MW42Mi1STnhxZkpCNmNLN29LRHdFY2FHRmFoR2tuTlc3cW5VOUlYR2JhZFJRX18yOVJmR3FqUE94SWo4bUdkeE00Z1BOd1VJXzFWdXROSXRnMmV0WkpRWlRBRUt2UWxoeHl2dVMyek0zaUh1MjB2Z0ZxbDBTMnRLdHZKNWZnRUh3ZTNHZ1dnOWhMNTBjTjZRbTBCeFl6Nzg3UWVJdnB2czA0LXBjT0x1SEFPNExvVHZ0RDl3?oc=5",
+          "lang": "fr",
+          "published_at": "2026-08-09T12:33:05+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-082",
       "headline_en": "Archives militaires de Vincennes. Ep 5. Quand l’armée française recensait des caïds marocains dans le Sahara oriental",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T11:00:00+00:00",
-      "salience": 0.2421,
+      "salience": 0.2338,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9706,
+        "recency": 0.9291,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -882,17 +1022,17 @@
       "headline_en": "Le Maroc consolide sa place parmi les principaux fournisseurs d'engrais de la Turquie",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T00:54:36+00:00",
-      "salience": 0.2675,
+      "salience": 0.262,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6375,
+        "recency": 0.6102,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -913,21 +1053,21 @@
       ]
     },
     {
-      "id": "mo-20260809-094",
+      "id": "mo-20260809-093",
       "headline_en": "Sebta, paradoxes d’une frontière européenne en Afrique",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T11:04:00+00:00",
-      "salience": 0.2116,
+      "salience": 0.2086,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3581,
+        "recency": 0.3428,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -948,91 +1088,21 @@
       ]
     },
     {
-      "id": "mo-20260809-097",
-      "headline_en": "M-Automotiv s’implante à Agadir",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-09T09:31:00+00:00",
-      "salience": 0.1825,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.9124,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "L'Économiste",
-          "alignment": "independent",
-          "title": "M-Automotiv s’implante à Agadir",
-          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5DbWgwTklRZUNkWDQ4SGJFek5hbXpzX1FOeEc2blBaUmotUzB6VkI4Z1JiVnpsZkZtNDJKSHhfS2RwNWNVcHpPckdmSlZkeERFSU8ySFRLQnBVbFFsSUIwX1VkQ1p4QV9zYkJjZVZwQWFEVWxFWHA1VTcwNA?oc=5",
-          "lang": "fr",
-          "published_at": "2026-08-09T09:31:00+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-030",
-      "headline_en": "سيول مفاجئة تجتاح أيت عباس بأزيلال",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-09T09:26:19+00:00",
-      "salience": 0.1819,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.9095,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/08/azilal-3.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "alignment": "independent",
-          "title": "سيول مفاجئة تجتاح أيت عباس بأزيلال",
-          "url": "https://www.hespress.com/%d8%b3%d9%8a%d9%88%d9%84-%d9%85%d9%81%d8%a7%d8%ac%d8%a6%d8%a9-%d8%aa%d8%ac%d8%aa%d8%a7%d8%ad-%d8%a3%d9%8a%d8%aa-%d8%b9%d8%a8%d8%a7%d8%b3-%d8%a8%d8%a3%d8%b2%d9%8a%d9%84%d8%a7%d9%84-1789610.html",
-          "lang": "ar",
-          "published_at": "2026-08-09T09:26:19+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-087",
+      "id": "mo-20260809-086",
       "headline_en": "Évènements de Sebta: un rapport alerte sur une crise de confiance et appelle à un nouveau contrat avec la jeunesse",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T19:04:04+00:00",
-      "salience": 0.2399,
+      "salience": 0.2357,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4997,
+        "recency": 0.4784,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -1053,56 +1123,21 @@
       ]
     },
     {
-      "id": "mo-20260809-073",
-      "headline_en": "Temps aménagé : les présidents d’université \"défendent\" les frais et rejettent toute politisation",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-09T11:10:00+00:00",
-      "salience": 0.1955,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.9774,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/08/universite.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress FR",
-          "alignment": "independent",
-          "title": "Temps aménagé : les présidents d’université \"défendent\" les frais et rejettent toute politisation",
-          "url": "https://fr.hespress.com/484656-temps-amenage-les-presidents-duniversite-defendent-les-frais-et-rejettent-toute-politisation.html",
-          "lang": "fr",
-          "published_at": "2026-08-09T11:10:00+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-017",
+      "id": "mo-20260809-019",
       "headline_en": "من المستندات إلى الجبايات .. \"الداخلية\" تدقق في ملفات للإنعاش العقاري",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T10:04:06+00:00",
-      "salience": 0.2347,
+      "salience": 0.2267,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9336,
+        "recency": 0.8937,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -1123,21 +1158,21 @@
       ]
     },
     {
-      "id": "mo-20260809-058",
-      "headline_en": "تارانتو تستعد لاحتضان ألعاب المتوسط.. رهان مغربي على التألق",
+      "id": "mo-20260809-112",
+      "headline_en": "Vidéo : CEDEAO : l’Eco verra-t-elle enfin le jour en 2027 ?",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-08-09T10:02:40+00:00",
-      "salience": 0.1865,
+      "first_published": "2026-08-09T12:33:05+00:00",
+      "salience": 0.1982,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9327,
+        "recency": 0.9912,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1147,67 +1182,67 @@
       "image_url": null,
       "articles": [
         {
-          "source_name": "SNRT News",
+          "source_name": "Medi1 TV",
           "alignment": "state",
-          "title": "تارانتو تستعد لاحتضان ألعاب المتوسط.. رهان مغربي على التألق",
-          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5fNkdLRWdlXzhoZjIyRWNyVWVOXzFPaWFDeU9qdy1zS2ZFUG1XRHR0LVUwMnVGcGFvMENNYmR3QTRGUEY2VF9SOGpIUQ?oc=5",
-          "lang": "ar",
-          "published_at": "2026-08-09T10:02:40+00:00",
+          "title": "Vidéo : CEDEAO : l’Eco verra-t-elle enfin le jour en 2027 ?",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQTGhmQ0tKejZ3YV9iWUMwMGcyamJRLU4zcm9MNFd3UW11WjNHZ0dRX1d2Y3kwcUJDWFZPM0liNmNJc1lGYW02c3dOYTZLRkZINjNsRXhkMVhSdzRYaFd5UDZOb2pyWnkycmViUGVuMmt3VGljV1ZabHc0a2pLbjB3cWluTmJpMnZhb1E2enV1WGJLMUhkYnozVDVpaG9lSUdvSmc?oc=5",
+          "lang": "fr",
+          "published_at": "2026-08-09T12:33:05+00:00",
           "is_lead": true
         }
       ]
     },
     {
-      "id": "mo-20260809-056",
-      "headline_en": "الصحراء المغربية.. تطور الموقف الكولومبي نتيجة تبصر وحكمة المغرب بقيادة جلالة الملك",
+      "id": "mo-20260809-072",
+      "headline_en": "Temps aménagé : les présidents d’université \"défendent\" les frais et rejettent toute politisation",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-08-09T09:40:37+00:00",
-      "salience": 0.2317,
+      "first_published": "2026-08-09T11:10:00+00:00",
+      "salience": 0.1871,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9185,
+        "recency": 0.9356,
         "burst": 0.0,
-        "beat_affinity": 0.12
+        "beat_affinity": 0.0
       },
       "alignments": [
-        "state"
+        "independent"
       ],
-      "image_url": null,
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/08/universite.jpg",
       "articles": [
         {
-          "source_name": "SNRT News",
-          "alignment": "state",
-          "title": "الصحراء المغربية.. تطور الموقف الكولومبي نتيجة تبصر وحكمة المغرب بقيادة جلالة الملك",
-          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5rVDY1TS1vem5mSWVudndNcVJPWmNTWEt5bDE5eDZtclJ4VjdJc2tiV0k4ZUlScjJ5ckFnM2Q3RXF5UWx0WnVpaTZpbw?oc=5",
-          "lang": "ar",
-          "published_at": "2026-08-09T09:40:37+00:00",
+          "source_name": "Hespress FR",
+          "alignment": "independent",
+          "title": "Temps aménagé : les présidents d’université \"défendent\" les frais et rejettent toute politisation",
+          "url": "https://fr.hespress.com/484656-temps-amenage-les-presidents-duniversite-defendent-les-frais-et-rejettent-toute-politisation.html",
+          "lang": "fr",
+          "published_at": "2026-08-09T11:10:00+00:00",
           "is_lead": true
         }
       ]
     },
     {
-      "id": "mo-20260809-092",
+      "id": "mo-20260809-091",
       "headline_en": "Le financement bancaire de l’investissement bondit de 32,3% pour atteindre un record de 344,24 milliards de dirhams à fin juin 2026",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-08-08T11:49:13+00:00",
-      "salience": 0.2139,
+      "salience": 0.2107,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3695,
+        "recency": 0.3537,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -1228,23 +1263,23 @@
       ]
     },
     {
-      "id": "mo-20260809-052",
-      "headline_en": "خورخي فيلدا: التأهل إلى مونديال 2027 ثمرة مشروع تطوير كرة القدم النسوية",
+      "id": "mo-20260809-056",
+      "headline_en": "الصحراء المغربية.. تطور الموقف الكولومبي نتيجة تبصر وحكمة المغرب بقيادة جلالة الملك",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-08-09T09:14:24+00:00",
-      "salience": 0.1804,
+      "first_published": "2026-08-09T09:40:37+00:00",
+      "salience": 0.2239,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.902,
+        "recency": 0.8793,
         "burst": 0.0,
-        "beat_affinity": 0.0
+        "beat_affinity": 0.12
       },
       "alignments": [
         "state"
@@ -1254,10 +1289,45 @@
         {
           "source_name": "SNRT News",
           "alignment": "state",
-          "title": "خورخي فيلدا: التأهل إلى مونديال 2027 ثمرة مشروع تطوير كرة القدم النسوية",
-          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5UUWV5QlpfazlwdXZwQ1otemVDcTEwdkozVkg1ZXY0cHlxRl8tQUdqd1RjcWk4cWRoZWY2ZFR3c1pyRjN2YUZBZHhqRQ?oc=5",
+          "title": "الصحراء المغربية.. تطور الموقف الكولومبي نتيجة تبصر وحكمة المغرب بقيادة جلالة الملك",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5rVDY1TS1vem5mSWVudndNcVJPWmNTWEt5bDE5eDZtclJ4VjdJc2tiV0k4ZUlScjJ5ckFnM2Q3RXF5UWx0WnVpaTZpbw?oc=5",
           "lang": "ar",
-          "published_at": "2026-08-09T09:14:24+00:00",
+          "published_at": "2026-08-09T09:40:37+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-097",
+      "headline_en": "Foot : La FRMF interdit la création d'académies et d'écoles portant des noms de clubs étrangers",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-09T12:16:00+00:00",
+      "salience": 0.1959,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9795,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "L'Économiste",
+          "alignment": "independent",
+          "title": "Foot : La FRMF interdit la création d'académies et d'écoles portant des noms de clubs étrangers",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNZTFWTE9reGphQ0JYTVdUd2V3ZWdPNUMzcHFjMGdzTnFULWJLMWtpQ3ZQckhlM3BDVHQ1MzN0Y25lTlU4eHNrMk5RWHVfc2dRYzVTTXlTMl9NbEVMRGswLXRsM3BqbHRiUndSLVh3VVBoZUZZVVlxbmh0R2xSQS1pLVJYOVk3UmpiR2h4SnFvYkYtek42Mi1BVVhodjhRY2k3S0dfeEN0Z3FpYm1YazN2RkRCcHdGX3ZzZS1TN21sZUR1U21jaEFoSDZoWkk?oc=5",
+          "lang": "fr",
+          "published_at": "2026-08-09T12:16:00+00:00",
           "is_lead": true
         }
       ]
@@ -1267,17 +1337,17 @@
       "headline_en": "هل تواكب أدوات كشف \"البلاجيا\" بالجامعات سرعة تطور الذكاء الاصطناعي؟",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T11:37:09+00:00",
-      "salience": 0.1992,
+      "salience": 0.1907,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.996,
+        "recency": 0.9534,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1298,21 +1368,21 @@
       ]
     },
     {
-      "id": "mo-20260809-051",
-      "headline_en": "فوتصال.. كاف يعلن موعد إجراء قرعة نهائيات كأس إفريقيا المغرب 2026",
+      "id": "mo-20260809-115",
+      "headline_en": "Vidéo : Sénégal : À Dakar, le déjeuner se savoure aussi les pieds dans l’eau !",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-08-09T09:14:24+00:00",
-      "salience": 0.1804,
+      "first_published": "2026-08-09T12:33:05+00:00",
+      "salience": 0.1982,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.902,
+        "recency": 0.9912,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1322,32 +1392,32 @@
       "image_url": null,
       "articles": [
         {
-          "source_name": "SNRT News",
+          "source_name": "Medi1 TV",
           "alignment": "state",
-          "title": "فوتصال.. كاف يعلن موعد إجراء قرعة نهائيات كأس إفريقيا المغرب 2026",
-          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBjZmZMa2lNVzFRWXdlQXo0MzNZMVFSb3czU3EzTUtRXzRWaTJ2Nnp6b1pRN3FrM1hlZWdRdHpmYjk2NjhXSU9kQ0p5dw?oc=5",
-          "lang": "ar",
-          "published_at": "2026-08-09T09:14:24+00:00",
+          "title": "Vidéo : Sénégal : À Dakar, le déjeuner se savoure aussi les pieds dans l’eau !",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPeHRqREo2OVFkb01iZkl4SVlvSjVoV2w0ZDBXdDhIblJ3QUpHTW43eEZvRkcyZ0FLeXJOeHZHdFMyM2IyekpwLVNpMVpzOGFfVWFVMl8tUEFOYk9vZy1NUzZVTWJXRk95cVBiTjBHWjluNzVGX3JycWJPWmdWbUc2dHFYZlVKNXJ3bjE1V2ZPbVpIOGVSVEdjT3lNT0xmWEZESDRxa2F0ZzkwNWpobkp6djhzVFkyNlFxXzNSTjVwVEJyNGdzNU5TRHg1X3ZNU0dwTmJGYw?oc=5",
+          "lang": "fr",
+          "published_at": "2026-08-09T12:33:05+00:00",
           "is_lead": true
         }
       ]
     },
     {
-      "id": "mo-20260809-084",
+      "id": "mo-20260809-083",
       "headline_en": "Retraites: 340,8 milliards de dirhams de réserves, mais la CMR n’a plus que 5 à 6 ans de viabilité",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T09:45:19+00:00",
-      "salience": 0.2323,
+      "salience": 0.2244,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9215,
+        "recency": 0.8822,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -1372,17 +1442,17 @@
       "headline_en": "Datacenters et IA : The Conversation met en avant les atouts du Maroc pour devenir le leader continental",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T10:28:00+00:00",
-      "salience": 0.1899,
+      "salience": 0.1817,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9493,
+        "recency": 0.9087,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1403,56 +1473,21 @@
       ]
     },
     {
-      "id": "mo-20260809-108",
-      "headline_en": "Vidéo : Détroit d’Ormuz : des discussions « positives » entre l’Iran et Oman, la menace navale s’intensifie",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-09T09:43:05+00:00",
-      "salience": 0.184,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.9201,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "Medi1 TV",
-          "alignment": "state",
-          "title": "Vidéo : Détroit d’Ormuz : des discussions « positives » entre l’Iran et Oman, la menace navale s’intensifie",
-          "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQV2E5aWwxdUJEM2RCdmlzSmxuMDNweFE1dkx3YkJ6SzVQR3o0U0d6XzFUaXNnaG1LOTR2c3hvQVROUDgtVHlHVUVyYWlDdXlTaHpIdmpWcW5YemhjM1lYUEN1eUgxYWNtR0RZMnpDVWsxR01vRUFMNlNUUzVNMUlIUGJqUC1BdE5Rb2I5SWhFMjlEVDRKeTFDN01mZWpRRXVfT0NCODFlYm9LQ1JDLUprbm9JZHAweEVQTDhMaTc0a0NRN3JiUFBTVms3QnZKSXFCV1RGMWlSUjJMOTRTYll2ZXdWTnhfTThzTWhUWkpneWkwdGpGTllGMFhBa29BNHJHVnVpV1Q4NkNRUHFi?oc=5",
-          "lang": "fr",
-          "published_at": "2026-08-09T09:43:05+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-029",
+      "id": "mo-20260809-031",
       "headline_en": "موجة حر تصل إلى 47 درجة بالمغرب",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T10:03:04+00:00",
-      "salience": 0.1866,
+      "salience": 0.1786,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.933,
+        "recency": 0.8931,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1473,56 +1508,266 @@
       ]
     },
     {
-      "id": "mo-20260809-072",
-      "headline_en": "Les CRI ouvrent leurs portes aux Marocains du Monde du 10 au 13 août",
+      "id": "mo-20260809-058",
+      "headline_en": "تارانتو تستعد لاحتضان ألعاب المتوسط.. رهان مغربي على التألق",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-08T00:08:24+00:00",
-      "salience": 0.1854,
+      "day_n": 1,
+      "first_published": "2026-08-09T10:02:40+00:00",
+      "salience": 0.1786,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2271,
+        "recency": 0.8928,
         "burst": 0.0,
-        "beat_affinity": 0.35
+        "beat_affinity": 0.0
       },
       "alignments": [
-        "independent"
+        "state"
       ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/08/MRE_semaine_investissement.jpg",
+      "image_url": null,
       "articles": [
         {
-          "source_name": "Hespress FR",
-          "alignment": "independent",
-          "title": "Les CRI ouvrent leurs portes aux Marocains du Monde du 10 au 13 août",
-          "url": "https://fr.hespress.com/484463-les-cri-ouvrent-leurs-portes-aux-marocains-du-monde-du-10-au-13-aout.html",
-          "lang": "fr",
-          "published_at": "2026-08-08T00:08:24+00:00",
+          "source_name": "SNRT News",
+          "alignment": "state",
+          "title": "تارانتو تستعد لاحتضان ألعاب المتوسط.. رهان مغربي على التألق",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5fNkdLRWdlXzhoZjIyRWNyVWVOXzFPaWFDeU9qdy1zS2ZFUG1XRHR0LVUwMnVGcGFvMENNYmR3QTRGUEY2VF9SOGpIUQ?oc=5",
+          "lang": "ar",
+          "published_at": "2026-08-09T10:02:40+00:00",
           "is_lead": true
         }
       ]
     },
     {
-      "id": "mo-20260809-048",
+      "id": "mo-20260809-108",
+      "headline_en": "Vidéo : Détroit d’Ormuz : des discussions « positives » entre l’Iran et Oman, la menace navale s’intensifie",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-09T09:43:05+00:00",
+      "salience": 0.1762,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8808,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Medi1 TV",
+          "alignment": "state",
+          "title": "Vidéo : Détroit d’Ormuz : des discussions « positives » entre l’Iran et Oman, la menace navale s’intensifie",
+          "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQV2E5aWwxdUJEM2RCdmlzSmxuMDNweFE1dkx3YkJ6SzVQR3o0U0d6XzFUaXNnaG1LOTR2c3hvQVROUDgtVHlHVUVyYWlDdXlTaHpIdmpWcW5YemhjM1lYUEN1eUgxYWNtR0RZMnpDVWsxR01vRUFMNlNUUzVNMUlIUGJqUC1BdE5Rb2I5SWhFMjlEVDRKeTFDN01mZWpRRXVfT0NCODFlYm9LQ1JDLUprbm9JZHAweEVQTDhMaTc0a0NRN3JiUFBTVms3QnZKSXFCV1RGMWlSUjJMOTRTYll2ZXdWTnhfTThzTWhUWkpneWkwdGpGTllGMFhBa29BNHJHVnVpV1Q4NkNRUHFi?oc=5",
+          "lang": "fr",
+          "published_at": "2026-08-09T09:43:05+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-096",
+      "headline_en": "M-Automotiv s’implante à Agadir",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-09T09:31:00+00:00",
+      "salience": 0.1747,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8734,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "L'Économiste",
+          "alignment": "independent",
+          "title": "M-Automotiv s’implante à Agadir",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5DbWgwTklRZUNkWDQ4SGJFek5hbXpzX1FOeEc2blBaUmotUzB6VkI4Z1JiVnpsZkZtNDJKSHhfS2RwNWNVcHpPckdmSlZkeERFSU8ySFRLQnBVbFFsSUIwX1VkQ1p4QV9zYkJjZVZwQWFEVWxFWHA1VTcwNA?oc=5",
+          "lang": "fr",
+          "published_at": "2026-08-09T09:31:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-032",
+      "headline_en": "سيول مفاجئة تجتاح أيت عباس بأزيلال",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-09T09:26:19+00:00",
+      "salience": 0.1741,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8706,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/08/azilal-3.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "alignment": "independent",
+          "title": "سيول مفاجئة تجتاح أيت عباس بأزيلال",
+          "url": "https://www.hespress.com/%d8%b3%d9%8a%d9%88%d9%84-%d9%85%d9%81%d8%a7%d8%ac%d8%a6%d8%a9-%d8%aa%d8%ac%d8%aa%d8%a7%d8%ad-%d8%a3%d9%8a%d8%aa-%d8%b9%d8%a8%d8%a7%d8%b3-%d8%a8%d8%a3%d8%b2%d9%8a%d9%84%d8%a7%d9%84-1789610.html",
+          "lang": "ar",
+          "published_at": "2026-08-09T09:26:19+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-062",
+      "headline_en": "Congrès américain : le 3è projet de loi contre le polisario gagne des soutiens",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-09T09:20:34+00:00",
+      "salience": 0.1734,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8671,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2025/10/Congres-US.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress FR",
+          "alignment": "independent",
+          "title": "Congrès américain : le 3è projet de loi contre le polisario gagne des soutiens",
+          "url": "https://fr.hespress.com/484590-congres-americain-le-3e-projet-de-loi-contre-le-polisario-gagne-des-soutiens.html",
+          "lang": "fr",
+          "published_at": "2026-08-09T09:20:34+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-051",
+      "headline_en": "فوتصال.. كاف يعلن موعد إجراء قرعة نهائيات كأس إفريقيا المغرب 2026",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-09T09:14:24+00:00",
+      "salience": 0.1727,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8634,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "SNRT News",
+          "alignment": "state",
+          "title": "فوتصال.. كاف يعلن موعد إجراء قرعة نهائيات كأس إفريقيا المغرب 2026",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBjZmZMa2lNVzFRWXdlQXo0MzNZMVFSb3czU3EzTUtRXzRWaTJ2Nnp6b1pRN3FrM1hlZWdRdHpmYjk2NjhXSU9kQ0p5dw?oc=5",
+          "lang": "ar",
+          "published_at": "2026-08-09T09:14:24+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-052",
+      "headline_en": "خورخي فيلدا: التأهل إلى مونديال 2027 ثمرة مشروع تطوير كرة القدم النسوية",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-09T09:14:24+00:00",
+      "salience": 0.1727,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8634,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "SNRT News",
+          "alignment": "state",
+          "title": "خورخي فيلدا: التأهل إلى مونديال 2027 ثمرة مشروع تطوير كرة القدم النسوية",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5UUWV5QlpfazlwdXZwQ1otemVDcTEwdkozVkg1ZXY0cHlxRl8tQUdqd1RjcWk4cWRoZWY2ZFR3c1pyRjN2YUZBZHhqRQ?oc=5",
+          "lang": "ar",
+          "published_at": "2026-08-09T09:14:24+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-049",
       "headline_en": "عماد بوشجدة بطلا للعالم لأقل من 20 سنة في سباق 800 متر",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T09:12:24+00:00",
-      "salience": 0.1801,
+      "salience": 0.1724,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9007,
+        "recency": 0.8622,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1547,17 +1792,17 @@
       "headline_en": "كان السيدات.. اللبؤات يحتفلن بالفوز على جنوب إفريقيا ويؤكدن سعيهن التتويج بكأس إفريقيا",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T09:12:24+00:00",
-      "salience": 0.1801,
+      "salience": 0.1724,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9007,
+        "recency": 0.8622,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1582,17 +1827,17 @@
       "headline_en": "Bourse de Casablanca : Hausse de 5,72% du MASI du 03 au 07 août",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T09:05:31+00:00",
-      "salience": 0.1793,
+      "salience": 0.1716,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8964,
+        "recency": 0.8581,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1613,21 +1858,21 @@
       ]
     },
     {
-      "id": "mo-20260809-085",
+      "id": "mo-20260809-084",
       "headline_en": "Peau et mémoire: anthropologie du tatouage, du signe berbère à la marque contemporaine",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T09:00:00+00:00",
-      "salience": 0.1786,
+      "salience": 0.171,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.893,
+        "recency": 0.8548,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1648,21 +1893,21 @@
       ]
     },
     {
-      "id": "mo-20260809-002",
+      "id": "mo-20260809-003",
       "headline_en": "\"حزب النهج\" يختار براجع لولاية ثانية",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T00:05:05+00:00",
-      "salience": 0.1712,
+      "salience": 0.1659,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6159,
+        "recency": 0.5896,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -1687,17 +1932,17 @@
       "headline_en": "Casablanca lance un mégaprojet de 1,5 milliard de dollars pour transformer ses déchets en électricité",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T23:43:34+00:00",
-      "salience": 0.1694,
+      "salience": 0.1642,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6068,
+        "recency": 0.5808,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -1718,91 +1963,21 @@
       ]
     },
     {
-      "id": "mo-20260809-062",
-      "headline_en": "Congrès américain : le 3è projet de loi contre le polisario gagne des soutiens",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-09T07:37:34+00:00",
-      "salience": 0.1687,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.8433,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2025/10/Congres-US.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress FR",
-          "alignment": "independent",
-          "title": "Congrès américain : le 3è projet de loi contre le polisario gagne des soutiens",
-          "url": "https://fr.hespress.com/484590-congres-americain-le-3e-projet-de-loi-contre-le-polisario-gagne-des-soutiens.html",
-          "lang": "fr",
-          "published_at": "2026-08-09T07:37:34+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-018",
-      "headline_en": "حرص \"كوماندوس الأعراس\" على الخصوصية يصطدم بإشكاليات قانونية",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-09T07:00:37+00:00",
-      "salience": 0.1644,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.8219,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/08/mariage-photographie.jpeg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "alignment": "independent",
-          "title": "حرص \"كوماندوس الأعراس\" على الخصوصية يصطدم بإشكاليات قانونية",
-          "url": "https://www.hespress.com/%d8%ad%d8%b1%d8%b5-%d9%83%d9%88%d9%85%d8%a7%d9%86%d8%af%d9%88%d8%b3-%d8%a7%d9%84%d8%a3%d8%b9%d8%b1%d8%a7%d8%b3-%d8%b9%d9%84%d9%89-%d8%a7%d9%84%d8%ae%d8%b5%d9%88%d8%b5%d9%8a%d8%a9-%d9%8a%d8%b5-1788707.html",
-          "lang": "ar",
-          "published_at": "2026-08-09T07:00:37+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-041",
+      "id": "mo-20260809-043",
       "headline_en": "المنتخب النسوي يفوز على جنوب إفريقيا ويتأهل إلى نصف نهائي كأس إفريقيا ونهائيات كأس العالم",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T22:21:52+00:00",
-      "salience": 0.1627,
+      "salience": 0.1578,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5733,
+        "recency": 0.5488,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -1823,21 +1998,56 @@
       ]
     },
     {
-      "id": "mo-20260809-009",
+      "id": "mo-20260809-020",
+      "headline_en": "حرص \"كوماندوس الأعراس\" على الخصوصية يصطدم بإشكاليات قانونية",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-09T07:00:37+00:00",
+      "salience": 0.1574,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7868,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/08/mariage-photographie.jpeg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "alignment": "independent",
+          "title": "حرص \"كوماندوس الأعراس\" على الخصوصية يصطدم بإشكاليات قانونية",
+          "url": "https://www.hespress.com/%d8%ad%d8%b1%d8%b5-%d9%83%d9%88%d9%85%d8%a7%d9%86%d8%af%d9%88%d8%b3-%d8%a7%d9%84%d8%a3%d8%b9%d8%b1%d8%a7%d8%b3-%d8%b9%d9%84%d9%89-%d8%a7%d9%84%d8%ae%d8%b5%d9%88%d8%b5%d9%8a%d8%a9-%d9%8a%d8%b5-1788707.html",
+          "lang": "ar",
+          "published_at": "2026-08-09T07:00:37+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-010",
       "headline_en": "عودة الجالية تعزز نشاط سوق الصرف بالمغرب وسط \"هيمنة اليورو\"",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T06:00:45+00:00",
-      "salience": 0.1577,
+      "salience": 0.151,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7885,
+        "recency": 0.7548,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1858,21 +2068,21 @@
       ]
     },
     {
-      "id": "mo-20260809-086",
+      "id": "mo-20260809-085",
       "headline_en": "Des lettres latines bientôt introduites sur les plaques d’immatriculation",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T20:36:30+00:00",
-      "salience": 0.1546,
+      "salience": 0.15,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5329,
+        "recency": 0.5101,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -1893,21 +2103,21 @@
       ]
     },
     {
-      "id": "mo-20260809-081",
+      "id": "mo-20260809-080",
       "headline_en": "Nomad #93 : Les roses de Kelaat M'gouna, une invitation au voyage olfactif",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T05:00:00+00:00",
-      "salience": 0.1512,
+      "salience": 0.1447,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7559,
+        "recency": 0.7236,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1928,21 +2138,21 @@
       ]
     },
     {
-      "id": "mo-20260809-031",
+      "id": "mo-20260809-033",
       "headline_en": "الأمطار تحيي آمال منتجي \"الأركان\" .. والرعي الجائر يهدد استدامة السلسلة",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T04:00:36+00:00",
-      "salience": 0.1451,
+      "salience": 0.1389,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7254,
+        "recency": 0.6944,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1967,17 +2177,17 @@
       "headline_en": "المنتخب المغربي للتايكوندو يدخل المرحلة الأخيرة من التحضيرات قبل ألعاب البحر الأبيض المتوسط",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T16:58:07+00:00",
-      "salience": 0.1396,
+      "salience": 0.1357,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4579,
+        "recency": 0.4383,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -1998,21 +2208,21 @@
       ]
     },
     {
-      "id": "mo-20260809-004",
+      "id": "mo-20260809-005",
       "headline_en": "لقاء يستعرض أبرز مطالب الجالية",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T15:46:24+00:00",
-      "salience": 0.1351,
+      "salience": 0.1314,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4356,
+        "recency": 0.417,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -2037,17 +2247,17 @@
       "headline_en": "Startups : l’écosystème national franchit un cap, mais bute encore sur la Série B",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T14:55:54+00:00",
-      "salience": 0.1321,
+      "salience": 0.1285,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4206,
+        "recency": 0.4026,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -2068,21 +2278,21 @@
       ]
     },
     {
-      "id": "mo-20260809-020",
+      "id": "mo-20260809-022",
       "headline_en": "رحيل لطفي بوشنتوف .. صاحب \"العالم والسلطان\" ورائد الترجمة التاريخية",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T01:00:28+00:00",
-      "salience": 0.128,
+      "salience": 0.1225,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6401,
+        "recency": 0.6127,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2103,21 +2313,21 @@
       ]
     },
     {
-      "id": "mo-20260809-080",
+      "id": "mo-20260809-079",
       "headline_en": "1.008 enfants et adolescents bénéficient des colonies de vacances de la DGSN à Bouznika",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T12:50:21+00:00",
-      "salience": 0.1251,
+      "salience": 0.1218,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3855,
+        "recency": 0.369,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -2138,56 +2348,21 @@
       ]
     },
     {
-      "id": "mo-20260809-049",
-      "headline_en": "المجلس الوطني لحقوق الإنسان يقدم خلاصات أولية بشأن أحداث العبور الجماعي إلى سبتة",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-08T12:43:08+00:00",
-      "salience": 0.1247,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3836,
-        "burst": 0.0,
-        "beat_affinity": 0.12
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "SNRT News",
-          "alignment": "state",
-          "title": "المجلس الوطني لحقوق الإنسان يقدم خلاصات أولية بشأن أحداث العبور الجماعي إلى سبتة",
-          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBnajM5V2R5VHVRRUI1WUdCRjNfSkpJNFlENkl5TnIyRkhyUGFmVGFQQjZoTEJpaWtxZGp4QThqajdHQ1RJRzMtbkFhbw?oc=5",
-          "lang": "ar",
-          "published_at": "2026-08-08T12:43:08+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-093",
+      "id": "mo-20260809-092",
       "headline_en": "Mali. Visite guidée au Centre de Formation professionnelle Mohammed VI: des compétences essentielles au développement économique et social du pays",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T11:33:36+00:00",
-      "salience": 0.1211,
+      "salience": 0.118,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3655,
+        "recency": 0.3499,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -2208,56 +2383,21 @@
       ]
     },
     {
-      "id": "mo-20260809-101",
-      "headline_en": "CAN féminine 2026 : Les Lionnes de l’Atlas éliminent l’Afrique du Sud et vont en demies",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-08T22:44:00+00:00",
-      "salience": 0.1164,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.5822,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "L'Économiste",
-          "alignment": "independent",
-          "title": "CAN féminine 2026 : Les Lionnes de l’Atlas éliminent l’Afrique du Sud et vont en demies",
-          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOcWNtQm1EZFdQSkhkc3Q0THI5VFZuVFFfRm16dWNUTC0tQklIZndfYm1EcEtTNGhpMU9Hc0h4M2FIVU5GQTNUc3dWdE1vWmJPRVdKRTQxbUJZaVhJR1NLY29yeXJfUHItdU5HOHRycmRidU1mTUZkd25LQk1pd2trTk5CanBSdUQyR1NpdjRLSkw1RllMSGVMcTBvWEpNdnpFQi1lVDI0cWJoTzIzaVk2MDgxaXBwUzZDRUpxVWthMmFYUQ?oc=5",
-          "lang": "fr",
-          "published_at": "2026-08-08T22:44:00+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-076",
+      "id": "mo-20260809-075",
       "headline_en": "Migration à Sebta : des atteintes aux droits et des risques d’instrumentalisation à ne pas omettre",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T09:51:18+00:00",
-      "salience": 0.1161,
+      "salience": 0.1132,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3404,
+        "recency": 0.3259,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -2278,21 +2418,56 @@
       ]
     },
     {
-      "id": "mo-20260809-110",
+      "id": "mo-20260809-101",
+      "headline_en": "CAN féminine 2026 : Les Lionnes de l’Atlas éliminent l’Afrique du Sud et vont en demies",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-08T22:44:00+00:00",
+      "salience": 0.1115,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.5573,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "L'Économiste",
+          "alignment": "independent",
+          "title": "CAN féminine 2026 : Les Lionnes de l’Atlas éliminent l’Afrique du Sud et vont en demies",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOcWNtQm1EZFdQSkhkc3Q0THI5VFZuVFFfRm16dWNUTC0tQklIZndfYm1EcEtTNGhpMU9Hc0h4M2FIVU5GQTNUc3dWdE1vWmJPRVdKRTQxbUJZaVhJR1NLY29yeXJfUHItdU5HOHRycmRidU1mTUZkd25LQk1pd2trTk5CanBSdUQyR1NpdjRLSkw1RllMSGVMcTBvWEpNdnpFQi1lVDI0cWJoTzIzaVk2MDgxaXBwUzZDRUpxVWthMmFYUQ?oc=5",
+          "lang": "fr",
+          "published_at": "2026-08-08T22:44:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-111",
       "headline_en": "Vidéo : RDC : Ebola dépasse les 4.000 cas, 1.850 morts",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T22:32:47+00:00",
-      "salience": 0.1155,
+      "salience": 0.1106,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5777,
+        "recency": 0.553,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2313,21 +2488,21 @@
       ]
     },
     {
-      "id": "mo-20260809-111",
+      "id": "mo-20260809-113",
       "headline_en": "Vidéo : Royaume-Uni : Récoltes en chute libre, la sécurité alimentaire menacée par le climat",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T22:32:47+00:00",
-      "salience": 0.1155,
+      "salience": 0.1106,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5777,
+        "recency": 0.553,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2348,56 +2523,21 @@
       ]
     },
     {
-      "id": "mo-20260809-036",
-      "headline_en": "شاب يجهز على والده وجدته بالنخيلة",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-08T22:04:30+00:00",
-      "salience": 0.1133,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.5664,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2024/06/Gendarmerie-copie-6.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "alignment": "independent",
-          "title": "شاب يجهز على والده وجدته بالنخيلة",
-          "url": "https://www.hespress.com/%d8%b4%d8%a7%d8%a8-%d9%8a%d8%ac%d9%87%d8%b2-%d8%b9%d9%84%d9%89-%d9%88%d8%a7%d9%84%d8%af%d9%87-%d9%88%d8%ac%d8%af%d9%87-%d8%a8%d8%a7%d9%84%d9%86%d8%ae%d9%8a%d9%84%d8%a9-1789508.html",
-          "lang": "ar",
-          "published_at": "2026-08-08T22:04:30+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-025",
+      "id": "mo-20260809-027",
       "headline_en": "\"العصبة\" تطالب بوقف رسوم جامعية",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T08:33:02+00:00",
-      "salience": 0.1125,
+      "salience": 0.1097,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3224,
+        "recency": 0.3086,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -2422,17 +2562,17 @@
       "headline_en": "Le Trésor place 1,5 MMDH d'excédents de trésorerie",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T08:30:12+00:00",
-      "salience": 0.1124,
+      "salience": 0.1096,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3218,
+        "recency": 0.308,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -2453,21 +2593,56 @@
       ]
     },
     {
-      "id": "mo-20260809-026",
+      "id": "mo-20260809-038",
+      "headline_en": "شاب يجهز على والده وجدته بالنخيلة",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-08T22:04:30+00:00",
+      "salience": 0.1084,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.5422,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2024/06/Gendarmerie-copie-6.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "alignment": "independent",
+          "title": "شاب يجهز على والده وجدته بالنخيلة",
+          "url": "https://www.hespress.com/%d8%b4%d8%a7%d8%a8-%d9%8a%d8%ac%d9%87%d8%b2-%d8%b9%d9%84%d9%89-%d9%88%d8%a7%d9%84%d8%af%d9%87-%d9%88%d8%ac%d8%af%d9%87-%d8%a8%d8%a7%d9%84%d9%86%d8%ae%d9%8a%d9%84%d8%a9-1789508.html",
+          "lang": "ar",
+          "published_at": "2026-08-08T22:04:30+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-028",
       "headline_en": "جامعات المغرب تجذب طلبة موريتانيا",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T07:17:05+00:00",
-      "salience": 0.1092,
+      "salience": 0.1066,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3059,
+        "recency": 0.2928,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -2488,21 +2663,21 @@
       ]
     },
     {
-      "id": "mo-20260809-040",
+      "id": "mo-20260809-042",
       "headline_en": "قبل ربع النهائي.. الجماهير المغربية واثقة من عبور اللبؤات إلى نصف النهائي",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T21:05:25+00:00",
-      "salience": 0.1087,
+      "salience": 0.1041,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5437,
+        "recency": 0.5204,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2523,21 +2698,21 @@
       ]
     },
     {
-      "id": "mo-20260809-032",
+      "id": "mo-20260809-034",
       "headline_en": "‪انتهازية موسمية.. أسعار كراء الشقق بالوجهات الشمالية تكوي جيوب الأسر",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T21:00:12+00:00",
-      "salience": 0.1083,
+      "salience": 0.1037,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5417,
+        "recency": 0.5185,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2558,21 +2733,21 @@
       ]
     },
     {
-      "id": "mo-20260809-027",
+      "id": "mo-20260809-029",
       "headline_en": "وكالات الأسفار: الوجهات دون تأشيرة تتصدر طلبات المسافرين المغاربة صيفًا",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T05:45:02+00:00",
-      "salience": 0.1054,
+      "salience": 0.1029,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2869,
+        "recency": 0.2747,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -2593,21 +2768,21 @@
       ]
     },
     {
-      "id": "mo-20260809-074",
+      "id": "mo-20260809-073",
       "headline_en": "Un rapport officiel alerte sur les nouveaux défis pour la jeunesse marocaine",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T20:17:26+00:00",
-      "salience": 0.1052,
+      "salience": 0.1007,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5259,
+        "recency": 0.5034,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2628,21 +2803,21 @@
       ]
     },
     {
-      "id": "mo-20260809-078",
+      "id": "mo-20260809-077",
       "headline_en": "Nador: Bank Of Africa fête ses clients Marocains du monde",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T20:11:04+00:00",
-      "salience": 0.1047,
+      "salience": 0.1002,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5235,
+        "recency": 0.5012,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2663,56 +2838,21 @@
       ]
     },
     {
-      "id": "mo-20260809-028",
-      "headline_en": "وزارة التربية تؤكد موعد الدخول المدرسي: الانطلاقة الفعلية يوم 7 شتنبر المقبل",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-08T04:30:55+00:00",
-      "salience": 0.1025,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2725,
-        "burst": 0.0,
-        "beat_affinity": 0.12
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2025/09/rentree-scolaire-2025.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "alignment": "independent",
-          "title": "وزارة التربية تؤكد موعد الدخول المدرسي: الانطلاقة الفعلية يوم 7 شتنبر المقبل",
-          "url": "https://www.hespress.com/%d9%88%d8%b2%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d8%aa%d8%b1%d8%a8%d9%8a%d8%a9-%d8%aa%d8%a4%d9%83%d8%af-%d9%85%d9%88%d8%a7%d8%b9%d9%8a%d8%af-%d8%a7%d9%84%d8%af%d8%ae%d9%88%d9%84-%d8%a7%d9%84%d9%85%d8%af-1789107.html",
-          "lang": "ar",
-          "published_at": "2026-08-08T04:30:55+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-114",
+      "id": "mo-20260809-117",
       "headline_en": "Vidéo : Le Maroc, un territoire exceptionnel pour la paléontologie : Le point avec Abdelouahed Lagnaoui",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T19:32:43+00:00",
-      "salience": 0.102,
+      "salience": 0.0976,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5098,
+        "recency": 0.488,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2733,56 +2873,21 @@
       ]
     },
     {
-      "id": "mo-20260809-010",
-      "headline_en": "بعد أسابيع من الركود والخسائر المالية .. أسعار البيض تعاود الارتفاع بالمغرب",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-08T19:00:24+00:00",
-      "salience": 0.0997,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4985,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/08/oeufs-1.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "alignment": "independent",
-          "title": "بعد أسابيع من الركود والخسائر المالية .. أسعار البيض تعاود الارتفاع بالمغرب",
-          "url": "https://www.hespress.com/%d8%a8%d8%b9%d8%af-%d8%a3%d8%b3%d8%a7%d8%a8%d9%8a%d8%b9-%d9%85%d9%86-%d8%a7%d9%84%d8%b1%d9%83%d9%88%d8%af-%d9%88%d8%a7%d9%84%d8%ae%d8%b3%d8%a7%d8%a6%d8%b1-%d8%a7%d9%84%d9%85%d8%a7%d9%84%d9%8a%d8%a9-1788317.html",
-          "lang": "ar",
-          "published_at": "2026-08-08T19:00:24+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-089",
+      "id": "mo-20260809-088",
       "headline_en": "Larache: une candidate à l’émigration vers Sebta devant la justice pour accusations infondées",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T13:34:52+00:00",
-      "salience": 0.0995,
+      "salience": 0.0961,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3976,
+        "recency": 0.3806,
         "burst": 0.0,
         "beat_affinity": 0.05
       },
@@ -2803,21 +2908,56 @@
       ]
     },
     {
-      "id": "mo-20260809-096",
+      "id": "mo-20260809-011",
+      "headline_en": "بعد أسابيع من الركود والخسائر المالية .. أسعار البيض تعاود الارتفاع بالمغرب",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-08T19:00:24+00:00",
+      "salience": 0.0954,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4772,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/08/oeufs-1.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "alignment": "independent",
+          "title": "بعد أسابيع من الركود والخسائر المالية .. أسعار البيض تعاود الارتفاع بالمغرب",
+          "url": "https://www.hespress.com/%d8%a8%d8%b9%d8%af-%d8%a3%d8%b3%d8%a7%d8%a8%d9%8a%d8%b9-%d9%85%d9%86-%d8%a7%d9%84%d8%b1%d9%83%d9%88%d8%af-%d9%88%d8%a7%d9%84%d8%ae%d8%b3%d8%a7%d8%a6%d8%b1-%d8%a7%d9%84%d9%85%d8%a7%d9%84%d9%8a%d8%a9-1788317.html",
+          "lang": "ar",
+          "published_at": "2026-08-08T19:00:24+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-095",
       "headline_en": "Cuivre : Talisman Metals enregistré des résultats \"significatifs\" sur le projet Tirzzit",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:44:00+00:00",
-      "salience": 0.0986,
+      "salience": 0.0944,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4928,
+        "recency": 0.4718,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2842,17 +2982,17 @@
       "headline_en": "Crédit bancaire : les jeunes entreprises restent aux portes du financement",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:33:27+00:00",
-      "salience": 0.0978,
+      "salience": 0.0937,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4892,
+        "recency": 0.4683,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2877,17 +3017,17 @@
       "headline_en": "Vidéo : Sénégal : Débat sur l’autonomisation lors d’une cérémonie dédiée à la femme africaine",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:16:33+00:00",
-      "salience": 0.0967,
+      "salience": 0.0926,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4835,
+        "recency": 0.4628,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2912,17 +3052,17 @@
       "headline_en": "Vidéo : Plages marocaines : le défi de la propreté en pleine saison estivale",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:16:33+00:00",
-      "salience": 0.0967,
+      "salience": 0.0926,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4835,
+        "recency": 0.4628,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2947,17 +3087,17 @@
       "headline_en": "Vidéo : Sénégal : le laboratoire de biotechnologie classé parmi les premiers de la sous-région par l’UEMOA",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:16:33+00:00",
-      "salience": 0.0967,
+      "salience": 0.0926,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4835,
+        "recency": 0.4628,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2978,21 +3118,21 @@
       ]
     },
     {
-      "id": "mo-20260809-112",
+      "id": "mo-20260809-114",
       "headline_en": "Vidéo : Côte d’Ivoire : célébration du 66e anniversaire de l’indépendance",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:16:33+00:00",
-      "salience": 0.0967,
+      "salience": 0.0926,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4835,
+        "recency": 0.4628,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3013,21 +3153,21 @@
       ]
     },
     {
-      "id": "mo-20260809-044",
+      "id": "mo-20260809-045",
       "headline_en": "الهجرة غير النظامية .. المغرب يؤكد التزامه بالتعاون مع شركائه الأوروبيين",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:06:41+00:00",
-      "salience": 0.096,
+      "salience": 0.0919,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4802,
+        "recency": 0.4597,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3048,21 +3188,21 @@
       ]
     },
     {
-      "id": "mo-20260809-021",
+      "id": "mo-20260809-023",
       "headline_en": "هل يتحول شباب \"النيت\" إلى وقود للهجرة غير النظامية في المغرب؟",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:00:50+00:00",
-      "salience": 0.0957,
+      "salience": 0.0916,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4783,
+        "recency": 0.4578,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3087,17 +3227,17 @@
       "headline_en": "ألعاب البحر الأبيض المتوسط .. محطة ميلاد أساطير الرياضة المغربية",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:00:40+00:00",
-      "salience": 0.0956,
+      "salience": 0.0916,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4782,
+        "recency": 0.4578,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3122,17 +3262,17 @@
       "headline_en": "ميساء وزياد باها.. موهبتان مغربيتان تختصران الطريق نحو القمة الأوروبية",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T16:58:14+00:00",
-      "salience": 0.0916,
+      "salience": 0.0877,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4579,
+        "recency": 0.4383,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3153,21 +3293,21 @@
       ]
     },
     {
-      "id": "mo-20260809-075",
+      "id": "mo-20260809-074",
       "headline_en": "Élections 2026 : un mémorandum amazigh met les partis face à leurs engagements",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T16:40:56+00:00",
-      "salience": 0.0905,
+      "salience": 0.0866,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4524,
+        "recency": 0.4331,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3188,21 +3328,21 @@
       ]
     },
     {
-      "id": "mo-20260809-045",
+      "id": "mo-20260809-046",
       "headline_en": "تدبير الهجرة .. المغرب يكرس مكانته كشريك ونموذج إقليمي",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T16:24:15+00:00",
-      "salience": 0.0894,
+      "salience": 0.0856,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4472,
+        "recency": 0.4281,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3227,17 +3367,17 @@
       "headline_en": "Vidéo : À Dubaï, la célèbre rue pluvieuse attire les visiteurs en quête de fraîcheur",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T16:12:38+00:00",
-      "salience": 0.0887,
+      "salience": 0.0849,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4436,
+        "recency": 0.4247,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3262,17 +3402,17 @@
       "headline_en": "Vidéo : Los Angeles : des artistes transforment un hôpital de Los Angeles pour explorer les émotions humaines",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T16:12:38+00:00",
-      "salience": 0.0887,
+      "salience": 0.0849,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4436,
+        "recency": 0.4247,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3297,17 +3437,17 @@
       "headline_en": "الرياضات الخطيرة في المغرب .. شغف بالإثارة بين كلفة الهواية ومتطلبات السلامة",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T16:10:11+00:00",
-      "salience": 0.0886,
+      "salience": 0.0848,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4429,
+        "recency": 0.424,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3328,21 +3468,56 @@
       ]
     },
     {
+      "id": "mo-20260809-094",
+      "headline_en": "Traversées de Ceuta: pourquoi le récit complotiste viral accusant le Maroc ne résiste pas à l’examen des faits",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-08T09:35:47+00:00",
+      "salience": 0.0845,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3224,
+        "burst": 0.0,
+        "beat_affinity": 0.05
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/3R67QDHEGJGN7M2NGFJVM66G6U.jpg?auth=82a949d4e50e4dbdd6cfb0dad9f125abc133c0bc68de27edb7e866088156d856&smart=true&width=9010&height=6000",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "alignment": "palace_close",
+          "title": "Traversées de Ceuta: pourquoi le récit complotiste viral accusant le Maroc ne résiste pas à l’examen des faits",
+          "url": "https://fr.le360.ma/politique/traversees-de-ceuta-pourquoi-le-recit-complotiste-viral-accusant-le-maroc-ne-resiste-pas-a-lexamen_SNHZ4MU7SZC2XH26ZPDVKDGEHQ/",
+          "lang": "fr",
+          "published_at": "2026-08-08T09:35:47+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
       "id": "mo-20260809-100",
       "headline_en": "Le Dirham porté par l’effet panier cette semaine",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T16:05:00+00:00",
-      "salience": 0.0883,
+      "salience": 0.0845,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4413,
+        "recency": 0.4224,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3367,17 +3542,17 @@
       "headline_en": "Cotonou : la société civile mobilisée autour de l'Initiative atlantique royale",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T15:52:12+00:00",
-      "salience": 0.0875,
+      "salience": 0.0837,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4374,
+        "recency": 0.4187,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3398,56 +3573,21 @@
       ]
     },
     {
-      "id": "mo-20260809-095",
-      "headline_en": "Traversées de Ceuta: pourquoi le récit complotiste viral accusant le Maroc ne résiste pas à l’examen des faits",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-08T09:35:47+00:00",
-      "salience": 0.0874,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3368,
-        "burst": 0.0,
-        "beat_affinity": 0.05
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/3R67QDHEGJGN7M2NGFJVM66G6U.jpg?auth=82a949d4e50e4dbdd6cfb0dad9f125abc133c0bc68de27edb7e866088156d856&smart=true&width=9010&height=6000",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "alignment": "palace_close",
-          "title": "Traversées de Ceuta: pourquoi le récit complotiste viral accusant le Maroc ne résiste pas à l’examen des faits",
-          "url": "https://fr.le360.ma/politique/traversees-de-ceuta-pourquoi-le-recit-complotiste-viral-accusant-le-maroc-ne-resiste-pas-a-lexamen_SNHZ4MU7SZC2XH26ZPDVKDGEHQ/",
-          "lang": "fr",
-          "published_at": "2026-08-08T09:35:47+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-042",
+      "id": "mo-20260809-044",
       "headline_en": "المرجة الزرقاء .. ملاذ الطيور المهاجرة وجنة عشاق الطبيعة",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T15:44:04+00:00",
-      "salience": 0.087,
+      "salience": 0.0833,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4349,
+        "recency": 0.4163,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3468,21 +3608,21 @@
       ]
     },
     {
-      "id": "mo-20260809-046",
+      "id": "mo-20260809-047",
       "headline_en": "وفاة والد ميسي عن 68 عاما بعد صراع مع المرض",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T15:44:04+00:00",
-      "salience": 0.087,
+      "salience": 0.0833,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4349,
+        "recency": 0.4163,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3503,21 +3643,21 @@
       ]
     },
     {
-      "id": "mo-20260809-047",
+      "id": "mo-20260809-048",
       "headline_en": "محمد بولديني يعزز هجوم أكاديميكا فيسيو البرتغالي",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T15:44:04+00:00",
-      "salience": 0.087,
+      "salience": 0.0833,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4349,
+        "recency": 0.4163,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3542,17 +3682,17 @@
       "headline_en": "بفضل الدبلوماسية الحكيمة لصاحب الجلالة .. الموقف الكولومبي يكرس سيادة المغرب على أقاليمه الجنوبية",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T15:25:58+00:00",
-      "salience": 0.0859,
+      "salience": 0.0822,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4295,
+        "recency": 0.4111,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3577,17 +3717,17 @@
       "headline_en": "Trésor : Le marché extérieur couvre 97% du besoin de financement à fin juin",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T15:09:58+00:00",
-      "salience": 0.085,
+      "salience": 0.0813,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4248,
+        "recency": 0.4066,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3608,21 +3748,21 @@
       ]
     },
     {
-      "id": "mo-20260809-005",
+      "id": "mo-20260809-006",
       "headline_en": "مبادرة أطلسية تجمع مغاربة وبينينيين",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T15:02:22+00:00",
-      "salience": 0.0845,
+      "salience": 0.0809,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4225,
+        "recency": 0.4045,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3643,21 +3783,21 @@
       ]
     },
     {
-      "id": "mo-20260809-088",
+      "id": "mo-20260809-087",
       "headline_en": "Rabat: le parc Hassan II séduit sportifs et promeneurs",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T14:38:23+00:00",
-      "salience": 0.0831,
+      "salience": 0.0796,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4155,
+        "recency": 0.3978,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3678,21 +3818,21 @@
       ]
     },
     {
-      "id": "mo-20260809-037",
+      "id": "mo-20260809-039",
       "headline_en": "تصريح زائف يوقف امرأة في العرائش",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T14:33:11+00:00",
-      "salience": 0.0828,
+      "salience": 0.0793,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.414,
+        "recency": 0.3963,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3713,21 +3853,21 @@
       ]
     },
     {
-      "id": "mo-20260809-113",
+      "id": "mo-20260809-116",
       "headline_en": "Vidéo : Côte d’Ivoire : Hervé Renard fait son retour sur le banc des Éléphants",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T14:02:37+00:00",
-      "salience": 0.0811,
+      "salience": 0.0776,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4053,
+        "recency": 0.388,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3748,21 +3888,21 @@
       ]
     },
     {
-      "id": "mo-20260809-006",
+      "id": "mo-20260809-007",
       "headline_en": "اللمتوني يوجه إلى الدفاع عن الدولة",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T13:56:16+00:00",
-      "salience": 0.0807,
+      "salience": 0.0773,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4036,
+        "recency": 0.3863,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3783,21 +3923,21 @@
       ]
     },
     {
-      "id": "mo-20260809-090",
+      "id": "mo-20260809-089",
       "headline_en": "Défense: Rabat et Washington testent un missile de croisière, premier tir réel au centre AMTEC de Tan-Tan",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T13:26:25+00:00",
-      "salience": 0.0791,
+      "salience": 0.0757,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3953,
+        "recency": 0.3784,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3822,17 +3962,17 @@
       "headline_en": "USA : Un professeur marocain ouvre une nouvelle piste pour le dépistage précoce d’Alzheimer",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T13:27:00+00:00",
-      "salience": 0.0791,
+      "salience": 0.0757,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3954,
+        "recency": 0.3785,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3853,21 +3993,21 @@
       ]
     },
     {
-      "id": "mo-20260809-012",
+      "id": "mo-20260809-013",
       "headline_en": "المغرب يقوي نقل وتحلية مياه البحر",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T13:22:08+00:00",
-      "salience": 0.0788,
+      "salience": 0.0755,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3941,
+        "recency": 0.3773,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3892,17 +4032,17 @@
       "headline_en": "Migration : Bruxelles veut davantage de garanties de Rabat, les visas et le commerce évoqués",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T13:06:04+00:00",
-      "salience": 0.0779,
+      "salience": 0.0746,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3897,
+        "recency": 0.3731,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3923,56 +4063,21 @@
       ]
     },
     {
-      "id": "mo-20260809-043",
-      "headline_en": "في عصر الذكاء الاصطناعي.. كيف نتجنب فخ الأخبار الزائفة؟",
-      "summary_en": "",
-      "topic": "politics",
-      "is_press_freedom": false,
-      "labelled": false,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-08T12:37:07+00:00",
-      "salience": 0.0764,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.382,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "SNRT News",
-          "alignment": "state",
-          "title": "في عصر الذكاء الاصطناعي.. كيف نتجنب فخ الأخبار الزائفة؟",
-          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE83RUtDRS1nMnBaSkliMEFiUFhjdW5NU29YNlRzc19mTlpYYmNiYXVpYWp2Y2FLRHNfemx5MWllRHNyUTlEdGFhMFR0UQ?oc=5",
-          "lang": "ar",
-          "published_at": "2026-08-08T12:37:07+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-023",
+      "id": "mo-20260809-025",
       "headline_en": "هل سيلجأ الاتحاد الأوروبي إلى استعمال التأشيرات والتجارة ضد المغاربة؟",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-08-08T12:00:26+00:00",
-      "salience": 0.0745,
+      "salience": 0.0713,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3724,
+        "recency": 0.3565,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3993,21 +4098,21 @@
       ]
     },
     {
-      "id": "mo-20260809-034",
+      "id": "mo-20260809-036",
       "headline_en": "\"الأرصاد الجوية\" تحذر من موجة حر",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T10:22:03+00:00",
-      "salience": 0.0696,
+      "salience": 0.0666,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3478,
+        "recency": 0.3329,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -4028,21 +4133,21 @@
       ]
     },
     {
-      "id": "mo-20260809-014",
+      "id": "mo-20260809-015",
       "headline_en": "الجمارك تعدل تدابير أقنعة ومطهرات",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T09:20:11+00:00",
-      "salience": 0.0666,
+      "salience": 0.0638,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3332,
+        "recency": 0.3189,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -4063,21 +4168,21 @@
       ]
     },
     {
-      "id": "mo-20260809-035",
+      "id": "mo-20260809-037",
       "headline_en": "سهرة بنك أفريقيا تحتفي بمغاربة العالم",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T08:22:03+00:00",
-      "salience": 0.064,
+      "salience": 0.0613,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.32,
+        "recency": 0.3063,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -4098,21 +4203,21 @@
       ]
     },
     {
-      "id": "mo-20260809-016",
+      "id": "mo-20260809-017",
       "headline_en": "هل يهدد حظر التسويق الهاتفي في فرنسا وظائف مراكز النداء بالمغرب؟",
       "summary_en": "",
       "topic": "politics",
-      "is_press_freedom": false,
+      "beat_relevance": null,
       "labelled": false,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T07:00:22+00:00",
-      "salience": 0.0605,
+      "salience": 0.0579,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3023,
+        "recency": 0.2894,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
