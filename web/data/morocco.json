@@ -2,16 +2,16 @@
   "country": "morocco",
   "display_name": "Morocco",
   "country_code": "MA",
-  "generated_at": "2026-08-09T12:56:27.320618+00:00",
+  "generated_at": "2026-08-09T13:00:38.157658+00:00",
   "digest_date": "2026-08-09",
   "window_hours": 36,
   "stats": {
-    "articles": 122,
+    "articles": 121,
     "stories": 117,
-    "visible": 109,
+    "visible": 110,
     "corroboration_only": 0,
-    "dropped_gate0": 1,
-    "dropped_junk": 16,
+    "dropped_gate0": 0,
+    "dropped_junk": 17,
     "labelled": 23
   },
   "topics": {
@@ -27,7 +27,7 @@
   },
   "junk_dropped": {
     "weather": 8,
-    "too_short": 8
+    "too_short": 9
   },
   "source_health": [
     {
@@ -48,7 +48,7 @@
     {
       "id": "aujourdhui",
       "name": "Aujourd'hui le Maroc",
-      "count": 2
+      "count": 0
     },
     {
       "id": "yabiladi",
@@ -68,7 +68,7 @@
     {
       "id": "snrt",
       "name": "SNRT News",
-      "count": 28
+      "count": 29
     },
     {
       "id": "medi1",
@@ -78,303 +78,23 @@
   ],
   "stories": [
     {
-      "id": "mo-20260809-011",
-      "headline_en": "Interior Ministry tracks early campaign activities by parliamentary candidates",
-      "summary_en": "Regional authorities report candidates and local officials engaging real estate developers and contractors to indirectly fund election campaigns ahead of parliamentary elections.",
+      "id": "mo-20260809-000",
+      "headline_en": "Colombia recognises Moroccan sovereignty over the Sahara",
+      "summary_en": "Colombia announced a shift in its position, now recognising Morocco's sovereignty over its southern provinces, in a meeting between Morocco's foreign minister and Colombia's vice-president.",
       "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-09T12:31:18+00:00",
-      "salience": 0.5965,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.9827,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2025/09/elections-sans-corrompus-2.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "alignment": "independent",
-          "title": "\"الداخلية\" تتعقب تحركات انتخابية مبكرة",
-          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%af%d8%a7%d8%ae%d9%84%d9%8a%d8%a9-%d8%aa%d8%aa%d8%b9%d9%82%d8%a8-%d8%aa%d8%ad%d8%b1%d9%83%d8%a7%d8%aa-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8%d9%8a%d8%a9-%d9%85%d8%a8%d9%83%d8%b1%d8%a9-1789692.html",
-          "lang": "ar",
-          "published_at": "2026-08-09T12:31:18+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-002",
-      "headline_en": "Review of official holidays requires economic and social discussion, says minister",
-      "summary_en": "A government minister stated that studying whether to revise official and religious holidays requires consultation with public and private sector stakeholders on economic and social impacts.",
-      "topic": "society",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-08T20:00:01+00:00",
-      "salience": 0.4987,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4937,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/08/Amal-El-Fallah-Seghrouchni1.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "alignment": "independent",
-          "title": "السغروشني: مراجعة العطل الرسمية تستوجب نقاشات اقتصادية واجتماعية",
-          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%b3%d8%ba%d8%b1%d9%88%d8%b4%d9%86%d9%8a-%d9%85%d8%b1%d8%a7%d8%ac%d8%b9%d8%a9-%d8%a7%d9%84%d8%b9%d8%b7%d9%84-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%aa%d8%b3%d8%aa%d9%88%d8%ac-1786846.html",
-          "lang": "ar",
-          "published_at": "2026-08-08T20:00:01+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-009",
-      "headline_en": "Disputes delay implementation of free services decree in private schools",
-      "summary_en": "A decree requiring private schools to provide free services to poor students and those with disabilities has stalled in committee for a year due to disagreements between the education ministry and private school representatives.",
-      "topic": "education",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-08T17:00:03+00:00",
-      "salience": 0.4871,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4357,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2023/01/ecole-privee.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "alignment": "independent",
-          "title": "الخلافات تؤجل تنزيل مرسوم \"الخدمات المجانية\" في المدارس الخصوصية",
-          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%ae%d9%84%d8%a7%d9%81%d8%a7%d8%aa-%d8%aa%d8%a4%d8%ac%d9%84-%d8%aa%d9%86%d8%b2%d9%8a%d9%84-%d9%85%d8%b1%d8%b3%d9%88%d9%85-%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d9%85-1789289.html",
-          "lang": "ar",
-          "published_at": "2026-08-08T17:00:03+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-022",
-      "headline_en": "Three dirhams too many? The hidden battle over diesel price calculations",
-      "summary_en": "Opposition PJD deputy questions apparent disconnect between crude oil price increases and domestic fuel pump prices.",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-08T12:39:39+00:00",
-      "salience": 0.4727,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3636,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/6FFXVSTLKVD5LK3IUIIQRBZW6M.jpg?auth=97c462fabdbcd4c29cce4752b86b1282fe65f405ae5b5ab520e7f3bf0f7a33b2&smart=true&width=1600&height=1066",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "alignment": "palace_close",
-          "title": "Trois dirhams de trop? Ce que cache la bataille des chiffres sur le gasoil",
-          "url": "https://fr.le360.ma/economie/trois-dirhams-de-trop-ce-que-cache-la-bataille-des-chiffres-sur-le-gasoil_VBXGJHJUSZF7PE5F32CTPDUDYI/",
-          "lang": "fr",
-          "published_at": "2026-08-08T12:39:39+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-006",
-      "headline_en": "Transport tensions revive demand to regulate ride-sharing apps in Morocco",
-      "summary_en": "Conflicts between traditional taxi drivers and ride-sharing app drivers have intensified in cities like Casablanca, with calls for legal regulation of these services.",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-08T09:00:27+00:00",
-      "salience": 0.4625,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3123,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2024/01/Taxis-vs-applications-1.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "alignment": "independent",
-          "title": "احتقان النقل الحضري يعيد مطلب تقنين التطبيقات الذكية إلى الواجهة بالمغرب",
-          "url": "https://www.hespress.com/%d8%a7%d8%ad%d8%aa%d9%82%d8%a7%d9%86-%d8%a7%d9%84%d9%86%d9%82%d9%84-%d8%a7%d9%84%d8%ad%d8%b6%d8%b1%d9%8a-%d9%8a%d8%b9%d9%8a%d8%af-%d9%85%d8%b7%d9%84%d8%a8-%d8%aa%d9%82%d9%86%d9%8a%d9%86-%d8%a7%d9%84-1789017.html",
-          "lang": "ar",
-          "published_at": "2026-08-08T09:00:27+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-007",
-      "headline_en": "Preparatory class students demand national waiting list for vacant seats in elite schools",
-      "summary_en": "CPGE students call for a national waiting list system to fill vacancies left after admissions process, citing unfilled seats at major institutions.",
-      "topic": "education",
       "beat_relevance": "relevant",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-09T12:00:59+00:00",
-      "salience": 0.4724,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.9622,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2025/06/baccalaureat-1-1.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "alignment": "independent",
-          "title": "طلبة الأقسام التحضيرية يطالبون بلائحة انتظار وطنية لتعويض المقاعد الشاغرة",
-          "url": "https://www.hespress.com/%d8%b7%d9%84%d8%a8%d8%a9-%d8%a7%d9%84%d8%a3%d9%82%d8%b3%d8%a7%d9%85-%d8%a7%d9%84%d8%aa%d8%ad%d8%b6%d9%8a%d8%b1%d9%8a%d8%a9-%d9%8a%d8%b7%d8%a7%d9%84%d8%a8%d9%88%d9%86-%d8%a8%d9%84%d8%a7%d8%a6%d8%ad-1789686.html",
-          "lang": "ar",
-          "published_at": "2026-08-09T12:00:59+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-010",
-      "headline_en": "September dialogue round sparks disputes over government capacity to implement agreements",
-      "summary_en": "Morocco's largest union confederation questions whether a caretaker government can commit to new labour agreements with financial and social impact.",
-      "topic": "labour",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-08T11:00:16+00:00",
-      "salience": 0.4679,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3394,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2025/09/Dialogue-social-Akhannouch-syndicats.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "alignment": "independent",
-          "title": "\"جولة شتنبر\" للحوار الاجتماعي تثير الخلافات بخصوص الفاعل الحكومي",
-          "url": "https://www.hespress.com/%d8%ac%d9%88%d9%84%d8%a9-%d8%b4%d8%aa%d9%86%d8%a8%d8%b1-%d9%84%d9%84%d8%ad%d9%88%d8%a7%d8%b1-%d8%a7%d9%84%d8%a7%d8%ac%d8%aa%d9%85%d8%a7%d8%b9%d9%8a-%d8%aa%d8%ab%d9%8a%d8%b1-%d8%a7%d9%84%d8%ae-1788780.html",
-          "lang": "ar",
-          "published_at": "2026-08-08T11:00:16+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-012",
-      "headline_en": "Closed neighbourhood markets trigger Interior Ministry investigations into multi-billion dirham project irregularities",
-      "summary_en": "Regional reports flag management failures and stalled implementation in neighbourhood market projects with billion-dirham budgets across multiple regions.",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-08T15:00:18+00:00",
-      "salience": 0.4802,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4009,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/08/marche-proche.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "alignment": "independent",
-          "title": "أسواق القرب المغلقة تستنفر الداخلية .. أبحاث في مشاريع بملايير الدراهم",
-          "url": "https://www.hespress.com/%d8%a3%d8%b3%d9%88%d8%a7%d9%82-%d8%a7%d9%84%d9%82%d8%b1%d8%a8-%d8%a7%d9%84%d9%85%d8%ba%d9%84%d9%82%d8%a9-%d8%aa%d8%b3%d8%aa%d9%86%d9%81%d8%b1-%d8%a7%d9%84%d8%af%d8%a7%d8%ae%d9%84%d9%8a%d8%a9-%d8%a3-1788760.html",
-          "lang": "ar",
-          "published_at": "2026-08-08T15:00:18+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-000",
-      "headline_en": "Colombia recognizes Morocco's sovereignty over its southern provinces",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "off_beat",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-08T09:16:58+00:00",
-      "salience": 0.4421,
+      "salience": 0.6808,
       "components": {
-        "attention_mass": 0.8329,
-        "alignment_entropy": 0.7897,
-        "recency": 0.5448,
+        "attention_mass": 0.7304,
+        "alignment_entropy": 0.865,
+        "recency": 0.5432,
         "burst": 0.0,
-        "beat_affinity": 0.0
+        "beat_affinity": 0.7
       },
       "alignments": [
         "independent",
@@ -390,15 +110,6 @@
           "url": "https://snrtnews.com/article/156636",
           "lang": "ar",
           "published_at": "2026-08-08T22:21:52+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Aujourd'hui le Maroc",
-          "alignment": "independent",
-          "title": "Sahara marocain : la Colombie annonce un changement de sa position et reconnaît la souveraineté du Maroc sur son Sahara",
-          "url": "https://aujourdhui.ma/actualite/sahara-marocain-la-colombie-annonce-un-changement-de-sa-position-et-reconnait-la-souverainete-du-maroc-sur-son-sahara",
-          "lang": "fr",
-          "published_at": "2026-08-08T13:45:12+00:00",
           "is_lead": false
         },
         {
@@ -440,6 +151,286 @@
       ]
     },
     {
+      "id": "mo-20260809-011",
+      "headline_en": "Interior Ministry tracks early campaign activities by parliamentary candidates",
+      "summary_en": "Regional authorities report candidates and local officials engaging real estate developers and contractors to indirectly fund election campaigns ahead of parliamentary elections.",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-09T12:31:18+00:00",
+      "salience": 0.596,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9798,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2025/09/elections-sans-corrompus-2.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "alignment": "independent",
+          "title": "\"الداخلية\" تتعقب تحركات انتخابية مبكرة",
+          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%af%d8%a7%d8%ae%d9%84%d9%8a%d8%a9-%d8%aa%d8%aa%d8%b9%d9%82%d8%a8-%d8%aa%d8%ad%d8%b1%d9%83%d8%a7%d8%aa-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8%d9%8a%d8%a9-%d9%85%d8%a8%d9%83%d8%b1%d8%a9-1789692.html",
+          "lang": "ar",
+          "published_at": "2026-08-09T12:31:18+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-002",
+      "headline_en": "Review of official holidays requires economic and social discussion, says minister",
+      "summary_en": "A government minister stated that studying whether to revise official and religious holidays requires consultation with public and private sector stakeholders on economic and social impacts.",
+      "topic": "society",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-08T20:00:01+00:00",
+      "salience": 0.4985,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4923,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/08/Amal-El-Fallah-Seghrouchni1.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "alignment": "independent",
+          "title": "السغروشني: مراجعة العطل الرسمية تستوجب نقاشات اقتصادية واجتماعية",
+          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%b3%d8%ba%d8%b1%d9%88%d8%b4%d9%86%d9%8a-%d9%85%d8%b1%d8%a7%d8%ac%d8%b9%d8%a9-%d8%a7%d9%84%d8%b9%d8%b7%d9%84-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%aa%d8%b3%d8%aa%d9%88%d8%ac-1786846.html",
+          "lang": "ar",
+          "published_at": "2026-08-08T20:00:01+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-009",
+      "headline_en": "Disputes delay implementation of free services decree in private schools",
+      "summary_en": "A decree requiring private schools to provide free services to poor students and those with disabilities has stalled in committee for a year due to disagreements between the education ministry and private school representatives.",
+      "topic": "education",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-08T17:00:03+00:00",
+      "salience": 0.4869,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4344,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2023/01/ecole-privee.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "alignment": "independent",
+          "title": "الخلافات تؤجل تنزيل مرسوم \"الخدمات المجانية\" في المدارس الخصوصية",
+          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%ae%d9%84%d8%a7%d9%81%d8%a7%d8%aa-%d8%aa%d8%a4%d8%ac%d9%84-%d8%aa%d9%86%d8%b2%d9%8a%d9%84-%d9%85%d8%b1%d8%b3%d9%88%d9%85-%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d9%85-1789289.html",
+          "lang": "ar",
+          "published_at": "2026-08-08T17:00:03+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-006",
+      "headline_en": "Transport tensions revive demand to regulate ride-sharing apps in Morocco",
+      "summary_en": "Conflicts between traditional taxi drivers and ride-sharing app drivers have intensified in cities like Casablanca, with calls for legal regulation of these services.",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-08T09:00:27+00:00",
+      "salience": 0.4623,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3114,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2024/01/Taxis-vs-applications-1.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "alignment": "independent",
+          "title": "احتقان النقل الحضري يعيد مطلب تقنين التطبيقات الذكية إلى الواجهة بالمغرب",
+          "url": "https://www.hespress.com/%d8%a7%d8%ad%d8%aa%d9%82%d8%a7%d9%86-%d8%a7%d9%84%d9%86%d9%82%d9%84-%d8%a7%d9%84%d8%ad%d8%b6%d8%b1%d9%8a-%d9%8a%d8%b9%d9%8a%d8%af-%d9%85%d8%b7%d9%84%d8%a8-%d8%aa%d9%82%d9%86%d9%8a%d9%86-%d8%a7%d9%84-1789017.html",
+          "lang": "ar",
+          "published_at": "2026-08-08T09:00:27+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-007",
+      "headline_en": "Preparatory class students demand national waiting list for vacant seats in elite schools",
+      "summary_en": "CPGE students call for a national waiting list system to fill vacancies left after admissions process, citing unfilled seats at major institutions.",
+      "topic": "education",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-09T12:00:59+00:00",
+      "salience": 0.4719,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9594,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2025/06/baccalaureat-1-1.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "alignment": "independent",
+          "title": "طلبة الأقسام التحضيرية يطالبون بلائحة انتظار وطنية لتعويض المقاعد الشاغرة",
+          "url": "https://www.hespress.com/%d8%b7%d9%84%d8%a8%d8%a9-%d8%a7%d9%84%d8%a3%d9%82%d8%b3%d8%a7%d9%85-%d8%a7%d9%84%d8%aa%d8%ad%d8%b6%d9%8a%d8%b1%d9%8a%d8%a9-%d9%8a%d8%b7%d8%a7%d9%84%d8%a8%d9%88%d9%86-%d8%a8%d9%84%d8%a7%d8%a6%d8%ad-1789686.html",
+          "lang": "ar",
+          "published_at": "2026-08-09T12:00:59+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-022",
+      "headline_en": "Three dirhams too many? The hidden battle over diesel price calculations",
+      "summary_en": "Opposition PJD deputy questions apparent disconnect between crude oil price increases and domestic fuel pump prices.",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-08T12:39:39+00:00",
+      "salience": 0.4725,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3626,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/6FFXVSTLKVD5LK3IUIIQRBZW6M.jpg?auth=97c462fabdbcd4c29cce4752b86b1282fe65f405ae5b5ab520e7f3bf0f7a33b2&smart=true&width=1600&height=1066",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "alignment": "palace_close",
+          "title": "Trois dirhams de trop? Ce que cache la bataille des chiffres sur le gasoil",
+          "url": "https://fr.le360.ma/economie/trois-dirhams-de-trop-ce-que-cache-la-bataille-des-chiffres-sur-le-gasoil_VBXGJHJUSZF7PE5F32CTPDUDYI/",
+          "lang": "fr",
+          "published_at": "2026-08-08T12:39:39+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-010",
+      "headline_en": "September dialogue round sparks disputes over government capacity to implement agreements",
+      "summary_en": "Morocco's largest union confederation questions whether a caretaker government can commit to new labour agreements with financial and social impact.",
+      "topic": "labour",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-08T11:00:16+00:00",
+      "salience": 0.4677,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3384,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2025/09/Dialogue-social-Akhannouch-syndicats.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "alignment": "independent",
+          "title": "\"جولة شتنبر\" للحوار الاجتماعي تثير الخلافات بخصوص الفاعل الحكومي",
+          "url": "https://www.hespress.com/%d8%ac%d9%88%d9%84%d8%a9-%d8%b4%d8%aa%d9%86%d8%a8%d8%b1-%d9%84%d9%84%d8%ad%d9%88%d8%a7%d8%b1-%d8%a7%d9%84%d8%a7%d8%ac%d8%aa%d9%85%d8%a7%d8%b9%d9%8a-%d8%aa%d8%ab%d9%8a%d8%b1-%d8%a7%d9%84%d8%ae-1788780.html",
+          "lang": "ar",
+          "published_at": "2026-08-08T11:00:16+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-012",
+      "headline_en": "Closed neighbourhood markets trigger Interior Ministry investigations into multi-billion dirham project irregularities",
+      "summary_en": "Regional reports flag management failures and stalled implementation in neighbourhood market projects with billion-dirham budgets across multiple regions.",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-08T15:00:18+00:00",
+      "salience": 0.48,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3998,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/08/marche-proche.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "alignment": "independent",
+          "title": "أسواق القرب المغلقة تستنفر الداخلية .. أبحاث في مشاريع بملايير الدراهم",
+          "url": "https://www.hespress.com/%d8%a3%d8%b3%d9%88%d8%a7%d9%82-%d8%a7%d9%84%d9%82%d8%b1%d8%a8-%d8%a7%d9%84%d9%85%d8%ba%d9%84%d9%82%d8%a9-%d8%aa%d8%b3%d8%aa%d9%86%d9%81%d8%b1-%d8%a7%d9%84%d8%af%d8%a7%d8%ae%d9%84%d9%8a%d8%a9-%d8%a3-1788760.html",
+          "lang": "ar",
+          "published_at": "2026-08-08T15:00:18+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
       "id": "mo-20260809-008",
       "headline_en": "University heads settle dispute over registration fees for part-time employee training",
       "summary_en": "Rectors affirm universities can charge registration fees for part-time vocational training without affecting free full-time education for students.",
@@ -450,11 +441,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T03:00:15+00:00",
-      "salience": 0.4122,
+      "salience": 0.4118,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.661,
+        "recency": 0.6591,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -485,11 +476,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T11:51:14+00:00",
-      "salience": 0.3311,
+      "salience": 0.3306,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9557,
+        "recency": 0.9529,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -520,11 +511,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T09:30:28+00:00",
-      "salience": 0.3438,
+      "salience": 0.3436,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3188,
+        "recency": 0.3179,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -555,11 +546,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T09:50:30+00:00",
-      "salience": 0.3447,
+      "salience": 0.3445,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3233,
+        "recency": 0.3224,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -590,11 +581,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T02:08:06+00:00",
-      "salience": 0.2675,
+      "salience": 0.2671,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6375,
+        "recency": 0.6356,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -625,11 +616,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T12:29:00+00:00",
-      "salience": 0.2122,
+      "salience": 0.212,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3609,
+        "recency": 0.3599,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -658,13 +649,13 @@
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-08-08T13:00:18+00:00",
-      "salience": 0.2138,
+      "salience": 0.2136,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3689,
+        "recency": 0.3678,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -695,11 +686,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T11:00:00+00:00",
-      "salience": 0.2325,
+      "salience": 0.2319,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9223,
+        "recency": 0.9196,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -720,6 +711,41 @@
       ]
     },
     {
+      "id": "mo-20260809-085",
+      "headline_en": "Évènements de Sebta: un rapport alerte sur une crise de confiance et appelle à un nouveau contrat avec la jeunesse",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-08T19:04:04+00:00",
+      "salience": 0.2347,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4735,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/3R67QDHEGJGN7M2NGFJVM66G6U.jpg?auth=82a949d4e50e4dbdd6cfb0dad9f125abc133c0bc68de27edb7e866088156d856&smart=true&width=9010&height=6000",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "alignment": "palace_close",
+          "title": "Évènements de Sebta: un rapport alerte sur une crise de confiance et appelle à un nouveau contrat avec la jeunesse",
+          "url": "https://fr.le360.ma/politique/evenements-de-sebta-un-rapport-alerte-sur-une-crise-de-confiance-et-appelle-a-un-nouveau-contrat_NJVIFEPJJVFNBM4EML2ZRGGM7I/",
+          "lang": "fr",
+          "published_at": "2026-08-08T19:04:04+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
       "id": "mo-20260809-033",
       "headline_en": "من المستندات إلى الجبايات .. \"الداخلية\" تدقق في ملفات للإنعاش العقاري",
       "summary_en": "",
@@ -730,11 +756,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T10:04:06+00:00",
-      "salience": 0.2254,
+      "salience": 0.2249,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8872,
+        "recency": 0.8846,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -765,11 +791,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T11:37:09+00:00",
-      "salience": 0.1893,
+      "salience": 0.1887,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9464,
+        "recency": 0.9437,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -790,41 +816,6 @@
       ]
     },
     {
-      "id": "mo-20260809-062",
-      "headline_en": "الصحراء المغربية.. تطور الموقف الكولومبي نتيجة تبصر وحكمة المغرب بقيادة جلالة الملك",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": null,
-      "labelled": false,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-09T09:40:37+00:00",
-      "salience": 0.2226,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.8728,
-        "burst": 0.0,
-        "beat_affinity": 0.12
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "SNRT News",
-          "alignment": "state",
-          "title": "الصحراء المغربية.. تطور الموقف الكولومبي نتيجة تبصر وحكمة المغرب بقيادة جلالة الملك",
-          "url": "https://snrtnews.com/article/156632",
-          "lang": "ar",
-          "published_at": "2026-08-09T09:40:37+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
       "id": "mo-20260809-111",
       "headline_en": "Vidéo : CEDEAO : l’Eco verra-t-elle enfin le jour en 2027 ?",
       "summary_en": "",
@@ -835,11 +826,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T12:33:05+00:00",
-      "salience": 0.1968,
+      "salience": 0.1962,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9839,
+        "recency": 0.981,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -870,11 +861,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T12:50:00+00:00",
-      "salience": 0.1991,
+      "salience": 0.1985,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9955,
+        "recency": 0.9926,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -895,76 +886,6 @@
       ]
     },
     {
-      "id": "mo-20260809-085",
-      "headline_en": "Évènements de Sebta: un rapport alerte sur une crise de confiance et appelle à un nouveau contrat avec la jeunesse",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": null,
-      "labelled": false,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-08T19:04:04+00:00",
-      "salience": 0.235,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4749,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/3R67QDHEGJGN7M2NGFJVM66G6U.jpg?auth=82a949d4e50e4dbdd6cfb0dad9f125abc133c0bc68de27edb7e866088156d856&smart=true&width=9010&height=6000",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "alignment": "palace_close",
-          "title": "Évènements de Sebta: un rapport alerte sur une crise de confiance et appelle à un nouveau contrat avec la jeunesse",
-          "url": "https://fr.le360.ma/politique/evenements-de-sebta-un-rapport-alerte-sur-une-crise-de-confiance-et-appelle-a-un-nouveau-contrat_NJVIFEPJJVFNBM4EML2ZRGGM7I/",
-          "lang": "fr",
-          "published_at": "2026-08-08T19:04:04+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-094",
-      "headline_en": "M-Automotiv s’implante à Agadir",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": null,
-      "labelled": false,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-09T09:31:00+00:00",
-      "salience": 0.1734,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.867,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "L'Économiste",
-          "alignment": "independent",
-          "title": "M-Automotiv s’implante à Agadir",
-          "url": "https://www.leconomiste.com/flash-infos/m-automotiv-simplante-a-agadir/",
-          "lang": "fr",
-          "published_at": "2026-08-09T09:31:00+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
       "id": "mo-20260809-016",
       "headline_en": "2030 World Cup: Spanish political attacks on Morocco clash with facts",
       "summary_en": "",
@@ -975,11 +896,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T07:36:44+00:00",
-      "salience": 0.1989,
+      "salience": 0.1988,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2946,
+        "recency": 0.2938,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -1000,6 +921,41 @@
       ]
     },
     {
+      "id": "mo-20260809-094",
+      "headline_en": "M-Automotiv s’implante à Agadir",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-09T09:31:00+00:00",
+      "salience": 0.1729,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8645,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "L'Économiste",
+          "alignment": "independent",
+          "title": "M-Automotiv s’implante à Agadir",
+          "url": "https://www.leconomiste.com/flash-infos/m-automotiv-simplante-a-agadir/",
+          "lang": "fr",
+          "published_at": "2026-08-09T09:31:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
       "id": "mo-20260809-042",
       "headline_en": "سيول مفاجئة تجتاح أيت عباس بأزيلال",
       "summary_en": "",
@@ -1010,11 +966,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T09:26:19+00:00",
-      "salience": 0.1728,
+      "salience": 0.1723,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8642,
+        "recency": 0.8617,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1045,11 +1001,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T11:10:00+00:00",
-      "salience": 0.1857,
+      "salience": 0.1852,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9287,
+        "recency": 0.926,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1070,6 +1026,41 @@
       ]
     },
     {
+      "id": "mo-20260809-062",
+      "headline_en": "الصحراء المغربية.. تطور الموقف الكولومبي نتيجة تبصر وحكمة المغرب بقيادة جلالة الملك",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-09T09:40:37+00:00",
+      "salience": 0.2221,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8703,
+        "burst": 0.0,
+        "beat_affinity": 0.12
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "SNRT News",
+          "alignment": "state",
+          "title": "الصحراء المغربية.. تطور الموقف الكولومبي نتيجة تبصر وحكمة المغرب بقيادة جلالة الملك",
+          "url": "https://snrtnews.com/article/156632",
+          "lang": "ar",
+          "published_at": "2026-08-09T09:40:37+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
       "id": "mo-20260809-089",
       "headline_en": "Le financement bancaire de l’investissement bondit de 32,3% pour atteindre un record de 344,24 milliards de dirhams à fin juin 2026",
       "summary_en": "",
@@ -1080,11 +1071,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T11:49:13+00:00",
-      "salience": 0.2102,
+      "salience": 0.21,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3511,
+        "recency": 0.3501,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -1115,11 +1106,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T10:02:40+00:00",
-      "salience": 0.1773,
+      "salience": 0.1767,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8863,
+        "recency": 0.8837,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1140,41 +1131,6 @@
       ]
     },
     {
-      "id": "mo-20260809-015",
-      "headline_en": "Morocco women's team shows development and upward trajectory to the top",
-      "summary_en": "",
-      "topic": "sport",
-      "beat_relevance": "off_beat",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": true,
-      "day_n": 1,
-      "first_published": "2026-08-09T11:37:09+00:00",
-      "salience": 0.1893,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.9464,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "SNRT News",
-          "alignment": "state",
-          "title": "المنتخب المغربي النسوي .. تطور ومسار متصاعد نحو القمة",
-          "url": "https://snrtnews.com/article/156654",
-          "lang": "ar",
-          "published_at": "2026-08-09T11:37:09+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
       "id": "mo-20260809-109",
       "headline_en": "Vidéo : Monténégro : quand l’art monumental renoue avec ses origines",
       "summary_en": "",
@@ -1185,11 +1141,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T12:33:05+00:00",
-      "salience": 0.1968,
+      "salience": 0.1962,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9839,
+        "recency": 0.981,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1210,6 +1166,41 @@
       ]
     },
     {
+      "id": "mo-20260809-015",
+      "headline_en": "Morocco women's team shows development and upward trajectory to the top",
+      "summary_en": "",
+      "topic": "sport",
+      "beat_relevance": "off_beat",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": true,
+      "day_n": 1,
+      "first_published": "2026-08-09T11:37:09+00:00",
+      "salience": 0.1887,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9437,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "SNRT News",
+          "alignment": "state",
+          "title": "المنتخب المغربي النسوي .. تطور ومسار متصاعد نحو القمة",
+          "url": "https://snrtnews.com/article/156654",
+          "lang": "ar",
+          "published_at": "2026-08-09T11:37:09+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
       "id": "mo-20260809-114",
       "headline_en": "Vidéo : Sénégal : À Dakar, le déjeuner se savoure aussi les pieds dans l’eau !",
       "summary_en": "",
@@ -1220,11 +1211,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T12:33:05+00:00",
-      "salience": 0.1968,
+      "salience": 0.1962,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9839,
+        "recency": 0.981,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1255,11 +1246,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T12:16:00+00:00",
-      "salience": 0.1945,
+      "salience": 0.1939,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9723,
+        "recency": 0.9695,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1290,11 +1281,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-09T11:30:00+00:00",
-      "salience": 0.1883,
+      "salience": 0.1878,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9417,
+        "recency": 0.939,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1325,11 +1316,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T09:45:19+00:00",
-      "salience": 0.2231,
+      "salience": 0.2226,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8757,
+        "recency": 0.8732,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -1360,11 +1351,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T11:04:00+00:00",
-      "salience": 0.208,
+      "salience": 0.2079,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3402,
+        "recency": 0.3393,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -1395,11 +1386,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T10:28:00+00:00",
-      "salience": 0.1804,
+      "salience": 0.1799,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.902,
+        "recency": 0.8994,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1430,11 +1421,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T09:20:34+00:00",
-      "salience": 0.1722,
+      "salience": 0.1717,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8608,
+        "recency": 0.8583,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1465,11 +1456,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T10:03:04+00:00",
-      "salience": 0.1773,
+      "salience": 0.1768,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8866,
+        "recency": 0.884,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1500,11 +1491,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T09:43:05+00:00",
-      "salience": 0.1749,
+      "salience": 0.1744,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8743,
+        "recency": 0.8718,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1535,11 +1526,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T09:14:24+00:00",
-      "salience": 0.1714,
+      "salience": 0.1709,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8571,
+        "recency": 0.8546,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1570,11 +1561,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T09:14:24+00:00",
-      "salience": 0.1714,
+      "salience": 0.1709,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8571,
+        "recency": 0.8546,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1605,11 +1596,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T09:12:24+00:00",
-      "salience": 0.1712,
+      "salience": 0.1707,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8559,
+        "recency": 0.8534,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1640,11 +1631,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T09:12:24+00:00",
-      "salience": 0.1712,
+      "salience": 0.1707,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8559,
+        "recency": 0.8534,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1675,11 +1666,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T09:05:31+00:00",
-      "salience": 0.1704,
+      "salience": 0.1699,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8518,
+        "recency": 0.8494,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1710,11 +1701,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T09:00:00+00:00",
-      "salience": 0.1697,
+      "salience": 0.1692,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8486,
+        "recency": 0.8461,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1745,11 +1736,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T00:05:05+00:00",
-      "salience": 0.1651,
+      "salience": 0.1647,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5853,
+        "recency": 0.5836,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -1780,11 +1771,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T23:43:34+00:00",
-      "salience": 0.1633,
+      "salience": 0.163,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5766,
+        "recency": 0.5749,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -1815,11 +1806,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T22:21:52+00:00",
-      "salience": 0.157,
+      "salience": 0.1566,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5448,
+        "recency": 0.5432,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -1850,11 +1841,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T07:00:37+00:00",
-      "salience": 0.1562,
+      "salience": 0.1558,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7811,
+        "recency": 0.7788,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1885,11 +1876,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T06:00:45+00:00",
-      "salience": 0.1498,
+      "salience": 0.1494,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7492,
+        "recency": 0.7471,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1920,11 +1911,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T20:36:30+00:00",
-      "salience": 0.1493,
+      "salience": 0.149,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5064,
+        "recency": 0.5049,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -1955,11 +1946,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T04:00:36+00:00",
-      "salience": 0.1379,
+      "salience": 0.1375,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6893,
+        "recency": 0.6873,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1990,11 +1981,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T16:58:07+00:00",
-      "salience": 0.135,
+      "salience": 0.1348,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4351,
+        "recency": 0.4338,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -2025,11 +2016,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T15:46:24+00:00",
-      "salience": 0.1308,
+      "salience": 0.1306,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.414,
+        "recency": 0.4128,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -2060,11 +2051,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T14:55:54+00:00",
-      "salience": 0.1279,
+      "salience": 0.1277,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3997,
+        "recency": 0.3985,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -2095,11 +2086,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T01:00:28+00:00",
-      "salience": 0.1216,
+      "salience": 0.1213,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6082,
+        "recency": 0.6065,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2130,11 +2121,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T12:50:21+00:00",
-      "salience": 0.1213,
+      "salience": 0.1211,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3663,
+        "recency": 0.3653,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -2165,11 +2156,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-09T00:54:36+00:00",
-      "salience": 0.1211,
+      "salience": 0.1208,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6057,
+        "recency": 0.604,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2200,11 +2191,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T11:33:36+00:00",
-      "salience": 0.1175,
+      "salience": 0.1173,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3473,
+        "recency": 0.3463,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -2235,11 +2226,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T09:51:18+00:00",
-      "salience": 0.1127,
+      "salience": 0.1125,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3235,
+        "recency": 0.3226,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -2270,11 +2261,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T22:44:00+00:00",
-      "salience": 0.1106,
+      "salience": 0.1103,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5532,
+        "recency": 0.5516,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2305,11 +2296,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T22:32:47+00:00",
-      "salience": 0.1098,
+      "salience": 0.1095,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5489,
+        "recency": 0.5473,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2340,11 +2331,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T22:32:47+00:00",
-      "salience": 0.1098,
+      "salience": 0.1095,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5489,
+        "recency": 0.5473,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2375,11 +2366,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T08:33:02+00:00",
-      "salience": 0.1093,
+      "salience": 0.1091,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3064,
+        "recency": 0.3055,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -2410,11 +2401,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T08:30:12+00:00",
-      "salience": 0.1092,
+      "salience": 0.109,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3058,
+        "recency": 0.3049,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -2445,11 +2436,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T22:04:30+00:00",
-      "salience": 0.1077,
+      "salience": 0.1073,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5383,
+        "recency": 0.5367,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2480,11 +2471,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T07:17:05+00:00",
-      "salience": 0.1061,
+      "salience": 0.106,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2906,
+        "recency": 0.2898,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -2515,11 +2506,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T21:05:25+00:00",
-      "salience": 0.1033,
+      "salience": 0.103,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5166,
+        "recency": 0.5151,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2550,11 +2541,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T21:00:12+00:00",
-      "salience": 0.103,
+      "salience": 0.1027,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5148,
+        "recency": 0.5133,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2585,11 +2576,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T05:45:02+00:00",
-      "salience": 0.1025,
+      "salience": 0.1024,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2726,
+        "recency": 0.2719,
         "burst": 0.0,
         "beat_affinity": 0.12
       },
@@ -2620,11 +2611,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T20:17:26+00:00",
-      "salience": 0.0999,
+      "salience": 0.0996,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4997,
+        "recency": 0.4982,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2655,11 +2646,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T20:11:04+00:00",
-      "salience": 0.0995,
+      "salience": 0.0992,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4975,
+        "recency": 0.496,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2690,11 +2681,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T19:32:43+00:00",
-      "salience": 0.0969,
+      "salience": 0.0966,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4844,
+        "recency": 0.483,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2725,11 +2716,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T13:34:52+00:00",
-      "salience": 0.0956,
+      "salience": 0.0953,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3778,
+        "recency": 0.3767,
         "burst": 0.0,
         "beat_affinity": 0.05
       },
@@ -2760,11 +2751,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T19:00:24+00:00",
-      "salience": 0.0947,
+      "salience": 0.0945,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4737,
+        "recency": 0.4723,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2795,11 +2786,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:44:00+00:00",
-      "salience": 0.0937,
+      "salience": 0.0934,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4683,
+        "recency": 0.4669,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2830,11 +2821,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:33:27+00:00",
-      "salience": 0.093,
+      "salience": 0.0927,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4649,
+        "recency": 0.4635,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2865,11 +2856,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:16:33+00:00",
-      "salience": 0.0919,
+      "salience": 0.0916,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4595,
+        "recency": 0.4581,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2900,11 +2891,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:16:33+00:00",
-      "salience": 0.0919,
+      "salience": 0.0916,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4595,
+        "recency": 0.4581,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2935,11 +2926,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:16:33+00:00",
-      "salience": 0.0919,
+      "salience": 0.0916,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4595,
+        "recency": 0.4581,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2970,11 +2961,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:16:33+00:00",
-      "salience": 0.0919,
+      "salience": 0.0916,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4595,
+        "recency": 0.4581,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3005,11 +2996,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:06:41+00:00",
-      "salience": 0.0913,
+      "salience": 0.091,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4563,
+        "recency": 0.455,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3040,11 +3031,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:00:50+00:00",
-      "salience": 0.0909,
+      "salience": 0.0906,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4545,
+        "recency": 0.4532,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3075,11 +3066,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:00:40+00:00",
-      "salience": 0.0909,
+      "salience": 0.0906,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4544,
+        "recency": 0.4531,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3110,11 +3101,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-08T17:07:01+00:00",
-      "salience": 0.0876,
+      "salience": 0.0873,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4378,
+        "recency": 0.4365,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3145,11 +3136,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T16:58:14+00:00",
-      "salience": 0.087,
+      "salience": 0.0868,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4351,
+        "recency": 0.4339,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3180,11 +3171,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T16:40:56+00:00",
-      "salience": 0.086,
+      "salience": 0.0857,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4299,
+        "recency": 0.4287,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3215,11 +3206,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T16:24:15+00:00",
-      "salience": 0.085,
+      "salience": 0.0848,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.425,
+        "recency": 0.4238,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3250,11 +3241,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T16:12:38+00:00",
-      "salience": 0.0843,
+      "salience": 0.0841,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4216,
+        "recency": 0.4203,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3285,11 +3276,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T16:12:38+00:00",
-      "salience": 0.0843,
+      "salience": 0.0841,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4216,
+        "recency": 0.4203,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3320,11 +3311,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T16:10:11+00:00",
-      "salience": 0.0842,
+      "salience": 0.0839,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4209,
+        "recency": 0.4196,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3355,11 +3346,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T09:35:47+00:00",
-      "salience": 0.084,
+      "salience": 0.0838,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.32,
+        "recency": 0.3191,
         "burst": 0.0,
         "beat_affinity": 0.05
       },
@@ -3390,11 +3381,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T16:05:00+00:00",
-      "salience": 0.0839,
+      "salience": 0.0836,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4193,
+        "recency": 0.4181,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3425,11 +3416,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T15:52:12+00:00",
-      "salience": 0.0831,
+      "salience": 0.0829,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4156,
+        "recency": 0.4144,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3460,11 +3451,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T15:44:04+00:00",
-      "salience": 0.0827,
+      "salience": 0.0824,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4133,
+        "recency": 0.4121,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3495,11 +3486,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T15:44:04+00:00",
-      "salience": 0.0827,
+      "salience": 0.0824,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4133,
+        "recency": 0.4121,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3530,11 +3521,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T15:44:04+00:00",
-      "salience": 0.0827,
+      "salience": 0.0824,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4133,
+        "recency": 0.4121,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3565,11 +3556,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T15:25:58+00:00",
-      "salience": 0.0816,
+      "salience": 0.0814,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4081,
+        "recency": 0.4069,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3600,11 +3591,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T15:09:58+00:00",
-      "salience": 0.0807,
+      "salience": 0.0805,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4036,
+        "recency": 0.4024,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3635,11 +3626,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T15:02:22+00:00",
-      "salience": 0.0803,
+      "salience": 0.0801,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4015,
+        "recency": 0.4003,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3670,11 +3661,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T14:38:23+00:00",
-      "salience": 0.079,
+      "salience": 0.0787,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3949,
+        "recency": 0.3937,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3705,11 +3696,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T14:33:11+00:00",
-      "salience": 0.0787,
+      "salience": 0.0785,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3934,
+        "recency": 0.3923,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3740,11 +3731,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-08T14:02:30+00:00",
-      "salience": 0.077,
+      "salience": 0.0768,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3851,
+        "recency": 0.384,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3775,11 +3766,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T14:02:37+00:00",
-      "salience": 0.077,
+      "salience": 0.0768,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3852,
+        "recency": 0.3841,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3810,11 +3801,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T13:56:16+00:00",
-      "salience": 0.0767,
+      "salience": 0.0765,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3835,
+        "recency": 0.3824,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3835,41 +3826,6 @@
       ]
     },
     {
-      "id": "mo-20260809-101",
-      "headline_en": "USA : Un professeur marocain ouvre une nouvelle piste pour le dépistage précoce d’Alzheimer",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": null,
-      "labelled": false,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-08T13:27:00+00:00",
-      "salience": 0.0752,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3758,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "L'Économiste",
-          "alignment": "independent",
-          "title": "USA : Un professeur marocain ouvre une nouvelle piste pour le dépistage précoce d’Alzheimer",
-          "url": "https://www.leconomiste.com/flash-infos/usa-un-professeur-marocain-ouvre-une-nouvelle-piste-pour-le-depistage-precoce-dalzheimer/",
-          "lang": "fr",
-          "published_at": "2026-08-08T13:27:00+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
       "id": "mo-20260809-088",
       "headline_en": "Défense: Rabat et Washington testent un missile de croisière, premier tir réel au centre AMTEC de Tan-Tan",
       "summary_en": "",
@@ -3880,11 +3836,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T13:26:25+00:00",
-      "salience": 0.0751,
+      "salience": 0.0749,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3756,
+        "recency": 0.3745,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3905,6 +3861,41 @@
       ]
     },
     {
+      "id": "mo-20260809-101",
+      "headline_en": "USA : Un professeur marocain ouvre une nouvelle piste pour le dépistage précoce d’Alzheimer",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-08T13:27:00+00:00",
+      "salience": 0.0749,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3747,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "L'Économiste",
+          "alignment": "independent",
+          "title": "USA : Un professeur marocain ouvre une nouvelle piste pour le dépistage précoce d’Alzheimer",
+          "url": "https://www.leconomiste.com/flash-infos/usa-un-professeur-marocain-ouvre-une-nouvelle-piste-pour-le-depistage-precoce-dalzheimer/",
+          "lang": "fr",
+          "published_at": "2026-08-08T13:27:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
       "id": "mo-20260809-029",
       "headline_en": "المغرب يقوي نقل وتحلية مياه البحر",
       "summary_en": "",
@@ -3915,11 +3906,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T13:22:08+00:00",
-      "salience": 0.0749,
+      "salience": 0.0747,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3745,
+        "recency": 0.3734,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3950,11 +3941,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T13:06:04+00:00",
-      "salience": 0.0741,
+      "salience": 0.0739,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3703,
+        "recency": 0.3693,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3985,11 +3976,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T12:00:26+00:00",
-      "salience": 0.0708,
+      "salience": 0.0706,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3538,
+        "recency": 0.3528,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -4020,11 +4011,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-08T11:42:48+00:00",
-      "salience": 0.0699,
+      "salience": 0.0697,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3495,
+        "recency": 0.3485,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -4055,11 +4046,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T10:22:03+00:00",
-      "salience": 0.0661,
+      "salience": 0.0659,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3305,
+        "recency": 0.3295,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -4090,11 +4081,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T09:20:11+00:00",
-      "salience": 0.0633,
+      "salience": 0.0631,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3166,
+        "recency": 0.3157,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -4125,11 +4116,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T08:22:03+00:00",
-      "salience": 0.0608,
+      "salience": 0.0606,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3041,
+        "recency": 0.3032,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -4160,11 +4151,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T07:00:22+00:00",
-      "salience": 0.0575,
+      "salience": 0.0573,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2873,
+        "recency": 0.2865,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -4195,11 +4186,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-08T01:42:26+00:00",
-      "salience": 0.0461,
+      "salience": 0.0459,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2304,
+        "recency": 0.2297,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
