@@ -2,13 +2,13 @@
   "country": "morocco",
   "display_name": "Morocco",
   "country_code": "MA",
-  "generated_at": "2026-08-09T15:25:52.263138+00:00",
+  "generated_at": "2026-08-09T15:30:51.320084+00:00",
   "digest_date": "2026-08-09",
   "window_hours": 48,
   "stats": {
-    "articles": 222,
+    "articles": 221,
     "stories": 176,
-    "visible": 134,
+    "visible": 135,
     "corroboration_only": 0,
     "dropped_gate0": 1,
     "dropped_junk": 11,
@@ -64,7 +64,7 @@
     {
       "id": "snrt",
       "name": "SNRT News",
-      "count": 32
+      "count": 31
     },
     {
       "id": "medi1",
@@ -84,11 +84,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T09:16:58+00:00",
-      "salience": 0.9905,
+      "salience": 0.9899,
       "components": {
         "attention_mass": 1.0,
         "alignment_entropy": 0.875,
-        "recency": 0.9527,
+        "recency": 0.9494,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -181,16 +181,6 @@
           "is_lead": false
         },
         {
-          "source_name": "Yabiladi",
-          "newsroom": "yabiladi",
-          "alignment": "diaspora",
-          "title": "La Colombie retire sa reconnaissance de la RASD et reconnaît la souveraineté du Maroc sur le Sahara",
-          "url": "https://www.yabiladi.com/articles/details/200314/colombie-retire-reconnaissance-rasd-reconna.html",
-          "lang": "fr",
-          "published_at": "2026-08-08T10:39:13+00:00",
-          "is_lead": false
-        },
-        {
           "source_name": "L'Économiste",
           "newsroom": "leconomiste",
           "alignment": "independent",
@@ -243,11 +233,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T18:25:00+00:00",
-      "salience": 0.6465,
+      "salience": 0.6463,
       "components": {
         "attention_mass": 0.4608,
         "alignment_entropy": 1.0,
-        "recency": 0.3109,
+        "recency": 0.3099,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -291,7 +281,7 @@
       ]
     },
     {
-      "id": "mo-20260809-085",
+      "id": "mo-20260809-084",
       "headline_en": "Casablanca launches 1.5 billion dollar mega-project to convert waste into electricity",
       "summary_en": "Casablanca is launching a 1.5 billion dollar waste-to-energy project expected to begin operations in mid-2030, transforming a major landfill while generating electricity for approximately one million people.",
       "topic": "economy, business and finance",
@@ -301,11 +291,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T17:43:10+00:00",
-      "salience": 0.6118,
+      "salience": 0.6114,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.5198,
+        "recency": 0.518,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -348,11 +338,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T22:00:34+00:00",
-      "salience": 0.6117,
+      "salience": 0.6112,
       "components": {
         "attention_mass": 0.4608,
         "alignment_entropy": 1.0,
-        "recency": 0.7369,
+        "recency": 0.7344,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -426,11 +416,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T12:31:18+00:00",
-      "salience": 0.5772,
+      "salience": 0.5766,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8858,
+        "recency": 0.8828,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -462,11 +452,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T14:03:19+00:00",
-      "salience": 0.5889,
+      "salience": 0.5882,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9443,
+        "recency": 0.941,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -488,63 +478,6 @@
       ]
     },
     {
-      "id": "mo-20260809-096",
-      "headline_en": "Migration crisis in Ceuta: AMDH demands inquiry to determine responsibilities",
-      "summary_en": "The Moroccan Human Rights Association has called for an independent investigation into events at Ceuta and Melilla on July 30-31, reporting 141 deaths and stating that 111 people have been detained for alleged involvement.",
-      "topic": "crime, law and justice",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-07T15:45:00+00:00",
-      "salience": 0.6172,
-      "components": {
-        "attention_mass": 0.4608,
-        "alignment_entropy": 0.9183,
-        "recency": 0.1644,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "diaspora",
-        "independent"
-      ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/08/amdh-ceuta-migrants.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress FR",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "Crise migratoire à Sebta : l’AMDH réclame une enquête pour déterminer les responsabilités",
-          "url": "https://fr.hespress.com/484442-crise-migratoire-a-sebta-lamdh-reclame-une-enquete-pour-determiner-les-responsabilites.html",
-          "lang": "fr",
-          "published_at": "2026-08-07T20:05:49+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
-          "alignment": "independent",
-          "title": "L'AMDH estime à 141 le nombre de morts à Sebta et Melilia",
-          "url": "https://telquel.ma/instant-t/2026/08/07/lamdh-estime-a-141-le-nombre-de-morts-a-sebta-et-melilia_2002686/",
-          "lang": "fr",
-          "published_at": "2026-08-07T15:52:41+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Yabiladi",
-          "newsroom": "yabiladi",
-          "alignment": "diaspora",
-          "title": "Migration à Ceuta : L’AMDH interpelle le Maroc, l’Espagne et l’UE",
-          "url": "https://www.yabiladi.com/articles/details/200288/migration-ceuta-l-amdh-interpelle-maroc.html",
-          "lang": "fr",
-          "published_at": "2026-08-07T15:45:00+00:00",
-          "is_lead": false
-        }
-      ]
-    },
-    {
       "id": "mo-20260809-031",
       "headline_en": "Preparatory class students demand national waiting list to fill vacant seats",
       "summary_en": "Preparatory cycle students called for a national waiting list to fill vacant seats in elite schools after allocation rounds, citing annual shortages in elite institutions.",
@@ -555,11 +488,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T12:00:59+00:00",
-      "salience": 0.5735,
+      "salience": 0.5729,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8674,
+        "recency": 0.8644,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -581,7 +514,7 @@
       ]
     },
     {
-      "id": "mo-20260809-090",
+      "id": "mo-20260809-089",
       "headline_en": "Government launches evaluation of 'Daâm Sakane' housing programme after two years",
       "summary_en": "The government is evaluating the \"Daâm Sakane\" direct housing assistance program two years after its 2024 launch to assess results and determine post-2028 orientations.",
       "topic": "economy, business and finance",
@@ -591,11 +524,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T14:55:20+00:00",
-      "salience": 0.5958,
+      "salience": 0.5951,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.979,
+        "recency": 0.9756,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -617,43 +550,7 @@
       ]
     },
     {
-      "id": "mo-20260809-123",
-      "headline_en": "Sebta: OMDH expresses concern over the humanitarian situation in the occupied city",
-      "summary_en": "Morocco's human rights organisation expressed concern over alleged violations against Moroccan citizens in Ceuta during recent illegal crossings.",
-      "topic": "crime, law and justice",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-09T13:40:00+00:00",
-      "salience": 0.5858,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.9291,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/4V73SISI3FHPXLN3D26ZDFQ374.jpg?auth=b33d1b71eaade8406a78ce600cfb4ecf5b79676f59326b48d77fa4a814d6eaf8&smart=true&width=7472&height=4983",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Sebta: l’OMDH se dit préoccupée par la situation humanitaire dans la ville occupée",
-          "url": "https://fr.le360.ma/societe/sebta-lomdh-se-dit-preoccupee-par-la-situation-humanitaire-dans-la-ville-occupee_XJ232DHJGFG4BO4CPB252N277Q/",
-          "lang": "fr",
-          "published_at": "2026-08-09T13:40:00+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-092",
+      "id": "mo-20260809-091",
       "headline_en": "University presidents 'defend' part-time arrangements fees and reject politicization",
       "summary_en": "University presidents defend fees for part-time study programs, asserting institutional autonomy and rejecting politicization of the debate.",
       "topic": "education",
@@ -663,11 +560,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T11:10:00+00:00",
-      "salience": 0.5674,
+      "salience": 0.5669,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8372,
+        "recency": 0.8343,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -689,6 +586,42 @@
       ]
     },
     {
+      "id": "mo-20260809-122",
+      "headline_en": "Sebta: OMDH expresses concern over the humanitarian situation in the occupied city",
+      "summary_en": "Morocco's human rights organisation expressed concern over alleged violations against Moroccan citizens in Ceuta during recent illegal crossings.",
+      "topic": "crime, law and justice",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-09T13:40:00+00:00",
+      "salience": 0.5852,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9259,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/4V73SISI3FHPXLN3D26ZDFQ374.jpg?auth=b33d1b71eaade8406a78ce600cfb4ecf5b79676f59326b48d77fa4a814d6eaf8&smart=true&width=7472&height=4983",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "Sebta: l’OMDH se dit préoccupée par la situation humanitaire dans la ville occupée",
+          "url": "https://fr.le360.ma/societe/sebta-lomdh-se-dit-preoccupee-par-la-situation-humanitaire-dans-la-ville-occupee_XJ232DHJGFG4BO4CPB252N277Q/",
+          "lang": "fr",
+          "published_at": "2026-08-09T13:40:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
       "id": "mo-20260809-044",
       "headline_en": "Flash floods sweep through Ait Abbès in Azilal",
       "summary_en": "A severe thunderstorm with flash floods struck Aït Abbas in Azilal province on Saturday, damaging infrastructure, roads, and agricultural land.",
@@ -699,11 +632,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T09:26:19+00:00",
-      "salience": 0.5558,
+      "salience": 0.5553,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.779,
+        "recency": 0.7763,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -725,90 +658,7 @@
       ]
     },
     {
-      "id": "mo-20260809-073",
-      "headline_en": "Private football academies and schools: conditions for establishment in Morocco",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-07T20:33:11+00:00",
-      "salience": 0.5631,
-      "components": {
-        "attention_mass": 0.2696,
-        "alignment_entropy": 1.0,
-        "recency": 0.8765,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent",
-        "state"
-      ],
-      "image_url": "https://cdn.snrtnews.com/sites/default/files/2026/08/07/afp_20140614_nic6338321_v2_midres_moroccothemefootball1-1786137827.jpg",
-      "articles": [
-        {
-          "source_name": "L'Économiste",
-          "newsroom": "leconomiste",
-          "alignment": "independent",
-          "title": "Foot : La FRMF interdit la création d'académies et d'écoles portant des noms de clubs étrangers",
-          "url": "https://www.leconomiste.com/flash-infos/foot-la-frmf-interdit-la-creation-dacademies-et-decoles-portant-des-noms-de-clubs-etrangers/",
-          "lang": "fr",
-          "published_at": "2026-08-09T12:16:00+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "SNRT News",
-          "newsroom": "snrt",
-          "alignment": "state",
-          "title": "أكاديميات ومدارس كرة القدم الخاصة.. إليكم شروط إنشائها بالمغرب",
-          "url": "https://snrtnews.com/article/156604",
-          "lang": "ar",
-          "published_at": "2026-08-07T20:33:11+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-126",
-      "headline_en": "Pensions: 340.8 billion dirhams in reserves, but CMR has only 5 to 6 years of viability left",
-      "summary_en": "Morocco's pension systems hold 340.8 billion dirhams in reserves, but the CMR pension fund has only 5-6 years of financial viability remaining, a stability report warns.",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-09T09:45:19+00:00",
-      "salience": 0.5579,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.7894,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/GZG6W43E5NFMFHK6WUQ6F4AAZI.jpg?auth=8f0fd64df5e788e4f702d90f22eb1cda2856a52368b776e381416c45b906211c&smart=true&width=6000&height=4000",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Retraites: 340,8 milliards de dirhams de réserves, mais la CMR n’a plus que 5 à 6 ans de viabilité",
-          "url": "https://fr.le360.ma/economie/retraites-3408-milliards-de-dirhams-de-reserves-mais-la-cmr-na-plus-que-5-a-6-ans-de-viabilite_OE6L4T6ZDNDVTPXFSXUIWPVBPQ/",
-          "lang": "fr",
-          "published_at": "2026-08-09T09:45:19+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-091",
+      "id": "mo-20260809-090",
       "headline_en": "Facing security pressure, migration networks to Ceuta shift to employment groups and WhatsApp",
       "summary_en": "",
       "topic": "crime, law and justice",
@@ -818,11 +668,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T13:02:49+00:00",
-      "salience": 0.5811,
+      "salience": 0.5805,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9054,
+        "recency": 0.9023,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -844,6 +694,42 @@
       ]
     },
     {
+      "id": "mo-20260809-125",
+      "headline_en": "Pensions: 340.8 billion dirhams in reserves, but CMR has only 5 to 6 years of viability left",
+      "summary_en": "Morocco's pension systems hold 340.8 billion dirhams in reserves, but the CMR pension fund has only 5-6 years of financial viability remaining, a stability report warns.",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-09T09:45:19+00:00",
+      "salience": 0.5573,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7867,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/GZG6W43E5NFMFHK6WUQ6F4AAZI.jpg?auth=8f0fd64df5e788e4f702d90f22eb1cda2856a52368b776e381416c45b906211c&smart=true&width=6000&height=4000",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "Retraites: 340,8 milliards de dirhams de réserves, mais la CMR n’a plus que 5 à 6 ans de viabilité",
+          "url": "https://fr.le360.ma/economie/retraites-3408-milliards-de-dirhams-de-reserves-mais-la-cmr-na-plus-que-5-a-6-ans-de-viabilite_OE6L4T6ZDNDVTPXFSXUIWPVBPQ/",
+          "lang": "fr",
+          "published_at": "2026-08-09T09:45:19+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
       "id": "mo-20260809-032",
       "headline_en": "Interior Ministry audits files in real estate stimulus programme over documents and tax issues",
       "summary_en": "Morocco's Interior Ministry has ordered regional authorities to accelerate investigations into real estate development files following reports that some projects obtained suspicious exemptions before completing legal procedures.",
@@ -854,11 +740,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T10:04:06+00:00",
-      "salience": 0.56,
+      "salience": 0.5594,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7998,
+        "recency": 0.797,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -890,11 +776,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T16:33:02+00:00",
-      "salience": 0.5414,
+      "salience": 0.5409,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.7679,
+        "recency": 0.7652,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -936,11 +822,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T20:00:01+00:00",
-      "salience": 0.489,
+      "salience": 0.4887,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.445,
+        "recency": 0.4435,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -962,6 +848,52 @@
       ]
     },
     {
+      "id": "mo-20260809-095",
+      "headline_en": "Migration crisis in Ceuta: AMDH demands inquiry to determine responsibilities",
+      "summary_en": "Human rights group AMDH claims 141 migrants died in Sebta and Melilla on 30-31 July and calls for independent inquiry; 111 people detained on suspicion of involvement.",
+      "topic": "crime, law and justice",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-07T15:52:41+00:00",
+      "salience": 0.5406,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": -0.0,
+        "recency": 0.1638,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/08/amdh-ceuta-migrants.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress FR",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "Crise migratoire à Sebta : l’AMDH réclame une enquête pour déterminer les responsabilités",
+          "url": "https://fr.hespress.com/484442-crise-migratoire-a-sebta-lamdh-reclame-une-enquete-pour-determiner-les-responsabilites.html",
+          "lang": "fr",
+          "published_at": "2026-08-07T20:05:49+00:00",
+          "is_lead": true
+        },
+        {
+          "source_name": "TelQuel",
+          "newsroom": "telquel",
+          "alignment": "independent",
+          "title": "L'AMDH estime à 141 le nombre de morts à Sebta et Melilia",
+          "url": "https://telquel.ma/instant-t/2026/08/07/lamdh-estime-a-141-le-nombre-de-morts-a-sebta-et-melilia_2002686/",
+          "lang": "fr",
+          "published_at": "2026-08-07T15:52:41+00:00",
+          "is_lead": false
+        }
+      ]
+    },
+    {
       "id": "mo-20260809-003",
       "headline_en": "1,008 children and adolescents benefit from DGSN holiday camps in Bouznika",
       "summary_en": "",
@@ -972,11 +904,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T08:22:00+00:00",
-      "salience": 0.4941,
+      "salience": 0.4935,
       "components": {
         "attention_mass": 0.4608,
         "alignment_entropy": 0.9183,
-        "recency": 0.8489,
+        "recency": 0.846,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -1019,7 +951,43 @@
       ]
     },
     {
-      "id": "mo-20260809-093",
+      "id": "mo-20260809-037",
+      "headline_en": "Disagreements delay implementation of \"free services\" decree in private schools",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-08T17:00:03+00:00",
+      "salience": 0.4783,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3914,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2023/01/ecole-privee.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "الخلافات تؤجل تنزيل مرسوم \"الخدمات المجانية\" في المدارس الخصوصية",
+          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%ae%d9%84%d8%a7%d9%81%d8%a7%d8%aa-%d8%aa%d8%a4%d8%ac%d9%84-%d8%aa%d9%86%d8%b2%d9%8a%d9%84-%d9%85%d8%b1%d8%b3%d9%88%d9%85-%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d9%85-1789289.html",
+          "lang": "ar",
+          "published_at": "2026-08-08T17:00:03+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-092",
       "headline_en": "Official report warns of new challenges for Moroccan youth",
       "summary_en": "",
       "topic": "politics",
@@ -1029,11 +997,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T20:17:26+00:00",
-      "salience": 0.4901,
+      "salience": 0.4898,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4504,
+        "recency": 0.4489,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1055,7 +1023,7 @@
       ]
     },
     {
-      "id": "mo-20260809-120",
+      "id": "mo-20260809-119",
       "headline_en": "Dar Lkabranate. EP-219. When the regime saves the planet… by preventing Algerians from driving",
       "summary_en": "",
       "topic": "politics",
@@ -1065,11 +1033,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T15:00:05+00:00",
-      "salience": 0.4765,
+      "salience": 0.4758,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9823,
+        "recency": 0.9789,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -1101,11 +1069,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:00:50+00:00",
-      "salience": 0.4819,
+      "salience": 0.4817,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4097,
+        "recency": 0.4083,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1137,11 +1105,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T15:09:47+00:00",
-      "salience": 0.4778,
+      "salience": 0.4771,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9889,
+        "recency": 0.9855,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -1173,11 +1141,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T15:09:58+00:00",
-      "salience": 0.4728,
+      "salience": 0.4725,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3638,
+        "recency": 0.3626,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1199,7 +1167,7 @@
       ]
     },
     {
-      "id": "mo-20260809-094",
+      "id": "mo-20260809-093",
       "headline_en": "2026 elections: Amazigh memorandum holds parties accountable to commitments",
       "summary_en": "",
       "topic": "politics",
@@ -1209,11 +1177,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T16:40:56+00:00",
-      "salience": 0.4775,
+      "salience": 0.4772,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3876,
+        "recency": 0.3862,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1235,7 +1203,7 @@
       ]
     },
     {
-      "id": "mo-20260809-131",
+      "id": "mo-20260809-130",
       "headline_en": "Defense: Rabat and Washington test cruise missile, first live firing at AMTEC center in Tan-Tan",
       "summary_en": "",
       "topic": "politics",
@@ -1245,11 +1213,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T13:26:25+00:00",
-      "salience": 0.4677,
+      "salience": 0.4675,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3386,
+        "recency": 0.3374,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1271,43 +1239,7 @@
       ]
     },
     {
-      "id": "mo-20260809-037",
-      "headline_en": "Disagreements delay implementation of \"free services\" decree in private schools",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-08T17:00:03+00:00",
-      "salience": 0.4785,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3927,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2023/01/ecole-privee.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "الخلافات تؤجل تنزيل مرسوم \"الخدمات المجانية\" في المدارس الخصوصية",
-          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%ae%d9%84%d8%a7%d9%81%d8%a7%d8%aa-%d8%aa%d8%a4%d8%ac%d9%84-%d8%aa%d9%86%d8%b2%d9%8a%d9%84-%d9%85%d8%b1%d8%b3%d9%88%d9%85-%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d9%85-1789289.html",
-          "lang": "ar",
-          "published_at": "2026-08-08T17:00:03+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-122",
+      "id": "mo-20260809-121",
       "headline_en": "Tourism in Agadir: the destination breaks records and prepares for 2030",
       "summary_en": "",
       "topic": "politics",
@@ -1317,11 +1249,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T14:15:03+00:00",
-      "salience": 0.4704,
+      "salience": 0.4697,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.952,
+        "recency": 0.9487,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -1343,150 +1275,6 @@
       ]
     },
     {
-      "id": "mo-20260809-039",
-      "headline_en": "\"September round\" of social dialogue raises disputes over government role",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-08T11:00:16+00:00",
-      "salience": 0.4612,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3059,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2025/09/Dialogue-social-Akhannouch-syndicats.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "\"جولة شتنبر\" للحوار الاجتماعي تثير الخلافات بخصوص الفاعل الحكومي",
-          "url": "https://www.hespress.com/%d8%ac%d9%88%d9%84%d8%a9-%d8%b4%d8%aa%d9%86%d8%a8%d8%b1-%d9%84%d9%84%d8%ad%d9%88%d8%a7%d8%b1-%d8%a7%d9%84%d8%a7%d8%ac%d8%aa%d9%85%d8%a7%d8%b9%d9%8a-%d8%aa%d8%ab%d9%8a%d8%b1-%d8%a7%d9%84%d8%ae-1788780.html",
-          "lang": "ar",
-          "published_at": "2026-08-08T11:00:16+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-082",
-      "headline_en": "Exchange: dirham appreciates against dollar and depreciates against euro",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-09T14:10:37+00:00",
-      "salience": 0.4698,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.9491,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2021/05/CHANGE1.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress FR",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "Change : le dirham s'apprécie face au dollar et se déprécie vis-à-vis de l'euro",
-          "url": "https://fr.hespress.com/484513-change-le-dirham-sapprecie-face-au-dollar-et-se-deprecie-vis-a-vis-de-leuro-6.html",
-          "lang": "fr",
-          "published_at": "2026-08-09T14:10:37+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-095",
-      "headline_en": "Private doctors demand urgent revision of healthcare pricing",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-08T09:30:28+00:00",
-      "salience": 0.4575,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2874,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/08/medecin.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress FR",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "Tarification des soins : les médecins du privé réclament une révision devenue urgente",
-          "url": "https://fr.hespress.com/484445-tarification-des-soins-les-medecins-du-prive-reclament-une-revision-devenue-urgente.html",
-          "lang": "fr",
-          "published_at": "2026-08-08T09:30:28+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-062",
-      "headline_en": "Migration management: Morocco consolidates its position as regional partner and model",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-08T11:51:45+00:00",
-      "salience": 0.4634,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3171,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": "https://cdn.snrtnews.com/sites/default/files/2026/08/08/migration-1786190435.jpeg",
-      "articles": [
-        {
-          "source_name": "SNRT News",
-          "newsroom": "snrt",
-          "alignment": "state",
-          "title": "تدبير الهجرة .. المغرب يكرس مكانته كشريك ونموذج إقليمي",
-          "url": "https://snrtnews.com/article/156625",
-          "lang": "ar",
-          "published_at": "2026-08-08T11:51:45+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
       "id": "mo-20260809-053",
       "headline_en": "Gang dismantled between Morocco and Spain",
       "summary_en": "",
@@ -1497,11 +1285,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T06:19:50+00:00",
-      "salience": 0.4668,
+      "salience": 0.4665,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.3946,
+        "recency": 0.3933,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -1534,6 +1322,222 @@
       ]
     },
     {
+      "id": "mo-20260809-039",
+      "headline_en": "\"September round\" of social dialogue raises disputes over government role",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-08T11:00:16+00:00",
+      "salience": 0.461,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3049,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2025/09/Dialogue-social-Akhannouch-syndicats.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "\"جولة شتنبر\" للحوار الاجتماعي تثير الخلافات بخصوص الفاعل الحكومي",
+          "url": "https://www.hespress.com/%d8%ac%d9%88%d9%84%d8%a9-%d8%b4%d8%aa%d9%86%d8%a8%d8%b1-%d9%84%d9%84%d8%ad%d9%88%d8%a7%d8%b1-%d8%a7%d9%84%d8%a7%d8%ac%d8%aa%d9%85%d8%a7%d8%b9%d9%8a-%d8%aa%d8%ab%d9%8a%d8%b1-%d8%a7%d9%84%d8%ae-1788780.html",
+          "lang": "ar",
+          "published_at": "2026-08-08T11:00:16+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-081",
+      "headline_en": "Exchange: dirham appreciates against dollar and depreciates against euro",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-09T14:10:37+00:00",
+      "salience": 0.4692,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9458,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2021/05/CHANGE1.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress FR",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "Change : le dirham s'apprécie face au dollar et se déprécie vis-à-vis de l'euro",
+          "url": "https://fr.hespress.com/484513-change-le-dirham-sapprecie-face-au-dollar-et-se-deprecie-vis-a-vis-de-leuro-6.html",
+          "lang": "fr",
+          "published_at": "2026-08-09T14:10:37+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-025",
+      "headline_en": "Urban transport congestion puts call for regulating ride-hailing apps back on Morocco's agenda",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-08T09:00:27+00:00",
+      "salience": 0.4561,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2805,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2024/01/Taxis-vs-applications-1.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "احتقان النقل الحضري يعيد مطلب تقنين التطبيقات الذكية إلى الواجهة بالمغرب",
+          "url": "https://www.hespress.com/%d8%a7%d8%ad%d8%aa%d9%82%d8%a7%d9%86-%d8%a7%d9%84%d9%86%d9%82%d9%84-%d8%a7%d9%84%d8%ad%d8%b6%d8%b1%d9%8a-%d9%8a%d8%b9%d9%8a%d8%af-%d9%85%d8%b7%d9%84%d8%a8-%d8%aa%d9%82%d9%86%d9%8a%d9%86-%d8%a7%d9%84-1789017.html",
+          "lang": "ar",
+          "published_at": "2026-08-08T09:00:27+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-094",
+      "headline_en": "Private doctors demand urgent revision of healthcare pricing",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-08T09:30:28+00:00",
+      "salience": 0.4573,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2864,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/08/medecin.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress FR",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "Tarification des soins : les médecins du privé réclament une révision devenue urgente",
+          "url": "https://fr.hespress.com/484445-tarification-des-soins-les-medecins-du-prive-reclament-une-revision-devenue-urgente.html",
+          "lang": "fr",
+          "published_at": "2026-08-08T09:30:28+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-062",
+      "headline_en": "Migration management: Morocco consolidates its position as regional partner and model",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-08T11:51:45+00:00",
+      "salience": 0.4632,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.316,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": "https://cdn.snrtnews.com/sites/default/files/2026/08/08/migration-1786190435.jpeg",
+      "articles": [
+        {
+          "source_name": "SNRT News",
+          "newsroom": "snrt",
+          "alignment": "state",
+          "title": "تدبير الهجرة .. المغرب يكرس مكانته كشريك ونموذج إقليمي",
+          "url": "https://snrtnews.com/article/156625",
+          "lang": "ar",
+          "published_at": "2026-08-08T11:51:45+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-005",
+      "headline_en": "Washington supports Spanish sovereignty over Ceuta and Melilla",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-08T16:30:45+00:00",
+      "salience": 0.4895,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4476,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "diaspora"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Yabiladi",
+          "newsroom": "yabiladi",
+          "alignment": "diaspora",
+          "title": "Ceuta et Melilla : Washington soutient la souveraineté espagnole",
+          "url": "https://www.yabiladi.com/forum/ceuta-melilla-washington-soutient-souverainete-2-12477420.html",
+          "lang": "fr",
+          "published_at": "2026-08-08T20:13:16+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
       "id": "mo-20260809-038",
       "headline_en": "Will the European Union resort to visas and trade against Moroccans?",
       "summary_en": "",
@@ -1544,11 +1548,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T13:06:04+00:00",
-      "salience": 0.4668,
+      "salience": 0.4665,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3338,
+        "recency": 0.3327,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1570,52 +1574,6 @@
       ]
     },
     {
-      "id": "mo-20260809-005",
-      "headline_en": "Washington supports Spanish sovereignty over Ceuta and Melilla",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-08T16:30:45+00:00",
-      "salience": 0.4898,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4491,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "diaspora"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "Yabiladi",
-          "newsroom": "yabiladi",
-          "alignment": "diaspora",
-          "title": "Ceuta et Melilla : Washington soutient la souveraineté espagnole",
-          "url": "https://www.yabiladi.com/forum/ceuta-melilla-washington-soutient-souverainete-2-12477420.html",
-          "lang": "fr",
-          "published_at": "2026-08-08T20:13:16+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "Yabiladi",
-          "newsroom": "yabiladi",
-          "alignment": "diaspora",
-          "title": "Ceuta et Melilla : Washington soutient la souveraineté espagnole",
-          "url": "https://www.yabiladi.com/articles/details/200324/ceuta-melilla-washington-soutient-souverainet.html",
-          "lang": "fr",
-          "published_at": "2026-08-08T16:30:45+00:00",
-          "is_lead": false
-        }
-      ]
-    },
-    {
       "id": "mo-20260809-167",
       "headline_en": "ECOWAS: will the Eco finally see the light of day in 2027?",
       "summary_en": "",
@@ -1626,11 +1584,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T12:33:05+00:00",
-      "salience": 0.4574,
+      "salience": 0.4568,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8869,
+        "recency": 0.8839,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -1662,11 +1620,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T15:00:18+00:00",
-      "salience": 0.4723,
+      "salience": 0.472,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3614,
+        "recency": 0.3602,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1688,7 +1646,7 @@
       ]
     },
     {
-      "id": "mo-20260809-132",
+      "id": "mo-20260809-131",
       "headline_en": "Three dirhams too many? What the battle of figures over diesel conceals",
       "summary_en": "",
       "topic": "politics",
@@ -1698,11 +1656,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T12:39:39+00:00",
-      "salience": 0.4656,
+      "salience": 0.4653,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3278,
+        "recency": 0.3266,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1734,11 +1692,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T17:06:03+00:00",
-      "salience": 0.4789,
+      "salience": 0.4786,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3944,
+        "recency": 0.393,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1760,7 +1718,7 @@
       ]
     },
     {
-      "id": "mo-20260809-129",
+      "id": "mo-20260809-128",
       "headline_en": "Events in Sebta: a report warns of trust crisis and calls for a new contract with youth",
       "summary_en": "",
       "topic": "politics",
@@ -1770,11 +1728,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T19:04:04+00:00",
-      "salience": 0.4856,
+      "salience": 0.4853,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4281,
+        "recency": 0.4266,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1796,42 +1754,6 @@
       ]
     },
     {
-      "id": "mo-20260809-025",
-      "headline_en": "Urban transport congestion puts call for regulating ride-hailing apps back on Morocco's agenda",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-08T09:00:27+00:00",
-      "salience": 0.4563,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2815,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2024/01/Taxis-vs-applications-1.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "احتقان النقل الحضري يعيد مطلب تقنين التطبيقات الذكية إلى الواجهة بالمغرب",
-          "url": "https://www.hespress.com/%d8%a7%d8%ad%d8%aa%d9%82%d8%a7%d9%86-%d8%a7%d9%84%d9%86%d9%82%d9%84-%d8%a7%d9%84%d8%ad%d8%b6%d8%b1%d9%8a-%d9%8a%d8%b9%d9%8a%d8%af-%d9%85%d8%b7%d9%84%d8%a8-%d8%aa%d9%82%d9%86%d9%8a%d9%86-%d8%a7%d9%84-1789017.html",
-          "lang": "ar",
-          "published_at": "2026-08-08T09:00:27+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
       "id": "mo-20260809-040",
       "headline_en": "Al-Ahdath demands halt to university tuition fees",
       "summary_en": "",
@@ -1842,11 +1764,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T08:33:02+00:00",
-      "salience": 0.4552,
+      "salience": 0.455,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2762,
+        "recency": 0.2752,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1878,11 +1800,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T07:00:22+00:00",
-      "salience": 0.4518,
+      "salience": 0.4516,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.259,
+        "recency": 0.2581,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1914,11 +1836,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T23:30:20+00:00",
-      "salience": 0.4474,
+      "salience": 0.4472,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.298,
+        "recency": 0.297,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -1961,7 +1883,7 @@
       ]
     },
     {
-      "id": "mo-20260809-125",
+      "id": "mo-20260809-124",
       "headline_en": "Military Archives of Vincennes. Ep 5. When the French army recorded Moroccan caïds in eastern Sahara",
       "summary_en": "",
       "topic": "politics",
@@ -1971,11 +1893,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T11:00:00+00:00",
-      "salience": 0.4463,
+      "salience": 0.4457,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8314,
+        "recency": 0.8285,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2007,11 +1929,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T10:28:00+00:00",
-      "salience": 0.4426,
+      "salience": 0.4421,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8131,
+        "recency": 0.8103,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2043,11 +1965,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T18:40:00+00:00",
-      "salience": 0.4409,
+      "salience": 0.4408,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.2656,
+        "recency": 0.2647,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2076,16 +1998,6 @@
           "lang": "fr",
           "published_at": "2026-08-07T18:40:19+00:00",
           "is_lead": false
-        },
-        {
-          "source_name": "Yabiladi",
-          "newsroom": "yabiladi",
-          "alignment": "diaspora",
-          "title": "Mondial 2030 : Malgré les appels à exclure le Maroc, Madrid maintient l’organisation conjointe",
-          "url": "https://www.yabiladi.com/forum/mondial-malgre-appels-exclure-maroc-2-12477348.html",
-          "lang": "fr",
-          "published_at": "2026-08-07T18:40:00+00:00",
-          "is_lead": false
         }
       ]
     },
@@ -2100,11 +2012,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T23:22:16+00:00",
-      "salience": 0.4377,
+      "salience": 0.4376,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1884,
+        "recency": 0.1878,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2126,7 +2038,7 @@
       ]
     },
     {
-      "id": "mo-20260809-081",
+      "id": "mo-20260809-080",
       "headline_en": "Chaouki denounces 'discourse of discouragement' and defends RNI proximity strategy",
       "summary_en": "",
       "topic": "politics",
@@ -2136,11 +2048,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T23:22:52+00:00",
-      "salience": 0.4377,
+      "salience": 0.4376,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1885,
+        "recency": 0.1878,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2172,11 +2084,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T09:43:05+00:00",
-      "salience": 0.4376,
+      "salience": 0.4371,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7882,
+        "recency": 0.7854,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2208,11 +2120,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T09:20:34+00:00",
-      "salience": 0.4352,
+      "salience": 0.4347,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7759,
+        "recency": 0.7733,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2234,7 +2146,7 @@
       ]
     },
     {
-      "id": "mo-20260809-138",
+      "id": "mo-20260809-137",
       "headline_en": "Tax fraud: three billion dirhams to recover",
       "summary_en": "",
       "topic": "politics",
@@ -2244,11 +2156,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T20:45:02+00:00",
-      "salience": 0.4338,
+      "salience": 0.4337,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1689,
+        "recency": 0.1683,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2270,7 +2182,7 @@
       ]
     },
     {
-      "id": "mo-20260809-139",
+      "id": "mo-20260809-138",
       "headline_en": "Courts at a standstill: a prosecutor general sounds the alarm",
       "summary_en": "",
       "topic": "politics",
@@ -2280,11 +2192,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T20:35:52+00:00",
-      "salience": 0.4336,
+      "salience": 0.4335,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1678,
+        "recency": 0.1673,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2316,11 +2228,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T19:26:11+00:00",
-      "salience": 0.432,
+      "salience": 0.4319,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1599,
+        "recency": 0.1594,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2352,11 +2264,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T19:08:40+00:00",
-      "salience": 0.4316,
+      "salience": 0.4315,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.158,
+        "recency": 0.1574,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2378,7 +2290,7 @@
       ]
     },
     {
-      "id": "mo-20260809-143",
+      "id": "mo-20260809-142",
       "headline_en": "Migration crisis: CNDH denounces serious human rights violations",
       "summary_en": "",
       "topic": "politics",
@@ -2388,11 +2300,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T18:25:02+00:00",
-      "salience": 0.4307,
+      "salience": 0.4305,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1533,
+        "recency": 0.1527,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2414,7 +2326,7 @@
       ]
     },
     {
-      "id": "mo-20260809-112",
+      "id": "mo-20260809-111",
       "headline_en": "US Ambassador to Israel rejects accusations of involvement in Ceuta migration crisis",
       "summary_en": "",
       "topic": "politics",
@@ -2424,11 +2336,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T17:20:52+00:00",
-      "salience": 0.4293,
+      "salience": 0.4292,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1466,
+        "recency": 0.1461,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2450,7 +2362,7 @@
       ]
     },
     {
-      "id": "mo-20260809-110",
+      "id": "mo-20260809-109",
       "headline_en": "Security alert in Fnideq and Ceuta amid fresh calls for mass crossings",
       "summary_en": "",
       "topic": "politics",
@@ -2460,11 +2372,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T17:00:00+00:00",
-      "salience": 0.4289,
+      "salience": 0.4288,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1445,
+        "recency": 0.144,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2486,7 +2398,7 @@
       ]
     },
     {
-      "id": "mo-20260809-113",
+      "id": "mo-20260809-112",
       "headline_en": "When Morocco handed a fugitive banker to the United States without an extradition treaty",
       "summary_en": "",
       "topic": "politics",
@@ -2496,11 +2408,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T16:41:00+00:00",
-      "salience": 0.4285,
+      "salience": 0.4284,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1426,
+        "recency": 0.1421,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2522,7 +2434,7 @@
       ]
     },
     {
-      "id": "mo-20260809-111",
+      "id": "mo-20260809-110",
       "headline_en": "Crossing to Ceuta: 'Social media has abolished the distance between the desire to leave and acting on it'",
       "summary_en": "",
       "topic": "politics",
@@ -2532,11 +2444,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T16:30:00+00:00",
-      "salience": 0.4283,
+      "salience": 0.4282,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1415,
+        "recency": 0.141,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2558,7 +2470,7 @@
       ]
     },
     {
-      "id": "mo-20260809-098",
+      "id": "mo-20260809-097",
       "headline_en": "[Opinion] University: 'part-time arrangements' for officials and employees, a fiction that El Midaoui makes costly",
       "summary_en": "",
       "topic": "politics",
@@ -2568,11 +2480,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T15:45:11+00:00",
-      "salience": 0.4274,
+      "salience": 0.4273,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1372,
+        "recency": 0.1367,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2594,6 +2506,42 @@
       ]
     },
     {
+      "id": "mo-20260809-114",
+      "headline_en": "Migration in Ceuta: AMDH calls on Morocco, Spain and the EU",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-07T15:45:00+00:00",
+      "salience": 0.4273,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.1367,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "diaspora"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Yabiladi",
+          "newsroom": "yabiladi",
+          "alignment": "diaspora",
+          "title": "Migration à Ceuta : L’AMDH interpelle le Maroc, l’Espagne et l’UE",
+          "url": "https://www.yabiladi.com/articles/details/200288/migration-ceuta-l-amdh-interpelle-maroc.html",
+          "lang": "fr",
+          "published_at": "2026-08-07T15:45:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
       "id": "mo-20260809-074",
       "headline_en": "Education Ministry: next school year will begin on official date",
       "summary_en": "",
@@ -2604,11 +2552,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T20:06:10+00:00",
-      "salience": 0.4196,
+      "salience": 0.4195,
       "components": {
         "attention_mass": 0.6092,
         "alignment_entropy": 0.9464,
-        "recency": 0.1797,
+        "recency": 0.179,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2672,11 +2620,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T06:00:45+00:00",
-      "salience": 0.4151,
+      "salience": 0.4146,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6754,
+        "recency": 0.6731,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2708,11 +2656,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T04:00:36+00:00",
-      "salience": 0.4043,
+      "salience": 0.4038,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6213,
+        "recency": 0.6192,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2744,11 +2692,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T03:00:15+00:00",
-      "salience": 0.3992,
+      "salience": 0.3988,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5958,
+        "recency": 0.5938,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2770,7 +2718,7 @@
       ]
     },
     {
-      "id": "mo-20260809-106",
+      "id": "mo-20260809-105",
       "headline_en": "Electricity in Morocco",
       "summary_en": "",
       "topic": "politics",
@@ -2780,11 +2728,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T02:40:01+00:00",
-      "salience": 0.3975,
+      "salience": 0.3971,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5875,
+        "recency": 0.5855,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2806,7 +2754,7 @@
       ]
     },
     {
-      "id": "mo-20260809-083",
+      "id": "mo-20260809-082",
       "headline_en": "Banks: liquidity deficit eases to 134.3 billion dirhams from 29 July to 5 August",
       "summary_en": "",
       "topic": "politics",
@@ -2816,11 +2764,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T02:08:06+00:00",
-      "salience": 0.3949,
+      "salience": 0.3945,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5746,
+        "recency": 0.5727,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2842,7 +2790,7 @@
       ]
     },
     {
-      "id": "mo-20260809-084",
+      "id": "mo-20260809-083",
       "headline_en": "Morocco consolidates position among Turkey's principal fertilizer suppliers",
       "summary_en": "",
       "topic": "politics",
@@ -2852,11 +2800,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T00:54:36+00:00",
-      "salience": 0.3892,
+      "salience": 0.3888,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.546,
+        "recency": 0.5442,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2888,11 +2836,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T00:05:05+00:00",
-      "salience": 0.3855,
+      "salience": 0.3852,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5276,
+        "recency": 0.5258,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2924,11 +2872,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T22:32:47+00:00",
-      "salience": 0.379,
+      "salience": 0.3786,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4948,
+        "recency": 0.4931,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2960,11 +2908,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T22:32:47+00:00",
-      "salience": 0.379,
+      "salience": 0.3786,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4948,
+        "recency": 0.4931,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2996,11 +2944,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-09T08:55:25+00:00",
-      "salience": 0.3743,
+      "salience": 0.3737,
       "components": {
         "attention_mass": 0.4608,
         "alignment_entropy": 1.0,
-        "recency": 0.95,
+        "recency": 0.9467,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3054,11 +3002,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T19:00:24+00:00",
-      "salience": 0.3654,
+      "salience": 0.3651,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.427,
+        "recency": 0.4255,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3090,11 +3038,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:44:00+00:00",
-      "salience": 0.3644,
+      "salience": 0.3641,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4221,
+        "recency": 0.4207,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3116,7 +3064,7 @@
       ]
     },
     {
-      "id": "mo-20260809-086",
+      "id": "mo-20260809-085",
       "headline_en": "Bank credit: young enterprises remain shut out from financing",
       "summary_en": "",
       "topic": "politics",
@@ -3126,11 +3074,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:33:27+00:00",
-      "salience": 0.3638,
+      "salience": 0.3635,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4191,
+        "recency": 0.4176,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3162,11 +3110,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:16:33+00:00",
-      "salience": 0.3628,
+      "salience": 0.3625,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4142,
+        "recency": 0.4127,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3198,11 +3146,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:16:33+00:00",
-      "salience": 0.3628,
+      "salience": 0.3625,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4142,
+        "recency": 0.4127,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3224,7 +3172,7 @@
       ]
     },
     {
-      "id": "mo-20260809-102",
+      "id": "mo-20260809-101",
       "headline_en": "Spain reinstates border controls for travellers from Italy",
       "summary_en": "",
       "topic": "politics",
@@ -3232,13 +3180,13 @@
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-08T16:34:48+00:00",
-      "salience": 0.3572,
+      "day_n": 2,
+      "first_published": "2026-08-07T17:00:00+00:00",
+      "salience": 0.3569,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3859,
+        "recency": 0.3846,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3256,6 +3204,16 @@
           "lang": "fr",
           "published_at": "2026-08-08T16:34:48+00:00",
           "is_lead": true
+        },
+        {
+          "source_name": "Yabiladi",
+          "newsroom": "yabiladi",
+          "alignment": "diaspora",
+          "title": "La situation de Ceuta attise les tensions entre l’Espagne et l’Italie",
+          "url": "https://www.yabiladi.com/articles/details/200296/situation-ceuta-attise-tensions-entre.html",
+          "lang": "fr",
+          "published_at": "2026-08-07T17:00:00+00:00",
+          "is_lead": false
         }
       ]
     },
@@ -3270,11 +3228,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T15:52:12+00:00",
-      "salience": 0.3549,
+      "salience": 0.3547,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3747,
+        "recency": 0.3734,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3296,7 +3254,7 @@
       ]
     },
     {
-      "id": "mo-20260809-087",
+      "id": "mo-20260809-086",
       "headline_en": "Startups: national ecosystem reaches a milestone, but still struggles with Series B",
       "summary_en": "",
       "topic": "politics",
@@ -3306,11 +3264,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T14:55:54+00:00",
-      "salience": 0.3521,
+      "salience": 0.3518,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3603,
+        "recency": 0.3591,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3342,11 +3300,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T14:02:30+00:00",
-      "salience": 0.3494,
+      "salience": 0.3492,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3472,
+        "recency": 0.346,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3378,11 +3336,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T13:22:08+00:00",
-      "salience": 0.3475,
+      "salience": 0.3473,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3376,
+        "recency": 0.3364,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3414,11 +3372,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T12:13:48+00:00",
-      "salience": 0.3444,
+      "salience": 0.3442,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3219,
+        "recency": 0.3208,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3440,7 +3398,7 @@
       ]
     },
     {
-      "id": "mo-20260809-133",
+      "id": "mo-20260809-132",
       "headline_en": "Bank financing of investment jumps 32.3% to record 344.24 billion dirhams by end June 2026",
       "summary_en": "",
       "topic": "politics",
@@ -3450,11 +3408,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T11:49:13+00:00",
-      "salience": 0.3433,
+      "salience": 0.3431,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3165,
+        "recency": 0.3154,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3476,7 +3434,7 @@
       ]
     },
     {
-      "id": "mo-20260809-135",
+      "id": "mo-20260809-134",
       "headline_en": "Ceuta, paradoxes of a European border in Africa",
       "summary_en": "",
       "topic": "politics",
@@ -3486,11 +3444,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T11:04:00+00:00",
-      "salience": 0.3413,
+      "salience": 0.3411,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3067,
+        "recency": 0.3056,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3522,11 +3480,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T10:07:30+00:00",
-      "salience": 0.339,
+      "salience": 0.3388,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2949,
+        "recency": 0.2939,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3548,7 +3506,7 @@
       ]
     },
     {
-      "id": "mo-20260809-136",
+      "id": "mo-20260809-135",
       "headline_en": "Ceuta crossings: why the viral conspiracy theory accusing Morocco does not withstand scrutiny",
       "summary_en": "",
       "topic": "politics",
@@ -3558,11 +3516,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T09:35:47+00:00",
-      "salience": 0.3377,
+      "salience": 0.3375,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2885,
+        "recency": 0.2875,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3594,11 +3552,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T09:32:22+00:00",
-      "salience": 0.3376,
+      "salience": 0.3374,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2878,
+        "recency": 0.2868,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3630,11 +3588,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T08:42:00+00:00",
-      "salience": 0.3356,
+      "salience": 0.3354,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2779,
+        "recency": 0.2769,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3656,7 +3614,7 @@
       ]
     },
     {
-      "id": "mo-20260809-088",
+      "id": "mo-20260809-087",
       "headline_en": "Treasury places 1.5 billion dirhams in surplus funds",
       "summary_en": "",
       "topic": "politics",
@@ -3666,11 +3624,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T08:30:12+00:00",
-      "salience": 0.3351,
+      "salience": 0.3349,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2756,
+        "recency": 0.2747,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3692,7 +3650,7 @@
       ]
     },
     {
-      "id": "mo-20260809-148",
+      "id": "mo-20260809-147",
       "headline_en": "Webometrics 2026 ranking: UCA first in the Maghreb",
       "summary_en": "",
       "topic": "politics",
@@ -3702,11 +3660,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T14:38:00+00:00",
-      "salience": 0.3335,
+      "salience": 0.3328,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9673,
+        "recency": 0.964,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3728,7 +3686,7 @@
       ]
     },
     {
-      "id": "mo-20260809-121",
+      "id": "mo-20260809-120",
       "headline_en": "Le36. EP519. Snack & speculation or the art of never lowering prices",
       "summary_en": "",
       "topic": "politics",
@@ -3738,11 +3696,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T14:20:02+00:00",
-      "salience": 0.3311,
+      "salience": 0.3304,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9553,
+        "recency": 0.952,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3764,7 +3722,7 @@
       ]
     },
     {
-      "id": "mo-20260809-100",
+      "id": "mo-20260809-099",
       "headline_en": "New modifications to Morocco's vehicle registration plate numbering system",
       "summary_en": "",
       "topic": "politics",
@@ -3774,11 +3732,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T14:11:11+00:00",
-      "salience": 0.3299,
+      "salience": 0.3292,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9495,
+        "recency": 0.9462,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3800,7 +3758,7 @@
       ]
     },
     {
-      "id": "mo-20260809-101",
+      "id": "mo-20260809-100",
       "headline_en": "Migration to Ceuta: woman under investigation in Larache",
       "summary_en": "",
       "topic": "politics",
@@ -3810,11 +3768,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T13:34:52+00:00",
-      "salience": 0.3261,
+      "salience": 0.3258,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.3913,
+        "recency": 0.39,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3857,11 +3815,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T01:42:26+00:00",
-      "salience": 0.3215,
+      "salience": 0.3214,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2077,
+        "recency": 0.2069,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3883,7 +3841,79 @@
       ]
     },
     {
-      "id": "mo-20260809-140",
+      "id": "mo-20260809-148",
+      "headline_en": "Football: FRMF prohibits creation of academies and schools bearing foreign club names",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "marginal",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-09T12:16:00+00:00",
+      "salience": 0.3147,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8734,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "L'Économiste",
+          "newsroom": "leconomiste",
+          "alignment": "independent",
+          "title": "Foot : La FRMF interdit la création d'académies et d'écoles portant des noms de clubs étrangers",
+          "url": "https://www.leconomiste.com/flash-infos/foot-la-frmf-interdit-la-creation-dacademies-et-decoles-portant-des-noms-de-clubs-etrangers/",
+          "lang": "fr",
+          "published_at": "2026-08-09T12:16:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-073",
+      "headline_en": "Private football academies and schools: conditions for establishment in Morocco",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-07T20:33:11+00:00",
+      "salience": 0.3134,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.167,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": "https://cdn.snrtnews.com/sites/default/files/2026/08/07/afp_20140614_nic6338321_v2_midres_moroccothemefootball1-1786137827.jpg",
+      "articles": [
+        {
+          "source_name": "SNRT News",
+          "newsroom": "snrt",
+          "alignment": "state",
+          "title": "أكاديميات ومدارس كرة القدم الخاصة.. إليكم شروط إنشائها بالمغرب",
+          "url": "https://snrtnews.com/article/156604",
+          "lang": "ar",
+          "published_at": "2026-08-07T20:33:11+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "mo-20260809-139",
       "headline_en": "Political musical chairs: Constitutional Court validates resignations of several parliamentarians",
       "summary_en": "",
       "topic": "politics",
@@ -3893,11 +3923,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T20:18:52+00:00",
-      "salience": 0.3132,
+      "salience": 0.3131,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1659,
+        "recency": 0.1653,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3919,7 +3949,7 @@
       ]
     },
     {
-      "id": "mo-20260809-141",
+      "id": "mo-20260809-140",
       "headline_en": "Salé: wave of PJD resignations ahead of legislative elections",
       "summary_en": "",
       "topic": "politics",
@@ -3929,11 +3959,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T19:44:35+00:00",
-      "salience": 0.3124,
+      "salience": 0.3123,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.162,
+        "recency": 0.1614,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3965,11 +3995,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T19:26:14+00:00",
-      "salience": 0.312,
+      "salience": 0.3119,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1599,
+        "recency": 0.1594,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3991,43 +4021,7 @@
       ]
     },
     {
-      "id": "mo-20260809-114",
-      "headline_en": "The Ceuta situation inflames tensions between Spain and Italy",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-07T17:00:00+00:00",
-      "salience": 0.3089,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.1445,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "diaspora"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "Yabiladi",
-          "newsroom": "yabiladi",
-          "alignment": "diaspora",
-          "title": "La situation de Ceuta attise les tensions entre l’Espagne et l’Italie",
-          "url": "https://www.yabiladi.com/articles/details/200296/situation-ceuta-attise-tensions-entre.html",
-          "lang": "fr",
-          "published_at": "2026-08-07T17:00:00+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-145",
+      "id": "mo-20260809-144",
       "headline_en": "'It has been our main residence for 30 years': in Bouznika, homeowners fear demolition of their villas",
       "summary_en": "",
       "topic": "politics",
@@ -4037,11 +4031,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T16:53:55+00:00",
-      "salience": 0.3088,
+      "salience": 0.3087,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1439,
+        "recency": 0.1434,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4063,7 +4057,7 @@
       ]
     },
     {
-      "id": "mo-20260809-146",
+      "id": "mo-20260809-145",
       "headline_en": "Disinformation on social media: GenZ212 group denies any call to demonstrate",
       "summary_en": "",
       "topic": "politics",
@@ -4073,11 +4067,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T16:43:26+00:00",
-      "salience": 0.3086,
+      "salience": 0.3085,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1428,
+        "recency": 0.1423,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4109,11 +4103,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T15:58:36+00:00",
-      "salience": 0.3077,
+      "salience": 0.3076,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1384,
+        "recency": 0.138,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4145,11 +4139,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T15:44:30+00:00",
-      "salience": 0.3074,
+      "salience": 0.3073,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1371,
+        "recency": 0.1366,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4181,11 +4175,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T15:37:25+00:00",
-      "salience": 0.3073,
+      "salience": 0.3072,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1364,
+        "recency": 0.136,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4217,11 +4211,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T15:34:00+00:00",
-      "salience": 0.3072,
+      "salience": 0.3071,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1361,
+        "recency": 0.1356,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4253,11 +4247,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T10:22:03+00:00",
-      "salience": 0.2998,
+      "salience": 0.2993,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7992,
+        "recency": 0.7964,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4289,7 +4283,7 @@
       ]
     },
     {
-      "id": "mo-20260809-147",
+      "id": "mo-20260809-146",
       "headline_en": "M-Automotiv establishes itself in Agadir",
       "summary_en": "",
       "topic": "politics",
@@ -4299,11 +4293,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T09:31:00+00:00",
-      "salience": 0.2963,
+      "salience": 0.2958,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7816,
+        "recency": 0.7789,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4325,7 +4319,7 @@
       ]
     },
     {
-      "id": "mo-20260809-127",
+      "id": "mo-20260809-126",
       "headline_en": "Skin and memory: anthropology of tattooing, from Berber sign to contemporary brand",
       "summary_en": "",
       "topic": "politics",
@@ -4335,11 +4329,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T09:00:00+00:00",
-      "salience": 0.293,
+      "salience": 0.2925,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7649,
+        "recency": 0.7623,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4371,11 +4365,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T08:12:11+00:00",
-      "salience": 0.288,
+      "salience": 0.2875,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.74,
+        "recency": 0.7374,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4407,11 +4401,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T20:55:11+00:00",
-      "salience": 0.2867,
+      "salience": 0.2866,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.1945,
+        "recency": 0.1939,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4453,11 +4447,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-09T07:00:37+00:00",
-      "salience": 0.2808,
+      "salience": 0.2803,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7041,
+        "recency": 0.7016,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4489,11 +4483,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T21:00:12+00:00",
-      "salience": 0.2328,
+      "salience": 0.2325,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.464,
+        "recency": 0.4624,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4515,7 +4509,7 @@
       ]
     },
     {
-      "id": "mo-20260809-128",
+      "id": "mo-20260809-127",
       "headline_en": "Latin letters soon to be introduced on license plates",
       "summary_en": "",
       "topic": "politics",
@@ -4525,11 +4519,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T20:36:30+00:00",
-      "salience": 0.2313,
+      "salience": 0.231,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4564,
+        "recency": 0.4549,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4561,11 +4555,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T19:32:43+00:00",
-      "salience": 0.2273,
+      "salience": 0.227,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4367,
+        "recency": 0.4352,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4597,11 +4591,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T18:16:33+00:00",
-      "salience": 0.2228,
+      "salience": 0.2225,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4142,
+        "recency": 0.4127,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4633,11 +4627,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T16:05:00+00:00",
-      "salience": 0.2156,
+      "salience": 0.2153,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.378,
+        "recency": 0.3767,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4669,11 +4663,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-08T15:46:24+00:00",
-      "salience": 0.2146,
+      "salience": 0.2144,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3732,
+        "recency": 0.3719,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4705,11 +4699,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T13:56:16+00:00",
-      "salience": 0.2091,
+      "salience": 0.2089,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3457,
+        "recency": 0.3445,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4741,11 +4735,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T13:00:18+00:00",
-      "salience": 0.2065,
+      "salience": 0.2063,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3325,
+        "recency": 0.3314,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4767,7 +4761,7 @@
       ]
     },
     {
-      "id": "mo-20260809-134",
+      "id": "mo-20260809-133",
       "headline_en": "Mali. Guided tour of Mohammed VI Professional Training Centre: essential skills for the country's economic and social development",
       "summary_en": "",
       "topic": "politics",
@@ -4777,11 +4771,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T11:33:36+00:00",
-      "salience": 0.2026,
+      "salience": 0.2024,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3131,
+        "recency": 0.312,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4813,11 +4807,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T09:50:30+00:00",
-      "salience": 0.1983,
+      "salience": 0.1981,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2914,
+        "recency": 0.2904,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4849,11 +4843,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T09:35:00+00:00",
-      "salience": 0.1977,
+      "salience": 0.1975,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2883,
+        "recency": 0.2873,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4885,11 +4879,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T09:20:11+00:00",
-      "salience": 0.1971,
+      "salience": 0.1969,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2854,
+        "recency": 0.2844,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4921,11 +4915,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T08:31:00+00:00",
-      "salience": 0.1952,
+      "salience": 0.195,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2758,
+        "recency": 0.2748,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4947,7 +4941,7 @@
       ]
     },
     {
-      "id": "mo-20260809-103",
+      "id": "mo-20260809-102",
       "headline_en": "Social media addiction",
       "summary_en": "",
       "topic": "politics",
@@ -4957,11 +4951,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-09T14:49:28+00:00",
-      "salience": 0.195,
+      "salience": 0.1943,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.975,
+        "recency": 0.9717,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -4983,7 +4977,7 @@
       ]
     },
     {
-      "id": "mo-20260809-099",
+      "id": "mo-20260809-098",
       "headline_en": "Electronic journal Monday 10 August 2026",
       "summary_en": "",
       "topic": "politics",
@@ -4993,11 +4987,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-09T14:44:25+00:00",
-      "salience": 0.1943,
+      "salience": 0.1937,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9716,
+        "recency": 0.9683,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5029,11 +5023,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T07:17:05+00:00",
-      "salience": 0.1924,
+      "salience": 0.1922,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.262,
+        "recency": 0.2611,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5065,11 +5059,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-08T05:45:02+00:00",
-      "salience": 0.1892,
+      "salience": 0.189,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2458,
+        "recency": 0.2449,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5091,7 +5085,7 @@
       ]
     },
     {
-      "id": "mo-20260809-124",
+      "id": "mo-20260809-123",
       "headline_en": "Oualidia: a family beach praised for its cleanliness",
       "summary_en": "",
       "topic": "politics",
@@ -5101,11 +5095,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-09T13:00:00+00:00",
-      "salience": 0.1807,
+      "salience": 0.1801,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9037,
+        "recency": 0.9005,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5137,11 +5131,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-09T12:33:05+00:00",
-      "salience": 0.1774,
+      "salience": 0.1768,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8869,
+        "recency": 0.8839,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5173,11 +5167,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-09T12:33:05+00:00",
-      "salience": 0.1774,
+      "salience": 0.1768,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8869,
+        "recency": 0.8839,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5209,11 +5203,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T22:13:29+00:00",
-      "salience": 0.1759,
+      "salience": 0.1758,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1796,
+        "recency": 0.179,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5235,7 +5229,7 @@
       ]
     },
     {
-      "id": "mo-20260809-137",
+      "id": "mo-20260809-136",
       "headline_en": "Are spy phones from Algeria flooding Derb Ghallef?",
       "summary_en": "",
       "topic": "politics",
@@ -5245,11 +5239,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T21:16:14+00:00",
-      "salience": 0.1745,
+      "salience": 0.1744,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1726,
+        "recency": 0.172,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5271,7 +5265,7 @@
       ]
     },
     {
-      "id": "mo-20260809-142",
+      "id": "mo-20260809-141",
       "headline_en": "Rabat-Salé: new contract for maintenance of Hassan II bridge architectural lots",
       "summary_en": "",
       "topic": "politics",
@@ -5281,11 +5275,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T18:59:24+00:00",
-      "salience": 0.1714,
+      "salience": 0.1713,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.157,
+        "recency": 0.1564,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5307,7 +5301,7 @@
       ]
     },
     {
-      "id": "mo-20260809-097",
+      "id": "mo-20260809-096",
       "headline_en": "Taxi drivers convicted in Tetouan: justice rejects 'scapegoat' theory",
       "summary_en": "",
       "topic": "politics",
@@ -5317,11 +5311,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T18:34:55+00:00",
-      "salience": 0.1709,
+      "salience": 0.1708,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1543,
+        "recency": 0.1538,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5343,7 +5337,7 @@
       ]
     },
     {
-      "id": "mo-20260809-144",
+      "id": "mo-20260809-143",
       "headline_en": "Web review. Botola Pro: plan for 20-club league sparks strong opposition",
       "summary_en": "",
       "topic": "politics",
@@ -5353,11 +5347,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T18:00:46+00:00",
-      "salience": 0.1701,
+      "salience": 0.17,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1507,
+        "recency": 0.1502,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5389,11 +5383,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T17:33:00+00:00",
-      "salience": 0.1696,
+      "salience": 0.1695,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1478,
+        "recency": 0.1473,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5415,7 +5409,7 @@
       ]
     },
     {
-      "id": "mo-20260809-089",
+      "id": "mo-20260809-088",
       "headline_en": "Cement: over 8.22 million tonnes delivered by end of July",
       "summary_en": "",
       "topic": "politics",
@@ -5425,11 +5419,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T17:16:43+00:00",
-      "salience": 0.1692,
+      "salience": 0.1691,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1462,
+        "recency": 0.1457,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5461,11 +5455,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T17:10:36+00:00",
-      "salience": 0.1691,
+      "salience": 0.169,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1455,
+        "recency": 0.145,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5497,11 +5491,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-07T16:39:05+00:00",
-      "salience": 0.1685,
+      "salience": 0.1684,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1424,
+        "recency": 0.1419,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5533,11 +5527,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-09T11:16:29+00:00",
-      "salience": 0.1682,
+      "salience": 0.1676,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.841,
+        "recency": 0.8381,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5569,11 +5563,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-09T01:00:28+00:00",
-      "salience": 0.1097,
+      "salience": 0.1093,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5483,
+        "recency": 0.5464,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5595,7 +5589,7 @@
       ]
     },
     {
-      "id": "mo-20260809-105",
+      "id": "mo-20260809-104",
       "headline_en": "Is it just me or is Yabiladi slow?",
       "summary_en": "",
       "topic": "politics",
@@ -5605,11 +5599,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-08T23:10:05+00:00",
-      "salience": 0.1016,
+      "salience": 0.1012,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5078,
+        "recency": 0.5061,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5641,11 +5635,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-08T22:04:30+00:00",
-      "salience": 0.097,
+      "salience": 0.0967,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4852,
+        "recency": 0.4835,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5677,11 +5671,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-08T20:11:04+00:00",
-      "salience": 0.0897,
+      "salience": 0.0894,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4485,
+        "recency": 0.4469,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5713,11 +5707,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-08T19:32:44+00:00",
-      "salience": 0.0873,
+      "salience": 0.087,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4367,
+        "recency": 0.4352,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5739,7 +5733,7 @@
       ]
     },
     {
-      "id": "mo-20260809-104",
+      "id": "mo-20260809-103",
       "headline_en": "Diaspo #453: Samir Fkiyi trains Morocco's 'Leaders of Tomorrow'",
       "summary_en": "",
       "topic": "politics",
@@ -5749,11 +5743,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-08T19:30:33+00:00",
-      "salience": 0.0872,
+      "salience": 0.0869,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.436,
+        "recency": 0.4345,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5785,11 +5779,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-08T18:16:33+00:00",
-      "salience": 0.0828,
+      "salience": 0.0825,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4142,
+        "recency": 0.4127,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5821,11 +5815,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-08T16:12:38+00:00",
-      "salience": 0.076,
+      "salience": 0.0757,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.38,
+        "recency": 0.3787,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5857,11 +5851,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-08T16:12:38+00:00",
-      "salience": 0.076,
+      "salience": 0.0757,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.38,
+        "recency": 0.3787,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5883,7 +5877,7 @@
       ]
     },
     {
-      "id": "mo-20260809-119",
+      "id": "mo-20260809-118",
       "headline_en": "Yabiladi Mag: Discover issue three!",
       "summary_en": "",
       "topic": "politics",
@@ -5893,11 +5887,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-08T16:00:15+00:00",
-      "salience": 0.0754,
+      "salience": 0.0751,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3768,
+        "recency": 0.3755,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5919,7 +5913,7 @@
       ]
     },
     {
-      "id": "mo-20260809-107",
+      "id": "mo-20260809-106",
       "headline_en": "Profile of member Star of the South",
       "summary_en": "",
       "topic": "politics",
@@ -5929,11 +5923,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-08T15:38:00+00:00",
-      "salience": 0.0742,
+      "salience": 0.0739,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.371,
+        "recency": 0.3697,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5963,13 +5957,13 @@
       "labelled": true,
       "corroboration_only": false,
       "excluded": true,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-08-08T15:28:58+00:00",
-      "salience": 0.0737,
+      "salience": 0.0735,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3687,
+        "recency": 0.3674,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5991,7 +5985,7 @@
       ]
     },
     {
-      "id": "mo-20260809-130",
+      "id": "mo-20260809-129",
       "headline_en": "Rabat: Hassan II park attracts sports enthusiasts and walkers",
       "summary_en": "",
       "topic": "politics",
@@ -6001,11 +5995,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-08T14:38:23+00:00",
-      "salience": 0.0712,
+      "salience": 0.0709,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3559,
+        "recency": 0.3547,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -6037,11 +6031,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-08T14:33:11+00:00",
-      "salience": 0.0709,
+      "salience": 0.0707,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3547,
+        "recency": 0.3534,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -6073,11 +6067,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-08T14:32:04+00:00",
-      "salience": 0.0709,
+      "salience": 0.0706,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3544,
+        "recency": 0.3532,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -6109,11 +6103,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-08T14:02:37+00:00",
-      "salience": 0.0694,
+      "salience": 0.0692,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3472,
+        "recency": 0.346,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -6145,11 +6139,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-08T13:27:00+00:00",
-      "salience": 0.0677,
+      "salience": 0.0675,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3387,
+        "recency": 0.3376,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -6181,11 +6175,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-08T12:29:00+00:00",
-      "salience": 0.0651,
+      "salience": 0.0648,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3254,
+        "recency": 0.3242,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -6217,11 +6211,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-08T10:48:00+00:00",
-      "salience": 0.0608,
+      "salience": 0.0606,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3039,
+        "recency": 0.3029,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -6263,11 +6257,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-08T10:26:06+00:00",
-      "salience": 0.0597,
+      "salience": 0.0595,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2987,
+        "recency": 0.2977,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -6289,7 +6283,7 @@
       ]
     },
     {
-      "id": "mo-20260809-108",
+      "id": "mo-20260809-107",
       "headline_en": "Finding a rhythm when living alone",
       "summary_en": "",
       "topic": "politics",
@@ -6299,11 +6293,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-08T10:26:00+00:00",
-      "salience": 0.0597,
+      "salience": 0.0595,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2987,
+        "recency": 0.2977,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -6335,11 +6329,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-08T09:27:26+00:00",
-      "salience": 0.0574,
+      "salience": 0.0572,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2868,
+        "recency": 0.2858,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -6371,11 +6365,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-08T08:54:28+00:00",
-      "salience": 0.0561,
+      "salience": 0.0559,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2803,
+        "recency": 0.2794,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -6397,7 +6391,7 @@
       ]
     },
     {
-      "id": "mo-20260809-109",
+      "id": "mo-20260809-108",
       "headline_en": "Symbolism in the Quran",
       "summary_en": "",
       "topic": "politics",
@@ -6407,11 +6401,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-08T08:53:00+00:00",
-      "salience": 0.056,
+      "salience": 0.0558,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.28,
+        "recency": 0.2791,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -6443,11 +6437,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-08T08:43:23+00:00",
-      "salience": 0.0556,
+      "salience": 0.0554,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2782,
+        "recency": 0.2772,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -6469,7 +6463,7 @@
       ]
     },
     {
-      "id": "mo-20260809-118",
+      "id": "mo-20260809-117",
       "headline_en": "Buying in Morocco on a 40,000 euro budget",
       "summary_en": "",
       "topic": "politics",
@@ -6479,11 +6473,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-08T00:27:00+00:00",
-      "salience": 0.0394,
+      "salience": 0.0393,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1971,
+        "recency": 0.1964,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -6515,11 +6509,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-07T21:06:00+00:00",
-      "salience": 0.0343,
+      "salience": 0.0342,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1714,
+        "recency": 0.1708,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -6541,7 +6535,7 @@
       ]
     },
     {
-      "id": "mo-20260809-115",
+      "id": "mo-20260809-113",
       "headline_en": "Departure listing for 07/08/2026",
       "summary_en": "",
       "topic": "politics",
@@ -6551,11 +6545,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-07T20:26:50+00:00",
-      "salience": 0.0334,
+      "salience": 0.0332,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1668,
+        "recency": 0.1662,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -6587,11 +6581,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-07T20:10:33+00:00",
-      "salience": 0.033,
+      "salience": 0.0329,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1649,
+        "recency": 0.1643,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -6623,11 +6617,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-07T16:23:41+00:00",
-      "salience": 0.0282,
+      "salience": 0.0281,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1409,
+        "recency": 0.1404,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -6649,7 +6643,7 @@
       ]
     },
     {
-      "id": "mo-20260809-116",
+      "id": "mo-20260809-115",
       "headline_en": "Need an accountant for real estate consultancy",
       "summary_en": "",
       "topic": "politics",
@@ -6659,11 +6653,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-07T16:14:00+00:00",
-      "salience": 0.028,
+      "salience": 0.0279,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1399,
+        "recency": 0.1395,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -6695,11 +6689,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-07T15:50:55+00:00",
-      "salience": 0.0275,
+      "salience": 0.0274,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1377,
+        "recency": 0.1372,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -6731,11 +6725,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-07T15:44:50+00:00",
-      "salience": 0.0274,
+      "salience": 0.0273,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1371,
+        "recency": 0.1367,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -6757,7 +6751,7 @@
       ]
     },
     {
-      "id": "mo-20260809-117",
+      "id": "mo-20260809-116",
       "headline_en": "Come to prayer, come to success!",
       "summary_en": "",
       "topic": "politics",
@@ -6767,11 +6761,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-07T15:32:39+00:00",
-      "salience": 0.0272,
+      "salience": 0.0271,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.136,
+        "recency": 0.1355,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -6788,42 +6782,6 @@
           "url": "https://www.yabiladi.com/forum/venez-priere-venez-succes-80-12477329.html",
           "lang": "fr",
           "published_at": "2026-08-07T15:32:39+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
-      "id": "mo-20260809-080",
-      "headline_en": "Manchester City rejects Barcelona offer for Rodri",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "off_beat",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": true,
-      "day_n": 2,
-      "first_published": "2026-08-07T15:29:22+00:00",
-      "salience": 0.0271,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.1357,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": "https://cdn.snrtnews.com/sites/default/files/2025/10/03/pep-guardiola-l-speaks-to-manchester-citys-spanish-midfielder-rodri-during-1759506409.jpg",
-      "articles": [
-        {
-          "source_name": "SNRT News",
-          "newsroom": "snrt",
-          "alignment": "state",
-          "title": "مانشستر سيتي يرفض عرضا من برشلونة لضم رودري",
-          "url": "https://snrtnews.com/article/156588",
-          "lang": "ar",
-          "published_at": "2026-08-07T15:29:22+00:00",
           "is_lead": true
         }
       ]
