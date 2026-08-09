@@ -10,9 +10,11 @@ the lead article's original-language headline and no English summary.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
+from pathlib import Path
 
 # IPTC Media Topics, top level. A published standard rather than a homemade list:
 # it is already translated into Arabic and French, and its hierarchy lets us
@@ -55,8 +57,11 @@ BATCH_SIZE = 12
 
 # Only the first few articles of a story, truncated: the labeller needs enough
 # to identify and summarise the event, not the full text of every report.
-MAX_ARTICLES_PER_STORY = 3
-MAX_CHARS_PER_ARTICLE = 700
+# Two articles at 450 chars is ample for a headline, two sentences and a topic,
+# and this is the single biggest input-token line item. Raising either of these
+# roughly doubles the monthly bill for no measured gain in label quality.
+MAX_ARTICLES_PER_STORY = 2
+MAX_CHARS_PER_ARTICLE = 450
 
 SCHEMA = {
     "type": "object",
@@ -99,14 +104,24 @@ take up arms. Her actual reading also skews heavily toward ECONOMY AND \
 INSTITUTIONS - roughly a third of what she read in her previous service was \
 economic and financial news. Weight that accordingly.
 
-NOT her beat: migration, foreign policy, sport, celebrity, lifestyle, routine \
-weather. Wildfires and disasters ARE in scope.
+NOT her beat: sport, celebrity, lifestyle, routine weather. Wildfires and \
+disasters ARE in scope.
+
+MIGRATION AND FOREIGN AFFAIRS ARE A QUESTION OF FRAMING, NOT TOPIC. A country \
+arguing with itself is in scope even when the subject is migration or another \
+state: the state's duty to its own nationals, who organised a border crossing, a \
+human-rights council investigating, parties or parliament rowing about it. What \
+is NOT in scope is the same subject as foreign wire copy - arrival tallies, \
+readmission diplomacy or another country's domestic politics, written from \
+Madrid or Brussels with no domestic argument in it. Judge by whether people in \
+the country are arguing, not by the nouns in the headline.
 
 For each story return:
 - headline_en: a specific English headline for the STORY, not a translation of \
 one article. Name the actors and the place. No clickbait, no hedging.
-- summary_en: one or two sentences of English. Say what happened and why it \
-matters domestically. Do not editorialise, do not speculate beyond the sources.
+- summary_en: AT MOST 2 sentences and AT MOST 240 characters. Say what happened \
+and why it matters domestically. If the headline already says it, return an empty \
+string rather than padding. Do not editorialise or speculate beyond the sources.
 - iptc_topic: the single best-fitting IPTC top-level topic.
 - is_press_freedom: true if this concerns journalists, media regulation, or \
 press freedom. Set this even when iptc_topic is 'arts, culture, entertainment \
@@ -146,7 +161,39 @@ def _story_payload(idx: int, cluster: list[dict]) -> dict:
     return {"id": idx, "articles": articles}
 
 
-def label_clusters(clusters: list[list[dict]], effort: str = "medium") -> list[dict]:
+def _fingerprint(cluster: list[dict]) -> str:
+    """Identity of a story's *inputs*, so an unchanged story is not re-labelled.
+
+    Stories persist across days. Without this, a story on its fourth day is sent
+    to the model four times with byte-identical input. Keyed on the set of
+    article URLs: if a new report joins the cluster the fingerprint changes and
+    the story is relabelled, which is exactly when the headline should be
+    revisited.
+    """
+    urls = sorted(it.get("url") or "" for it in cluster)
+    return hashlib.sha256("\n".join(urls).encode()).hexdigest()[:16]
+
+
+def _load_cache(path: Path) -> dict:
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def _save_cache(path: Path, cache: dict) -> None:
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(cache, ensure_ascii=False))
+    except OSError as exc:  # noqa: BLE001 - a cold cache costs money, not correctness
+        print(f"    label cache not written: {exc}")
+
+
+def label_clusters(
+    clusters: list[list[dict]],
+    effort: str = "medium",
+    cache_path: Path | None = None,
+) -> list[dict]:
     """Return one label dict per cluster, in the same order.
 
     Never raises: on any failure the cluster falls back to its lead headline.
@@ -167,10 +214,25 @@ def label_clusters(clusters: list[list[dict]], effort: str = "medium") -> list[d
     if client is None or not clusters:
         return fallback
 
+    cache = _load_cache(cache_path) if cache_path else {}
+    prints = [_fingerprint(c) for c in clusters]
+
     labels = dict()
-    for start in range(0, len(clusters), BATCH_SIZE):
-        batch = clusters[start : start + BATCH_SIZE]
-        payload = [_story_payload(start + i, c) for i, c in enumerate(batch)]
+    todo = []
+    for i, fp in enumerate(prints):
+        hit = cache.get(fp)
+        if hit:
+            labels[i] = {**hit, "labelled": True, "cached": True}
+        else:
+            todo.append(i)
+    if labels:
+        print(f"    {len(labels)} labels reused from cache, {len(todo)} to fetch")
+    if not todo:
+        return [labels.get(i, fallback[i]) for i in range(len(clusters))]
+
+    for start in range(0, len(todo), BATCH_SIZE):
+        idxs = todo[start : start + BATCH_SIZE]
+        payload = [_story_payload(i, clusters[i]) for i in idxs]
         try:
             output_config: dict = {
                 "format": {"type": "json_schema", "schema": SCHEMA}
@@ -182,7 +244,9 @@ def label_clusters(clusters: list[list[dict]], effort: str = "medium") -> list[d
 
             response = client.messages.create(
                 model=MODEL,
-                max_tokens=8000,
+                # ~95 output tokens per story, so a full batch needs well under
+                # 2k. The cap is a bound on a pathological run, not a target.
+                max_tokens=3000,
                 system=SYSTEM,
                 output_config=output_config,
                 messages=[
@@ -194,11 +258,34 @@ def label_clusters(clusters: list[list[dict]], effort: str = "medium") -> list[d
             )
             text = next(b.text for b in response.content if b.type == "text")
             for row in json.loads(text)["stories"]:
-                labels[row["id"]] = {**row, "labelled": True}
+                i = row["id"]
+                if not 0 <= i < len(clusters):
+                    continue
+                labels[i] = {**row, "labelled": True}
+                cache[prints[i]] = {k: v for k, v in row.items() if k != "id"}
         except Exception as exc:  # noqa: BLE001 - degrade, never fail the run
             print(f"    label batch {start} failed: {type(exc).__name__}: {exc}")
 
+    if cache_path:
+        _save_cache(cache_path, _prune_cache(cache, prints))
     return [labels.get(i, fallback[i]) for i in range(len(clusters))]
+
+
+def _prune_cache(cache: dict, live: list[str], keep: int = 4000) -> dict:
+    """Keep the cache from growing without bound across months of runs.
+
+    Fingerprints seen in this run are always kept; older entries are trimmed to
+    a ceiling. A dropped entry costs one re-label, never a wrong label.
+    """
+    if len(cache) <= keep:
+        return cache
+    live_set = set(live)
+    kept = {k: v for k, v in cache.items() if k in live_set}
+    for k, v in cache.items():
+        if len(kept) >= keep:
+            break
+        kept.setdefault(k, v)
+    return kept
 
 
 def is_excluded(label: dict) -> bool:

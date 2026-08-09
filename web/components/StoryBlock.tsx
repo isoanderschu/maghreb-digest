@@ -1,9 +1,26 @@
 import SourceMark from "@/components/SourceMark";
 import Thumb from "@/components/Thumb";
-import { outletCount, relativeTime, type Article, type Story } from "@/lib/data";
+import {
+  dayLabel,
+  outletCount,
+  relativeTime,
+  type Article,
+  type Story,
+} from "@/lib/data";
 
 function isRTL(lang: string) {
   return lang === "ar";
+}
+
+/** Direction from the text itself, not from metadata.
+ *
+ *  The story headline is normally English, but an unlabelled story falls back to
+ *  its lead's own headline - and that fallback is written into headline_en, so
+ *  the field being non-empty says nothing about its language. Checking the
+ *  characters is the only reliable test. */
+const ARABIC = /[؀-ۿݐ-ݿ]/;
+function dirOf(text: string): "rtl" | "ltr" {
+  return ARABIC.test(text) ? "rtl" : "ltr";
 }
 
 function SourceRow({
@@ -43,26 +60,43 @@ function SourceRow({
 
 export default function StoryBlock({
   story,
+  digestDate,
   featured = false,
 }: {
   story: Story;
+  digestDate: string;
   featured?: boolean;
 }) {
   const lead = story.articles.find((a) => a.is_lead) ?? story.articles[0];
   const rest = story.articles.filter((a) => a !== lead);
-  const shown = rest.slice(0, featured ? 4 : 3);
-  const hidden = rest.slice(shown.length);
   const outlets = outletCount(story);
+  const since = dayLabel(story, digestDate);
+
+  /* Anything several outlets carried gets the full treatment: image left,
+     headline, short summary, and every article listed. Collapsing those behind
+     a "3 more reports" toggle hid exactly the thing that makes a story worth
+     her attention - who else picked it up, and how they worded it.
+
+     A single-outlet story has nothing to compare, so the same layout left a
+     176px image beside one lonely row. Those get a compact block instead. */
+  const rich = featured || outlets > 1;
+
+  const cls = [
+    "story",
+    featured ? "story-featured" : rich ? "story-multi" : "story-single",
+  ].join(" ");
 
   return (
-    <article className={featured ? "story story-featured" : "story"}>
+    <article className={cls}>
       <div className="story-head">
-        <h3>{story.headline_en || lead.title}</h3>
+        <h3 dir={dirOf(story.headline_en || lead.title)}>
+          {story.headline_en || lead.title}
+        </h3>
         <div className="tags">
           {outlets > 1 && (
             <span className="badge badge-count">{`${outlets} outlets`}</span>
           )}
-          {story.day_n > 1 && <span className="badge">day {story.day_n}</span>}
+          {since && <span className="when">{since}</span>}
           {story.is_press_freedom && (
             <span className="badge press">press freedom</span>
           )}
@@ -77,21 +111,8 @@ export default function StoryBlock({
         )}
         <div className="sources">
           <SourceRow article={lead} lead />
-          {shown.map((a) => (
-            <SourceRow key={a.url} article={a} />
-          ))}
-          {hidden.length > 0 && (
-            <details className="more">
-              <summary>
-                {hidden.length} more {hidden.length === 1 ? "report" : "reports"}
-              </summary>
-              <div className="sources">
-                {hidden.map((a) => (
-                  <SourceRow key={a.url} article={a} />
-                ))}
-              </div>
-            </details>
-          )}
+          {rich &&
+            rest.map((a) => <SourceRow key={a.url} article={a} />)}
         </div>
       </div>
     </article>

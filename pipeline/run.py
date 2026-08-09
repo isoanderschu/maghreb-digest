@@ -138,7 +138,13 @@ def build(
     ]
 
     print(f"[5/6] label ({len(candidates)} of {len(clusters)} stories, {LABEL_MODEL})")
-    labelled = label_clusters([clusters[i] for i in candidates], effort=effort)
+    labelled = label_clusters(
+        [clusters[i] for i in candidates],
+        effort=effort,
+        # Committed alongside the digest, so a persistent story is labelled once
+        # rather than once per day it stays alive.
+        cache_path=ROOT / "cache" / f"labels-{country}.json",
+    )
     labels = [
         {
             "headline_en": (c[0].get("title") or "").strip(),
@@ -187,6 +193,19 @@ def build(
                 "excluded": is_excluded(label)
                 or all(a.get("corroboration_only") for a in cluster),
                 "day_n": cluster_age_days(cluster, now),
+                # The date the story broke, so the UI can say "since yesterday"
+                # in calendar terms. day_n is a rolling 24h count, which reads
+                # wrong: "day 2" covers both 2am this morning and 40 hours ago.
+                "first_published": _iso(
+                    min(
+                        (
+                            a["published_at"]
+                            for a in cluster
+                            if a.get("published_at")
+                        ),
+                        default=None,
+                    )
+                ),
                 "salience": round(components.pop("salience"), 4),
                 "components": {k: round(v, 4) for k, v in components.items()},
                 "alignments": sorted(
@@ -262,8 +281,14 @@ def main() -> None:
     ap.add_argument(
         "--label-budget",
         type=int,
-        default=60,
-        help="How many top-ranked stories to send to the labeller.",
+        default=24,
+        help=(
+            "How many top-ranked stories to send to the labeller. The country "
+            "page renders 14, so 24 leaves ranking headroom for the LLM beat "
+            "score to reorder the top. Everything below that appears only in the "
+            "All-headlines list, which is deliberately left untranslated - "
+            "labelling it would cost several times the whole digest."
+        ),
     )
     ap.add_argument(
         "--enrich-deadline",

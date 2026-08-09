@@ -12,28 +12,35 @@ import { NextRequest } from "next/server";
  *  Proxying also fixes publishers that refuse hotlinks outright (Le360's Arc
  *  resizer returns 403 to a bare request).
  *
- *  ALLOWED_HOSTS is what stops this being an open proxy. Without it, anyone
+ *  The allowlist is what stops this being an open proxy. Without it, anyone
  *  could point the endpoint at arbitrary URLs and use our deployment to fetch
  *  and cache them.
+ *
+ *  It matches PUBLISHER DOMAINS and permits their subdomains, rather than
+ *  enumerating hostnames. A first version listed exact hosts I guessed by hand
+ *  and silently blocked i1.hespress.com - 39 of 74 images, the largest single
+ *  source on the page - because images live on CDN subdomains (i1, f2, static)
+ *  that no amount of guessing produces. The thumbnails just vanished, since
+ *  Thumb removes itself on error.
  */
-const ALLOWED_HOSTS = new Set([
-  "f2.hespress.com",
-  "fr.hespress.com",
-  "www.hespress.com",
+const ALLOWED_DOMAINS = [
   "hespress.com",
   "telquel.ma",
   "aujourdhui.ma",
-  "www.aujourdhui.ma",
-  "www.yabiladi.com",
   "yabiladi.com",
-  "fr.le360.ma",
   "le360.ma",
-  "www.leconomiste.com",
   "leconomiste.com",
   "snrtnews.com",
-  "www.medi1tv.com",
   "medi1tv.com",
-]);
+  "map.ma",
+];
+
+/** Exact domain, or a subdomain of it. The leading dot matters: without it
+ *  "nothespress.com" would pass a naive endsWith check. */
+function hostAllowed(hostname: string): boolean {
+  const h = hostname.toLowerCase();
+  return ALLOWED_DOMAINS.some((d) => h === d || h.endsWith(`.${d}`));
+}
 
 const MAX_BYTES = 4_000_000;
 
@@ -47,7 +54,7 @@ export async function GET(request: NextRequest) {
   } catch {
     return new Response("bad url", { status: 400 });
   }
-  if (url.protocol !== "https:" || !ALLOWED_HOSTS.has(url.hostname)) {
+  if (url.protocol !== "https:" || !hostAllowed(url.hostname)) {
     return new Response("host not allowed", { status: 403 });
   }
 

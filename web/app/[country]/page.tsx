@@ -54,7 +54,12 @@ ordered by how many outlets carried it
         <p className="empty">No stories passed the filters for this window.</p>
       ) : (
         ranked.map((story, i) => (
-          <StoryBlock key={story.id} story={story} featured={i === 0} />
+          <StoryBlock
+            key={story.id}
+            story={story}
+            digestDate={digest.digest_date}
+            featured={i === 0}
+          />
         ))
       )}
 

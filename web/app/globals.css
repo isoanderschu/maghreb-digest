@@ -141,6 +141,18 @@ a:hover { text-decoration: underline; }
   white-space: nowrap;
 }
 .badge-count { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+
+/* Day-of tag. Deliberately not a .badge: on a 03:30 run most stories honestly
+   read "yesterday", and twelve identical bordered pills would drown out the
+   outlet count, which is the signal that actually separates one story from
+   another. */
+.when {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  padding-top: 3px;
+  letter-spacing: 0.02em;
+}
 .badge.press { color: var(--accent); border-color: var(--accent); }
 
 .summary {
@@ -154,6 +166,18 @@ a:hover { text-decoration: underline; }
 .story-body { display: flex; gap: 18px; margin-top: 13px; align-items: flex-start; }
 .thumb-link { flex: 0 0 176px; display: block; }
 .story-featured .thumb-link { flex: 0 0 290px; }
+
+/* Single-outlet stories: a compact row. Nothing to compare across outlets, so
+   the block earns less vertical space and a smaller image. */
+.story-single { padding: 14px 0; }
+.story-single h3 { font-size: 17px; }
+.story-single .summary { font-size: 14px; margin-top: 5px; }
+.story-single .story-body { gap: 14px; margin-top: 9px; }
+.story-single .thumb-link { flex: 0 0 104px; }
+.story-single .thumb { aspect-ratio: 4 / 3; }
+/* The lead row is the only row here, so it needs no separator or emphasis. */
+.story-single .src { padding-top: 0; }
+.story-single .src-lead .src-title { font-size: 14.5px; font-weight: 400; }
 .thumb {
   width: 100%;
   aspect-ratio: 16 / 10;
@@ -213,18 +237,6 @@ a:hover { text-decoration: underline; }
 .src-title[dir="rtl"] { font-size: 15.5px; }
 .src-lead .src-title { font-size: 16px; font-weight: 500; }
 .story-featured .src-lead .src-title { font-size: 17px; }
-
-details.more > summary {
-  cursor: pointer;
-  font-size: 12.5px;
-  color: var(--ink-3);
-  padding: 8px 0 2px;
-  list-style: none;
-  border-top: 1px solid var(--rule);
-}
-details.more > summary::-webkit-details-marker { display: none; }
-details.more > summary::before { content: "+ "; }
-details.more[open] > summary::before { content: "– "; }
 
 /* ---------- all headlines ---------- */
 .headline-row {

@@ -8,3 +8,6 @@ __pycache__/
 *.pyc
 .venv/
 pipeline/out/
+
+# LLM label cache: restored by GitHub Actions cache, not tracked in git.
+pipeline/cache/

@@ -56,7 +56,12 @@ export default function TopPage() {
             <p className="empty">Nothing surfaced for {country.name} today.</p>
           ) : (
             stories.map((s, i) => (
-              <StoryBlock key={s.id} story={s} featured={i === 0} />
+              <StoryBlock
+                key={s.id}
+                story={s}
+                digestDate={digest.digest_date}
+                featured={i === 0}
+              />
             ))
           )}
         </section>

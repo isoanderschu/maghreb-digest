@@ -38,6 +38,20 @@ jobs:
       - name: Install dependencies
         run: pip install -r pipeline/requirements.txt
 
+      # Labels are keyed on a story's set of article URLs, so a story that
+      # persists across days is sent to the model once instead of once per day.
+      # Without this the runner starts cold every night and the cache never
+      # saves anything. The key must be unique per run (Actions caches are
+      # immutable once written); restore-keys then falls back to the newest
+      # matching cache. A miss costs one re-label, never a wrong label.
+      - name: Restore label cache
+        uses: actions/cache@v4
+        with:
+          path: pipeline/cache
+          key: labels-${{ matrix.country }}-${{ github.run_id }}
+          restore-keys: |
+            labels-${{ matrix.country }}-
+
       - name: Build digest
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

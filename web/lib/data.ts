@@ -20,6 +20,7 @@ export type Story = {
   labelled: boolean;
   excluded: boolean;
   day_n: number;
+  first_published: string | null;
   salience: number;
   components: Record<string, number>;
   alignments: Alignment[];
@@ -99,6 +100,45 @@ export function rankedStories(digest: Digest, limit = 10): Story[] {
       (a, b) => outletCount(b) - outletCount(a) || b.salience - a.salience,
     )
     .slice(0, limit);
+}
+
+/** Which day the story is from, in plain words.
+ *
+ *  Replaces a "day 2" badge, which nobody can read: it was a rolling 24-hour
+ *  count, so it covered both 2am this morning and 40 hours ago.
+ *
+ *  Dated by the story's NEWEST report - "how current is this" - in calendar
+ *  days, because "yesterday" is a calendar word. Note that most stories in a
+ *  given run legitimately say "yesterday": the digest builds at 03:30 UTC, so
+ *  today has barely started and yesterday's news is the digest. That repetition
+ *  is accurate, which is why this renders as muted text rather than as a badge -
+ *  the bordered badges are reserved for the signals that actually discriminate
+ *  between stories.
+ */
+export function dayLabel(story: Story, digestDate: string): string | null {
+  const stamps = story.articles
+    .map((a) => a.published_at)
+    .filter((t): t is string => !!t)
+    .map((t) => new Date(t))
+    .filter((d) => !Number.isNaN(d.getTime()));
+  if (stamps.length === 0) return null;
+
+  const startOfDay = (d: Date) =>
+    Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  const newest = new Date(Math.max(...stamps.map((d) => d.getTime())));
+  const digest = new Date(`${digestDate}T00:00:00Z`);
+
+  const days = Math.round(
+    (startOfDay(digest) - startOfDay(newest)) / 86_400_000,
+  );
+  if (days <= 0) return "today";
+  if (days === 1) return "yesterday";
+  if (days === 2) return "day before yesterday";
+  return newest.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  });
 }
 
 /** Outlet logos, fetched at build time by pipeline/fetch_logos.py. Absent means
