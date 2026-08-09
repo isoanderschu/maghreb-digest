@@ -33,6 +33,7 @@ from enrich import enrich_all  # noqa: E402
 from fetch import fetch_source  # noqa: E402
 from label import MODEL as LABEL_MODEL  # noqa: E402
 from label import (  # noqa: E402
+    adjudicate_pairs,
     beat_weight,
     is_excluded,
     summarise_clusters,
@@ -160,8 +161,11 @@ def build(
     print(f"       triaged {n_triaged} of {len(clusters)} stories")
 
     # Bridge Arabic and French clusters of the same event using the English
-    # headlines just produced. No-op without an API key.
-    clusters, labels, merges = merge_by_english(clusters, labels)
+    # headlines just produced; borderline pairs get an LLM same-event verdict.
+    # No-op without an API key.
+    clusters, labels, merges = merge_by_english(
+        clusters, labels, adjudicate_fn=adjudicate_pairs
+    )
     if merges:
         print(f"       merged {merges} cross-language pair(s) via English labels")
 

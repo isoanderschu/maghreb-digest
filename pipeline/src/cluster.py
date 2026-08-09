@@ -269,6 +269,9 @@ def merge_by_english(
     clusters: list[list[dict]],
     labels: list[dict],
     threshold: float = 0.42,
+    adjudicate_fn=None,
+    adjudicate_floor: float = 0.15,
+    adjudicate_cap: int = 60,
 ) -> tuple[list[list[dict]], list[dict], int]:
     """Merge same-event clusters across languages using their English labels.
 
@@ -318,19 +321,43 @@ def merge_by_english(
         return x
 
     merges = 0
+    borderline: list[tuple[int, int, float]] = []
     for a in range(len(labelled)):
         for b in range(a + 1, len(labelled)):
-            if sim[a, b] < threshold:
+            score = sim[a, b]
+            if score < adjudicate_floor:
                 continue
             ca, cb = clusters[labelled[a]], clusters[labelled[b]]
             # Only bridge ACROSS languages. Same-language merging is Stage 1's
             # job, where the sharper sparse features already decided.
             if {i.get("lang") for i in ca} & {i.get("lang") for i in cb}:
                 continue
-            ra, rb = find(a), find(b)
-            if ra != rb:
-                parent[max(ra, rb)] = min(ra, rb)
-                merges += 1
+            if score >= threshold:
+                ra, rb = find(a), find(b)
+                if ra != rb:
+                    parent[max(ra, rb)] = min(ra, rb)
+                    merges += 1
+            else:
+                borderline.append((a, b, float(score)))
+
+    # Real same-event pairs routinely land below any safe TF-IDF threshold,
+    # because two newsrooms phrase one event differently ("Colombia recognises
+    # Moroccan sovereignty" vs "Colombia joins supporters of Moroccan Sahara
+    # amid blow to Algeria and Polisario" scored 0.24). Those borderline pairs
+    # go to the LLM for a same-event verdict - the adjudication role the TDT
+    # literature reserves for it. Highest-similarity first, capped so a freak
+    # day cannot run up a bill.
+    if adjudicate_fn and borderline:
+        borderline.sort(key=lambda t: -t[2])
+        borderline = borderline[:adjudicate_cap]
+        texts_of = lambda k: labels[labelled[k]]["headline_en"]  # noqa: E731
+        verdicts = adjudicate_fn([(texts_of(a), texts_of(b)) for a, b, _ in borderline])
+        for (a, b, _), same in zip(borderline, verdicts):
+            if same:
+                ra, rb = find(a), find(b)
+                if ra != rb:
+                    parent[max(ra, rb)] = min(ra, rb)
+                    merges += 1
 
     if not merges:
         return clusters, labels, 0

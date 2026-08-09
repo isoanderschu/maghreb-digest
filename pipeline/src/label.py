@@ -412,6 +412,81 @@ def summarise_clusters(
     )
 
 
+ADJUDICATE_SYSTEM = """You match news stories across languages. Each pair gives \
+two English headlines - translations of Arabic or French headlines published in \
+the same country on the same day.
+
+Decide whether the two headlines report the SAME EVENT: the same concrete \
+happening, with the same actors, the same action and the same occasion. The \
+same broad theme is NOT enough - two different protests are two events, two \
+different statements about migration are two events. When unsure, say false: a \
+wrong merge invents a connection between unrelated events, which is worse for a \
+researcher than showing a story twice."""
+
+ADJUDICATE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "pairs": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {"type": "integer"},
+                    "same_event": {"type": "boolean"},
+                },
+                "required": ["id", "same_event"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    "required": ["pairs"],
+    "additionalProperties": False,
+}
+
+
+def adjudicate_pairs(pairs: list[tuple[str, str]]) -> list[bool]:
+    """Same-event verdicts for borderline cross-language pairs.
+
+    TF-IDF over the English headlines auto-merges obvious matches, but real
+    pairs phrase one event differently enough to land below any safe threshold
+    ("Colombia recognises Moroccan sovereignty over its Sahara" vs "Colombia
+    joins supporters of Moroccan Sahara amid blow to Algeria and Polisario"
+    scored 0.24). This is the adjudication step the clustering literature keeps
+    the LLM for: only the ~30 borderline pairs per day, ~50 tokens each.
+
+    Returns False on any failure - a missed merge shows a story twice, which is
+    the recoverable direction.
+    """
+    verdicts = [False] * len(pairs)
+    client = _client()
+    if client is None or not pairs:
+        return verdicts
+    for start in range(0, len(pairs), 30):
+        chunk = pairs[start : start + 30]
+        payload = [
+            {"id": start + k, "a": a, "b": b} for k, (a, b) in enumerate(chunk)
+        ]
+        try:
+            response = client.messages.create(
+                model=MODEL,
+                max_tokens=1500,
+                system=ADJUDICATE_SYSTEM,
+                output_config={
+                    "format": {"type": "json_schema", "schema": ADJUDICATE_SCHEMA}
+                },
+                messages=[
+                    {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}
+                ],
+            )
+            text = next(b.text for b in response.content if b.type == "text")
+            for row in json.loads(text)["pairs"]:
+                if 0 <= row["id"] < len(pairs):
+                    verdicts[row["id"]] = bool(row["same_event"])
+        except Exception as exc:  # noqa: BLE001 - degrade, never fail the run
+            print(f"    adjudicate batch {start} failed: {type(exc).__name__}: {exc}")
+    return verdicts
+
+
 def beat_weight(label: dict) -> float | None:
     """The label's relevance as a 0-1 ranking signal, or None if unlabelled.
 
