@@ -74,20 +74,24 @@ ordered by how many outlets carried it
           the ranking pushed down
         </summary>
         <div>
+          {/* Collapsed by default: the count alone answers "was there anything
+              in the economy today", and opening a section is one click. */}
           {groups.map((group) => (
-            <section className="tgroup" key={group.key}>
-              <h3>
+            <details className="tgroup" key={group.key}>
+              <summary>
                 {group.label}
                 <span className="tgroup-n">{group.stories.length}</span>
-              </h3>
-              {group.stories.map((story) => (
-                <HeadlineRow
-                  key={story.id}
-                  story={story}
-                  ranked={rankedIds.has(story.id)}
-                />
-              ))}
-            </section>
+              </summary>
+              <div>
+                {group.stories.map((story) => (
+                  <HeadlineRow
+                    key={story.id}
+                    story={story}
+                    ranked={rankedIds.has(story.id)}
+                  />
+                ))}
+              </div>
+            </details>
           ))}
 
           {/* Off-beat is collapsed rather than dropped: the whole point of this

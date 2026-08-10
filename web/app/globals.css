@@ -238,8 +238,8 @@ a:hover { text-decoration: underline; }
 .story-featured .src-lead .src-title { font-size: 17px; }
 
 /* ---------- all headlines, grouped by topic ---------- */
-.tgroup { margin: 22px 0 0; }
-.tgroup > h3, .tgroup > summary {
+.tgroup { margin: 14px 0 0; }
+.tgroup > summary {
   font-family: var(--serif);
   font-size: 14px;
   font-weight: 700;
@@ -252,7 +252,21 @@ a:hover { text-decoration: underline; }
   display: flex;
   align-items: baseline;
   gap: 8px;
+  cursor: pointer;
+  list-style: none;
 }
+.tgroup > summary::-webkit-details-marker { display: none; }
+/* Fixed-width marker so the labels line up whether open or closed. */
+.tgroup > summary::before {
+  content: "▸";
+  display: inline-block;
+  width: 11px;
+  color: var(--ink-3);
+  font-size: 11px;
+}
+.tgroup[open] > summary::before { content: "▾"; }
+.tgroup > summary:hover { color: var(--ink); }
+/* The count is the point when the group is shut, so give it room. */
 .tgroup-n {
   font-family: var(--sans);
   font-size: 11.5px;
@@ -260,12 +274,11 @@ a:hover { text-decoration: underline; }
   letter-spacing: 0;
   text-transform: none;
   color: var(--ink-3);
+  margin-left: auto;
 }
-/* Off-beat group: collapsed, and visually quieter than the real topics. */
-.tgroup-off > summary { cursor: pointer; list-style: none; color: var(--ink-3); }
-.tgroup-off > summary::-webkit-details-marker { display: none; }
-.tgroup-off > summary::before { content: "▸ "; }
-.tgroup-off[open] > summary::before { content: "▾ "; }
+/* Off-beat: same mechanics, quieter, and last. */
+.tgroup-off { margin-top: 26px; }
+.tgroup-off > summary { color: var(--ink-3); border-bottom-color: var(--rule); }
 
 .hrow {
   display: flex;
