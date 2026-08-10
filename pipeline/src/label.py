@@ -114,10 +114,15 @@ money, or someone's rights at stake:
 - SPORT: a league match report or a transfer rumour is not her beat. World Cup \
 2030 construction contracts and expropriations, stadium budgets, federation \
 corruption, or violence and policing around a match ARE.
-- MIGRATION AND FOREIGN AFFAIRS: ALWAYS in scope, without exception. Another \
-state recognising Moroccan sovereignty, a bilateral agreement, an export deal, a \
-diplomatic row - all of these are her beat. Never mark a story off_beat for being \
-about other countries.
+- MIGRATION AND HER COUNTRY'S FOREIGN RELATIONS: always in scope. Another state \
+recognising Moroccan sovereignty, a bilateral agreement, an export deal, a \
+diplomatic row, its minister representing it abroad - all of these are her beat, \
+and being partly about another country is never a reason to exclude them.
+  But FOREIGN NEWS WITH NO CONNECTION TO HER COUNTRY is off_beat, however \
+important it is in itself. A broadcaster's world service carries Gaza, Ukraine, \
+an Ebola outbreak in the DRC, a British harvest failure, a Senegalese laboratory \
+ranking. None of that concerns what Morocco is arguing about. The test is simple: \
+does her country appear as an actor, a party or a subject? If not, off_beat.
 - CULTURE: a festival line-up is not her beat. A banned film, a prosecuted \
 writer, a censored exhibition, or a cultural institution in financial collapse \
 ARE.
@@ -141,7 +146,13 @@ economy or foreign relations. 'marginal' - domestic but minor. 'off_beat' - \
 reserve this for the genuinely irrelevant: a match report or transfer rumour, a \
 festival or TV listing, a weather forecast, a celebrity or human-interest item, \
 a routine police blotter entry with no institution involved. Being about \
-another country is NEVER a reason for off_beat."""
+another country is NEVER a reason for off_beat.
+- iptc_topic: prefer the topic of the ARGUMENT over the topic of the setting. A \
+story about expropriations for a stadium is politics, not sport. A story about a \
+prosecuted novelist is crime, law and justice, not arts. A story about \
+journalists being detained is crime, law and justice. Do NOT default to \
+politics: a budget row is economy, a school calendar is education, a court case \
+is crime/law/justice, a strike is labour."""
 
 TRIAGE_SCHEMA = {
     "type": "object",
@@ -154,8 +165,14 @@ TRIAGE_SCHEMA = {
                     "id": {"type": "integer"},
                     "headline_en": {"type": "string"},
                     "beat_relevance": {"type": "string", "enum": BEAT_LEVELS},
+                    # In triage, not pass 2, so EVERY story has a real topic.
+                    # When this lived in pass 2 only 10 of 173 stories were ever
+                    # classified and the other 163 carried a fabricated
+                    # "politics" default - which made the field useless for
+                    # grouping and quietly wrong wherever it was displayed.
+                    "iptc_topic": {"type": "string", "enum": IPTC_TOPICS},
                 },
-                "required": ["id", "headline_en", "beat_relevance"],
+                "required": ["id", "headline_en", "beat_relevance", "iptc_topic"],
                 "additionalProperties": False,
             },
         }
@@ -173,11 +190,7 @@ For each story return:
 and why it matters domestically. If the story's headline already says it, return \
 an empty string rather than padding. Do not editorialise or speculate beyond the \
 sources. Base everything strictly on the supplied text; if the sources are thin, \
-write less rather than inventing detail.
-- iptc_topic: prefer the topic of the ARGUMENT over the topic of the setting. A \
-story about expropriations for a stadium is politics, not sport. A story about a \
-prosecuted novelist is crime, law and justice, not arts. A story about \
-journalists being detained is crime, law and justice."""
+write less rather than inventing detail."""
 
 SUMMARY_SCHEMA = {
     "type": "object",
@@ -189,9 +202,8 @@ SUMMARY_SCHEMA = {
                 "properties": {
                     "id": {"type": "integer"},
                     "summary_en": {"type": "string"},
-                    "iptc_topic": {"type": "string", "enum": IPTC_TOPICS},
                 },
-                "required": ["id", "summary_en", "iptc_topic"],
+                "required": ["id", "summary_en"],
                 "additionalProperties": False,
             },
         }

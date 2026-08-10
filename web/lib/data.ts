@@ -17,7 +17,8 @@ export type Story = {
   id: string;
   headline_en: string;
   summary_en: string;
-  topic: string;
+  /** Null when triage could not run (no API key) - never a fabricated default. */
+  topic: string | null;
   beat_relevance: "central" | "relevant" | "marginal" | "off_beat" | null;
   labelled: boolean;
   excluded: boolean;
@@ -104,6 +105,78 @@ export function rankedStories(digest: Digest, limit = 10): Story[] {
       (a, b) => outletCount(b) - outletCount(a) || b.salience - a.salience,
     )
     .slice(0, limit);
+}
+
+/** IPTC topics in reading order, with the labels she actually wants to see.
+ *
+ *  Ordered by how central each area is to her beat rather than alphabetically,
+ *  so the sections she reads first come first. Anything not listed falls into
+ *  "Other" at the end; `off_beat` stories bypass this entirely and go to their
+ *  own collapsed group.
+ */
+export const TOPIC_ORDER: { key: string; label: string }[] = [
+  { key: "politics", label: "Politics" },
+  { key: "economy, business and finance", label: "Economy & business" },
+  { key: "crime, law and justice", label: "Crime, law & justice" },
+  { key: "labour", label: "Labour" },
+  { key: "education", label: "Education" },
+  { key: "society", label: "Society" },
+  { key: "health", label: "Health" },
+  { key: "environment", label: "Environment" },
+  { key: "disaster, accident and emergency incident", label: "Disaster & accident" },
+  { key: "conflict, war and peace", label: "Conflict & peace" },
+  { key: "religion", label: "Religion" },
+  { key: "science and technology", label: "Science & technology" },
+  { key: "arts, culture, entertainment and media", label: "Culture & media" },
+  { key: "human interest", label: "Human interest" },
+  { key: "sport", label: "Sport" },
+  { key: "lifestyle and leisure", label: "Lifestyle" },
+  { key: "weather", label: "Weather" },
+];
+
+export type TopicGroup = { key: string; label: string; stories: Story[] };
+
+/** Every story grouped by topic, for the completeness backstop.
+ *
+ *  One row per STORY, not per article: the flat version listed all 214 article
+ *  rows, so a story carried by 12 outlets appeared 12 times and the list read
+ *  as noise. Off-beat stories are returned separately so they can be collapsed
+ *  without being dropped - this view's whole job is that nothing disappears.
+ */
+export function groupedHeadlines(digest: Digest): {
+  groups: TopicGroup[];
+  offBeat: Story[];
+} {
+  const newest = (s: Story) =>
+    s.articles.reduce((max, a) => {
+      const t = a.published_at ? Date.parse(a.published_at) : 0;
+      return Number.isNaN(t) ? max : Math.max(max, t);
+    }, 0);
+  const byRecency = (a: Story, b: Story) => newest(b) - newest(a);
+
+  const offBeat = digest.stories
+    .filter((s) => s.beat_relevance === "off_beat")
+    .sort(byRecency);
+  const rest = digest.stories.filter((s) => s.beat_relevance !== "off_beat");
+
+  const buckets = new Map<string, Story[]>();
+  for (const s of rest) {
+    const key = s.topic && TOPIC_ORDER.some((t) => t.key === s.topic)
+      ? s.topic
+      : "__other";
+    (buckets.get(key) ?? buckets.set(key, []).get(key)!).push(s);
+  }
+
+  const groups: TopicGroup[] = [];
+  for (const { key, label } of TOPIC_ORDER) {
+    const stories = buckets.get(key);
+    if (stories?.length) groups.push({ key, label, stories: stories.sort(byRecency) });
+  }
+  const other = buckets.get("__other");
+  if (other?.length) {
+    groups.push({ key: "__other", label: "Other", stories: other.sort(byRecency) });
+  }
+  return { groups, offBeat };
 }
 
 /** Which day the story is from, in plain words.

@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
+import HeadlineRow from "@/components/HeadlineRow";
 import Shell from "@/components/Shell";
-import SourceMark from "@/components/SourceMark";
 import StoryBlock from "@/components/StoryBlock";
 import {
   availableCountries,
   getDigest,
+  groupedHeadlines,
   rankedStories,
-  relativeTime,
 } from "@/lib/data";
 
 export function generateStaticParams() {
@@ -26,13 +26,10 @@ export default async function CountryPage({
   const ranked = rankedStories(digest, 14);
   const rankedIds = new Set(ranked.map((s) => s.id));
 
-  // Everything ingested today, flat and unranked — the completeness backstop
-  // that makes aggressive ranking safe.
-  const allHeadlines = digest.stories
-    .flatMap((s) => s.articles.map((a) => ({ article: a, story: s })))
-    .sort((a, b) =>
-      (b.article.published_at ?? "").localeCompare(a.article.published_at ?? ""),
-    );
+  // Everything ingested today, grouped by topic — the completeness backstop
+  // that makes aggressive ranking safe. One row per story, not per article.
+  const { groups, offBeat } = groupedHeadlines(digest);
+  const inScope = groups.reduce((n, g) => n + g.stories.length, 0);
 
   const failed = digest.source_health.filter((s) => s.count === 0);
 
@@ -65,39 +62,49 @@ ordered by how many outlets carried it
 
       <div className="section-head">
         <h2>All headlines</h2>
-        <span className="note">{allHeadlines.length} items, newest first</span>
+        <span className="note">
+          {inScope} stories by topic
+          {offBeat.length > 0 && ` · ${offBeat.length} off-beat`}
+        </span>
       </div>
 
       <details className="sweep">
         <summary>
-          Show everything ingested today — including items the ranking pushed
-          down and topics hidden by default
+          Show everything ingested today, grouped by topic — including stories
+          the ranking pushed down
         </summary>
         <div>
-          {allHeadlines.map(({ article, story }) => (
-            <div className="headline-row" key={article.url}>
-              <span className="who">
-                <SourceMark sourceName={article.source_name} size={15} />
-                {article.source_name}
-              </span>
-              <span className="what">
-                <a
-                  href={article.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  dir={article.lang === "ar" ? "rtl" : "ltr"}
-                >
-                  {article.title}
-                </a>
-                {rankedIds.has(story.id) && (
-                  <span className="badge" style={{ marginLeft: 8 }}>
-                    ranked
-                  </span>
-                )}
-              </span>
-              <time>{relativeTime(article.published_at)}</time>
-            </div>
+          {groups.map((group) => (
+            <section className="tgroup" key={group.key}>
+              <h3>
+                {group.label}
+                <span className="tgroup-n">{group.stories.length}</span>
+              </h3>
+              {group.stories.map((story) => (
+                <HeadlineRow
+                  key={story.id}
+                  story={story}
+                  ranked={rankedIds.has(story.id)}
+                />
+              ))}
+            </section>
           ))}
+
+          {/* Off-beat is collapsed rather than dropped: the whole point of this
+              view is that nothing disappears, including our own mistakes. */}
+          {offBeat.length > 0 && (
+            <details className="tgroup tgroup-off">
+              <summary>
+                Judged off-beat
+                <span className="tgroup-n">{offBeat.length}</span>
+              </summary>
+              <div>
+                {offBeat.map((story) => (
+                  <HeadlineRow key={story.id} story={story} />
+                ))}
+              </div>
+            </details>
+          )}
         </div>
       </details>
 

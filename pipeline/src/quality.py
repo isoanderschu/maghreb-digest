@@ -73,6 +73,13 @@ INDEX_PAGE = re.compile(r"(\bPage\s+\d+\b|^\s*[-–—]\s*\S+\s*$)")
 # 22-character floor would risk deleting real short ones like "استقالة الوزير".
 MIN_TITLE_CHARS = 22
 
+# Video is NOT filtered here, deliberately. Medi1 publishes nothing but video,
+# so a video ban silences a whole source - and what actually made its output
+# unwanted was never the format, it was the content: 20 of 24 items were world-
+# service wire footage (Gaza, Ukraine, Ebola, UK harvests) with no Moroccan
+# connection at all. That is a relevance judgement, and it belongs in the beat
+# brief in label.py, where "another country's news with no Moroccan involvement"
+# is now off_beat. Format is not a proxy for relevance.
 REASONS = ("weather", "market_bulletin", "tv_listing", "index_page", "too_short")
 
 

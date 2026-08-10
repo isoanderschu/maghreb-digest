@@ -151,7 +151,9 @@ def build(
             "headline_en": (t or {}).get("headline_en")
             or (c[0].get("title") or "").strip(),
             "summary_en": "",
-            "iptc_topic": "politics",
+            # None, not "politics". A fabricated default made 163 of 173 stories
+            # claim they were politics stories.
+            "iptc_topic": (t or {}).get("iptc_topic"),
             "beat_relevance": (t or {}).get("beat_relevance"),
             "labelled": bool(t),
         }
@@ -208,7 +210,6 @@ def build(
     for slot, i in enumerate(candidates):
         if summaries[slot]:
             labels[i]["summary_en"] = summaries[slot].get("summary_en", "")
-            labels[i]["iptc_topic"] = summaries[slot].get("iptc_topic", "politics")
     print(f"       summarised {sum(1 for s in summaries if s)} of {len(candidates)} candidates")
 
     print("[6/6] score + publish")
