@@ -2,23 +2,23 @@
   "country": "algeria",
   "display_name": "Algeria",
   "country_code": "DZ",
-  "generated_at": "2026-08-11T15:06:48.376942+00:00",
+  "generated_at": "2026-08-11T15:11:27.743028+00:00",
   "digest_date": "2026-08-11",
   "window_hours": 48,
   "stats": {
     "articles": 34,
-    "stories": 32,
-    "visible": 21,
+    "stories": 31,
+    "visible": 20,
     "corroboration_only": 0,
     "dropped_gate0": 0,
     "dropped_junk": 0,
-    "labelled": 32
+    "labelled": 31
   },
   "topics": {
     "politics": 5,
     "economy, business and finance": 10,
     "crime, law and justice": 8,
-    "education": 2,
+    "education": 1,
     "health": 1,
     "weather": 1,
     "disaster, accident and emergency incident": 1,
@@ -46,9 +46,9 @@
   ],
   "stories": [
     {
-      "id": "al-20260811-023",
+      "id": "al-20260811-022",
       "headline_en": "Ibrahim Ghali: no final solution to the Western Sahara question outside the Sahrawi people's right to self-determination",
-      "summary_en": "",
+      "summary_en": "The head of the Sahrawi Republic reiterates that a final solution to the Western Sahara dispute requires the Sahrawi people's right to self-determination, rejecting what he characterizes as unjust prioritization in UN Security Council Resolution 2797.",
       "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
@@ -56,11 +56,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-11T14:55:54+00:00",
-      "salience": 0.5985,
+      "salience": 0.5979,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9925,
+        "recency": 0.9893,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -84,7 +84,7 @@
     {
       "id": "al-20260811-002",
       "headline_en": "Chinese steel giant to revive Algeria's El Hadjar metallurgical complex",
-      "summary_en": "Algeria is relaunching the El Hadjar steelworks complex in Annaba as a strategic priority, with Chinese giant Baowu Group exploring partnership opportunities for integrated low-carbon reduced iron and green steel production.",
+      "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
       "labelled": true,
@@ -92,11 +92,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-11T12:00:25+00:00",
-      "salience": 0.5757,
+      "salience": 0.5752,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8786,
+        "recency": 0.8758,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -128,11 +128,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-11T10:56:22+00:00",
-      "salience": 0.5681,
+      "salience": 0.5675,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8404,
+        "recency": 0.8377,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -156,7 +156,7 @@
     {
       "id": "al-20260811-000",
       "headline_en": "Deportation order cancelled: promising medical student obtains residence permit",
-      "summary_en": "",
+      "summary_en": "An Algerian medical student faced with expulsion from France has had her deportation order (OQTF) cancelled and obtained a residence permit.",
       "topic": "crime, law and justice",
       "beat_relevance": "relevant",
       "labelled": true,
@@ -164,11 +164,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-11T15:03:24+00:00",
-      "salience": 0.4795,
+      "salience": 0.4789,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9976,
+        "recency": 0.9944,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -192,7 +192,7 @@
     {
       "id": "al-20260811-001",
       "headline_en": "Algeria's central bank demands acceleration of consumer credit",
-      "summary_en": "Algeria's central bank demands accelerated consumer lending exclusively for domestically made products, following earlier measures to ease access to banking products and reduce excessive interest rates.",
+      "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
       "labelled": true,
@@ -200,11 +200,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-11T13:17:45+00:00",
-      "salience": 0.4654,
+      "salience": 0.4648,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9271,
+        "recency": 0.9241,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -226,9 +226,9 @@
       ]
     },
     {
-      "id": "al-20260811-029",
+      "id": "al-20260811-028",
       "headline_en": "Arkab discusses new project with China",
-      "summary_en": "",
+      "summary_en": "Algeria is negotiating a partnership with China's Baowu Steel Group to establish an integrated industrial project for producing low-carbon reduced iron and green steel in Algeria.",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
       "labelled": true,
@@ -236,11 +236,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-11T11:58:02+00:00",
-      "salience": 0.4554,
+      "salience": 0.4549,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8771,
+        "recency": 0.8743,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -264,26 +264,26 @@
     {
       "id": "al-20260811-004",
       "headline_en": "Algeria's school system is not a cyclical laboratory",
-      "summary_en": "A public debate is raging over Algeria's education reforms, including plans to introduce English in third grade and delay French to fourth grade, with political divisions over the changes.",
+      "summary_en": "Algeria's school education reform—moving English earlier and French later in the curriculum, plus secondary subject reorganization—has sparked intense public and political debate.",
       "topic": "education",
       "beat_relevance": "relevant",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-11T09:00:05+00:00",
-      "salience": 0.435,
+      "day_n": 2,
+      "first_published": "2026-08-09T19:17:15+00:00",
+      "salience": 0.4345,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7752,
+        "recency": 0.7727,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/ecole-Par-Fokasu-Art-min-1-1.jpg",
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/Design-sans-titre-2-1.png",
       "articles": [
         {
           "source_name": "TSA Algérie",
@@ -293,6 +293,16 @@
           "url": "https://www.tsa-algerie.com/lecole-algerienne-nest-pas-un-laboratoire-conjoncturel/",
           "lang": "fr",
           "published_at": "2026-08-11T09:00:05+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "Réforme de l’école en Algérie : la polémique enfle, les partis divisés",
+          "url": "https://www.tsa-algerie.com/reforme-de-lecole-en-algerie-la-polemique-enfle-les-partis-divises/",
+          "lang": "fr",
+          "published_at": "2026-08-09T19:17:15+00:00",
           "is_lead": true
         }
       ]
@@ -300,7 +310,7 @@
     {
       "id": "al-20260811-019",
       "headline_en": "Shell companies, luxury cars and villas: money-laundering network dismantled in Oran",
-      "summary_en": "Police dismantled an international money-laundering network in Oran, arresting 14 suspects and seizing luxury vehicles, villas, and substantial sums of cash.",
+      "summary_en": "",
       "topic": "crime, law and justice",
       "beat_relevance": "central",
       "labelled": true,
@@ -308,11 +318,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-09T20:15:10+00:00",
-      "salience": 0.4335,
+      "salience": 0.4334,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1677,
+        "recency": 0.1671,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -334,45 +344,9 @@
       ]
     },
     {
-      "id": "al-20260811-020",
-      "headline_en": "School reform in Algeria: controversy escalates, parties divided",
-      "summary_en": "",
-      "topic": "education",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-09T19:17:15+00:00",
-      "salience": 0.4322,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.161,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/Design-sans-titre-2-1.png",
-      "articles": [
-        {
-          "source_name": "TSA Algérie",
-          "newsroom": "tsa",
-          "alignment": "independent",
-          "title": "Réforme de l’école en Algérie : la polémique enfle, les partis divisés",
-          "url": "https://www.tsa-algerie.com/reforme-de-lecole-en-algerie-la-polemique-enfle-les-partis-divises/",
-          "lang": "fr",
-          "published_at": "2026-08-09T19:17:15+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
       "id": "al-20260811-014",
       "headline_en": "DZ Mafia case: Gérald Darmanin thanks Algiers again",
-      "summary_en": "France's Justice Minister thanked Algeria after authorities arrested two major members of the DZ Mafia organization wanted in France for suspected involvement in a Marseille-based crime syndicate.",
+      "summary_en": "",
       "topic": "politics",
       "beat_relevance": "relevant",
       "labelled": true,
@@ -380,11 +354,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-10T12:16:42+00:00",
-      "salience": 0.3454,
+      "salience": 0.3452,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3269,
+        "recency": 0.3258,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -406,9 +380,9 @@
       ]
     },
     {
-      "id": "al-20260811-025",
+      "id": "al-20260811-024",
       "headline_en": "Nearly two million hallucinogenic tablets seized, 14 arrested",
-      "summary_en": "",
+      "summary_en": "Algerian security forces dismantled two organized criminal networks and detained 14 people, seizing nearly 1.8 million hallucinogenic tablets destined for international trafficking.",
       "topic": "crime, law and justice",
       "beat_relevance": "marginal",
       "labelled": true,
@@ -416,11 +390,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-11T14:17:55+00:00",
-      "salience": 0.3333,
+      "salience": 0.3327,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9666,
+        "recency": 0.9635,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -444,7 +418,7 @@
     {
       "id": "al-20260811-012",
       "headline_en": "Niger receives four MI-24 and MI-171 helicopters donated by Algeria",
-      "summary_en": "",
+      "summary_en": "Algeria has donated four military helicopters and equipment to Niger to strengthen bilateral strategic cooperation, upon the President's directive.",
       "topic": "politics",
       "beat_relevance": "relevant",
       "labelled": true,
@@ -452,11 +426,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-09T17:32:14+00:00",
-      "salience": 0.3506,
+      "salience": 0.3504,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3529,
+        "recency": 0.3518,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -488,9 +462,9 @@
       ]
     },
     {
-      "id": "al-20260811-024",
+      "id": "al-20260811-023",
       "headline_en": "Naftal warns over electronic purchase of tyres",
-      "summary_en": "Naftal warned of fraudulent websites falsely claiming to represent the state fuel company and soliciting orders for tires using its name and branding without authorization.",
+      "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "marginal",
       "labelled": true,
@@ -498,11 +472,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-11T14:27:55+00:00",
-      "salience": 0.3347,
+      "salience": 0.334,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9734,
+        "recency": 0.9702,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -526,7 +500,7 @@
     {
       "id": "al-20260811-011",
       "headline_en": "Algeria formally notifies Meta over WhatsApp anonymous accounts",
-      "summary_en": "Algeria issued a formal notice to Meta regarding anonymous WhatsApp accounts, citing concerns over the activation of the username feature in the country.",
+      "summary_en": "",
       "topic": "crime, law and justice",
       "beat_relevance": "relevant",
       "labelled": true,
@@ -534,11 +508,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-10T14:30:18+00:00",
-      "salience": 0.3517,
+      "salience": 0.3515,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3587,
+        "recency": 0.3575,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -562,7 +536,7 @@
     {
       "id": "al-20260811-015",
       "headline_en": "Algerian ports: who is Ali Boulares, the new CEO of Serport?",
-      "summary_en": "Ali Boulares was appointed as new CEO of Serport, the state-owned group managing Algeria's ten public port companies, following an order from the Interior Ministry.",
+      "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
       "labelled": true,
@@ -570,11 +544,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-10T11:07:30+00:00",
-      "salience": 0.3423,
+      "salience": 0.3421,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3116,
+        "recency": 0.3105,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -606,11 +580,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-10T09:06:01+00:00",
-      "salience": 0.3373,
+      "salience": 0.3371,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2863,
+        "recency": 0.2854,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -632,7 +606,7 @@
       ]
     },
     {
-      "id": "al-20260811-030",
+      "id": "al-20260811-029",
       "headline_en": "Assault on elderly disabled man arrested in Oran, including minor",
       "summary_en": "",
       "topic": "crime, law and justice",
@@ -642,11 +616,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-11T10:51:42+00:00",
-      "salience": 0.3075,
+      "salience": 0.307,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8376,
+        "recency": 0.8349,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -678,11 +652,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-11T07:02:07+00:00",
-      "salience": 0.2828,
+      "salience": 0.2824,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7142,
+        "recency": 0.7119,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -714,11 +688,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-10T20:30:30+00:00",
-      "salience": 0.3721,
+      "salience": 0.3718,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4606,
+        "recency": 0.4591,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -750,11 +724,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-11T06:24:36+00:00",
-      "salience": 0.2792,
+      "salience": 0.2787,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6958,
+        "recency": 0.6936,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -776,42 +750,6 @@
       ]
     },
     {
-      "id": "al-20260811-026",
-      "headline_en": "Trump left Turkey in hiding out of fear of Iran",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "off_beat",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": true,
-      "day_n": 1,
-      "first_published": "2026-08-11T14:04:41+00:00",
-      "salience": 0.1916,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.9578,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/06/trampu.jpg",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "هكذا غادر ترامب تركيا مختبئا خوفا من إيران",
-          "url": "https://www.echoroukonline.com/%d9%87%d9%83%d8%b0%d8%a7-%d8%ba%d8%a7%d8%af%d8%b1-%d8%aa%d8%b1%d8%a7%d9%85%d8%a8-%d8%aa%d8%b1%d9%83%d9%8a%d8%a7-%d9%85%d8%ae%d8%aa%d8%a8%d8%a6%d8%a7-%d8%ae%d9%88%d9%81%d8%a7-%d9%85%d9%86-%d8%a5%d9%8a",
-          "lang": "ar",
-          "published_at": "2026-08-11T14:04:41+00:00",
-          "is_lead": true
-        }
-      ]
-    },
-    {
       "id": "al-20260811-008",
       "headline_en": "Algeria begins withdrawal of 30-year-old buses from circulation",
       "summary_en": "",
@@ -822,11 +760,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-10T19:05:07+00:00",
-      "salience": 0.2268,
+      "salience": 0.2265,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4341,
+        "recency": 0.4327,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -848,7 +786,43 @@
       ]
     },
     {
-      "id": "al-20260811-027",
+      "id": "al-20260811-025",
+      "headline_en": "Trump left Turkey in hiding out of fear of Iran",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "off_beat",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": true,
+      "day_n": 1,
+      "first_published": "2026-08-11T14:04:41+00:00",
+      "salience": 0.1909,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9547,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/06/trampu.jpg",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "هكذا غادر ترامب تركيا مختبئا خوفا من إيران",
+          "url": "https://www.echoroukonline.com/%d9%87%d9%83%d8%b0%d8%a7-%d8%ba%d8%a7%d8%af%d8%b1-%d8%aa%d8%b1%d8%a7%d9%85%d8%a8-%d8%aa%d8%b1%d9%83%d9%8a%d8%a7-%d9%85%d8%ae%d8%aa%d8%a8%d8%a6%d8%a7-%d8%ae%d9%88%d9%81%d8%a7-%d9%85%d9%86-%d8%a5%d9%8a",
+          "lang": "ar",
+          "published_at": "2026-08-11T14:04:41+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-026",
       "headline_en": "How to know if you have a kidney problem?",
       "summary_en": "",
       "topic": "health",
@@ -858,11 +832,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-11T13:20:27+00:00",
-      "salience": 0.1858,
+      "salience": 0.1852,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9288,
+        "recency": 0.9258,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -884,7 +858,7 @@
       ]
     },
     {
-      "id": "al-20260811-028",
+      "id": "al-20260811-027",
       "headline_en": "Partial solar eclipse visible Wednesday in Algeria",
       "summary_en": "",
       "topic": "weather",
@@ -894,11 +868,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-11T11:13:23+00:00",
-      "salience": 0.1776,
+      "salience": 0.1771,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8882,
+        "recency": 0.8854,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -930,7 +904,7 @@
       ]
     },
     {
-      "id": "al-20260811-031",
+      "id": "al-20260811-030",
       "headline_en": "Syria: former president Bashar al-Assad sentenced to death in absentia",
       "summary_en": "",
       "topic": "crime, law and justice",
@@ -940,11 +914,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-11T10:19:55+00:00",
-      "salience": 0.1639,
+      "salience": 0.1633,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8194,
+        "recency": 0.8167,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -976,11 +950,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-10T17:40:14+00:00",
-      "salience": 0.0818,
+      "salience": 0.0816,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4092,
+        "recency": 0.4079,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1012,11 +986,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-10T18:05:30+00:00",
-      "salience": 0.0833,
+      "salience": 0.083,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4165,
+        "recency": 0.4151,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1048,11 +1022,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-10T13:37:45+00:00",
-      "salience": 0.0692,
+      "salience": 0.0689,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3458,
+        "recency": 0.3447,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1084,11 +1058,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-10T10:30:10+00:00",
-      "salience": 0.0607,
+      "salience": 0.0605,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3036,
+        "recency": 0.3026,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1110,7 +1084,7 @@
       ]
     },
     {
-      "id": "al-20260811-021",
+      "id": "al-20260811-020",
       "headline_en": "Travelling in Algeria: 15 tips from Lonely Planet for foreign tourists",
       "summary_en": "",
       "topic": "lifestyle and leisure",
@@ -1120,11 +1094,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-09T18:16:19+00:00",
-      "salience": 0.0309,
+      "salience": 0.0308,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1544,
+        "recency": 0.1539,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1156,11 +1130,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-10T07:21:15+00:00",
-      "salience": 0.0533,
+      "salience": 0.0531,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2663,
+        "recency": 0.2654,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -1182,7 +1156,7 @@
       ]
     },
     {
-      "id": "al-20260811-022",
+      "id": "al-20260811-021",
       "headline_en": "Monday at school: Mohand Sidi Saïd, from Djurdjura to the heights of Pfizer",
       "summary_en": "",
       "topic": "human interest",
@@ -1192,11 +1166,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-09T15:54:47+00:00",
-      "salience": 0.028,
+      "salience": 0.0279,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1399,
+        "recency": 0.1395,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
