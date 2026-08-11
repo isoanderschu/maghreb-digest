@@ -10,6 +10,7 @@ a page, which is what keeps the email surface cheap to add.
 from __future__ import annotations
 
 import argparse
+import faulthandler
 import json
 import sys
 from collections import Counter
@@ -43,6 +44,10 @@ from quality import partition  # noqa: E402
 from score import diversify, pick_lead, score_cluster  # noqa: E402
 
 WEB_DATA = ROOT.parent / "web" / "data"
+
+# Well inside the workflow's 30-minute job ceiling, so we die with a usable
+# stack dump rather than being cancelled with none.
+WATCHDOG_SECONDS = 900.0
 
 
 def gate_0(items: list[dict], patterns: list[str]) -> tuple[list[dict], list[dict]]:
@@ -331,6 +336,14 @@ def _iso(dt) -> str | None:
 
 
 def main() -> None:
+    # Whole-run watchdog. Twice now a stage has run away with a C-level call
+    # holding the GIL, so no Python-level timeout could fire and the CI log
+    # showed nothing at all - just a job cancelled at the 30-minute ceiling with
+    # no idea which stage was stuck. faulthandler's timer runs on its own OS
+    # thread and does not need the GIL, so it still dumps every thread's stack
+    # and aborts. A failed run with a stack trace is strictly better than
+    # half an hour of silence.
+    faulthandler.dump_traceback_later(WATCHDOG_SECONDS, exit=True)
     ap = argparse.ArgumentParser()
     ap.add_argument("country")
     ap.add_argument("--window", type=int, default=48)

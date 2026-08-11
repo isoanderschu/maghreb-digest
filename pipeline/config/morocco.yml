@@ -47,6 +47,10 @@ sources:
     url: https://telquel.ma/feed
     lang: fr
     alignment: independent
+    # Article pages are Cloudflare-blocked (measured: 43 of 43 fetches fail),
+    # while the feed already carries ~400-char descriptions. Skip the page fetch
+    # rather than spend 40-odd pointless requests a day on it.
+    enrich: resolve_only
     # No section feeds (Cloudflare blocks them); the main feed carries
     # <category> tags, which fetch.py reads instead.
     sections:
