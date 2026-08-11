@@ -432,6 +432,47 @@ def _section_allowed(item: dict, spec: dict) -> bool:
     return not include
 
 
+def _diagnose(source: dict) -> str:
+    """Say WHY a source returned nothing, in one line.
+
+    Adapters swallow failures and return [] so one bad publisher cannot break a
+    run. The cost is that a silently empty source looks identical to a quiet one,
+    and twice now that has hidden a real regression for days: L'Economiste's
+    sitemap and El Watan's REST API both answer a residential IP and are blocked
+    from GitHub's runners, and both simply reported 0.
+
+    Costs one extra request, only on the path where we already have nothing.
+    """
+    url = source.get("url") or (
+        "https://news.google.com/rss/search" if source["method"] == "gnews" else ""
+    )
+    if not url:
+        return "no url configured"
+    # Probe the endpoint the adapter actually calls, not the site root - the
+    # whole point is to learn what the runner sees.
+    if source["method"] == "wordpress_api":
+        url = f"{url.rstrip('/')}/wp-json/wp/v2/posts?per_page=1&_fields=link"
+    try:
+        r = _SESSION.get(url, headers=HEADERS, timeout=TIMEOUT)
+    except Exception as exc:  # noqa: BLE001 - this IS the diagnostic
+        return f"{url[:60]} unreachable: {type(exc).__name__}"
+    if r.status_code != 200:
+        return f"HTTP {r.status_code} from {url[:60]}"
+    body = (r.text or "")[:4000].lower()
+    for marker, label in (
+        ("just a moment", "Cloudflare challenge"),
+        ("attention required", "Cloudflare block"),
+        ("captcha", "captcha wall"),
+        ("access denied", "access denied"),
+    ):
+        if marker in body:
+            return f"HTTP 200 but {label} from {url[:50]}"
+    return (
+        f"HTTP 200 from {url[:50]} but no items in window — "
+        "feed reachable and genuinely quiet, or the payload shape changed"
+    )
+
+
 def fetch_source(source: dict, window_hours: int) -> list[dict]:
     """Run one source's adapter and normalise the results.
 
@@ -464,6 +505,11 @@ def fetch_source(source: dict, window_hours: int) -> list[dict]:
                     f"fell back to {fb['method']} ({len(items)} items)",
                     flush=True,
                 )
+        if not items:
+            print(
+                f"       {source['id']}: 0 items — {_diagnose(source)}",
+                flush=True,
+            )
         if spec:
             items = [it for it in items if _section_allowed(it, spec)]
         for it in items:
