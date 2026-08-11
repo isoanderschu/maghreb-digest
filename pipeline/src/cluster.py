@@ -213,6 +213,16 @@ def cluster_items(items: list[dict]) -> list[list[dict]]:
                 if score >= threshold:
                     g.add_edge(i, j, weight=float(score))
 
+        # An edgeless graph means nothing in this language group is the same
+        # event, which is normal on a thin day - and networkx cannot handle it:
+        # modularity() computes 1 / deg_sum**2, so a total degree of zero raises
+        # ZeroDivisionError. Algeria hit this on its first run (67 articles, no
+        # pair over threshold); Morocco would have hit it eventually on a quiet
+        # weekend. Singletons are exactly what Louvain would have returned.
+        if g.number_of_edges() == 0:
+            clusters.extend([[it] for it in group])
+            continue
+
         for community in nx.community.louvain_communities(g, weight="weight", seed=42):
             clusters.append([group[i] for i in sorted(community)])
 

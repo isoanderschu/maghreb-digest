@@ -1,0 +1,2400 @@
+{
+  "country": "algeria",
+  "display_name": "Algeria",
+  "country_code": "DZ",
+  "generated_at": "2026-08-11T15:02:50.817663+00:00",
+  "digest_date": "2026-08-11",
+  "window_hours": 48,
+  "stats": {
+    "articles": 67,
+    "stories": 65,
+    "visible": 65,
+    "corroboration_only": 0,
+    "dropped_gate0": 0,
+    "dropped_junk": 0,
+    "labelled": 0
+  },
+  "topics": {
+    "null": 65
+  },
+  "junk_dropped": {},
+  "source_health": [
+    {
+      "id": "elwatan",
+      "name": "El Watan",
+      "count": 34
+    },
+    {
+      "id": "tsa",
+      "name": "TSA Algérie",
+      "count": 23
+    },
+    {
+      "id": "echorouk",
+      "name": "Echorouk",
+      "count": 10
+    }
+  ],
+  "stories": [
+    {
+      "id": "al-20260811-015",
+      "headline_en": "Réforme de l’école : Une polémique de plus en plus idéologique",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T09:01:00+00:00",
+      "salience": 0.4756,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7778,
+        "burst": 0.0,
+        "beat_affinity": 0.8
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/Classe-dun.jpg",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Réforme de l’école : Une polémique de plus en plus idéologique",
+          "url": "https://elwatan.dz/reforme-de-lecole-une-polemique-de-plus-en-plus-ideologique/",
+          "lang": "fr",
+          "published_at": "2026-08-11T09:01:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-057",
+      "headline_en": "حجز قرابة مليوني قرص مهلوس وتوقيف 14 شخصا",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T14:17:55+00:00",
+      "salience": 0.4619,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9693,
+        "burst": 0.0,
+        "beat_affinity": 0.67
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/مؤثرات-عقلية.jfif_.jpg",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "حجز قرابة مليوني قرص مهلوس وتوقيف 14 شخصا",
+          "url": "https://www.echoroukonline.com/%d8%ad%d8%ac%d8%b2-%d9%82%d8%b1%d8%a7%d8%a8%d8%a9-%d9%85%d9%84%d9%8a%d9%88%d9%86%d9%8a-%d9%82%d8%b1%d8%b5-%d9%85%d9%87%d9%84%d9%88%d8%b3-%d9%88%d8%aa%d9%88%d9%82%d9%8a%d9%81-14-%d8%b4%d8%ae%d8%b5",
+          "lang": "ar",
+          "published_at": "2026-08-11T14:17:55+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-058",
+      "headline_en": "هكذا غادر ترامب تركيا مختبئا خوفا من إيران",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T14:04:41+00:00",
+      "salience": 0.3921,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9604,
+        "burst": 0.0,
+        "beat_affinity": 0.5
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/06/trampu.jpg",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "هكذا غادر ترامب تركيا مختبئا خوفا من إيران",
+          "url": "https://www.echoroukonline.com/%d9%87%d9%83%d8%b0%d8%a7-%d8%ba%d8%a7%d8%af%d8%b1-%d8%aa%d8%b1%d8%a7%d9%85%d8%a8-%d8%aa%d8%b1%d9%83%d9%8a%d8%a7-%d9%85%d8%ae%d8%aa%d8%a8%d8%a6%d8%a7-%d8%ae%d9%88%d9%81%d8%a7-%d9%85%d9%86-%d8%a5%d9%8a",
+          "lang": "ar",
+          "published_at": "2026-08-11T14:04:41+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-021",
+      "headline_en": "Les services de contrôle freinent la hausse des prix des cigarettes",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-10T11:50:55+00:00",
+      "salience": 0.3444,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.322,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/cigarette-web.jpeg",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Les services de contrôle freinent la hausse des prix des cigarettes",
+          "url": "https://elwatan.dz/les-services-de-controle-freinent-la-hausse-des-prix-des-cigarettes/",
+          "lang": "fr",
+          "published_at": "2026-08-10T11:50:55+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-034",
+      "headline_en": "Crédit conso : la Banque d’Algérie exige un coup d’accélérateur",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T13:17:45+00:00",
+      "salience": 0.3259,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9296,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/banque-dAlgerie-bank-of-algeria-dz-min-1.jpg",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "Crédit conso : la Banque d’Algérie exige un coup d’accélérateur",
+          "url": "https://www.tsa-algerie.com/credit-conso-la-banque-dalgerie-exige-un-coup-daccelerateur/",
+          "lang": "fr",
+          "published_at": "2026-08-11T13:17:45+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-045",
+      "headline_en": "Affaire DZ Mafia : Gérald Darmanin remercie une nouvelle fois Alger",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-10T12:16:42+00:00",
+      "salience": 0.3336,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3278,
+        "burst": 0.0,
+        "beat_affinity": 0.67
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/IMG_2159.jpeg",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "Affaire DZ Mafia : Gérald Darmanin remercie une nouvelle fois Alger",
+          "url": "https://www.tsa-algerie.com/affaire-dz-mafia-gerald-darmanin-remercie-une-nouvelle-fois-alger/",
+          "lang": "fr",
+          "published_at": "2026-08-10T12:16:42+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-032",
+      "headline_en": "Agression d’une pharmacienne à Barika : Le CNOP appelle au renforcement urgent de la sécurité",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-10T09:02:00+00:00",
+      "salience": 0.3253,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2863,
+        "burst": 0.0,
+        "beat_affinity": 0.67
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/pharmacien-ce-nest-pas-un-simple-vendeur.jpg.webp",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Agression d’une pharmacienne à Barika : Le CNOP appelle au renforcement urgent de la sécurité",
+          "url": "https://elwatan.dz/agression-dune-pharmacienne-a-barika-le-cnop-appelle-au-renforcement-urgent-de-la-securite/",
+          "lang": "fr",
+          "published_at": "2026-08-10T09:02:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-000",
+      "headline_en": "Soutien militaire au Niger : Réception des 4 hélicoptères offerts par l’ANP à l’Armée nigérienne",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-10T14:07:06+00:00",
+      "salience": 0.312,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": -0.0,
+        "recency": 0.7811,
+        "burst": 0.0,
+        "beat_affinity": 0.12
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/niger10082026_8.jpg",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Soutien militaire au Niger : Réception des 4 hélicoptères offerts par l’ANP à l’Armée nigérienne",
+          "url": "https://elwatan.dz/soutien-militaire-au-niger-reception-des-4-helicopteres-offerts-par-lanp-a-larmee-nigerienne/",
+          "lang": "fr",
+          "published_at": "2026-08-11T09:07:00+00:00",
+          "is_lead": true
+        },
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "Le Niger reçoit les 4 hélicoptères MI-24 et MI-171 offerts par l’Algérie",
+          "url": "https://www.tsa-algerie.com/le-niger-recoit-les-4-helicopteres-mi-24-et-mi-171-offerts-par-lalgerie/",
+          "lang": "fr",
+          "published_at": "2026-08-10T14:07:06+00:00",
+          "is_lead": false
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-050",
+      "headline_en": "Sociétés écrans, voitures de luxe et villas : un réseau de blanchiment tombe à Oran",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-09T20:15:10+00:00",
+      "salience": 0.3016,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.1681,
+        "burst": 0.0,
+        "beat_affinity": 0.67
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/Design-sans-titre-4-2.png",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "Sociétés écrans, voitures de luxe et villas : un réseau de blanchiment tombe à Oran",
+          "url": "https://www.tsa-algerie.com/societes-ecrans-voitures-de-luxe-et-villas-un-reseau-de-blanchiment-tombe-a-oran/",
+          "lang": "fr",
+          "published_at": "2026-08-09T20:15:10+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-006",
+      "headline_en": "Plus de 500 signatures pour un «Forum décolonial» : Appel à fédérer les luttes sur la mémoire coloniale",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T09:10:00+00:00",
+      "salience": 0.3365,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7827,
+        "burst": 0.0,
+        "beat_affinity": 0.45
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/Un-soldat-francais-utilise-un-detecteur-de-mines-sur-les-passants-a-Alger-le-16-janvier-1957-a-La-Basse-Casbah.png",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Plus de 500 signatures pour un «Forum décolonial» : Appel à fédérer les luttes sur la mémoire coloniale",
+          "url": "https://elwatan.dz/plus-de-500-signatures-pour-un-forum-decolonial-appel-a-federer-les-luttes-sur-la-memoire-coloniale/",
+          "lang": "fr",
+          "published_at": "2026-08-11T09:10:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-012",
+      "headline_en": "Commerce à Boumerdès : Vaste campagne de prévention contre les intoxications alimentaires",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T09:02:00+00:00",
+      "salience": 0.2957,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7783,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/Photo-Kabylie3-1.jpg",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Commerce à Boumerdès : Vaste campagne de prévention contre les intoxications alimentaires",
+          "url": "https://elwatan.dz/commerce-a-boumerdes-vaste-campagne-de-prevention-contre-les-intoxications-alimentaires/",
+          "lang": "fr",
+          "published_at": "2026-08-11T09:02:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-009",
+      "headline_en": "Pour accélérer la ligne minière de l’est : 15 616 tonnes d’équipements déchargées au port de Annaba",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T09:06:00+00:00",
+      "salience": 0.2961,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7805,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/p42.jpg",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Pour accélérer la ligne minière de l’est : 15 616 tonnes d’équipements déchargées au port de Annaba",
+          "url": "https://elwatan.dz/pour-accelerer-la-ligne-miniere-de-lest-15-616-tonnes-dequipements-dechargees-au-port-de-annaba/",
+          "lang": "fr",
+          "published_at": "2026-08-11T09:06:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-029",
+      "headline_en": "Diabète, hypertension, insuffisance rénale… : Quand la canicule aggrave les maladies chroniques",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-10T09:04:00+00:00",
+      "salience": 0.2773,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2867,
+        "burst": 0.0,
+        "beat_affinity": 0.55
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/Capture-decran-2026-08-09-a-16.31.14.png",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Diabète, hypertension, insuffisance rénale… : Quand la canicule aggrave les maladies chroniques",
+          "url": "https://elwatan.dz/diabete-hypertension-insuffisance-renale-quand-la-canicule-aggrave-les-maladies-chroniques/",
+          "lang": "fr",
+          "published_at": "2026-08-10T09:04:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-019",
+      "headline_en": "Colombie : Puissant séisme dans l’ouest du pays",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T09:00:00+00:00",
+      "salience": 0.2355,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7773,
+        "burst": 0.0,
+        "beat_affinity": 0.2
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/url-5.jpg",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Colombie : Puissant séisme dans l’ouest du pays",
+          "url": "https://elwatan.dz/colombie-puissant-seisme-dans-louest-du-pays/",
+          "lang": "fr",
+          "published_at": "2026-08-11T09:00:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-061",
+      "headline_en": "عرقاب يبحث مع الصين مشروعا جديدا.. وهذه التفاصيل",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T11:58:02+00:00",
+      "salience": 0.2239,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8796,
+        "burst": 0.0,
+        "beat_affinity": 0.12
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/TAF.jpg",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "عرقاب يبحث مع الصين مشروعا جديدا.. وهذه التفاصيل",
+          "url": "https://www.echoroukonline.com/%d8%b9%d8%b1%d9%82%d8%a7%d8%a8-%d9%8a%d8%a8%d8%ad%d8%ab-%d9%85%d8%b9-%d8%a7%d9%84%d8%b5%d9%8a%d9%86-%d9%85%d8%b4%d8%b1%d9%88%d8%b9%d8%a7-%d8%ac%d8%af%d9%8a%d8%af%d8%a7-%d9%88%d9%87%d8%b0%d9%87",
+          "lang": "ar",
+          "published_at": "2026-08-11T11:58:02+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-062",
+      "headline_en": "كسوف جزئي للشمس في سماء الجزائر مساء الأربعاء.. ومختصون يحذّرون",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T11:13:23+00:00",
+      "salience": 0.2185,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8527,
+        "burst": 0.0,
+        "beat_affinity": 0.12
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/KESSOUF.png",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "كسوف جزئي للشمس في سماء الجزائر مساء الأربعاء.. ومختصون يحذّرون",
+          "url": "https://www.echoroukonline.com/%d9%83%d8%b3%d9%88%d9%81-%d8%ac%d8%b2%d8%a6%d9%8a-%d9%84%d9%84%d8%b4%d9%85%d8%b3-%d9%81%d9%8a-%d8%b3%d9%85%d8%a7%d8%a1-%d8%a7%d9%84%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1-%d9%85%d8%b3%d8%a7%d8%a1-%d8%a7%d9%84",
+          "lang": "ar",
+          "published_at": "2026-08-11T11:13:23+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-001",
+      "headline_en": "Retrait des bus de plus de 30 ans : Seulement quatre dossiers déposés à Béjaïa",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-10T19:05:07+00:00",
+      "salience": 0.2633,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": -0.0,
+        "recency": 0.7773,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/bus-alger.jpg",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Retrait des bus de plus de 30 ans : Seulement quatre dossiers déposés à Béjaïa",
+          "url": "https://elwatan.dz/retrait-des-bus-de-plus-de-30-ans-seulement-quatre-dossiers-deposes-a-bejaia/",
+          "lang": "fr",
+          "published_at": "2026-08-11T09:00:00+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "L’Algérie entame le retrait de la circulation des bus de 30 ans",
+          "url": "https://www.tsa-algerie.com/lalgerie-entame-le-retrait-de-la-circulation-des-bus-de-30-ans/",
+          "lang": "fr",
+          "published_at": "2026-08-10T19:05:07+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-056",
+      "headline_en": "اقتناء العجلات المطاطية إلكترونيا.. نفطال تحذر",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T14:27:55+00:00",
+      "salience": 0.1952,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.976,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2025/12/pneau.jpg",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "اقتناء العجلات المطاطية إلكترونيا.. نفطال تحذر",
+          "url": "https://www.echoroukonline.com/%d8%a7%d9%82%d8%aa%d9%86%d8%a7%d8%a1-%d8%a7%d9%84%d8%b9%d8%ac%d9%84%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%b7%d8%a7%d8%b7%d9%8a%d8%a9-%d8%a5%d9%84%d9%83%d8%aa%d8%b1%d9%88%d9%86%d9%8a%d8%a7-%d9%86%d9%81",
+          "lang": "ar",
+          "published_at": "2026-08-11T14:27:55+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-035",
+      "headline_en": "Algérie : un géant chinois de l’acier pour relancer le complexe sidérurgique d’El Hadjar",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T12:00:25+00:00",
+      "salience": 0.2242,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.881,
+        "burst": 0.0,
+        "beat_affinity": 0.12
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/usine-siderurgique-Par-Jason-Hu-pexels-min.jpg",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "Algérie : un géant chinois de l’acier pour relancer le complexe sidérurgique d’El Hadjar",
+          "url": "https://www.tsa-algerie.com/algerie-un-geant-chinois-de-lacier-pour-relancer-le-complexe-siderurgique-del-hadjar/",
+          "lang": "fr",
+          "published_at": "2026-08-11T12:00:25+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-011",
+      "headline_en": "Algeria Bid Round 2026 : Alnaft met en avant l’intérêt croissant des investisseurs",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T09:03:00+00:00",
+      "salience": 0.2038,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7789,
+        "burst": 0.0,
+        "beat_affinity": 0.12
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/Algeria-Bid-Round-2026-Arkab-donne-le-coup-denvoi.jpg",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Algeria Bid Round 2026 : Alnaft met en avant l’intérêt croissant des investisseurs",
+          "url": "https://elwatan.dz/algeria-bid-round-2026-alnaft-met-en-avant-linteret-croissant-des-investisseurs/",
+          "lang": "fr",
+          "published_at": "2026-08-11T09:03:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-007",
+      "headline_en": "Après le drame de Ceuta : L’Espagne cadenasse ses frontières avec le Maroc",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T09:09:00+00:00",
+      "salience": 0.2044,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7821,
+        "burst": 0.0,
+        "beat_affinity": 0.12
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/Sans-titre-5.jpg",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Après le drame de Ceuta : L’Espagne cadenasse ses frontières avec le Maroc",
+          "url": "https://elwatan.dz/apres-le-drame-de-ceuta-lespagne-cadenasse-ses-frontieres-avec-le-maroc/",
+          "lang": "fr",
+          "published_at": "2026-08-11T09:09:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-014",
+      "headline_en": "Préparatifs de la saison automnale à Bouira : Des actions préventives contre les inondations",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T09:01:00+00:00",
+      "salience": 0.2356,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7778,
+        "burst": 0.0,
+        "beat_affinity": 0.2
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/BQRRWJA3PBMWDJ7N3S5KZQL7KQ.jpg",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Préparatifs de la saison automnale à Bouira : Des actions préventives contre les inondations",
+          "url": "https://elwatan.dz/preparatifs-de-la-saison-automnale-a-bouira-des-actions-preventives-contre-les-inondations/",
+          "lang": "fr",
+          "published_at": "2026-08-11T09:01:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-055",
+      "headline_en": "إبراهيم غالي: لا حل نهائيا لقضية الصحراء الغربية خارج حق الشعب الصحراوي في تقرير المصير",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T14:55:54+00:00",
+      "salience": 0.199,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9952,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/الجامعة-الصيفية-14-لجبهة-البوليساريو.jpg",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "إبراهيم غالي: لا حل نهائيا لقضية الصحراء الغربية خارج حق الشعب الصحراوي في تقرير المصير",
+          "url": "https://www.echoroukonline.com/%d8%a5%d8%a8%d8%b1%d8%a7%d9%87%d9%8a%d9%85-%d8%ba%d8%a7%d9%84%d9%8a-%d9%84%d8%a7-%d8%ad%d9%84-%d9%86%d9%87%d8%a7%d8%a6%d9%8a%d8%a7-%d9%84%d9%82%d8%b6%d9%8a%d8%a9-%d8%a7%d9%84%d8%b5%d8%ad%d8%b1%d8%a7",
+          "lang": "ar",
+          "published_at": "2026-08-11T14:55:54+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-017",
+      "headline_en": "Pacte de défense entre l’Arabie Saoudite, la Turquie et le Pakistan : «Téhéran n’a pas de raison de s’inquiéter»",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T09:00:00+00:00",
+      "salience": 0.2035,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7773,
+        "burst": 0.0,
+        "beat_affinity": 0.12
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/95688222.jpeg",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Pacte de défense entre l’Arabie Saoudite, la Turquie et le Pakistan : «Téhéran n’a pas de raison de s’inquiéter»",
+          "url": "https://elwatan.dz/pacte-de-defense-entre-larabie-saoudite-la-turquie-et-le-pakistan-teheran-na-pas-de-raison-de-sinquieter/",
+          "lang": "fr",
+          "published_at": "2026-08-11T09:00:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-005",
+      "headline_en": "Syrie : Bachar al-Assad condamné à mort par contumace pour crimes de guerre",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T12:51:11+00:00",
+      "salience": 0.2025,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9126,
+        "burst": 0.0,
+        "beat_affinity": 0.05
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/I5KQNOGNQ5EYHN4AMC5MR3I6CQ-scaled.jpg",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Syrie : Bachar al-Assad condamné à mort par contumace pour crimes de guerre",
+          "url": "https://elwatan.dz/syrie-bachar-al-assad-condamne-a-mort-par-contumace-pour-crimes-de-guerre/",
+          "lang": "fr",
+          "published_at": "2026-08-11T12:51:11+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-051",
+      "headline_en": "Réforme de l’école en Algérie : la polémique enfle, les partis divisés",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-09T19:17:15+00:00",
+      "salience": 0.3523,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.1615,
+        "burst": 0.0,
+        "beat_affinity": 0.8
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/Design-sans-titre-2-1.png",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "Réforme de l’école en Algérie : la polémique enfle, les partis divisés",
+          "url": "https://www.tsa-algerie.com/reforme-de-lecole-en-algerie-la-polemique-enfle-les-partis-divises/",
+          "lang": "fr",
+          "published_at": "2026-08-09T19:17:15+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-008",
+      "headline_en": "Magramane affirme que «tout ce qui porte atteinte aux pays voisins nous affecte inévitablement» : «L’Algérie est engagée contre le terrorisme et les enlèvements»",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T09:08:00+00:00",
+      "salience": 0.2043,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7816,
+        "burst": 0.0,
+        "beat_affinity": 0.12
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/Capture-decran-2026-08-10-a-20.17.06.png",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Magramane affirme que «tout ce qui porte atteinte aux pays voisins nous affecte inévitablement» : «L’Algérie est engagée contre le terrorisme et les enlèvements»",
+          "url": "https://elwatan.dz/magramane-affirme-que-tout-ce-qui-porte-atteinte-aux-pays-voisins-nous-affecte-inevitablement-lalgerie-est-engagee-contre-le-terrorisme-et-les-enlevements/",
+          "lang": "fr",
+          "published_at": "2026-08-11T09:08:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-060",
+      "headline_en": "Une éclipse solaire partielle visible mercredi en Algérie",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T12:16:08+00:00",
+      "salience": 0.2261,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8907,
+        "burst": 0.0,
+        "beat_affinity": 0.12
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/eclipse-solaire.webp",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "Une éclipse solaire partielle visible mercredi en Algérie",
+          "url": "https://www.echoroukonline.com/une-eclipse-solaire-partielle-visible-mercredi-en-algerie",
+          "lang": "ar",
+          "published_at": "2026-08-11T12:16:08+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-004",
+      "headline_en": "Colombie : le bilan du séisme dévastateur dépasse 160 morts, les secours redoutent une hausse du nombre de victimes",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T13:13:18+00:00",
+      "salience": 0.2653,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9267,
+        "burst": 0.0,
+        "beat_affinity": 0.2
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://cdn.elwatan.dz/wp-content/uploads/2026/08/JPZ6WEGOYFLLRCOTNMRSTY7WUM.avif",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Colombie : le bilan du séisme dévastateur dépasse 160 morts, les secours redoutent une hausse du nombre de victimes",
+          "url": "https://elwatan.dz/colombie-le-bilan-du-seisme-devastateur-depasse-160-morts-les-secours-redoutent-une-hausse-du-nombre-de-victimes/",
+          "lang": "fr",
+          "published_at": "2026-08-11T13:13:18+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-018",
+      "headline_en": "Suivi des projets de raccordement en aval des stations de dessalement : Bouzegza insiste sur le respect des délais contractuels",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T09:00:00+00:00",
+      "salience": 0.2035,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7773,
+        "burst": 0.0,
+        "beat_affinity": 0.12
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/image-10.webp",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Suivi des projets de raccordement en aval des stations de dessalement : Bouzegza insiste sur le respect des délais contractuels",
+          "url": "https://elwatan.dz/suivi-des-projets-de-raccordement-en-aval-des-stations-de-dessalement-bouzegza-insiste-sur-le-respect-des-delais-contractuels/",
+          "lang": "fr",
+          "published_at": "2026-08-11T09:00:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-037",
+      "headline_en": "L’école algérienne n’est pas un laboratoire conjoncturel",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T09:00:05+00:00",
+      "salience": 0.2035,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7773,
+        "burst": 0.0,
+        "beat_affinity": 0.12
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/ecole-Par-Fokasu-Art-min-1-1.jpg",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "L’école algérienne n’est pas un laboratoire conjoncturel",
+          "url": "https://www.tsa-algerie.com/lecole-algerienne-nest-pas-un-laboratoire-conjoncturel/",
+          "lang": "fr",
+          "published_at": "2026-08-11T09:00:05+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-063",
+      "headline_en": "توقيف المعتدين على مسن من ذوي الاحتياجات الخاصة بوهران.. بينهم قاصر",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T10:51:42+00:00",
+      "salience": 0.188,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.84,
+        "burst": 0.0,
+        "beat_affinity": 0.05
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/WAH.png",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "توقيف المعتدين على مسن من ذوي الاحتياجات الخاصة بوهران.. بينهم قاصر",
+          "url": "https://www.echoroukonline.com/%d8%aa%d9%88%d9%82%d9%8a%d9%81-%d8%a7%d9%84%d9%85%d8%b9%d8%aa%d8%af%d9%8a%d9%86-%d8%b9%d9%84%d9%89-%d9%85%d8%b3%d9%86-%d9%85%d9%86-%d8%b0%d9%88%d9%8a-%d8%a7%d9%84%d8%a7%d8%ad%d8%aa%d9%8a%d8%a7%d8%ac",
+          "lang": "ar",
+          "published_at": "2026-08-11T10:51:42+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-028",
+      "headline_en": "Algérie-Mali : La page des divergences définitivement tournée",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-10T09:04:00+00:00",
+      "salience": 0.1973,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2867,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/Algerie-Mali-780x470-1.jpg",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Algérie-Mali : La page des divergences définitivement tournée",
+          "url": "https://elwatan.dz/algerie-mali-la-page-des-divergences-definitivement-tournee/",
+          "lang": "fr",
+          "published_at": "2026-08-10T09:04:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-030",
+      "headline_en": "Exportations de Naphta en juillet : L’Algérie principal fournisseur de l’Europe",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-10T09:03:00+00:00",
+      "salience": 0.1973,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2865,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/Naphta.webp",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Exportations de Naphta en juillet : L’Algérie principal fournisseur de l’Europe",
+          "url": "https://elwatan.dz/exportations-de-naphta-en-juillet-lalgerie-principal-fournisseur-de-leurope/",
+          "lang": "fr",
+          "published_at": "2026-08-10T09:03:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-059",
+      "headline_en": "كيف تعرف أنك تعاني من مشكلة في الكلى؟",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T13:20:27+00:00",
+      "salience": 0.1863,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9314,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/KILA.png",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "كيف تعرف أنك تعاني من مشكلة في الكلى؟",
+          "url": "https://www.echoroukonline.com/%d9%83%d9%8a%d9%81-%d8%aa%d8%b9%d8%b1%d9%81-%d8%a3%d9%86%d9%83-%d8%aa%d8%b9%d8%a7%d9%86%d9%8a-%d9%85%d9%86-%d9%85%d8%b4%d9%83%d9%84%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d9%83%d9%84%d9%89%d8%9f",
+          "lang": "ar",
+          "published_at": "2026-08-11T13:20:27+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-002",
+      "headline_en": "Coup de filet de l’ANP : 86 kilos de cocaïne et plus d’un million de psychotropes saisis",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T14:03:06+00:00",
+      "salience": 0.2119,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9594,
+        "burst": 0.0,
+        "beat_affinity": 0.05
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/769513389_1045511781732134_3711065188801666608_n.jpg",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Coup de filet de l’ANP : 86 kilos de cocaïne et plus d’un million de psychotropes saisis",
+          "url": "https://elwatan.dz/coup-de-filet-de-lanp-86-kilos-de-cocaine-et-plus-dun-million-de-psychotropes-saisis/",
+          "lang": "fr",
+          "published_at": "2026-08-11T14:03:06+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-010",
+      "headline_en": "Groupe Serport : Ali Boulaâras prend la tête du géant des services portuaires algériens",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T09:04:00+00:00",
+      "salience": 0.2039,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7794,
+        "burst": 0.0,
+        "beat_affinity": 0.12
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/serport-installation-boulaaras-pdg-2026-860x645-1.webp",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Groupe Serport : Ali Boulaâras prend la tête du géant des services portuaires algériens",
+          "url": "https://elwatan.dz/groupe-serport-ali-boulaaras-prend-la-tete-du-geant-des-services-portuaires-algeriens/",
+          "lang": "fr",
+          "published_at": "2026-08-11T09:04:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-003",
+      "headline_en": "Trump se serait caché dans un conteneur de restauration pour embarquer à bord d’un vol secret en Turquie, sur fond de menaces iraniennes",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T13:42:02+00:00",
+      "salience": 0.1891,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9454,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/Trump_11966.webp",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Trump se serait caché dans un conteneur de restauration pour embarquer à bord d’un vol secret en Turquie, sur fond de menaces iraniennes",
+          "url": "https://elwatan.dz/trump-se-serait-cache-dans-un-conteneur-de-restauration-pour-embarquer-a-bord-dun-vol-secret-en-turquie-sur-fond-de-menaces-iraniennes/",
+          "lang": "fr",
+          "published_at": "2026-08-11T13:42:02+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-036",
+      "headline_en": "Le pacte de la honte et du déshonneur avec l’axe du mal",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T10:56:22+00:00",
+      "salience": 0.1685,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8427,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/Alger-Algerie-Par-mehdi33300-min-2-1-1-2-1-2-1-1-1-2-1-1-1-1-1.jpg",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "Le pacte de la honte et du déshonneur avec l’axe du mal",
+          "url": "https://www.tsa-algerie.com/le-pacte-de-la-honte-et-du-deshonneur-avec-laxe-du-mal/",
+          "lang": "fr",
+          "published_at": "2026-08-11T10:56:22+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-064",
+      "headline_en": "Syrie: La justice condamne à mort par contumace l’ancien président Bachar al-Assad",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T10:19:55+00:00",
+      "salience": 0.1843,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8216,
+        "burst": 0.0,
+        "beat_affinity": 0.05
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/thumbs_b_c_ace6deee2de454c169cbe2505f17b5f7.webp",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "Syrie: La justice condamne à mort par contumace l’ancien président Bachar al-Assad",
+          "url": "https://www.echoroukonline.com/syrie-la-justice-condamne-a-mort-par-contumace-lancien-president-bachar-al-assad",
+          "lang": "ar",
+          "published_at": "2026-08-11T10:19:55+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-013",
+      "headline_en": "Alors que l’Iran maintient la fermeture du détroit d’Ormuz : Le pétrole vogue au rythme du risque géopolitique",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T09:02:00+00:00",
+      "salience": 0.1557,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7783,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/petrole-prix-hausse-1.jpg",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Alors que l’Iran maintient la fermeture du détroit d’Ormuz : Le pétrole vogue au rythme du risque géopolitique",
+          "url": "https://elwatan.dz/alors-que-liran-maintient-la-fermeture-du-detroit-dormuz-le-petrole-vogue-au-rythme-du-risque-geopolitique/",
+          "lang": "fr",
+          "published_at": "2026-08-11T09:02:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-016",
+      "headline_en": "Infos brèves",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T09:00:00+00:00",
+      "salience": 0.1555,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7773,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/06/Breves.jpg",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Infos brèves",
+          "url": "https://elwatan.dz/infos-breves-93/",
+          "lang": "fr",
+          "published_at": "2026-08-11T09:00:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-020",
+      "headline_en": "Coordination et anticipation",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T09:00:00+00:00",
+      "salience": 0.1555,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7773,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/storage/56577/electricite-800x445.png",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Coordination et anticipation",
+          "url": "https://elwatan.dz/coordination-et-anticipation/",
+          "lang": "fr",
+          "published_at": "2026-08-11T09:00:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-038",
+      "headline_en": "L’Algérie autorise, sous conditions, l’importation temporaire d’équipements industriels",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T07:02:07+00:00",
+      "salience": 0.1432,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7162,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/IMG_2196.jpeg",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "L’Algérie autorise, sous conditions, l’importation temporaire d’équipements industriels",
+          "url": "https://www.tsa-algerie.com/lalgerie-autorise-sous-conditions-limportation-temporaire-dequipements-industriels/",
+          "lang": "fr",
+          "published_at": "2026-08-11T07:02:07+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-039",
+      "headline_en": "Digitalisation des services à domicile en Algérie : la révolution silencieuse qui simplifie le quotidien des ménages",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-11T06:24:36+00:00",
+      "salience": 0.1396,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.6978,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/youchoz-1.jpg",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "Digitalisation des services à domicile en Algérie : la révolution silencieuse qui simplifie le quotidien des ménages",
+          "url": "https://www.tsa-algerie.com/digitalisation-des-services-a-domicile-en-algerie-la-revolution-silencieuse-qui-simplifie-le-quotidien-des-menages/",
+          "lang": "fr",
+          "published_at": "2026-08-11T06:24:36+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-031",
+      "headline_en": "Pr Farid Rahal. Enseignant-chercheur à l’Université des sciences et technologies Mohamed- Boudiaf d’Oran : «Nos villes devraient développer davantage d’espaces verts, d’ombre et de points d’eau»",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-10T09:03:00+00:00",
+      "salience": 0.1373,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2865,
+        "burst": 0.0,
+        "beat_affinity": 0.2
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/Sans-titre-4-e1786315285112.jpg",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Pr Farid Rahal. Enseignant-chercheur à l’Université des sciences et technologies Mohamed- Boudiaf d’Oran : «Nos villes devraient développer davantage d’espaces verts, d’ombre et de points d’eau»",
+          "url": "https://elwatan.dz/pr-farid-rahal-enseignant-chercheur-a-luniversite-des-sciences-et-technologies-mohamed-boudiaf-doran-nos-villes-devraient-developper-davantage-despaces-verts-d/",
+          "lang": "fr",
+          "published_at": "2026-08-10T09:03:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-043",
+      "headline_en": "WhatsApp : l’Algérie met en demeure Meta sur les comptes anonymes",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-10T14:30:18+00:00",
+      "salience": 0.1199,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3597,
+        "burst": 0.0,
+        "beat_affinity": 0.12
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/whatsapp.jpg",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "WhatsApp : l’Algérie met en demeure Meta sur les comptes anonymes",
+          "url": "https://www.tsa-algerie.com/whatsapp-lalgerie-met-en-demeure-meta-sur-les-comptes-anonymes/",
+          "lang": "fr",
+          "published_at": "2026-08-10T14:30:18+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-022",
+      "headline_en": "Lutte antidrogue en Algérie : l’État va rémunérer les informateurs civils",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-10T11:27:54+00:00",
+      "salience": 0.1114,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3169,
+        "burst": 0.0,
+        "beat_affinity": 0.12
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/images-17.jpg",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Lutte antidrogue en Algérie : l’État va rémunérer les informateurs civils",
+          "url": "https://elwatan.dz/lutte-antidrogue-en-algerie-letat-va-remunerer-les-informateurs-civils/",
+          "lang": "fr",
+          "published_at": "2026-08-10T11:27:54+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-046",
+      "headline_en": "Ports algériens : qui est Ali Boulares, le nouveau PDG de Serport ?",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-10T11:07:30+00:00",
+      "salience": 0.1105,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3124,
+        "burst": 0.0,
+        "beat_affinity": 0.12
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/serport-Facebook-Serport-Group-مجمع-سربور.jpg",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "Ports algériens : qui est Ali Boulares, le nouveau PDG de Serport ?",
+          "url": "https://www.tsa-algerie.com/ports-algeriens-qui-est-ali-boulares-le-nouveau-pdg-de-serport/",
+          "lang": "fr",
+          "published_at": "2026-08-10T11:07:30+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-027",
+      "headline_en": "Coopération stratégique algéro-nigérienne : L’Algérie remet 4 hélicoptères avec munitions à l’armée nigérienne",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-10T09:05:00+00:00",
+      "salience": 0.1054,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2869,
+        "burst": 0.0,
+        "beat_affinity": 0.12
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/2.png",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Coopération stratégique algéro-nigérienne : L’Algérie remet 4 hélicoptères avec munitions à l’armée nigérienne",
+          "url": "https://elwatan.dz/cooperation-strategique-algero-nigerienne-lalgerie-remet-4-helicopteres-avec-munitions-a-larmee-nigerienne/",
+          "lang": "fr",
+          "published_at": "2026-08-10T09:05:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-048",
+      "headline_en": "L’Algérie dématérialise le dépôt et le traitement des requêtes des importateurs",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-10T09:06:01+00:00",
+      "salience": 0.1054,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2871,
+        "burst": 0.0,
+        "beat_affinity": 0.12
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/ministere-commerce-extereur-Facebook-وزارة-التجارة-الخارجية-وترقية-الصادرات.jpg",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "L’Algérie dématérialise le dépôt et le traitement des requêtes des importateurs",
+          "url": "https://www.tsa-algerie.com/lalgerie-dematerialise-le-depot-et-le-traitement-des-requetes-des-importateurs/",
+          "lang": "fr",
+          "published_at": "2026-08-10T09:06:01+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-033",
+      "headline_en": "Nouvel incident dans le détroit d’Ormuz : Un pétrolier de la compagnie émiratie ADNOC attaqué",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-10T09:01:00+00:00",
+      "salience": 0.1052,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2861,
+        "burst": 0.0,
+        "beat_affinity": 0.12
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/url-4.jpg",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Nouvel incident dans le détroit d’Ormuz : Un pétrolier de la compagnie émiratie ADNOC attaqué",
+          "url": "https://elwatan.dz/nouvel-incident-dans-le-detroit-dormuz-un-petrolier-de-la-compagnie-emiratie-adnoc-attaque/",
+          "lang": "fr",
+          "published_at": "2026-08-10T09:01:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-040",
+      "headline_en": "La Banque d’Algérie lance le crédit exportateur : voici les conditions",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-10T20:30:30+00:00",
+      "salience": 0.0924,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4619,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/Banque-dAlgerie.jpg",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "La Banque d’Algérie lance le crédit exportateur : voici les conditions",
+          "url": "https://www.tsa-algerie.com/la-banque-dalgerie-lance-le-credit-exportateur-voici-les-conditions/",
+          "lang": "fr",
+          "published_at": "2026-08-10T20:30:30+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-041",
+      "headline_en": "Six enfants blessés dans une collision entre un jet ski et une embarcation à Tipaza",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-10T18:05:30+00:00",
+      "salience": 0.0835,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4176,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/Jet-ski.jpg",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "Six enfants blessés dans une collision entre un jet ski et une embarcation à Tipaza",
+          "url": "https://www.tsa-algerie.com/six-enfants-blesses-dans-une-collision-entre-un-jet-ski-et-une-embarcation-a-tipaza/",
+          "lang": "fr",
+          "published_at": "2026-08-10T18:05:30+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-042",
+      "headline_en": "France : un refus de visa finalement annulé après recours à Nantes",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-10T17:40:14+00:00",
+      "salience": 0.0821,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4104,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/IMG_1021.jpeg",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "France : un refus de visa finalement annulé après recours à Nantes",
+          "url": "https://www.tsa-algerie.com/france-un-refus-de-visa-finalement-annule-apres-recours-a-nantes/",
+          "lang": "fr",
+          "published_at": "2026-08-10T17:40:14+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-053",
+      "headline_en": "L’Algérie fait don de 4 hélicoptères militaires au Niger",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-09T17:32:14+00:00",
+      "salience": 0.078,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.1501,
+        "burst": 0.0,
+        "beat_affinity": 0.12
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/Design-sans-titre.png",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "L’Algérie fait don de 4 hélicoptères militaires au Niger",
+          "url": "https://www.tsa-algerie.com/lalgerie-fait-don-de-4-helicopteres-militaires-au-niger/",
+          "lang": "fr",
+          "published_at": "2026-08-09T17:32:14+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-044",
+      "headline_en": "« Sale arabe », crachat… deux jeunes femmes voilées agressées à Caen",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-10T13:37:45+00:00",
+      "salience": 0.0694,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3468,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/IMG_1901-1.png",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "« Sale arabe », crachat… deux jeunes femmes voilées agressées à Caen",
+          "url": "https://www.tsa-algerie.com/sale-arabe-crachat-deux-jeunes-femmes-voilees-agressees-a-caen/",
+          "lang": "fr",
+          "published_at": "2026-08-10T13:37:45+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-023",
+      "headline_en": "Protection civile : 42 feux enregistrés en 24 heures, 3 toujours actifs",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-10T11:10:10+00:00",
+      "salience": 0.0626,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.313,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/771814505_1219774153632389_5640062215009161062_n-1.jpg",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Protection civile : 42 feux enregistrés en 24 heures, 3 toujours actifs",
+          "url": "https://elwatan.dz/protection-civile-42-feux-enregistres-en-24-heures-3-toujours-actifs/",
+          "lang": "fr",
+          "published_at": "2026-08-10T11:10:10+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-047",
+      "headline_en": "La Grande mosquée d’Alger vue du ciel : à couper le souffle !",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-10T10:30:10+00:00",
+      "salience": 0.0609,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3044,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/Mosquee-dAlger-2-Facebook-جامع-الجزائر.jpg",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "La Grande mosquée d’Alger vue du ciel : à couper le souffle !",
+          "url": "https://www.tsa-algerie.com/la-grande-mosquee-dalger-vue-du-ciel-a-couper-le-souffle/",
+          "lang": "fr",
+          "published_at": "2026-08-10T10:30:10+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-024",
+      "headline_en": "Université d’été des cadres Sahraouis à Boumerdès : Un espace d’échange pour «contrer les complots du Makhzen»",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-10T09:10:00+00:00",
+      "salience": 0.0576,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2879,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/image_2023-08-02_153933318.png",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Université d’été des cadres Sahraouis à Boumerdès : Un espace d’échange pour «contrer les complots du Makhzen»",
+          "url": "https://elwatan.dz/universite-dete-des-cadres-sahraouis-a-boumerdes-un-espace-dechange-pour-contrer-les-complots-du-makhzen/",
+          "lang": "fr",
+          "published_at": "2026-08-10T09:10:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-025",
+      "headline_en": "Drame de Ceuta (enclave espagnole) : Au-delà des bilans macabres, l’incertitude continuelle…",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-10T09:08:00+00:00",
+      "salience": 0.0575,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2875,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/BSaLNULfqhy9mCivofR3s5.jpg",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Drame de Ceuta (enclave espagnole) : Au-delà des bilans macabres, l’incertitude continuelle…",
+          "url": "https://elwatan.dz/drame-de-ceuta-enclave-espagnole-au-dela-des-bilans-macabres-lincertitude-continuelle/",
+          "lang": "fr",
+          "published_at": "2026-08-10T09:08:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-026",
+      "headline_en": "FSM à Cotonou : Échec pour le Makhzen dans la promotion de ses thèses",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-10T09:06:00+00:00",
+      "salience": 0.0574,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2871,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://elwatan.dz/wp-content/uploads/2026/08/image-9.webp",
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "FSM à Cotonou : Échec pour le Makhzen dans la promotion de ses thèses",
+          "url": "https://elwatan.dz/fsm-a-cotonou-echec-pour-le-makhzen-dans-la-promotion-de-ses-theses/",
+          "lang": "fr",
+          "published_at": "2026-08-10T09:06:00+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-049",
+      "headline_en": "Zinédine Zidane, la France sans renier l’Algérie : le décryptage de Karim Amellal",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-10T07:21:15+00:00",
+      "salience": 0.0534,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.267,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/Zinedine-Zidane.jpg",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "Zinédine Zidane, la France sans renier l’Algérie : le décryptage de Karim Amellal",
+          "url": "https://www.tsa-algerie.com/zinedine-zidane-la-france-sans-renier-lalgerie-le-decryptage-de-karim-amellal/",
+          "lang": "fr",
+          "published_at": "2026-08-10T07:21:15+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-052",
+      "headline_en": "Voyage en Algérie : 15 conseils du guide Lonely Planet aux touristes étrangers",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-09T18:16:19+00:00",
+      "salience": 0.031,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.1548,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/Design-sans-titre-1.png",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "Voyage en Algérie : 15 conseils du guide Lonely Planet aux touristes étrangers",
+          "url": "https://www.tsa-algerie.com/voyage-en-algerie-15-conseils-du-guide-lonely-planet-aux-touristes-etrangers/",
+          "lang": "fr",
+          "published_at": "2026-08-09T18:16:19+00:00",
+          "is_lead": true
+        }
+      ]
+    },
+    {
+      "id": "al-20260811-054",
+      "headline_en": "« Lundi à l’école » : Mohand Sidi Saïd, du Djurdjura aux sommets de Pfizer",
+      "summary_en": "",
+      "topic": null,
+      "beat_relevance": null,
+      "labelled": false,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-09T15:54:47+00:00",
+      "salience": 0.0281,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.1403,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/IMG_2991.jpeg",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "« Lundi à l’école » : Mohand Sidi Saïd, du Djurdjura aux sommets de Pfizer",
+          "url": "https://www.tsa-algerie.com/lundi-a-lecole-mohand-sidi-said-du-djurdjura-aux-sommets-de-pfizer/",
+          "lang": "fr",
+          "published_at": "2026-08-09T15:54:47+00:00",
+          "is_lead": true
+        }
+      ]
+    }
+  ]
+}

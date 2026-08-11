@@ -6,6 +6,7 @@ Item keys: source_id, url, title, summary, published_at (tz-aware), lang, image_
 from __future__ import annotations
 
 import hashlib
+import html
 import re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -95,10 +96,20 @@ def _parse_dt(value) -> datetime | None:
         return None
 
 
-def _clean(html: str | None) -> str:
-    if not html:
+def _clean(raw: str | None) -> str:
+    """Strip tags, unescape entities, collapse whitespace.
+
+    Unescaping matters: feeds and REST APIs both deliver escaped titles, and
+    without this the digest rendered "L&#039;Economiste" and "l&rsquo;ANP"
+    literally - 46 titles in one live Morocco digest. React escapes on output,
+    so an entity left in the data reaches the reader as visible markup.
+
+    Tags are stripped BEFORE unescaping, so an escaped "&lt;script&gt;" cannot
+    become a live tag in the output.
+    """
+    if not raw:
         return ""
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)).strip()
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw))).strip()
 
 
 def _parse_xml(content: bytes):
@@ -155,6 +166,82 @@ def fetch_rss(source, window_hours):
                     t.get("term", "").strip().lower()
                     for t in (e.get("tags") or [])
                     if t.get("term")
+                ],
+            }
+        )
+    return out
+
+
+_WP_FIELDS = "date_gmt,link,title,excerpt,categories,yoast_head_json"
+_wp_category_cache: dict[str, dict[int, str]] = {}
+
+
+def _wp_categories(base: str) -> dict[int, str]:
+    """Map WordPress category IDs to names, once per host per run.
+
+    The point is REUSE: translating IDs to names here means the ordinary
+    from_feed_category include/exclude/protect machinery applies to a REST API
+    source with no changes at all - the same config that filters TelQuel's tags
+    filters El Watan's categories.
+    """
+    if base in _wp_category_cache:
+        return _wp_category_cache[base]
+    mapping: dict[int, str] = {}
+    r = _get(f"{base}/wp-json/wp/v2/categories?per_page=100&_fields=id,name")
+    if r is not None:
+        try:
+            for row in r.json():
+                mapping[int(row["id"])] = _clean(row.get("name") or "")
+        except Exception:  # noqa: BLE001 - no taxonomy just means no section data
+            mapping = {}
+    _wp_category_cache[base] = mapping
+    return mapping
+
+
+@adapter("wordpress_api")
+def fetch_wordpress_api(source, window_hours):
+    """WordPress REST API. Beats the site's own RSS where both exist.
+
+    Measured on Algerian outlets: El Watan's /feed/ hangs outright while the API
+    answers in under a second, and where RSS caps at the WordPress default of 10
+    items the API returns 50 - for TSA that is 24 items inside a 48h window
+    instead of 10, and for El Watan all 50. It also carries real category IDs,
+    an excerpt, and og:image via Yoast.
+    """
+    base = source["url"].rstrip("/")
+    per_page = int(source.get("per_page", 50))
+    r = _get(
+        f"{base}/wp-json/wp/v2/posts?per_page={per_page}&_fields={_WP_FIELDS}"
+    )
+    if r is None:
+        return []
+    try:
+        posts = r.json()
+    except Exception:
+        return []
+    if not isinstance(posts, list):
+        return []
+
+    cats = _wp_categories(base)
+    out = []
+    for p in posts:
+        if not isinstance(p, dict):
+            continue
+        yoast = p.get("yoast_head_json") or {}
+        images = yoast.get("og_image") or []
+        image = images[0].get("url") if images and isinstance(images[0], dict) else None
+        out.append(
+            {
+                "url": p.get("link"),
+                "title": _clean((p.get("title") or {}).get("rendered")),
+                "summary": _clean((p.get("excerpt") or {}).get("rendered")),
+                # date_gmt has no timezone suffix but is UTC by definition.
+                "published_at": _parse_dt((p.get("date_gmt") or "") + "+00:00"),
+                "image_url": image,
+                "categories": [
+                    cats[c].lower()
+                    for c in (p.get("categories") or [])
+                    if c in cats and cats[c]
                 ],
             }
         )

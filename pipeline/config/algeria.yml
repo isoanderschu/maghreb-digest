@@ -1,0 +1,150 @@
+country: algeria
+country_code: DZ
+display_name: Algeria
+languages: [ar, fr, en]
+
+# Same design as morocco.yml: relevance is handled at INTAKE wherever the outlet
+# exposes structure, never by filtering text afterwards.
+#
+# Every source below was probed live on 2026-08-11. Algeria's press is markedly
+# harder to reach than Morocco's - four of the eight outlets on the brief have no
+# machine-readable route at all - so the reasons are recorded next to each entry
+# rather than in a separate document that will drift.
+
+sources:
+  # ---- El Watan. The single best Algerian source available: 50 posts from the
+  #      REST API with all 50 inside a 48h window, ~380-char excerpts, og:image,
+  #      and a real category taxonomy to filter on.
+  #
+  #      Its own RSS is unusable: elwatan.dz/feed/ is advertised in the page head
+  #      but hangs until timeout, while the REST API answers in under a second.
+  - id: elwatan
+    name: El Watan
+    method: wordpress_api
+    url: https://elwatan.dz
+    per_page: 50
+    lang: fr
+    alignment: independent
+    sections:
+      from_feed_category: true
+      # Category names come from the site's own taxonomy. `pdf` is their
+      # print-edition dump and `l'epoque` their diary/miscellany column.
+      exclude: [sport, sports, pdf, culture, magazine, "l'epoque"]
+      protect: [actualité, actualite, economie, économie, international, société, societe]
+
+  # ---- TSA Algérie. Also WordPress: the API returns 50 posts (23 inside 48h)
+  #      against 10 from its RSS, which is the WordPress default page size.
+  - id: tsa
+    name: TSA Algérie
+    method: wordpress_api
+    url: https://www.tsa-algerie.com
+    per_page: 50
+    lang: fr
+    alignment: independent
+    sections:
+      from_feed_category: true
+      exclude: [sport, sports, culture, people]
+      protect: [actualité, actualite, economie, économie, politique, société, societe]
+
+  # ---- Echorouk, the largest Arabic daily. RSS only: it has no usable REST API
+  #      (wp-json answers 200 but not with posts) and no section feeds - every
+  #      /{section}/feed path 404s - so this is the plain 10-item main feed with
+  #      its Arabic category tags used for filtering.
+  - id: echorouk
+    name: Echorouk
+    method: rss
+    url: https://www.echoroukonline.com/feed
+    lang: ar
+    alignment: independent
+    sections:
+      from_feed_category: true
+      exclude: [رياضة, ثقافة, sport, "فن ومشاهير"]
+      protect: [سياسة, اقتصاد, مجتمع, وطني, "أخبار وطنية", قضاء, حوادث]
+
+  # ---------------------------------------------------------------------------
+  # Inactive. Each of these is on the brief; none has a working machine-readable
+  # route today. Probed 2026-08-11.
+  # ---------------------------------------------------------------------------
+
+  # El Khabar: Cloudflare returns an "Attention Required" captcha challenge on
+  # EVERY path, including the bare homepage - /feed, /rss, /sitemap.xml and /
+  # all 403. Google News does not substitute: site:elkhabar.com yields exactly
+  # ONE item, and that is not a query artefact (tried DZ/FR/EG/US locales, all
+  # one). Recoverable only with a headless browser.
+  - id: elkhabar
+    name: El Khabar
+    method: gnews
+    query: site:elkhabar.com
+    hl: ar
+    gl: DZ
+    lang: ar
+    alignment: independent
+    active: false
+
+  # APS, the official state agency. Genuinely scrapable - its section pages
+  # server-render ~17 article links each, the section sits in the URL, and
+  # article pages carry og:title, og:description and og:image - but NOWHERE does
+  # it expose a machine-readable publication date: no JSON-LD datePublished, no
+  # article:published_time, no <time datetime>. Without a real date an item
+  # cannot be honestly placed in the window, and a fabricated one would corrupt
+  # recency scoring and the today/yesterday labels. Left off rather than faked.
+  - id: aps
+    name: APS
+    method: gnews
+    query: site:aps.dz
+    hl: ar
+    gl: DZ
+    lang: ar
+    alignment: state
+    active: false
+
+  # Le Quotidien d'Oran: the website is DOWN. lequotidien-oran.com serves a
+  # 2.5 kB hosting placeholder titled "Success!" - the default landing page of a
+  # freshly provisioned server - and rss.xml, sitemap.xml and robots.txt all
+  # 404. Nothing to fetch; not a blocking problem, an absent site.
+  - id: oran
+    name: Le Quotidien d'Oran
+    method: rss
+    url: http://www.lequotidien-oran.com/rss.xml
+    lang: fr
+    alignment: independent
+    active: false
+
+  # ENTV, the state broadcaster: no article archive at all. Its sitemap lists 21
+  # URLs and every one is a navigation or section page, and Google News carries
+  # a single Arabic item. There is no written reporting here to ingest.
+  - id: entv
+    name: ENTV
+    method: gnews
+    query: site:entv.dz
+    hl: ar
+    gl: DZ
+    lang: ar
+    alignment: state
+    active: false
+
+  # Radio M: the outlet no longer exists. radiom.info now 301-redirects to
+  # entry.gatesweb.info, a parked affiliate-spam domain - the site was shut down
+  # under the state pressure the brief refers to, and the domain has since been
+  # taken over. There is nothing to restore here; if its journalism resurfaces it
+  # will be under a different name.
+  - id: radiom
+    name: Radio M
+    method: rss
+    url: https://radiom.info/feed
+    lang: fr
+    alignment: critical
+    active: false
+
+# Gate 0 - structural pre-filter on the URL only, never on wording. Matched as
+# whole path SEGMENTS, so `sport` cannot fire inside `transport`.
+exclude_url_patterns:
+  - sport
+  - sports
+  - football
+  - people
+  - horoscope
+  - cuisine
+  - lifestyle
+  - videos
+  - pdf

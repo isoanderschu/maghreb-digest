@@ -15,7 +15,29 @@ permissions:
   contents: write
 
 jobs:
+  # Turns the workflow_dispatch `country` input into the build matrix. Without
+  # this the input was decorative: the matrix was hardcoded, so a manual run
+  # asking for one country silently built whichever ones were listed.
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      countries: ${{ steps.pick.outputs.countries }}
+    steps:
+      - id: pick
+        # Input goes through the environment, not string interpolation, so a
+        # dispatch value cannot be injected into the shell.
+        env:
+          WANTED: ${{ github.event.inputs.country }}
+          ALL: '["morocco","algeria"]'
+        run: |
+          if [ -n "$WANTED" ]; then
+            printf 'countries=["%s"]\n' "$WANTED" >> "$GITHUB_OUTPUT"
+          else
+            printf 'countries=%s\n' "$ALL" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: prepare
     runs-on: ubuntu-latest
     # Hard ceiling. The pipeline degrades gracefully on its own - unenriched
     # items keep their feed-level data - but a runaway job should never sit in
@@ -27,7 +49,7 @@ jobs:
       # One job per country: a failure in Iraq must not stop Morocco shipping.
       fail-fast: false
       matrix:
-        country: [morocco]
+        country: ${{ fromJSON(needs.prepare.outputs.countries) }}
     steps:
       - uses: actions/checkout@v4
 
