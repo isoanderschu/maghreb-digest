@@ -18,6 +18,15 @@ sources:
   #
   #      Its own RSS is unusable: elwatan.dz/feed/ is advertised in the page head
   #      but hangs until timeout, while the REST API answers in under a second.
+  #
+  #      BUT IT IS BLOCKED FROM CI. From a residential IP the API returns 50
+  #      posts; from a GitHub runner the same URL returns HTTP 200 carrying a
+  #      captcha wall, so the nightly digest gets nothing (server is DZ-HTTP, no
+  #      Cloudflare, and it answers any User-Agent including python-requests -
+  #      so this is geo/datacenter IP filtering, not a header problem). Left
+  #      configured deliberately: it costs one request, the zero-item diagnostic
+  #      now names the cause in the log, and it resumes by itself if the block
+  #      lifts. Recovering it otherwise needs a proxy in an allowed range.
   - id: elwatan
     name: El Watan
     method: wordpress_api
@@ -38,7 +47,7 @@ sources:
     name: TSA Algérie
     method: wordpress_api
     url: https://www.tsa-algerie.com
-    per_page: 50
+    per_page: 100
     lang: fr
     alignment: independent
     sections:
@@ -46,20 +55,21 @@ sources:
       exclude: [sport, sports, culture, people]
       protect: [actualité, actualite, economie, économie, politique, société, societe]
 
-  # ---- Echorouk, the largest Arabic daily. RSS only: it has no usable REST API
-  #      (wp-json answers 200 but not with posts) and no section feeds - every
-  #      /{section}/feed path 404s - so this is the plain 10-item main feed with
-  #      its Arabic category tags used for filtering.
+  # ---- Echorouk, the largest Arabic daily. Its news sitemap carries 100 items
+  #      inside 48h against 10 from its RSS, which is the WordPress default and
+  #      does not respond to ?paged= or ?posts_per_rss=.
+  #
+  #      The trade is that the sitemap gives titles and timestamps only, and its
+  #      URLs are percent-encoded Arabic slugs with no section in the path - so
+  #      there is no structural section filter here and triage does that work
+  #      instead. Verified that enrichment recovers the rest from the article
+  #      pages: og:description 150-360 chars and og:image on every one tested.
   - id: echorouk
     name: Echorouk
-    method: rss
-    url: https://www.echoroukonline.com/feed
+    method: sitemap_news
+    url: https://www.echoroukonline.com/news-sitemap.xml
     lang: ar
     alignment: independent
-    sections:
-      from_feed_category: true
-      exclude: [رياضة, ثقافة, sport, "فن ومشاهير"]
-      protect: [سياسة, اقتصاد, مجتمع, وطني, "أخبار وطنية", قضاء, حوادث]
 
   # ---------------------------------------------------------------------------
   # Inactive. Each of these is on the brief; none has a working machine-readable
