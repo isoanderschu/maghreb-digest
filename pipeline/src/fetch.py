@@ -432,6 +432,31 @@ def _section_allowed(item: dict, spec: dict) -> bool:
     return not include
 
 
+_ARABIC_SCRIPT = re.compile(r"[؀-ۿݐ-ݿ]")
+
+
+def _lang_of(item: dict, source: dict) -> str:
+    """Language from the SCRIPT of the title, falling back to the source default.
+
+    A source's configured language is a good default and a bad guarantee:
+    Echorouk's news sitemap mixes Arabic, French and English under one feed, so
+    13 of 125 Algerian articles arrived declared `ar` with Latin-script titles.
+    That is not cosmetic - it renders French headlines right-to-left in the UI and
+    files them in the Arabic bucket, where cross-language merging can never reach
+    them.
+
+    Script only distinguishes Arabic from Latin, which is the axis that matters
+    here; French versus English keeps the source's own default.
+    """
+    default = source.get("lang", "fr")
+    title = (item.get("title") or "").strip()
+    if not title:
+        return default
+    if _ARABIC_SCRIPT.search(title):
+        return "ar"
+    return source.get("latin_lang", "fr") if default == "ar" else default
+
+
 def _diagnose(source: dict) -> str:
     """Say WHY a source returned nothing, in one line.
 
@@ -532,7 +557,7 @@ def fetch_source(source: dict, window_hours: int) -> list[dict]:
         # AR + FR). Cluster size and outlet counts use this, not the feed name.
         it["newsroom"] = source.get("newsroom", source["id"])
         it["alignment"] = source["alignment"]
-        it["lang"] = source.get("lang", "fr")
+        it["lang"] = _lang_of(it, source)
         it["url_hash"] = url_hash(it["url"])
         it.setdefault("section", None)
         it["corroboration_only"] = bool(source.get("corroboration_only"))
