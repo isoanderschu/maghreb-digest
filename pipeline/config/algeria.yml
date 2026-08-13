@@ -71,25 +71,59 @@ sources:
     lang: ar
     alignment: independent
 
-  # ---------------------------------------------------------------------------
-  # Inactive. Each of these is on the brief; none has a working machine-readable
-  # route today. Probed 2026-08-11.
-  # ---------------------------------------------------------------------------
-
-  # El Khabar: Cloudflare returns an "Attention Required" captcha challenge on
-  # EVERY path, including the bare homepage - /feed, /rss, /sitemap.xml and /
-  # all 403. Google News does not substitute: site:elkhabar.com yields exactly
-  # ONE item, and that is not a query artefact (tried DZ/FR/EG/US locales, all
-  # one). Recoverable only with a headless browser.
-  - id: elkhabar
+  # ---- El Khabar. Cloudflare 403s its /feed, /rss, /sitemap.xml and even its
+  #      bare homepage, and Google News is no substitute (exactly ONE item,
+  #      across DZ/FR/EG/US locales). But its robots.txt IS served, and it names
+  #      two Google News sitemaps - and those pass the wall, as do the article
+  #      pages themselves. So the outlet is fully reachable after all; only its
+  #      front door is closed.
+  #
+  #      The sitemaps carry <loc>, <lastmod> and an image but no <news:news>
+  #      block, which is why sitemap_news learned to fall back to lastmod and
+  #      let enrichment supply the title from og:title.
+  - id: elkhabar_ar
     name: El Khabar
-    method: gnews
-    query: site:elkhabar.com
-    hl: ar
-    gl: DZ
+    newsroom: elkhabar
+    method: sitemap_news
+    url: https://www.elkhabar.com/sitemap/ar/news/google_news.xml
     lang: ar
     alignment: independent
-    active: false
+    sections:
+      from_url: true
+      exclude: [sport, sports, culture, people]
+      protect: [nation, politique, economie, societe, monde, justice]
+
+  - id: elkhabar_fr
+    name: El Khabar FR
+    newsroom: elkhabar
+    method: sitemap_news
+    url: https://www.elkhabar.com/sitemap/fr/news/google_news.xml
+    lang: fr
+    alignment: independent
+    sections:
+      from_url: true
+      exclude: [sport, sports, culture, people]
+      protect: [nation, politique, economie, societe, monde, justice]
+
+  # ---- Le Quotidien d'Oran. The paper MOVED: lequotidien-oran.com is a dead
+  #      hosting placeholder, which is why it looked shut down, but the same
+  #      masthead publishes at lequotidien-oran.dz - 100 items in the feed, 55
+  #      inside 48h, with ~4,800 characters of full article content.
+  - id: oran
+    name: Le Quotidien d'Oran
+    method: rss
+    url: https://lequotidien-oran.dz/feed
+    lang: fr
+    alignment: independent
+    sections:
+      from_feed_category: true
+      exclude: [sport, sports, culture]
+      protect: [analyse, actualite, actualité, economie, économie, politique, societe, société]
+
+  # ---------------------------------------------------------------------------
+  # Inactive. Each of these is on the brief; none has a working machine-readable
+  # route today. Probed 2026-08-11 and re-probed 2026-08-13.
+  # ---------------------------------------------------------------------------
 
   # APS, the official state agency. Genuinely scrapable - its section pages
   # server-render ~17 article links each, the section sits in the URL, and
@@ -108,18 +142,6 @@ sources:
     alignment: state
     active: false
 
-  # Le Quotidien d'Oran: the website is DOWN. lequotidien-oran.com serves a
-  # 2.5 kB hosting placeholder titled "Success!" - the default landing page of a
-  # freshly provisioned server - and rss.xml, sitemap.xml and robots.txt all
-  # 404. Nothing to fetch; not a blocking problem, an absent site.
-  - id: oran
-    name: Le Quotidien d'Oran
-    method: rss
-    url: http://www.lequotidien-oran.com/rss.xml
-    lang: fr
-    alignment: independent
-    active: false
-
   # ENTV, the state broadcaster: no article archive at all. Its sitemap lists 21
   # URLs and every one is a navigation or section page, and Google News carries
   # a single Arabic item. There is no written reporting here to ingest.
@@ -136,8 +158,14 @@ sources:
   # Radio M: the outlet no longer exists. radiom.info now 301-redirects to
   # entry.gatesweb.info, a parked affiliate-spam domain - the site was shut down
   # under the state pressure the brief refers to, and the domain has since been
-  # taken over. There is nothing to restore here; if its journalism resurfaces it
-  # will be under a different name.
+  # taken over.
+  #
+  # Its sister title in the same media group, Maghreb Emergent, IS still
+  # resolving and its feed answers - but it is not a substitute: 20 items with
+  # only ONE inside 48h and four in a week, and the recent output is generic
+  # health copy (galactosaemia, yellow fever, antibiotics), not the political
+  # journalism Radio M did. Adding it would buy noise, not coverage. Re-check if
+  # the byline mix changes.
   - id: radiom
     name: Radio M
     method: rss

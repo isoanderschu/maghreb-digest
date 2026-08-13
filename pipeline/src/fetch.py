@@ -250,32 +250,42 @@ def fetch_wordpress_api(source, window_hours):
 
 @adapter("sitemap_news")
 def fetch_sitemap_news(source, window_hours):
-    """Google News sitemap: carries <news:title> and <news:publication_date>."""
+    """Google News sitemap.
+
+    The full form carries <news:title> and <news:publication_date>. Some
+    publishers emit the same file WITHOUT the news: block - El Khabar's
+    google_news.xml has only <loc>, <lastmod> and <image:image> - so fall back
+    to lastmod and leave the title empty, which enrichment fills from og:title
+    exactly as it does for sitemap_index sources.
+    """
     r = _get(source["url"])
     if r is None:
         return []
     root = _parse_xml(r.content)
     if root is None:
         return []
+    img_ns = "{http://www.google.com/schemas/sitemap-image/1.1}"
     out = []
     for url_el in root.findall("sm:url", NS):
         loc = url_el.findtext("sm:loc", namespaces=NS)
-        news = url_el.find("news:news", NS)
-        if loc is None or news is None:
+        if not loc:
             continue
-        title = news.findtext("news:title", namespaces=NS)
-        pub = news.findtext("news:publication_date", namespaces=NS)
-        image = url_el.findtext(
-            "{http://www.google.com/schemas/sitemap-image/1.1}image/"
-            "{http://www.google.com/schemas/sitemap-image/1.1}loc"
-        )
+        news = url_el.find("news:news", NS)
+        if news is not None:
+            title = _clean(news.findtext("news:title", namespaces=NS))
+            pub = _parse_dt(news.findtext("news:publication_date", namespaces=NS))
+        else:
+            title = ""
+            pub = _parse_dt(url_el.findtext("sm:lastmod", namespaces=NS))
+        if pub is None:
+            continue
         out.append(
             {
                 "url": loc,
-                "title": _clean(title),
+                "title": title,
                 "summary": "",
-                "published_at": _parse_dt(pub),
-                "image_url": image,
+                "published_at": pub,
+                "image_url": url_el.findtext(f"{img_ns}image/{img_ns}loc"),
             }
         )
     return out
@@ -360,13 +370,22 @@ def fetch_gnews(source, window_hours):
     return out
 
 
+# Language prefixes some outlets put ahead of the section: El Khabar files its
+# French edition under /fr/economie/..., so the naive "first segment" rule
+# returned "fr" for every French article and no section filter could ever match.
+_LANG_SEGMENTS = {"fr", "ar", "en", "es", "kab", "amazigh", "tamazight"}
+
+
 def url_section(url: str) -> str | None:
     """First meaningful path segment, which most of these outlets use as the
-    section (`/politique`, `/sports`, `/culture`)."""
+    section (`/politique`, `/sports`, `/culture`), skipping a language prefix."""
     path = urlparse(url).path.strip("/").split("/")
     for seg in path:
-        if seg and not seg.isdigit() and len(seg) < 40:
-            return seg.lower()
+        if not seg or seg.isdigit() or len(seg) >= 40:
+            continue
+        if seg.lower() in _LANG_SEGMENTS:
+            continue
+        return seg.lower()
     return None
 
 
