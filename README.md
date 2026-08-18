@@ -2,171 +2,229 @@
 
 A daily digest of **domestic affairs and public discourse** in Morocco, Algeria,
 Tunisia and Iraq. One question per country: *what is this country arguing about
-today.*
+today.* Built for one reader: a political scientist who loses Factiva in autumn
+2026.
 
-Morocco is the pilot. The pipeline is per-country by design, so each additional
-country is a config file.
+**Status (2026-08-13):** Morocco and Algeria are live. Tunisia and Iraq are
+config files waiting to be written. The nightly workflow is currently
+**disabled** (`gh workflow enable digest.yml` to resume). X/Twitter is the next
+step — research done, integration not started; see *X/Twitter* below.
 
 ## How it works
 
 ```
-GitHub Actions (cron 03:30 UTC)
-  fetch → gate → junk filter → enrich → cluster → score → label → merge → publish
-                                                                            ↓
-                                                    web/data/<country>.json  (committed)
-                                                                            ↓
-                                                    Next.js on Vercel (redeploys on commit)
+GitHub Actions (cron 03:30 UTC, one matrix job per country)
+  fetch → URL gate → junk filter → enrich → cluster
+    → triage (LLM, ALL stories)        headline_en + beat level + IPTC topic
+    → cross-language merge             TF-IDF on English headlines
+        + LLM adjudication             borderline pairs, with original titles
+    → newsroom dedup                   Hespress AR copy dropped if FR exists
+    → score → summarise (LLM, top 16) → publish
+                                          ↓
+                          web/data/<country>.json   (committed)
+                                          ↓
+                          Next.js on Vercel         (redeploys on commit)
 ```
 
 The digest is a **frozen JSON snapshot**, not a page. The website renders it; an
-email renderer can later render the same file. That is what keeps email cheap.
+email renderer can later render the same file.
 
 ## Running it
 
 ```bash
 pip install -r pipeline/requirements.txt
 python pipeline/run.py morocco --window 48        # full run
-python pipeline/run.py morocco --no-enrich        # fast, skips page fetches
+python pipeline/run.py algeria --no-enrich        # fast, skips page fetches
 
 cd web && npm install && npm run dev
 ```
 
-`ANTHROPIC_API_KEY` is optional but does a lot — see *What the key unlocks*.
+Without `ANTHROPIC_API_KEY` the digest still publishes, but degraded: no English
+headlines or summaries, no relevance judgements (regex fallback in `beat.py`),
+no cross-language merging. With it, everything runs on Haiku 4.5 for **under
+$0.05 per country per day**, and label caches (keyed on article-URL set + a
+hash of the prompt, so editing a prompt invalidates every cached verdict) cut
+that further.
+
+`.github/workflows/probe.yml` answers one recurring question in one minute:
+*what does this URL return from a GitHub runner?* Several publishers answer
+residential IPs and wall datacenter ranges, which cannot be tested from a laptop.
 
 ---
 
-## Relevance is handled at intake, not by filtering text
+## Sources
 
-The curated source list is the real filter. Where an outlet exposes structure,
-we narrow the intake instead of filtering afterwards:
+The authoritative record is `pipeline/config/<country>.yml` — every source
+carries a comment saying what was probed, when, and why it is routed the way it
+is. Summary as of 2026-08-13, articles per 48h window:
 
-| Outlet | Mechanism |
-|---|---|
-| Hespress AR/FR | **per-section feeds** — politique, economie, societe, regions, faits-divers |
-| Le360 | section is in the URL path; allowlist applied structurally |
-| TelQuel | `<category>` tags in the feed |
-| L'Économiste | Google News (it put Cloudflare up mid-development); the beat heuristic sinks its culture and sport |
+**Morocco (~220–360/48h):** Hespress AR+FR (per-section RSS; one `newsroom`),
+Le360 (news sitemap), SNRT (direct RSS — it had one all along, 1,286-char
+bodies; was wrongly on Google News), TelQuel + Aujourd'hui (RSS; low weekend
+volume is real, not a bug), Yabiladi (Google News — its own RSS broke at
+source), L'Économiste (WordPress sitemap index, `fallback_method: gnews`
+because Cloudflare challenges runners intermittently), Medi1 (Google News;
+~90% foreign video, triage sinks it). MAP: disabled, Cloudflare on every
+endpoint.
 
-Hespress section feeds carry 10–12 items *each*, against 10 for the whole mixed
-feed — so this both drops sport and roughly triples relevant volume
-(`hespress_ar` went 12 → 46).
+**Algeria (~222/48h in CI):** Echorouk (news sitemap, 10× its RSS), El Khabar
+AR+FR (one `newsroom` — Cloudflare 403s its homepage/feed/rss, but the Google
+News sitemaps named in its robots.txt pass the wall, and so do article pages),
+Le Quotidien d'Oran (RSS — the paper *moved* to `lequotidien-oran.dz`; the
+`.com` is a dead hosting placeholder that made it look shut down), TSA
+(WordPress REST API, 5× its RSS). El Watan: configured but **blocked from CI**
+— a LiteSpeed invisible reCAPTCHA covers every path for datacenter IPs while
+residential IPs get 50 posts; recovery needs a residential proxy or a fetch
+from a home machine. APS: scrapable but publishes **no machine-readable date
+anywhere**; left off rather than fabricate one. ENTV: no article archive.
+Radio M: outlet gone, domain parked to spam; its sister title Maghreb Émergent
+publishes ~1 item/48h of generic health copy — noise, not a substitute.
 
-**Why not keyword filters.** Measured on a real Morocco day, they misfire badly
-in these languages. حفل means both "party" and "ceremony", so the King's
-allegiance ceremony — the biggest political story that day — scored as
-entertainment. "recettes" is both "recipes" and "revenues", so tourism revenue
-data scored as lifestyle. "Ciné Atlas en redressement judiciaire" is a company
-entering receivership, not a film story.
+Hard-won fetch rules, all measured:
+- **WordPress REST API beats RSS** where it exists (`wordpress_api` adapter):
+  RSS caps at the WP default of 10 items; the API returns 100 with categories,
+  excerpts and og:image. Category IDs resolve against the site's own taxonomy
+  so the ordinary include/exclude/protect config applies unchanged.
+- **News sitemaps beat everything else** for volume. `sitemap_news` also
+  accepts the El Khabar shape (no `<news:news>` block — falls back to
+  `<lastmod>`, title filled by enrichment from og:title).
+- **Google News is a last resort**: title-only, links no longer resolve to the
+  publisher, and one article can appear under two URLs (deduped at publish by
+  outlet+title).
+- **A zero-item source explains itself** in the run log (`_diagnose`): HTTP
+  status, unreachable-host reason, or a recognised captcha marker. Silent
+  zeros hid two real regressions for days.
+- Article **language comes from the title's script**, not the source config —
+  Echorouk mixes ar/fr/en under one feed.
+- Titles are entity-unescaped (`L&#039;Economiste` was reaching the reader).
 
-`src/quality.py` does filter on text, but only for **feed artefacts**, never
-topics: daily weather templates, broadcaster programme grids, and the section
-and pagination pages Google News indexes alongside real SNRT articles. Every
-pattern was verified at 100% precision on a 302-article sample. An early version
-used `re.I` and swallowed two real TelQuel headlines, which is why the TV rule is
-case-sensitive.
+## Relevance: intake structure first, LLM judgement second, never keywords
+
+Where an outlet exposes structure (section feeds, URL sections, categories),
+irrelevant sections are never fetched, with **inclusion checked before
+exclusion** for every source. Where it doesn't, triage judges relevance.
+
+**No topic-keyword filters, ever.** Measured misfires: حفل is both "party" and
+"ceremony" (scored the King's allegiance ceremony as entertainment); "recettes"
+is recipes and revenues; a migration keyword list demoted the week's dominant
+domestic story (unaccompanied minors returned from Ceuta under royal
+instructions) for containing the word "migrants".
+
+`quality.py` filters only **feed artefacts** (weather templates, market
+bulletins, TV grids, pagination pages), never topics. Video is deliberately not
+filtered: Medi1 is video-only, and the actual problem was foreign wire content,
+which is a relevance judgement.
+
+## The labelling cascade (Haiku 4.5, schema-enforced)
+
+- **Triage — every story, titles only.** English headline (a *translation* of
+  the lead title, standard Latin place names), a beat level, an IPTC topic.
+  Ordinal levels (`central / relevant / marginal / off_beat`), not a 0–10
+  score — fine-grained labels beat numeric scores for pointwise relevance
+  (Zhuang et al., NAACL 2024). Only `off_beat` hides a story from the ranked
+  view; nothing ever leaves All headlines. There is **no excluded-topic list**:
+  a match report is off_beat, World Cup 2030 expropriations are central.
+  Foreign news is off_beat only when the country appears as neither actor,
+  party nor subject. Morocco's own foreign relations are always in scope.
+- **Summaries — top 16 by salience.** ≤2 sentences, ≤240 chars, empty rather
+  than padded.
+- **Adjudication — borderline merge pairs.** See below.
+
+Triaging *everything* is load-bearing: the English headlines are what
+cross-language merging matches on. When only the top 24 were labelled, 80% of
+stories could never merge, and 5 of 8 same-event AR/FR pairs were lost.
 
 ## Clustering
 
-Follows the TDT literature (Miranda et al., EMNLP 2018; Linger & Hajblum 2020):
-**sparse TF-IDF, not dense embeddings**, because an *event* is individuated by
-its named entities, while dense embeddings capture topical similarity and would
-merge two unrelated protests.
+Sparse TF-IDF + Louvain, per language (TDT literature: an event is individuated
+by its named entities; dense embeddings merge two unrelated protests). Edge
+thresholds 0.22 cross-outlet / 0.28 same-outlet — the same-outlet value came
+from a threshold sweep showing that raising it breaks true merges before it
+removes false ones. Weak edges additionally require shared *name-shaped* rare
+terms (capitalised/digit-bearing in Latin; two shared terms in Arabic). An
+edgeless graph yields singletons (networkx's Louvain divides by zero on one).
 
-The edge threshold is **two-tier**, split on whether a pair spans different
-outlets (0.22 cross, 0.40 same). The band between them holds both genuine
-cross-outlet matches and spurious same-outlet ones — a paper's portrait series
-sharing a title template. Outlet identity separates them: an event is what
-several outlets independently decide to cover.
+**Cross-language merging** runs on the triage headlines: TF-IDF auto-merge at
+0.42, and pairs in the 0.10–0.42 band go to the LLM for a same-event verdict —
+the adjudication role the TDT literature reserves for it. Each side carries its
+**original title** alongside the English one, because the judge cannot know
+"Larache" and "Al-Araiesh" are one city from transliterations alone. Measured
+effect on one Morocco day: 2 → 10 merges, later 45.
 
-**Cross-lingual is the largest remaining gap.** Arabic and French clusters of one
-event never merge in stage 1, because sparse features share no vocabulary across
-scripts. Three offline bridges were built and measured, then rejected:
+**Newsroom dedup:** Hespress AR+FR and El Khabar AR+FR are one `newsroom` each.
+Outlet counts count newsrooms; within a merged story, the Arabic copy of a
+same-newsroom French piece is dropped (the reader prefers French; AR-only
+stories keep their translated headline).
 
-| Approach | Result |
-|---|---|
-| Latin script inside Arabic titles | 3/43, all branding |
-| Shared numerals | 1 match, a false positive |
-| Consonant-skeleton transliteration | ~25% precision — merged a Trump telegram with an unrelated Gaza story |
+## Ranking and UI
 
-A wrong merge invents a connection between unrelated events, which is worse for
-a researcher than showing a story twice. So the bridge is the English headline
-the labeller already writes (`merge_by_english`): real translation rather than a
-phonetic guess, free, and it runs in one language so ordinary TF-IDF applies.
+Ranked view: stories ordered by **newsroom count first**, salience
+(attention_mass + recency + beat) second; 6 on the top page, 14 per country.
+Known weakness: an ongoing story loses its launch-day outlets as they age out
+of the window and drops down the sort — salience often ranks it correctly while
+the cluster-size sort demotes it. Options discussed (bucketed counts,
+salience-led top slot, cross-day story persistence); persistence is the real
+fix and needs storage.
 
-## Ranking
+UI: Google-News-style story blocks with outlet logos (build-time fetch,
+lettermark fallback), image proxy at `/img` (domain allowlist with subdomains —
+an exact-host list silently blocked 39 of 74 images), day tags in calendar
+words (today / yesterday — not "day 2"), and **All headlines grouped by IPTC
+topic**, one row per story, collapsed `<details>` per topic with counts,
+off_beat in a quieter collapsed group at the end. Nothing is ever deleted from
+All headlines — it is the completeness backstop, including for our own
+misjudgements.
 
-`attention_mass` (distinct outlets, log-damped, so a wire pickup doesn't
-inflate) + `recency` + `beat_affinity`. Components are stored separately so
-weights are re-tunable without re-running the pipeline.
+## CI survival guide (each of these cost a broken run)
 
-Then **MMR diversification**. Throne Day fragmented into five legitimately
-distinct sub-events and took five of the top thirteen slots. Merging them would
-be wrong; crowding out the rest of the country's news is also wrong.
+- Publishers answer GitHub's datacenter IPs **much** slower than residential
+  ones (697s vs 12s for the same enrichment), or wall them entirely
+  (L'Économiste sometimes, El Watan always, El Khabar's front door).
+- The enrich deadline is enforced **inside** worker threads, per item; workers
+  are **daemon threads**, not a ThreadPoolExecutor — a thread stuck in a
+  C-level call (lxml parse, trickling socket read) cannot be interrupted, and
+  concurrent.futures' atexit join kept the whole process alive for 29 minutes
+  with zero log output. Daemon threads can simply be abandoned at the deadline.
+- Per-item caps: streamed download bounded in bytes and total time (requests'
+  `timeout` is per socket-op, so a trickling server resets it forever);
+  documents > 600KB skip trafilatura (the lxml GIL hang).
+- `faulthandler` watchdog around enrichment: a hung run dumps every thread's
+  stack and dies loudly instead of hitting the job timeout silently.
+- `PYTHONUNBUFFERED=1` in the workflow — a killed job otherwise flushes its
+  entire log post-mortem, unattributed.
 
-`corroboration_only` sources (Google-News-only outlets) may join a story and add
-attention mass, but a cluster made *only* of them never reaches the ranked view.
-Google News exposes no section metadata, so their sport and foreign copy cannot
-be filtered structurally — and anything a state broadcaster reports that matters
-is also carried by an outlet we can filter and enrich.
+## X / Twitter — the next step (research done 2026-08-11)
 
-## What the API key unlocks
+Eight Morocco accounts measured via nitter.net (recon only; nitter.net is the
+last live instance and violates X ToS — not a production route):
 
-Without `ANTHROPIC_API_KEY` the digest still publishes, but three things are off:
+- **41 posts in 7 days across all eight**; 12 in a 48h window vs 252 news
+  articles. X would be ~5% of inflow.
+- **88% of volume is two accounts** (@Lahcenhaddad — sitting Istiqlal MP — and
+  @SamirBennis), essentially one running pro-Rabat polemic about Spain/Ceuta.
+  The critical voices picked for balance (@OmarRADI, @Alilmrabet,
+  @AhmedBenchemsi) produced one post between them; @IntissarFakir is 884 days
+  dormant. **An X layer on this list would skew the digest pro-government on
+  exactly the story it matters for.**
+- Zero posts broke a story the news pipeline didn't already have.
 
-1. **English headlines and summaries** — stories fall back to the lead
-   article's original-language headline.
-2. **IPTC topic filtering** — the designed mechanism for removing sport and
-   entertainment that intake filters can't reach (notably SNRT's).
-3. **Cross-lingual merging** — see above.
-
-Labelling uses Haiku 4.5 on the top 60 stories by pre-LLM score: ~$0.06 per
-country per day.
-
-## Performance
-
-Fetch ~4s. Enrichment is bounded by a **wall-clock deadline** — it only adds body
-text and images on top of the feed, so a slow publisher must never hold up the
-digest; anything unenriched keeps its feed-level data and the run reports how
-many. Both CI jobs also carry `timeout-minutes`.
-
-**Politeness is structural, not lock-based.** Each host gets `PER_HOST` tasks
-that walk their own slice sequentially. The first version used a per-host
-semaphore over a shared pool, and a `faulthandler` stack dump of a stuck run
-showed why that was wrong: 8 of 12 workers were parked in `threading.acquire`
-while only 3 were doing network I/O. It also defeated the deadline — a thread
-blocked on `acquire` cannot be cancelled, so the pool never drained.
-
-**Honest status:** enrichment wall-clock on a laptop still runs longer than the
-deadline nominally allows, and the cause is not yet isolated. Four hypotheses
-were measured and rejected: `trafilatura` (0.02s on 72KB), the `og:meta` regexes
-(0.00s even on 431KB pages), charset detection (headers declare utf-8), and
-orphaned processes from earlier test runs. The lock contention above was real and
-is fixed, but it was not the whole story.
-
-This is a wall-clock inefficiency, not a correctness problem: the digest is
-written correctly, unenriched items degrade to feed-level data, and the cron has
-completed successfully every day since 2 Aug. Worth another look with a sampling
-profiler.
-
-The Google News URL resolver is **self-disabling**: Google removed the publisher
-URL from the article page (the `data-n-a-sg` markers are gone and no non-Google
-URL survives in the payload; consent cookies don't help), so it probes three
-times and switches off, saving ~114 dead round trips per run.
+Production access options: **official X API pay-per-use** ($0.005/read ≈
+$1.80/mo at this volume — compliant, recommended) or **twitterapi.io**
+($0.00015/read ≈ $0.05/mo, third-party). Recommended shape when built:
+**commentary rows attached to existing story clusters** ("how are elite voices
+framing this"), never standalone stories; keyword prefilter + triage per post.
+Prerequisite worth resolving first: rebalance the account list with active
+independent/critical voices — a question for the reader, who knows who actually
+posts.
 
 ## To do
 
-**Editorial line.** Each outlet can be tagged with where it sits politically
-(state / palace-close / independent / critical / diaspora). That enables the
-entropy of the editorial-line mix covering a story, which separates an
-*announcement* (one camp talking) from an *argument* (several camps engaged).
-**Switched off in this version**: tags are still in `config/*.yml` and the signal
-is still computed, but weighted 0 and hidden. It is only as good as the tags, and
-the current ones are an outsider's guess. Turning it on means sourcing them from
-someone who knows these outlets, then changing one weight in `score.py`.
-
-**Other open items**
-- English summaries: possibly redundant once the story headline is in English.
-  Worth deciding after seeing one real labelled day.
-- Burst scoring: inactive until there is enough history for a per-country baseline.
-- Cluster-merge weights are cold-start guesses, not fitted.
-- MAP is disabled — Cloudflare-blocked and barely indexed by Google News.
+- Tunisia and Iraq configs (recon for Tunisia partly done: TSA-style feeds
+  exist; see git history of the original plan).
+- Story persistence across days (fixes the ranking weakness above; unlocks
+  "day 3" and burst scoring).
+- El Watan via residential fetch or proxy, if wanted.
+- Editorial-line entropy: computed, weighted 0, tags are an outsider's guess —
+  needs the reader's own labels before it can be turned on.
+- Email rendering of the same JSON (Resend + React Email).
+- X integration per above, after the account-list question.
