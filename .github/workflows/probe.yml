@@ -1,0 +1,30 @@
+# One-off source probe, dispatched manually. Exists to answer exactly one kind
+# of question: "what does this URL return FROM A RUNNER?" - because several
+# publishers (El Watan, L'Economiste) answer residential IPs and wall
+# datacenter ranges, and that difference cannot be tested from a laptop.
+name: Probe source URLs
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "URLs to probe, space-separated"
+        required: true
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe
+        env:
+          URLS: ${{ github.event.inputs.urls }}
+          UA: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+        run: |
+          for u in $URLS; do
+            code=$(curl -sL -m 15 -A "$UA" -o /tmp/body -w "%{http_code}" "$u" || echo ERR)
+            size=$(wc -c < /tmp/body | tr -d ' ')
+            captcha=$(grep -coiE "captcha|just a moment|bots verification" /tmp/body || true)
+            head=$(head -c 120 /tmp/body | tr -d '\n\r')
+            echo "PROBE $code size=$size captcha=$captcha :: $u"
+            echo "  head: $head"
+          done
