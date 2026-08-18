@@ -219,6 +219,13 @@ posts.
 
 ## To do
 
+- **Rebalance the Morocco X account list before building the X layer.** 88% of
+  measured volume is two pro-Rabat voices (@Lahcenhaddad, @SamirBennis); the
+  critical/independent picks (@OmarRADI, @Alilmrabet, @AhmedBenchemsi) posted
+  once between them in a week and @IntissarFakir is 884 days dormant. Building
+  X on this list as-is would skew the digest pro-government on exactly the
+  story — Ceuta/Spain — it matters most for. Needs the reader's input: she
+  will know who is actually posting worth reading. See *X / Twitter* above.
 - Tunisia and Iraq configs (recon for Tunisia partly done: TSA-style feeds
   exist; see git history of the original plan).
 - Story persistence across days (fixes the ranking weakness above; unlocks
