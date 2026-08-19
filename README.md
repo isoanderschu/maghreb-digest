@@ -46,10 +46,66 @@ Keys live in a gitignored `.env` at the repo root (`ANTHROPIC_API_KEY`,
 `TWITTERAPI_IO_KEY`); `run.py` loads it without overriding the environment, and
 CI supplies both as repo secrets. `--no-x` skips the X layer and its spend.
 
-Without `ANTHROPIC_API_KEY` the digest still publishes, but degraded: no English
+Without a labelling key the digest still publishes, but degraded: no English
 headlines or summaries, no relevance judgements (regex fallback in `beat.py`),
 no cross-language merging, and no X commentary (posts are fetched but a post
-that has not been relevance-judged is dropped rather than shown). With it, everything runs on Haiku 4.5 for **under
+that has not been relevance-judged is dropped rather than shown).
+
+## Which model does the labelling
+
+`pipeline/src/llm.py` puts one JSON-in/JSON-out call in front of every provider,
+so switching is config, not code:
+
+```bash
+DIGEST_LLM=cerebras,deepinfra          # chain, tried in order
+DIGEST_LLM_MODEL=qwen-3-32b            # applies to the first provider only
+```
+
+Unset, it is `anthropic` — the original behaviour. In CI these are repo
+*variables* (`DIGEST_LLM`, `DIGEST_LLM_MODEL`) plus `CEREBRAS_API_KEY` /
+`DEEPINFRA_API_KEY` secrets.
+
+**Why this exists.** Measured over one real day, the three countries need
+~160,700 tokens across ~40 calls — ~$5.50/month on Haiku 4.5, versus $0 on
+Cerebras's free tier (1M tokens/day) or ~$0.74/month on DeepInfra. The work is
+translating headlines and filling a fixed enum; the part that genuinely needs
+care is **Arabic**, which is 34% of the corpus and 47% of Algeria's.
+
+Three constraints the layer is built around, all measured:
+
+- **Cerebras's free tier caps context at 8,192 tokens.** Current batches fit
+  (largest ~4,200), which is why `TRIAGE_BATCH` must not be raised — bigger
+  batches would cut the repeated 1,007-token system prompt, but blow the cap.
+- **Free tiers are rate-limited, and the pipeline has no pacing of its own.** It
+  fires ~40 calls back to back, so `llm.py` token-buckets against the published
+  TPM instead of collecting 429s. Groq's 6,000 TPM would mean 27 minutes of
+  waiting and would trip `run.py`'s 900-second watchdog; Cerebras's 60,000 does
+  not.
+- **A chain falls through on quota or error.** When the free daily allowance
+  runs out the run continues on the paid provider rather than publishing a
+  digest with no English headlines.
+
+**Anthropic prompt caching does not help here** and is deliberately not used:
+Haiku 4.5's minimum cacheable prefix is 4,096 tokens and the system prompt is
+1,007, so it would never fire.
+
+### Choosing a model
+
+`pipeline/compare_models.py` (and the `compare-models.yml` workflow) measures
+the thing that actually breaks. A weak Arabic translation does not read wrong —
+it stops the Arabic and French clusters of one event from matching, so the
+reader sees the story twice and its outlet count halves. Two metrics:
+
+- **Agreement with the baseline, per language** — for every headline, is the
+  candidate's English close enough to the current model's to merge the same way
+  (TF-IDF cosine ≥ 0.42, the merger's own threshold)? Runs on all ~880 rows.
+- **Recall on known cross-language pairs** — honest but small: the newsroom
+  dedup drops Arabic copies *after* merging, so only 3–23 pairs per country
+  survive in the published digest.
+
+Note that Arabic is **not** in Llama 3.3's supported-language list (English,
+German, French, Italian, Portuguese, Hindi, Spanish, Thai), while Qwen3 leads
+Arabic benchmarks in its class — which is the hypothesis this is testing. With it, everything runs on Haiku 4.5 for **under
 $0.05 per country per day**, and label caches (keyed on article-URL set + a
 hash of the prompt, so editing a prompt invalidates every cached verdict) cut
 that further.

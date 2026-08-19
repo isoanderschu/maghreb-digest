@@ -1,0 +1,286 @@
+"""One JSON-in / JSON-out call, against whichever provider is configured.
+
+Every LLM call in the pipeline is the same shape: a fixed system prompt, a JSON
+payload of things to judge, and a schema the answer must satisfy. That is the
+only interface this module exposes, which is what makes swapping providers a
+config change rather than a rewrite.
+
+Why this exists: on a measured day the three countries need ~160,000 tokens
+across ~40 calls. On Haiku 4.5 that is ~$5.50/month; on an open model it is
+between $0 and $0.75. The work - translating headlines and filling a fixed enum
+- does not need a frontier model, but it DOES need Arabic, which is where the
+model choice actually matters. See compare_models.py.
+
+Configuration, all environment:
+
+    DIGEST_LLM=cerebras                 provider chain, comma-separated,
+                                        tried in order until one answers
+    DIGEST_LLM_MODEL=qwen-3-32b         override the provider's default model
+    CEREBRAS_API_KEY / DEEPINFRA_API_KEY / ANTHROPIC_API_KEY
+
+Default is `anthropic` so an unconfigured checkout behaves exactly as before.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import threading
+import time
+
+import requests
+
+# ---- Providers.
+#
+# `context` is the input+output ceiling we must stay under. Cerebras's FREE tier
+# caps context at 8,192 tokens - far below the model's real window - and that is
+# the binding constraint on batch sizes for this pipeline. It is why
+# label.TRIAGE_BATCH must not be raised: bigger batches would cut the repeated
+# system-prompt overhead, but would also blow this cap.
+#
+# `tpm` is the free-tier tokens-per-minute allowance we pace against. Cerebras
+# publishes 60-100k; we pace to the conservative end.
+PROVIDERS: dict[str, dict] = {
+    "anthropic": {
+        "kind": "anthropic",
+        "key_env": "ANTHROPIC_API_KEY",
+        "model": "claude-haiku-4-5",
+        "context": 200_000,
+        "tpm": None,
+    },
+    "cerebras": {
+        "kind": "openai",
+        "key_env": "CEREBRAS_API_KEY",
+        "base_url": "https://api.cerebras.ai/v1",
+        "model": "qwen-3-32b",
+        "context": 8_192,
+        "tpm": 60_000,
+    },
+    "deepinfra": {
+        "kind": "openai",
+        "key_env": "DEEPINFRA_API_KEY",
+        "base_url": "https://api.deepinfra.com/v1/openai",
+        "model": "Qwen/Qwen3-32B",
+        "context": 131_072,
+        "tpm": None,
+    },
+}
+
+DEFAULT_CHAIN = "anthropic"
+TIMEOUT = 120
+
+
+def chain() -> list[str]:
+    """Providers to try, in order. Unknown names are dropped with a warning."""
+    names = [
+        n.strip()
+        for n in os.getenv("DIGEST_LLM", DEFAULT_CHAIN).split(",")
+        if n.strip()
+    ]
+    out = []
+    for name in names:
+        if name in PROVIDERS:
+            out.append(name)
+        else:
+            print(f"    llm: unknown provider {name!r}, skipping")
+    return out
+
+
+def model_for(name: str) -> str:
+    """The model id, with the env override applying only to the first provider.
+
+    A chain of `cerebras,deepinfra` runs different model ids for the same model
+    family (`qwen-3-32b` vs `Qwen/Qwen3-32B`), so a single override cannot be
+    right for both.
+    """
+    override = os.getenv("DIGEST_LLM_MODEL")
+    if override and chain() and name == chain()[0]:
+        return override
+    return PROVIDERS[name]["model"]
+
+
+def available() -> bool:
+    """True when at least one configured provider has a key."""
+    return any(os.getenv(PROVIDERS[n]["key_env"]) for n in chain())
+
+
+def describe() -> str:
+    parts = []
+    for name in chain():
+        ok = "" if os.getenv(PROVIDERS[name]["key_env"]) else " (NO KEY)"
+        parts.append(f"{name}:{model_for(name)}{ok}")
+    return " -> ".join(parts) or "none configured"
+
+
+_ARABIC = re.compile(r"[؀-ۿ]")
+
+
+def estimate_tokens(text: str) -> int:
+    """Cheap token estimate: ~4 chars/token Latin, ~2.5 for Arabic script.
+
+    Only used for pacing and the context guard, never for billing, so being
+    approximate is fine - but it must not UNDER-count Arabic, or the context
+    guard would wave through a request that the provider then rejects.
+    """
+    arabic = len(_ARABIC.findall(text))
+    return int(arabic / 2.5 + (len(text) - arabic) / 4) + 1
+
+
+class _Pacer:
+    """Token-bucket rate limiter, one per provider.
+
+    The pipeline fires its ~40 calls back to back with no pacing of its own, so
+    against a free tier it would burn the whole minute's allowance in seconds
+    and then take 429s for the rest of the run. Sleeping to stay under the
+    published TPM turns that into a steady trickle instead.
+    """
+
+    def __init__(self, tpm: int | None) -> None:
+        self.tpm = tpm
+        self.allowance = float(tpm or 0)
+        self.updated = time.monotonic()
+        self.lock = threading.Lock()
+
+    def take(self, tokens: int) -> None:
+        if not self.tpm:
+            return
+        with self.lock:
+            while True:
+                now = time.monotonic()
+                self.allowance = min(
+                    self.tpm, self.allowance + (now - self.updated) * self.tpm / 60.0
+                )
+                self.updated = now
+                if self.allowance >= tokens or tokens > self.tpm:
+                    self.allowance -= tokens
+                    return
+                wait = (tokens - self.allowance) * 60.0 / self.tpm
+                print(f"    llm: pacing, waiting {wait:.1f}s for rate limit")
+                time.sleep(min(wait, 30.0))
+
+
+_pacers: dict[str, _Pacer] = {}
+
+
+def _pacer(name: str) -> _Pacer:
+    if name not in _pacers:
+        _pacers[name] = _Pacer(PROVIDERS[name].get("tpm"))
+    return _pacers[name]
+
+
+def _anthropic_call(
+    name: str, system: str, payload: list, schema: dict, max_tokens: int
+) -> dict:
+    import anthropic
+
+    client = anthropic.Anthropic()
+    response = client.messages.create(
+        model=model_for(name),
+        max_tokens=max_tokens,
+        system=system,
+        output_config={"format": {"type": "json_schema", "schema": schema}},
+        messages=[{"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
+    )
+    text = next(b.text for b in response.content if b.type == "text")
+    return json.loads(text)
+
+
+def _openai_call(
+    name: str, system: str, payload: list, schema: dict, max_tokens: int
+) -> dict:
+    """OpenAI-compatible chat completion with schema-enforced JSON.
+
+    Structured-output support varies by provider AND by model, so a rejected
+    `json_schema` falls back to plain JSON mode plus our own parse. The schema
+    is still sent in the system prompt in that case, which is what makes the
+    fallback usually produce the right shape anyway.
+    """
+    spec = PROVIDERS[name]
+    body = {
+        "model": model_for(name),
+        "max_tokens": max_tokens,
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
+        ],
+        "response_format": {
+            "type": "json_schema",
+            "json_schema": {"name": "result", "strict": True, "schema": schema},
+        },
+    }
+    headers = {
+        "Authorization": f"Bearer {os.environ[spec['key_env']]}",
+        "Content-Type": "application/json",
+    }
+    url = f"{spec['base_url']}/chat/completions"
+
+    r = requests.post(url, headers=headers, json=body, timeout=TIMEOUT)
+    if r.status_code == 400 and "json_schema" in (r.text or "").lower():
+        body["response_format"] = {"type": "json_object"}
+        body["messages"][0]["content"] = (
+            f"{system}\n\nRespond with JSON matching this schema exactly:\n"
+            f"{json.dumps(schema, ensure_ascii=False)}"
+        )
+        r = requests.post(url, headers=headers, json=body, timeout=TIMEOUT)
+    r.raise_for_status()
+
+    text = r.json()["choices"][0]["message"]["content"]
+    # Some open models wrap JSON in a ```json fence despite JSON mode.
+    fence = re.search(r"```(?:json)?\s*(.+?)\s*```", text, re.S)
+    return json.loads(fence.group(1) if fence else text)
+
+
+def complete_json(
+    system: str,
+    payload: list,
+    schema: dict,
+    max_tokens: int,
+    tag: str = "llm",
+    attempts: int = 3,
+) -> dict | None:
+    """One schema-enforced call. None on total failure - callers degrade.
+
+    Walks the provider chain: a provider without a key, out of quota, or erroring
+    hands off to the next. That is what makes a free tier safe to depend on -
+    when Cerebras's daily allowance runs out the run continues on DeepInfra
+    rather than publishing a digest with no English headlines.
+    """
+    names = [n for n in chain() if os.getenv(PROVIDERS[n]["key_env"])]
+    if not names:
+        return None
+
+    prompt_tokens = estimate_tokens(system) + estimate_tokens(
+        json.dumps(payload, ensure_ascii=False)
+    )
+
+    for name in names:
+        spec = PROVIDERS[name]
+        budget = spec["context"] - max_tokens
+        if prompt_tokens > budget:
+            # Skipping is right, not truncating: a dropped story keeps its
+            # original-language headline, a truncated batch loses items silently.
+            print(
+                f"    {tag}: {prompt_tokens} tokens exceeds {name}'s "
+                f"{spec['context']} context (minus {max_tokens} output); trying next"
+            )
+            continue
+
+        for i in range(attempts):
+            try:
+                _pacer(name).take(prompt_tokens + max_tokens)
+                if spec["kind"] == "anthropic":
+                    return _anthropic_call(name, system, payload, schema, max_tokens)
+                return _openai_call(name, system, payload, schema, max_tokens)
+            except requests.HTTPError as exc:
+                code = exc.response.status_code if exc.response is not None else 0
+                if code == 429 and i < attempts - 1:
+                    time.sleep(2**i * 5)
+                    continue
+                print(f"    {tag}: {name} HTTP {code}; {exc.response.text[:120] if exc.response is not None else ''}")
+                break
+            except Exception as exc:  # noqa: BLE001 - fall through to next provider
+                print(f"    {tag}: {name} {type(exc).__name__}: {str(exc)[:120]}")
+                if i == attempts - 1:
+                    break
+                time.sleep(2**i)
+    return None

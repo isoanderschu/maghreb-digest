@@ -82,6 +82,12 @@ jobs:
           # X commentary layer. Absent, the digest still publishes: run.py logs
           # "x: skipped" and every story simply has no posts attached.
           TWITTERAPI_IO_KEY: ${{ secrets.TWITTERAPI_IO_KEY }}
+          # Provider chain for the labelling passes. Unset = Anthropic,
+          # which is the pre-existing behaviour. See pipeline/src/llm.py.
+          DIGEST_LLM: ${{ vars.DIGEST_LLM }}
+          DIGEST_LLM_MODEL: ${{ vars.DIGEST_LLM_MODEL }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          DEEPINFRA_API_KEY: ${{ secrets.DEEPINFRA_API_KEY }}
           # Unbuffered stdout: the 48h run that hit the job timeout produced
           # its entire log in one flush at minute 12, leaving no way to see
           # which stage was stuck.

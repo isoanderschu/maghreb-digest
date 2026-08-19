@@ -26,6 +26,8 @@ import json
 import os
 from pathlib import Path
 
+import llm
+
 # IPTC Media Topics, top level. A published standard rather than a homemade list:
 # it is already translated into Arabic and French.
 IPTC_TOPICS = [
@@ -214,15 +216,13 @@ SUMMARY_SCHEMA = {
 
 
 def _client():
-    """None when no key is configured - the caller degrades rather than fails."""
-    if not os.getenv("ANTHROPIC_API_KEY"):
-        return None
-    try:
-        import anthropic
+    """Truthy when some provider can answer - the caller degrades rather than fails.
 
-        return anthropic.Anthropic()
-    except ImportError:
-        return None
+    Kept as a predicate rather than a client object: which provider serves a
+    given call is decided per call inside llm.complete_json, because the chain
+    falls through on quota and errors.
+    """
+    return llm.available() or None
 
 
 def _triage_payload(idx: int, cluster: list[dict]) -> dict:
@@ -264,7 +264,7 @@ def _judgement_version(system: str, schema: dict) -> str:
     every cached label automatically.
     """
     material = json.dumps(
-        [system, BEAT_LEVELS, schema, MODEL, MAX_ARTICLES_PER_STORY,
+        [system, BEAT_LEVELS, schema, llm.describe(), MAX_ARTICLES_PER_STORY,
          MAX_CHARS_PER_ARTICLE],
         sort_keys=True, ensure_ascii=False,
     )
@@ -350,34 +350,27 @@ def _run_pass(
     if reused:
         print(f"    {tag}: {reused} reused from cache, {len(todo)} to fetch")
 
-    output_config: dict = {"format": {"type": "json_schema", "schema": schema}}
-    # `effort` is rejected outright by Haiku 4.5; only send it to the model
-    # families that accept it.
-    if any(t in MODEL for t in EFFORT_CAPABLE):
-        output_config["effort"] = effort
-
     for start in range(0, len(todo), batch_size):
         idxs = todo[start : start + batch_size]
         payload = [payload_fn(i, clusters[i]) for i in idxs]
+        data = llm.complete_json(
+            system=system,
+            payload=payload,
+            schema=schema,
+            max_tokens=max_tokens,
+            tag=f"{tag} batch {start}",
+        )
+        if not data:
+            continue
         try:
-            response = client.messages.create(
-                model=MODEL,
-                max_tokens=max_tokens,
-                system=system,
-                output_config=output_config,
-                messages=[
-                    {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}
-                ],
-            )
-            text = next(b.text for b in response.content if b.type == "text")
-            for row in json.loads(text)[results_key]:
+            for row in data[results_key]:
                 i = row["id"]
                 if not 0 <= i < len(clusters):
                     continue
                 results[i] = {k: v for k, v in row.items() if k != "id"}
                 cache[prints[i]] = results[i]
-        except Exception as exc:  # noqa: BLE001 - degrade, never fail the run
-            print(f"    {tag} batch {start} failed: {type(exc).__name__}: {exc}")
+        except (KeyError, TypeError) as exc:  # noqa: BLE001 - degrade, never fail
+            print(f"    {tag} batch {start}: bad shape {type(exc).__name__}: {exc}")
 
     if cache_path:
         _save_cache(cache_path, _prune_cache(cache, prints))
@@ -600,24 +593,19 @@ def adjudicate_pairs(pairs: list[tuple[dict, dict]]) -> list[bool]:
         payload = [
             {"id": start + k, "a": a, "b": b} for k, (a, b) in enumerate(chunk)
         ]
+        data = llm.complete_json(
+            system=ADJUDICATE_SYSTEM,
+            payload=payload,
+            schema=ADJUDICATE_SCHEMA,
+            max_tokens=1500,
+            tag=f"adjudicate batch {start}",
+        )
         try:
-            response = client.messages.create(
-                model=MODEL,
-                max_tokens=1500,
-                system=ADJUDICATE_SYSTEM,
-                output_config={
-                    "format": {"type": "json_schema", "schema": ADJUDICATE_SCHEMA}
-                },
-                messages=[
-                    {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}
-                ],
-            )
-            text = next(b.text for b in response.content if b.type == "text")
-            for row in json.loads(text)["pairs"]:
+            for row in (data or {})["pairs"]:
                 if 0 <= row["id"] < len(pairs):
                     verdicts[row["id"]] = bool(row["same_event"])
-        except Exception as exc:  # noqa: BLE001 - degrade, never fail the run
-            print(f"    adjudicate batch {start} failed: {type(exc).__name__}: {exc}")
+        except (KeyError, TypeError):
+            pass
     return verdicts
 
 
@@ -701,28 +689,23 @@ def choose_post_story(items: list[tuple[dict, list[dict]]]) -> list[int | None]:
             }
             for k, (post, stories) in enumerate(chunk)
         ]
+        data = llm.complete_json(
+            system=LINK_SYSTEM,
+            payload=payload,
+            schema=LINK_SCHEMA,
+            max_tokens=2000,
+            tag=f"post-link batch {start}",
+        )
         try:
-            response = client.messages.create(
-                model=MODEL,
-                max_tokens=2000,
-                system=LINK_SYSTEM,
-                output_config={
-                    "format": {"type": "json_schema", "schema": LINK_SCHEMA}
-                },
-                messages=[
-                    {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}
-                ],
-            )
-            text = next(b.text for b in response.content if b.type == "text")
-            for row in json.loads(text)["posts"]:
+            for row in (data or {})["posts"]:
                 i = row["id"]
                 if not 0 <= i < len(items):
                     continue
                 pick = row["story"]
                 if 0 <= pick < len(items[i][1]):
                     chosen[i] = pick
-        except Exception as exc:  # noqa: BLE001 - degrade, never fail the run
-            print(f"    post-link batch {start} failed: {type(exc).__name__}: {exc}")
+        except (KeyError, TypeError):
+            pass
     return chosen
 
 
