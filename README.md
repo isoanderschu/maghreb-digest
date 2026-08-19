@@ -5,11 +5,11 @@ Tunisia and Iraq. One question per country: *what is this country arguing about
 today.* Built for one reader: a political scientist who loses Factiva in autumn
 2026.
 
-**Status (2026-08-19):** Morocco and Algeria are live. Tunisia and Iraq are
-config files waiting to be written. The nightly workflow is currently
-**disabled** (`gh workflow enable digest.yml` to resume). The X/Twitter
-commentary layer is **built but not yet observed running with an LLM key** —
-see *X / Twitter* below for what is verified and what is not.
+**Status (2026-08-19):** Morocco, Algeria and Tunisia are live; Iraq is the one
+country still unwritten. The nightly workflow is **enabled** and builds all
+three at 03:30 UTC (`gh workflow disable digest.yml` to pause it). The X/Twitter
+commentary layer is built and has run end to end, but **twitterapi.io is out of
+credit**, so the digest currently publishes without it — see *X / Twitter*.
 
 ## How it works
 
@@ -105,10 +105,12 @@ reader sees the story twice and its outlet count halves. Two metrics:
 
 Note that Arabic is **not** in Llama 3.3's supported-language list (English,
 German, French, Italian, Portuguese, Hindi, Spanish, Thai), while Qwen3 leads
-Arabic benchmarks in its class — which is the hypothesis this is testing. With it, everything runs on Haiku 4.5 for **under
-$0.05 per country per day**, and label caches (keyed on article-URL set + a
-hash of the prompt, so editing a prompt invalidates every cached verdict) cut
-that further.
+Arabic benchmarks in its class — which is the hypothesis this is testing.
+
+Label caches are keyed on the article-URL set **plus a hash of the prompt, the
+schema and the active provider/model**, so a persistent story is not re-labelled
+daily, while editing a prompt or switching model invalidates every cached
+verdict rather than silently reusing the previous model's judgement.
 
 `.github/workflows/probe.yml` answers one recurring question in one minute:
 *what does this URL return from a GitHub runner?* Several publishers answer
