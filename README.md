@@ -71,19 +71,32 @@ Cerebras's free tier (1M tokens/day) or ~$0.74/month on DeepInfra. The work is
 translating headlines and filling a fixed enum; the part that genuinely needs
 care is **Arabic**, which is 34% of the corpus and 47% of Algeria's.
 
-Three constraints the layer is built around, all measured:
+Two constraints the layer is built around:
 
-- **Cerebras's free tier caps context at 8,192 tokens.** Current batches fit
-  (largest ~4,200), which is why `TRIAGE_BATCH` must not be raised — bigger
-  batches would cut the repeated 1,007-token system prompt, but blow the cap.
 - **Free tiers are rate-limited, and the pipeline has no pacing of its own.** It
   fires ~40 calls back to back, so `llm.py` token-buckets against the published
-  TPM instead of collecting 429s. Groq's 6,000 TPM would mean 27 minutes of
-  waiting and would trip `run.py`'s 900-second watchdog; Cerebras's 60,000 does
-  not.
-- **A chain falls through on quota or error.** When the free daily allowance
-  runs out the run continues on the paid provider rather than publishing a
-  digest with no English headlines.
+  limits instead of collecting 429s. On Cerebras's free trial the binding
+  constraint is **requests**, not tokens: 5 RPM against 30,000 TPM means ~8
+  minutes for a full three-country run, inside `run.py`'s 900-second watchdog.
+  (Groq's 6,000 TPM would have meant 27 minutes and tripped it.)
+- **A chain falls through on quota or error.** An exhausted allowance or an
+  HTTP 402 continues on the next provider rather than publishing a digest with
+  no English headlines.
+
+**Provider figures come from the vendor's own rate-limit docs, not summaries.**
+An earlier version of this file took Cerebras's numbers from third-party blog
+posts and had two of them wrong — context 8,192 rather than 65,536, TPM 60,000
+rather than 30,000 — which in turn produced a false constraint on `TRIAGE_BATCH`.
+
+### What Cerebras actually serves
+
+Its public endpoints carry **exactly two models**: `gpt-oss-120b` and
+`gemma-4-31b` (65K context on the free trial, 131K on Developer). **Qwen and
+Llama are not available on any self-serve tier**, despite appearing in
+third-party catalogues — additional model families require Dedicated Endpoints.
+The "free tier" is **$5 of trial credit**, not a standing daily allowance; the
+1M TPD figure is a rate limit, not a grant. Developer starts at $10 and drops
+the hourly/daily caps entirely (1M TPM / 1K RPM on gpt-oss-120b).
 
 **Anthropic prompt caching does not help here** and is deliberately not used:
 Haiku 4.5's minimum cacheable prefix is 4,096 tokens and the system prompt is

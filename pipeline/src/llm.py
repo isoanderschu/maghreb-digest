@@ -32,14 +32,16 @@ import requests
 
 # ---- Providers.
 #
-# `context` is the input+output ceiling we must stay under. Cerebras's FREE tier
-# caps context at 8,192 tokens - far below the model's real window - and that is
-# the binding constraint on batch sizes for this pipeline. It is why
-# label.TRIAGE_BATCH must not be raised: bigger batches would cut the repeated
-# system-prompt overhead, but would also blow this cap.
+# All figures below are from each provider's OWN rate-limit docs, checked
+# 2026-08-19. An earlier version of this file used third-party blog numbers for
+# Cerebras and got two of them wrong (context 8,192 rather than 65,536; TPM
+# 60,000 rather than 30,000), so: verify against the vendor, not a summary.
 #
-# `tpm` is the free-tier tokens-per-minute allowance we pace against. Cerebras
-# publishes 60-100k; we pace to the conservative end.
+# `context` is the input+output ceiling. `tpm`/`rpm` are the FREE-tier limits -
+# pacing to those is safe on a paid tier too, just slower than necessary.
+#
+# For Cerebras free, RPM is the binding constraint, not TPM: at ~4,600 tokens a
+# call, 30,000 TPM would allow ~6.5 calls/minute but RPM caps it at 5.
 PROVIDERS: dict[str, dict] = {
     "anthropic": {
         "kind": "anthropic",
@@ -47,6 +49,7 @@ PROVIDERS: dict[str, dict] = {
         "model": "claude-haiku-4-5",
         "context": 200_000,
         "tpm": None,
+        "rpm": None,
     },
     "cerebras": {
         "kind": "openai",
@@ -57,8 +60,9 @@ PROVIDERS: dict[str, dict] = {
         # not on this account, so do not configure them here without re-checking
         # `GET /v1/models` first - an unavailable id fails the whole chain hop.
         "model": "gemma-4-31b",
-        "context": 8_192,
-        "tpm": 60_000,
+        "context": 65_536,   # free tier; 131,072 on Developer
+        "tpm": 30_000,
+        "rpm": 5,
     },
     "deepinfra": {
         "kind": "openai",
@@ -67,6 +71,7 @@ PROVIDERS: dict[str, dict] = {
         "model": "Qwen/Qwen3-32B",
         "context": 131_072,
         "tpm": None,
+        "rpm": None,
     },
 }
 
@@ -139,26 +144,43 @@ class _Pacer:
     published TPM turns that into a steady trickle instead.
     """
 
-    def __init__(self, tpm: int | None) -> None:
-        self.tpm = tpm
-        self.allowance = float(tpm or 0)
+    def __init__(self, tpm: int | None, rpm: int | None) -> None:
+        self.tpm, self.rpm = tpm, rpm
+        self.tokens = float(tpm or 0)
+        self.requests = float(rpm or 0)
         self.updated = time.monotonic()
         self.lock = threading.Lock()
 
     def take(self, tokens: int) -> None:
-        if not self.tpm:
+        if not self.tpm and not self.rpm:
             return
         with self.lock:
             while True:
                 now = time.monotonic()
-                self.allowance = min(
-                    self.tpm, self.allowance + (now - self.updated) * self.tpm / 60.0
-                )
+                elapsed = now - self.updated
                 self.updated = now
-                if self.allowance >= tokens or tokens > self.tpm:
-                    self.allowance -= tokens
+                if self.tpm:
+                    self.tokens = min(self.tpm, self.tokens + elapsed * self.tpm / 60.0)
+                if self.rpm:
+                    self.requests = min(
+                        self.rpm, self.requests + elapsed * self.rpm / 60.0
+                    )
+                # A single call larger than the whole per-minute budget can never
+                # be afforded; let it through and take the 429 rather than spin.
+                token_ok = not self.tpm or self.tokens >= tokens or tokens > self.tpm
+                request_ok = not self.rpm or self.requests >= 1
+                if token_ok and request_ok:
+                    if self.tpm:
+                        self.tokens -= tokens
+                    if self.rpm:
+                        self.requests -= 1
                     return
-                wait = (tokens - self.allowance) * 60.0 / self.tpm
+                waits = []
+                if self.tpm and not token_ok:
+                    waits.append((tokens - self.tokens) * 60.0 / self.tpm)
+                if self.rpm and not request_ok:
+                    waits.append((1 - self.requests) * 60.0 / self.rpm)
+                wait = max(waits)
                 print(f"    llm: pacing, waiting {wait:.1f}s for rate limit")
                 time.sleep(min(wait, 30.0))
 
@@ -168,7 +190,7 @@ _pacers: dict[str, _Pacer] = {}
 
 def _pacer(name: str) -> _Pacer:
     if name not in _pacers:
-        _pacers[name] = _Pacer(PROVIDERS[name].get("tpm"))
+        _pacers[name] = _Pacer(PROVIDERS[name].get("tpm"), PROVIDERS[name].get("rpm"))
     return _pacers[name]
 
 
