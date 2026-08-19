@@ -184,3 +184,67 @@ exclude_url_patterns:
   - lifestyle
   - videos
   - sport.le360.ma
+
+# ---- X / Twitter. Commentary attached to stories, never stories of its own.
+#
+# Volume measured over the 7 days to 2026-08-19, via twitterapi.io: 227 posts
+# across these eight accounts, of which @Lahcenhaddad alone wrote 161 (71%) and
+# @Lahcenhaddad + @SamirBennis wrote 90%. After thread, translation and
+# near-duplicate collapsing, 227 became 125.
+#
+# That skew is why x_attach.py caps commentary at one row per author per story.
+# It is not a filtering problem to be solved - it is what the account list is.
+#
+# `alignment` here is an outsider's guess, exactly as it is for the news
+# sources, and drives nothing until the reader confirms it. See README.
+x_accounts:
+  # 161 posts/week, ~90% in Spanish and aimed at Spanish media and politicians
+  # (Cembrero, TheObjective, Antena 3) over Ceuta, Melilla and the Sahara.
+  # Istiqlal MP, so this is a governing-coalition voice, not an outlet's.
+  - handle: Lahcenhaddad
+    name: Lahcen Haddad
+    alignment: palace_close
+
+  # 44 posts/week. Publisher of Morocco World News; same Ceuta/Melilla brief as
+  # Haddad, in French, Spanish and English.
+  - handle: SamirBennis
+    name: Samir Bennis
+    alignment: palace_close
+
+  # 17 posts/week, but that number is misleading and worth knowing: he posts the
+  # SAME argument in Catalan, Spanish, Arabic and French within minutes, so
+  # translation collapsing takes 17 down to 2 actual arguments. His account was
+  # unavailable for part of August ("I just got my account back - I think it was
+  # arrested too", 18 Aug) which is why an earlier probe found him silent.
+  - handle: Alilmrabet
+    name: Ali Lmrabet
+    alignment: critical
+
+  # 3 posts/week, Bloomberg's Maghreb correspondent in Rabat, in English. Low
+  # volume but the highest hit rate in the sample: his one post on 19 Aug (a PM
+  # heckled over earthquake recovery) was a domestic story of exactly the kind
+  # the reader's brief describes.
+  - handle: Massinissa1973
+    name: Souhail Karam
+    alignment: independent
+
+  - handle: OmarRADI
+    name: Omar Radi
+    alignment: critical
+
+  - handle: AhmedBenchemsi
+    name: Ahmed Benchemsi
+    alignment: critical
+
+  # ~1 post per 3 weeks.
+  - handle: DrMCherkaoui
+    name: Mohammed Cherkaoui
+    alignment: independent
+
+  # Dormant since 9 March 2024 - two and a half years, 0 posts in the measured
+  # week. Off rather than deleted: it costs one API call to find out if she
+  # returns, and the reader chose this account for a reason.
+  - handle: IntissarFakir
+    name: Intissar Fakir
+    alignment: independent
+    active: false

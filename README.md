@@ -5,10 +5,11 @@ Tunisia and Iraq. One question per country: *what is this country arguing about
 today.* Built for one reader: a political scientist who loses Factiva in autumn
 2026.
 
-**Status (2026-08-13):** Morocco and Algeria are live. Tunisia and Iraq are
+**Status (2026-08-19):** Morocco and Algeria are live. Tunisia and Iraq are
 config files waiting to be written. The nightly workflow is currently
-**disabled** (`gh workflow enable digest.yml` to resume). X/Twitter is the next
-step — research done, integration not started; see *X/Twitter* below.
+**disabled** (`gh workflow enable digest.yml` to resume). The X/Twitter
+commentary layer is **built but not yet observed running with an LLM key** —
+see *X / Twitter* below for what is verified and what is not.
 
 ## How it works
 
@@ -19,6 +20,8 @@ GitHub Actions (cron 03:30 UTC, one matrix job per country)
     → cross-language merge             TF-IDF on English headlines
         + LLM adjudication             borderline pairs, with original titles
     → newsroom dedup                   Hespress AR copy dropped if FR exists
+    → x commentary                     posts triaged, then attached to stories
+        + LLM adjudication             top-3 candidate stories per post
     → score → summarise (LLM, top 16) → publish
                                           ↓
                           web/data/<country>.json   (committed)
@@ -39,9 +42,14 @@ python pipeline/run.py algeria --no-enrich        # fast, skips page fetches
 cd web && npm install && npm run dev
 ```
 
+Keys live in a gitignored `.env` at the repo root (`ANTHROPIC_API_KEY`,
+`TWITTERAPI_IO_KEY`); `run.py` loads it without overriding the environment, and
+CI supplies both as repo secrets. `--no-x` skips the X layer and its spend.
+
 Without `ANTHROPIC_API_KEY` the digest still publishes, but degraded: no English
 headlines or summaries, no relevance judgements (regex fallback in `beat.py`),
-no cross-language merging. With it, everything runs on Haiku 4.5 for **under
+no cross-language merging, and no X commentary (posts are fetched but a post
+that has not been relevance-judged is dropped rather than shown). With it, everything runs on Haiku 4.5 for **under
 $0.05 per country per day**, and label caches (keyed on article-URL set + a
 hash of the prompt, so editing a prompt invalidates every cached verdict) cut
 that further.
@@ -193,45 +201,119 @@ misjudgements.
 - `PYTHONUNBUFFERED=1` in the workflow — a killed job otherwise flushes its
   entire log post-mortem, unattributed.
 
-## X / Twitter — the next step (research done 2026-08-11)
+## X / Twitter — commentary on stories, not a second newsroom
 
-Eight Morocco accounts measured via nitter.net (recon only; nitter.net is the
-last live instance and violates X ToS — not a production route):
+Built 2026-08-19 via **twitterapi.io** ($0.15 per 1,000 posts, no minimum).
+Its `advanced_search` takes `from:<handle> since_time:<unix>`, so a run pays
+only for posts it has not already seen — **well under $1/month** at this volume.
 
-- **41 posts in 7 days across all eight**; 12 in a 48h window vs 252 news
-  articles. X would be ~5% of inflow.
-- **88% of volume is two accounts** (@Lahcenhaddad — sitting Istiqlal MP — and
-  @SamirBennis), essentially one running pro-Rabat polemic about Spain/Ceuta.
-  The critical voices picked for balance (@OmarRADI, @Alilmrabet,
-  @AhmedBenchemsi) produced one post between them; @IntissarFakir is 884 days
-  dormant. **An X layer on this list would skew the digest pro-government on
-  exactly the story it matters for.**
-- Zero posts broke a story the news pipeline didn't already have.
+**The other routes were measured and rejected.** nitter is finished: twelve
+public instances probed, every one empty, 502, or behind a Cloudflare/Anubis
+wall. The official X API is pay-per-use only for new developers since Feb 2026
+at $0.005/post read — same data, ~33x the price. Scraping logged-out profile
+pages works but caps at ~5 posts, needs a real browser on a residential IP, and
+is against X's terms; it is fine for recon and is how the account audit below
+was done.
 
-Production access options: **official X API pay-per-use** ($0.005/read ≈
-$1.80/mo at this volume — compliant, recommended) or **twitterapi.io**
-($0.00015/read ≈ $0.05/mo, third-party). Recommended shape when built:
-**commentary rows attached to existing story clusters** ("how are elite voices
-framing this"), never standalone stories; keyword prefilter + triage per post.
-Prerequisite worth resolving first: rebalance the account list with active
-independent/critical voices — a question for the reader, who knows who actually
-posts.
+### What the account lists actually produce
+
+Measured over the 7 days to 19 Aug, via the API:
+
+| | posts/week | note |
+|---|---|---|
+| @Lahcenhaddad | **161** | Istiqlal MP; 71% of all Moroccan volume on his own |
+| @SamirBennis | 44 | Morocco World News; with Haddad, 90% of volume |
+| @Alilmrabet | 17 | but ~2 real arguments — he posts each in 4-5 languages |
+| @Massinissa1973 | 3 | Bloomberg, Rabat; lowest volume, highest hit rate |
+| @OmarRADI · @AhmedBenchemsi | 1 each | |
+| @DrMCherkaoui | 0 | ~1 per 3 weeks |
+| @IntissarFakir | 0 | dormant since 9 Mar 2024; `active: false` |
+| **all four Algeria accounts** | **2** | both bare links, no text — Algeria yields nothing |
+
+An earlier probe (11 Aug, via nitter) reported the critical voices as silent and
+concluded the list was 88% pro-government. That was wrong twice over: nitter was
+under-returning, and Lmrabet's account was suspended at the time — he announced
+its return on 18 Aug ("I think it was arrested too"). The skew is real but it is
+*volume* skew, not an absence of critical voices.
+
+### Why commentary rows rather than an X column
+
+No post in the measured week carried an event the outlets did not already have.
+What X adds is a **position**, and a position is only legible next to the thing
+it is about. A standalone X panel would also be empty for Algeria and a single
+MP's feed for Morocco.
+
+So posts attach to the story they comment on (`story.posts`), and relevant posts
+matching no story fall to a short section at the page bottom (`digest.voices`),
+worded as an observation about our own coverage — *"not in the outlets we
+track"*, never "censored", because we cannot tell suppression from a story four
+hours early or a gap in our source list.
+
+### The two things that make it readable
+
+**Collapsing** (`x_fetch.collapse_duplicates`, free and local, before any LLM
+spend) takes 227 posts to 125. Three passes, because one signal does not catch
+all three cases: threads share a `conversationId`; multilingual reposts do not
+(Lmrabet's Catalan/Spanish/Arabic/French copies have different ids and Arabic
+shares no vocabulary with the rest, so they are caught by *same author, minutes
+apart, different language*); and near-identical rewordings are caught by
+character n-gram TF-IDF.
+
+**Per-author caps** (`x_attach`) do the rest, and they are the load-bearing
+part. Haddad wrote 15 posts in four days about one Spanish talk-show booking,
+each rephrased rather than repeated — pairwise similarity 0.19–0.51, below any
+threshold that is safe for deduplication. No similarity measure separates "said
+it again" from "said something new" there. So the cap is editorial: one row per
+author per story, **three per author per digest**, with the remainder surfaced
+as "+N more today" rather than hidden. The per-digest cap exists because the
+per-story cap alone did not work — measured, Haddad's Ceuta posts attached to
+five *different* Ceuta stories, one row each.
+
+### Attachment is adjudicated, not thresholded
+
+A one-sentence gloss and a news headline share almost no vocabulary. Measured
+against the real 19 Aug Morocco digest:
+
+```
+0.145  Lmrabet on who caused the Ceuta rush ↔ "[Opinion] Ceuta: who had an
+       interest in making Morocco the culprit?"                (TRUE match)
+0.161  Karam on a PM heckled over earthquake recovery ↔ "Colombia searching
+       for survivors after earthquake"                        (FALSE match)
+```
+
+The false pair outscores the true one, so no threshold works. TF-IDF is used
+only to pick the **top 3 candidate stories**, and the LLM decides — the same
+adjudication role `merge_by_english` gives it. Cost is ~15 posts × 3 pairs/day.
+
+### Verified, and not
+
+Verified: fetch, pagination and 429 backoff against the live API; collapsing on
+a real week (227→125); the caps and one-post-one-story invariant on real data
+with a stubbed judge; the rendering, with real posts injected into the digest;
+graceful degradation with no key (`x: skipped`, and posts fetched but untriaged
+are dropped rather than shown unjudged).
+
+**Not verified: the LLM passes have never run.** There is no `ANTHROPIC_API_KEY`
+on the development machine, so `triage_posts` and `adjudicate_post_links` are
+wired and type-correct but unobserved. The first real run should be watched, and
+`gloss_en` quality and attachment precision checked by hand.
 
 ## To do
 
-- **Rebalance the Morocco X account list before building the X layer.** 88% of
-  measured volume is two pro-Rabat voices (@Lahcenhaddad, @SamirBennis); the
-  critical/independent picks (@OmarRADI, @Alilmrabet, @AhmedBenchemsi) posted
-  once between them in a week and @IntissarFakir is 884 days dormant. Building
-  X on this list as-is would skew the digest pro-government on exactly the
-  story — Ceuta/Spain — it matters most for. Needs the reader's input: she
-  will know who is actually posting worth reading. See *X / Twitter* above.
+- **Watch the first X run that has an LLM key.** The triage and adjudication
+  passes have never executed. Check `gloss_en` reads as attribution rather than
+  assertion, and that attachment is not putting posts under wrong stories.
+- **More Algerian X accounts.** The current four produced 2 posts in a week,
+  both textless. The layer is live for Algeria and will simply render nothing
+  until the list grows — a question for the reader.
 - Tunisia and Iraq configs (recon for Tunisia partly done: TSA-style feeds
-  exist; see git history of the original plan).
+  exist; see git history of the original plan). **Iraq needs a design decision
+  the Maghreb did not:** if its outlets really are weak, X posts there must be
+  able to seed standalone stories, not only attach as commentary. That is a
+  threshold change in `x_attach`, not a new mechanism.
 - Story persistence across days (fixes the ranking weakness above; unlocks
   "day 3" and burst scoring).
 - El Watan via residential fetch or proxy, if wanted.
 - Editorial-line entropy: computed, weighted 0, tags are an outsider's guess —
   needs the reader's own labels before it can be turned on.
 - Email rendering of the same JSON (Resend + React Email).
-- X integration per above, after the account-list question.

@@ -1,5 +1,6 @@
 import SourceMark from "@/components/SourceMark";
 import Thumb from "@/components/Thumb";
+import VoiceRow from "@/components/VoiceRow";
 import {
   dayLabel,
   outletCount,
@@ -71,6 +72,7 @@ export default function StoryBlock({
   const rest = story.articles.filter((a) => a !== lead);
   const outlets = outletCount(story);
   const since = dayLabel(story, digestDate);
+  const posts = story.posts ?? [];
 
   /* Anything several outlets carried gets the full treatment: image left,
      headline, short summary, and every article listed. Collapsing those behind
@@ -112,6 +114,19 @@ export default function StoryBlock({
             rest.map((a) => <SourceRow key={a.url} article={a} />)}
         </div>
       </div>
+
+      {/* Commentary sits INSIDE the story block rather than in a column of its
+          own. Measured over a week, no post on these account lists carried an
+          event the outlets did not already have — what they add is a position,
+          and a position is only legible next to the thing it is about. */}
+      {posts.length > 0 && (
+        <div className="voices">
+          <div className="voices-head">On X</div>
+          {posts.map((p) => (
+            <VoiceRow key={p.id} post={p} />
+          ))}
+        </div>
+      )}
     </article>
   );
 }

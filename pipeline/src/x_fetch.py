@@ -1,0 +1,389 @@
+"""X (Twitter) intake via twitterapi.io.
+
+Route choice, measured 2026-08-18/19:
+
+  - **nitter is gone.** Twelve public instances were probed; every one returned
+    an empty body, a 502, or a Cloudflare/Anubis bot wall. It was never a
+    production route (it violates X's ToS) and it is no longer even a recon one.
+  - **Official X API**: pay-per-use is the only tier open to new developers
+    since Feb 2026, at $0.005 per post read - roughly 33x this, for the same
+    data.
+  - **twitterapi.io**: $0.15 per 1,000 posts, no minimum. `advanced_search`
+    takes `from:<handle> since_time:<unix>`, so each run pays only for posts it
+    has not already seen.
+
+Volume is small and extremely lumpy: measured over a week, three Moroccan
+accounts produce ~20 posts/day between them while the other five manage under
+one, and all four Algerian accounts together produce ~4-5 posts a WEEK. So this
+is a commentary layer, not a second newsroom - see attach_posts() in x_attach.py.
+
+Adapter contract mirrors fetch.py: normalised dicts with source_id, url, title,
+published_at (tz-aware), lang.
+"""
+from __future__ import annotations
+
+import html
+import json
+import os
+import re
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+import numpy as np
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+API = "https://api.twitterapi.io/twitter/tweet/advanced_search"
+TIMEOUT = 30
+MAX_PAGES = 10          # 20 posts/page; 200 posts per account per run is ample
+RATE_SLEEP = 1.2        # the API 429s readily; one call every ~1.2s is accepted
+
+# Same-author duplicate collapsing. Both thresholds are deliberately aggressive:
+# these become a single commentary row on a story, so over-collapsing costs one
+# row of nuance while under-collapsing hands the reader fifteen copies of one
+# opinion. Measured on real data - see collapse_duplicates.
+NEAR_DUP = 0.55
+TRANSLATION_WINDOW_MIN = 45
+
+# Which copy of a multilingual repost to keep. The reader takes French over
+# Arabic (the same preference the newsroom dedup in run.py encodes), and both
+# over the Spanish/Catalan copies these accounts aim at foreign audiences.
+LANG_PREFERENCE = ["fr", "ar", "en"]
+
+
+class XConfigError(RuntimeError):
+    """Accounts are configured but no key is present - say so, do not guess."""
+
+
+def _key() -> str | None:
+    return os.getenv("TWITTERAPI_IO_KEY") or None
+
+
+def _clean(raw: str | None) -> str:
+    """Unescape entities and collapse whitespace, keeping newlines as spaces.
+
+    Same reasoning as fetch._clean: React escapes on output, so an entity left
+    in the data reaches the reader as visible markup.
+    """
+    if not raw:
+        return ""
+    return re.sub(r"\s+", " ", html.unescape(raw)).strip()
+
+
+def _parse_dt(value: str | None) -> datetime | None:
+    """X stamps 'Wed Aug 19 08:14:51 +0000 2026', which is not RFC-822 order."""
+    if not value:
+        return None
+    try:
+        return datetime.strptime(value, "%a %b %d %H:%M:%S %z %Y")
+    except ValueError:
+        return None
+
+
+def _call(url: str, key: str, attempts: int = 5) -> dict:
+    """One GET with exponential backoff on 429. The API rate-limits readily."""
+    for i in range(attempts):
+        req = urllib.request.Request(url, headers={"x-api-key": key})
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as exc:
+            if exc.code != 429 or i == attempts - 1:
+                raise
+            time.sleep(2**i)
+        except Exception:
+            if i == attempts - 1:
+                raise
+            time.sleep(1.0)
+    return {}
+
+
+def _search(query: str, key: str) -> list[dict]:
+    tweets: list[dict] = []
+    cursor = ""
+    for _ in range(MAX_PAGES):
+        params = {"query": query, "queryType": "Latest"}
+        if cursor:
+            params["cursor"] = cursor
+        data = _call(f"{API}?{urllib.parse.urlencode(params)}", key)
+        batch = data.get("tweets") or []
+        tweets.extend(batch)
+        if not data.get("has_next_page") or not batch:
+            break
+        cursor = data.get("next_cursor") or ""
+        if not cursor:
+            break
+        time.sleep(RATE_SLEEP)
+    return tweets
+
+
+_URL_RE = re.compile(r"https?://\S+")
+_MENTION_RE = re.compile(r"[@#]\w+")
+# Below this many characters of actual prose, a post says nothing we can cluster,
+# relevance-judge or show. Measured: both posts the four Algerian accounts
+# produced in a week were a bare t.co link and nothing else (lang "zxx", the
+# ISO code for "no linguistic content"), and Haddad's reply-chain posts are
+# 30-mention headers with four words attached.
+MIN_PROSE_CHARS = 25
+
+
+def _prose(text: str) -> str:
+    """What is left once links and @mention/#hashtag headers are removed."""
+    return _MENTION_RE.sub(" ", _URL_RE.sub(" ", text)).strip()
+
+
+def _normalise(raw: dict, account: dict) -> dict | None:
+    published = _parse_dt(raw.get("createdAt"))
+    text = _clean(raw.get("text"))
+    if not published or not text:
+        return None
+    if len(_prose(text)) < MIN_PROSE_CHARS:
+        return None
+
+    quoted = raw.get("quoted_tweet") or None
+    handle = account["handle"]
+    return {
+        "id": str(raw.get("id") or ""),
+        "url": raw.get("twitterUrl") or raw.get("url") or "",
+        "handle": handle,
+        "source_id": f"x:{handle.lower()}",
+        "source_name": account.get("name") or f"@{handle}",
+        "alignment": account.get("alignment", "independent"),
+        "text": text,
+        # `title` so the post can flow through code written for articles.
+        "title": text[:180],
+        "published_at": published,
+        "lang": (raw.get("lang") or "").lower() or "und",
+        "conversation_id": str(raw.get("conversationId") or raw.get("id") or ""),
+        "is_reply": bool(raw.get("isReply")),
+        "reply_to": raw.get("inReplyToUsername"),
+        "quoted": (
+            {
+                "handle": ((quoted.get("author") or {}).get("userName")),
+                "text": _clean(quoted.get("text"))[:280],
+            }
+            if quoted
+            else None
+        ),
+        "engagement": {
+            "likes": int(raw.get("likeCount") or 0),
+            "reposts": int(raw.get("retweetCount") or 0),
+            "replies": int(raw.get("replyCount") or 0),
+            "views": int(raw.get("viewCount") or 0),
+        },
+        # Filled in by collapse_duplicates.
+        "thread_parts": 1,
+        "variants": [],
+    }
+
+
+def fetch_accounts(
+    accounts: list[dict],
+    window_hours: int,
+    key: str | None = None,
+) -> list[dict]:
+    """Fetch recent posts for every active account.
+
+    One query per handle rather than one OR'd query for all of them: `Latest`
+    ordering interleaves accounts, so a loud account can push a quiet one off
+    the end of the result set before pagination finishes. Twelve extra calls a
+    day costs nothing and cannot silently lose an account.
+    """
+    key = key or _key()
+    accounts = [a for a in accounts if a.get("active", True)]
+    if not accounts:
+        return []
+    if not key:
+        raise XConfigError(
+            "x_accounts configured but TWITTERAPI_IO_KEY is unset; "
+            "set it in .env locally or as a repo secret in CI"
+        )
+
+    since = int(
+        (datetime.now(timezone.utc) - timedelta(hours=window_hours)).timestamp()
+    )
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=window_hours)
+    out: list[dict] = []
+    for account in accounts:
+        handle = account["handle"]
+        try:
+            raw = _search(f"from:{handle} since_time:{since}", key)
+        except Exception as exc:  # noqa: BLE001 - one bad account must not fail the run
+            print(f"       x:{handle:18s} ERROR {type(exc).__name__}: {exc}")
+            continue
+
+        posts = []
+        for row in raw:
+            # A pure repost carries someone else's words; the account is the
+            # filter here, so amplification without comment is not evidence of
+            # what THIS voice is saying. Quote-posts are kept - they carry the
+            # author's own line above the quoted material.
+            if row.get("retweeted_tweet") and not account.get("include_reposts"):
+                continue
+            item = _normalise(row, account)
+            if item and item["published_at"] >= cutoff:
+                posts.append(item)
+        print(f"       x:{handle:18s} {len(posts):4d}")
+        out.extend(posts)
+    return out
+
+
+def _pick(group: list[dict]) -> dict:
+    """The copy to keep from a set of same-author duplicates.
+
+    Preferred language first, then engagement - a post that actually travelled
+    is the one worth showing.
+    """
+
+    def rank(p: dict) -> tuple[int, int]:
+        lang = p.get("lang") or "und"
+        order = (
+            LANG_PREFERENCE.index(lang)
+            if lang in LANG_PREFERENCE
+            else len(LANG_PREFERENCE)
+        )
+        return (order, -p["engagement"]["views"])
+
+    return sorted(group, key=rank)[0]
+
+
+def _merge_group(group: list[dict]) -> dict:
+    """Collapse a duplicate set into its best member, recording what it stood for."""
+    if len(group) == 1:
+        return group[0]
+    keeper = dict(_pick(group))
+    others = [p for p in group if p["id"] != keeper["id"]]
+    keeper["variants"] = [
+        {"id": p["id"], "lang": p.get("lang"), "url": p.get("url")} for p in others
+    ]
+    # Engagement is summed across copies: four language versions of one argument
+    # reached the sum of their audiences, and ranking should see that.
+    for field in ("likes", "reposts", "replies", "views"):
+        keeper["engagement"][field] = sum(p["engagement"][field] for p in group)
+    return keeper
+
+
+def _union(parent: dict[int, int], a: int, b: int) -> None:
+    ra, rb = _find(parent, a), _find(parent, b)
+    if ra != rb:
+        parent[max(ra, rb)] = min(ra, rb)
+
+
+def _find(parent: dict[int, int], x: int) -> int:
+    while parent[x] != x:
+        parent[x] = parent[parent[x]]
+        x = parent[x]
+    return x
+
+
+def collapse_duplicates(posts: list[dict]) -> tuple[list[dict], dict[str, int]]:
+    """Three passes, all local and free, run BEFORE anything is sent to an LLM.
+
+    Measured on a real week of these twelve accounts, this is not a marginal
+    tidy-up - it is the difference between a usable layer and an unreadable one:
+
+      1. **Threads.** A numbered argument arrives as N separate posts sharing a
+         conversationId. One argument, one row.
+      2. **Translations.** Lmrabet posts the same thread in Catalan, Spanish,
+         Arabic and French within minutes. Different conversationIds, and Arabic
+         shares no vocabulary with the Latin copies, so neither pass 1 nor pass 3
+         catches it. Same author + same few minutes + different language is the
+         signal that does.
+      3. **Near-duplicates.** Haddad posted four near-identical Spanish
+         complaints about the same TV appearance inside eight minutes, each with
+         its OWN conversationId - so thread collapsing alone would have shown all
+         four. Character n-gram TF-IDF within an author catches these.
+
+    Returns the surviving posts and a per-pass count of what each removed.
+    """
+    if not posts:
+        return [], {}
+
+    posts = sorted(posts, key=lambda p: p["published_at"])
+    stats = {"threads": 0, "translations": 0, "near_duplicates": 0}
+
+    # ---- 1. Threads: same author, same conversation.
+    by_thread: dict[tuple[str, str], list[dict]] = {}
+    for p in posts:
+        by_thread.setdefault((p["handle"], p["conversation_id"]), []).append(p)
+    threaded = []
+    for group in by_thread.values():
+        if len(group) > 1:
+            stats["threads"] += len(group) - 1
+            # Keep the opening post and note the length; the argument's first
+            # move is what identifies it, and the rest is elaboration.
+            head = dict(group[0])
+            head["thread_parts"] = len(group)
+            head["text"] = " ".join(p["text"] for p in group)[:800]
+            head["title"] = head["text"][:180]
+            for field in ("likes", "reposts", "replies", "views"):
+                head["engagement"][field] = sum(p["engagement"][field] for p in group)
+            threaded.append(head)
+        else:
+            threaded.append(group[0])
+
+    # ---- 2. Translations: same author, minutes apart, different language.
+    by_author: dict[str, list[dict]] = {}
+    for p in threaded:
+        by_author.setdefault(p["handle"], []).append(p)
+
+    after_translation = []
+    for group in by_author.values():
+        group.sort(key=lambda p: p["published_at"])
+        parent = {i: i for i in range(len(group))}
+        for i in range(len(group)):
+            for j in range(i + 1, len(group)):
+                gap = (
+                    group[j]["published_at"] - group[i]["published_at"]
+                ).total_seconds() / 60.0
+                if gap > TRANSLATION_WINDOW_MIN:
+                    break
+                if group[i]["lang"] != group[j]["lang"]:
+                    _union(parent, i, j)
+        buckets: dict[int, list[dict]] = {}
+        for i, p in enumerate(group):
+            buckets.setdefault(_find(parent, i), []).append(p)
+        for bucket in buckets.values():
+            stats["translations"] += len(bucket) - 1
+            after_translation.append(_merge_group(bucket))
+
+    # ---- 3. Near-duplicates: same author, near-identical wording.
+    by_author = {}
+    for p in after_translation:
+        by_author.setdefault(p["handle"], []).append(p)
+
+    survivors = []
+    for group in by_author.values():
+        if len(group) < 2:
+            survivors.extend(group)
+            continue
+        texts = [p["text"] for p in group]
+        try:
+            # Character n-grams, not words: these accounts rephrase rather than
+            # copy, and char_wb also carries across the Romance languages they
+            # post in.
+            matrix = TfidfVectorizer(
+                analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True, min_df=1
+            ).fit_transform(texts)
+        except ValueError:
+            survivors.extend(group)
+            continue
+        sim = cosine_similarity(matrix)
+        np.fill_diagonal(sim, 0.0)
+        parent = {i: i for i in range(len(group))}
+        for i in range(len(group)):
+            for j in range(i + 1, len(group)):
+                if sim[i, j] >= NEAR_DUP:
+                    _union(parent, i, j)
+        buckets = {}
+        for i, p in enumerate(group):
+            buckets.setdefault(_find(parent, i), []).append(p)
+        for bucket in buckets.values():
+            stats["near_duplicates"] += len(bucket) - 1
+            survivors.append(_merge_group(bucket))
+
+    survivors.sort(key=lambda p: p["published_at"], reverse=True)
+    return survivors, stats

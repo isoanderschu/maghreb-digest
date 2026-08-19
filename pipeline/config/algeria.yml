@@ -186,3 +186,40 @@ exclude_url_patterns:
   - lifestyle
   - videos
   - pdf
+
+# ---- X / Twitter.
+#
+# MEASURED AND CURRENTLY NOT VIABLE. Over the 7 days to 2026-08-19 these four
+# accounts produced TWO posts between them, and both were a bare t.co link with
+# no text at all (lang "zxx" - the ISO code for "no linguistic content"), so
+# after the junk filter Algeria yields nothing.
+#
+# That is not a bug in the intake: Meddi last posted 9 Aug, Tebboune 9 Aug,
+# lahiani 2 Aug. Three of the four are simply quiet, and the fourth is a
+# presidential account that posts announcements rather than argument.
+#
+# Left configured and active because the cost of finding out is ~4 API calls a
+# day (well under a cent a month) and the layer degrades to nothing on its own.
+# But an Algerian commentary section needs MORE ACCOUNTS before it can carry
+# anything - a question for the reader. See README.
+x_accounts:
+  # Journalist, Le Point. 4 posts in the 26 days to 9 Aug.
+  - handle: AdleneMeddi
+    name: Adlène Meddi
+    alignment: independent
+
+  # Former minister and diplomat, 36k followers. 2 posts in the measured week,
+  # both link-only.
+  - handle: AbdelazizRahabi
+    name: Abdelaziz Rahabi
+    alignment: independent
+
+  - handle: lahiani42
+    name: Otmane Lahiani
+    alignment: independent
+
+  # The presidency. Announcements, not commentary - useful as a marker of the
+  # official position, and it is the one account here with real reach (2.2m).
+  - handle: TebbouneAmadjid
+    name: Abdelmadjid Tebboune
+    alignment: state

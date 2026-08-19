@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import faulthandler
 import json
+import os
 import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -35,15 +36,39 @@ from fetch import fetch_source  # noqa: E402
 from label import MODEL as LABEL_MODEL  # noqa: E402
 from label import (  # noqa: E402
     adjudicate_pairs,
+    adjudicate_post_links,
     beat_weight,
     is_excluded,
     summarise_clusters,
     triage_clusters,
+    triage_posts,
 )
 from quality import partition  # noqa: E402
 from score import diversify, pick_lead, score_cluster  # noqa: E402
 
+import x_attach  # noqa: E402
+import x_fetch  # noqa: E402
+
 WEB_DATA = ROOT.parent / "web" / "data"
+
+
+def _load_dotenv() -> None:
+    """Populate missing API keys from a gitignored .env, for local runs.
+
+    CI supplies both keys as repo secrets; on a laptop they live in .env. Only
+    fills what is not already set, so the environment always wins.
+    """
+    path = ROOT.parent / ".env"
+    try:
+        lines = path.read_text().splitlines()
+    except OSError:
+        return
+    for line in lines:
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        name, _, value = line.partition("=")
+        os.environ.setdefault(name.strip(), value.strip().strip("'\""))
 
 # Well inside the workflow's 30-minute job ceiling, so we die with a usable
 # stack dump rather than being cancelled with none.
@@ -82,11 +107,13 @@ def build(
     effort: str,
     label_budget: int,
     enrich_deadline: float,
+    do_x: bool = True,
 ) -> dict:
     cfg = yaml.safe_load((ROOT / "config" / f"{country}.yml").read_text())
     sources = [s for s in cfg["sources"] if s.get("active", True)]
+    x_accounts = [a for a in cfg.get("x_accounts", []) if a.get("active", True)]
 
-    print(f"[1/6] fetch  ({len(sources)} sources, {window}h window)")
+    print(f"[1/7] fetch  ({len(sources)} sources, {window}h window)")
     health, raw = [], []
     with ThreadPoolExecutor(max_workers=6) as pool:
         results = pool.map(lambda s: (s, _safe_fetch(s, window)), sources)
@@ -97,6 +124,28 @@ def build(
             raw.extend(items)
             print(f"       {source['id']:14s} {len(items):4d}")
 
+    # X posts are fetched here alongside the news, but judged and attached in
+    # stage 6 - attachment matches an English gloss against an English story
+    # headline, so it cannot run until the stories have been labelled.
+    posts: list[dict] = []
+    if do_x and x_accounts:
+        print(f"       ({len(x_accounts)} X accounts)")
+        try:
+            posts = x_fetch.fetch_accounts(x_accounts, window)
+            posts, x_stats = x_fetch.collapse_duplicates(posts)
+            if x_stats:
+                print(
+                    f"       x: {len(posts)} posts after collapsing "
+                    f"{x_stats['threads']} thread parts, "
+                    f"{x_stats['translations']} translations, "
+                    f"{x_stats['near_duplicates']} near-duplicates"
+                )
+        except x_fetch.XConfigError as exc:
+            print(f"       x: skipped - {exc}")
+        except Exception as exc:  # noqa: BLE001 - X must never break the digest
+            print(f"       x: ERROR {type(exc).__name__}: {exc}")
+            posts = []
+
     kept, dropped = gate_0(raw, cfg.get("exclude_url_patterns", []))
     # Pre-enrichment pass: cheap, and stops us paying to enrich obvious junk.
     # Items with no title yet (sitemap sources) are deferred to the second pass.
@@ -104,7 +153,7 @@ def build(
     junk_total = sum(len(v) for v in junk.values())
     summary = ", ".join(f"{k} {len(v)}" for k, v in sorted(junk.items()))
     print(
-        f"[2/6] gate 0: dropped {len(dropped)} on URL, "
+        f"[2/7] gate 0: dropped {len(dropped)} on URL, "
         f"{junk_total} as non-articles ({summary or 'none'}); kept {len(kept)}"
     )
 
@@ -116,10 +165,10 @@ def build(
     print(f"       deduped to {len(items)}")
 
     if do_enrich:
-        print(f"[3/6] enrich {len(items)} article pages")
+        print(f"[3/7] enrich {len(items)} article pages")
         items = enrich_all(items, deadline_seconds=enrich_deadline)
     else:
-        print("[3/6] enrich skipped (--no-enrich)")
+        print("[3/7] enrich skipped (--no-enrich)")
         for it in items:
             it.setdefault("body", it.get("summary", ""))
 
@@ -132,7 +181,7 @@ def build(
         extra = ", ".join(f"{k} {len(v)}" for k, v in sorted(junk2.items()))
         print(f"       post-enrich junk: {extra}")
 
-    print("[4/6] cluster")
+    print("[4/7] cluster")
     clusters = link_crosslingual(cluster_items(items))
     clusters.sort(key=len, reverse=True)
     print(f"       {len(clusters)} stories from {len(items)} articles")
@@ -145,7 +194,7 @@ def build(
     # which meant 80% of stories could never merge across languages - measured
     # on a real day, 5 of 8 same-event Arabic/French pairs were lost exactly
     # this way, and every one of them was a guaranteed multi-outlet cluster.
-    print(f"[5/6] label ({LABEL_MODEL})")
+    print(f"[5/7] label ({LABEL_MODEL})")
     triaged = triage_clusters(
         clusters,
         cache_path=ROOT / "cache" / f"triage-{country}.json",
@@ -217,7 +266,45 @@ def build(
             labels[i]["summary_en"] = summaries[slot].get("summary_en", "")
     print(f"       summarised {sum(1 for s in summaries if s)} of {len(candidates)} candidates")
 
-    print("[6/6] score + publish")
+    # ---- X commentary. Posts are judged per item (unlike articles, where the
+    # outlet is the filter) and then attached to the story they comment on.
+    #
+    # Runs after summaries so attachment can match against the summary text as
+    # well as the headline, and it is entirely English-to-English: a Spanish
+    # post and a cluster of Arabic articles share no surface vocabulary.
+    print("[6/7] x commentary")
+    attachments: dict[int, list[dict]] = {}
+    residue: list[dict] = []
+    if posts:
+        verdicts = triage_posts(
+            posts,
+            cache_path=ROOT / "cache" / f"x-triage-{country}.json",
+            effort=effort,
+        )
+        for post, verdict in zip(posts, verdicts):
+            if verdict:
+                post["gloss_en"] = verdict.get("gloss_en")
+                post["beat_relevance"] = verdict.get("beat_relevance")
+        if any(verdicts):
+            attachments, residue = x_attach.attach_posts(
+                posts, labels, adjudicate_fn=adjudicate_post_links
+            )
+            n_attached = sum(len(v) for v in attachments.values())
+            dropped_posts = sum(
+                1 for p in posts if p.get("beat_relevance") in x_attach.DROP_LEVELS
+            )
+            print(
+                f"       {len(posts)} posts: {dropped_posts} off-beat, "
+                f"{n_attached} attached to stories, {len(residue)} unattached"
+            )
+        else:
+            # No key, or every batch failed. Showing unjudged posts would put
+            # holiday snaps next to a corruption story, so show none.
+            print(f"       {len(posts)} posts fetched but not triaged; X omitted")
+    elif do_x and x_accounts:
+        print("       no posts in window")
+
+    print("[7/7] score + publish")
     stories = []
     for i, (cluster, label) in enumerate(zip(clusters, labels)):
         # An LLM label supersedes the heuristic; None falls back to beat.py.
@@ -287,6 +374,10 @@ def build(
                     }
                     for a in articles
                 ],
+                # Elite commentary on this story. Capped at one row per author:
+                # see x_attach's module docstring for why that cap, rather than
+                # any similarity threshold, is what makes this readable.
+                "posts": [x_attach.render_post(p) for p in attachments.get(i, [])],
             }
         )
 
@@ -315,11 +406,19 @@ def build(
             "dropped_gate0": len(dropped),
             "dropped_junk": junk_total,
             "labelled": sum(1 for s in stories if s["labelled"]),
+            "x_posts": len(posts),
+            "x_attached": sum(len(v) for v in attachments.values()),
+            "x_unattached": len(residue),
         },
         "topics": dict(Counter(s["topic"] for s in stories)),
         "junk_dropped": {k: len(v) for k, v in junk.items()},
         "source_health": health,
         "stories": stories,
+        # Relevant posts that comment on nothing in today's news. Deliberately
+        # NOT promoted into stories of their own: on this account list they are
+        # commentary without a subject in the digest, not scoops. (Iraq, where
+        # the reader says the outlets are weak, may need the opposite rule.)
+        "voices": [x_attach.render_post(p) for p in residue],
     }
 
 
@@ -348,6 +447,11 @@ def main() -> None:
     ap.add_argument("country")
     ap.add_argument("--window", type=int, default=48)
     ap.add_argument("--no-enrich", action="store_true")
+    ap.add_argument(
+        "--no-x",
+        action="store_true",
+        help="Skip the X/Twitter commentary layer (and its API spend).",
+    )
     ap.add_argument("--effort", default="medium")
     ap.add_argument(
         "--label-budget",
@@ -372,6 +476,7 @@ def main() -> None:
         ),
     )
     args = ap.parse_args()
+    _load_dotenv()
 
     digest = build(
         args.country,
@@ -380,6 +485,7 @@ def main() -> None:
         args.effort,
         args.label_budget,
         args.enrich_deadline,
+        do_x=not args.no_x,
     )
 
     WEB_DATA.mkdir(parents=True, exist_ok=True)

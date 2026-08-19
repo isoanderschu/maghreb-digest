@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import HeadlineRow from "@/components/HeadlineRow";
 import Shell from "@/components/Shell";
 import StoryBlock from "@/components/StoryBlock";
+import VoiceRow from "@/components/VoiceRow";
 import {
   availableCountries,
   getDigest,
@@ -58,6 +59,29 @@ ordered by how many outlets carried it
             featured={i === 0}
           />
         ))
+      )}
+
+      {(digest.voices ?? []).length > 0 && (
+        <>
+          <div className="section-head">
+            <h2>Elsewhere on X</h2>
+            <span className="note">
+              posts matching no story in today&rsquo;s digest
+            </span>
+          </div>
+          {/* Deliberately worded as an observation about our own coverage, not
+              an inference about theirs. We cannot tell a suppressed story from
+              one that is four hours early, or from a gap in our source list. */}
+          <p className="empty" style={{ marginBottom: 10 }}>
+            Relevant posts by tracked accounts that do not match anything in the
+            outlets we track today.
+          </p>
+          <div className="voices voices-loose">
+            {(digest.voices ?? []).map((p) => (
+              <VoiceRow key={p.id} post={p} />
+            ))}
+          </div>
+        </>
       )}
 
       <div className="section-head">

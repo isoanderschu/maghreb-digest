@@ -237,6 +237,73 @@ a:hover { text-decoration: underline; }
 .src-lead .src-title { font-size: 16px; font-weight: 500; }
 .story-featured .src-lead .src-title { font-size: 17px; }
 
+/* ---------- X commentary ----------
+   Attached inside a story block, and visually subordinate to it: these are
+   interested parties arguing about the story, not additional reporting of it. */
+.voices {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--rule);
+}
+.voices-head {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 4px;
+}
+.voices-loose { border-top: none; margin-top: 0; }
+
+.voice {
+  display: block;
+  padding: 6px 0;
+  border-top: 1px solid transparent;
+  text-decoration: none;
+}
+.voice + .voice { border-top-color: var(--rule); }
+.voice:hover { text-decoration: none; }
+.voice:hover .voice-gloss { color: var(--link); }
+
+.voice-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-bottom: 2px;
+}
+.voice-handle { color: var(--ink-3); }
+.voice-align { color: var(--ink-3); font-style: italic; }
+
+.voice-gloss {
+  display: block;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* The original wording is the evidence, so it is always present - but clamped,
+   because a collapsed thread can be 800 characters. */
+.voice-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.voice-text[dir="rtl"] { font-size: 14px; }
+
+.voice-notes {
+  display: block;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
 /* ---------- all headlines, grouped by topic ---------- */
 .tgroup { margin: 14px 0 0; }
 .tgroup > summary {

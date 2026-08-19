@@ -13,6 +13,40 @@ export type Article = {
   is_lead: boolean;
 };
 
+/** A post by a named public figure, shown as commentary on a story.
+ *
+ *  Never a story in its own right: on the Morocco and Algeria account lists,
+ *  measured over a week, no post carried an event the outlets did not already
+ *  have. `also_posted` is how many further posts that account made today which
+ *  the per-author caps kept off the page — surfaced rather than hidden, because
+ *  "this person said this once" and "…fifteen times" are different facts. */
+export type Post = {
+  id: string;
+  handle: string;
+  author_name: string | null;
+  alignment: Alignment;
+  /** One-sentence English rendering of the argument. Null only if triage failed. */
+  gloss_en: string | null;
+  text: string;
+  lang: string;
+  url: string;
+  published_at: string | null;
+  beat_relevance: "central" | "relevant" | "marginal" | "off_beat" | null;
+  engagement: {
+    likes: number;
+    reposts: number;
+    replies: number;
+    views: number;
+  } | null;
+  /** >1 when a numbered thread was collapsed into this row. */
+  thread_parts: number;
+  /** Same argument reposted in other languages, collapsed into this row. */
+  variants: number;
+  also_posted: number;
+  quoted: { handle: string | null; text: string } | null;
+  reply_to: string | null;
+};
+
 export type Story = {
   id: string;
   headline_en: string;
@@ -29,6 +63,8 @@ export type Story = {
   alignments: Alignment[];
   image_url: string | null;
   articles: Article[];
+  /** Optional: digests generated before the X layer existed have no field. */
+  posts?: Post[];
 };
 
 export type Digest = {
@@ -43,6 +79,8 @@ export type Digest = {
   junk_dropped?: Record<string, number>;
   source_health: { id: string; name: string; count: number }[];
   stories: Story[];
+  /** Relevant posts that comment on nothing in today's news. */
+  voices?: Post[];
 };
 
 export type Alignment =

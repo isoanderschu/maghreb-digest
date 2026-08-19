@@ -327,6 +327,7 @@ def _run_pass(
     cache_path: Path | None,
     tag: str,
     effort: str = "medium",
+    results_key: str = "stories",
 ) -> list[dict | None]:
     """One schema-enforced batched pass; None per cluster on failure/no key."""
     results: list[dict | None] = [None] * len(clusters)
@@ -369,7 +370,7 @@ def _run_pass(
                 ],
             )
             text = next(b.text for b in response.content if b.type == "text")
-            for row in json.loads(text)["stories"]:
+            for row in json.loads(text)[results_key]:
                 i = row["id"]
                 if not 0 <= i < len(clusters):
                     continue
@@ -424,6 +425,114 @@ def summarise_clusters(
         tag="summaries",
         effort=effort,
     )
+
+
+# ---- X posts.
+#
+# Posts need their own pass for a reason that does not apply to articles: for a
+# news source THE OUTLET IS THE FILTER, so every Hespress item is Moroccan
+# domestic news by construction. An account is not like that - the same MP posts
+# a constitutional argument, a rebuttal to a Spanish talk show, and a holiday
+# photo. Relevance has to be judged per post.
+#
+# The English gloss is doing double duty, exactly as the story headlines do in
+# merge_by_english: it is what the post is ATTACHED to a story by. A post in
+# Spanish and a cluster of Arabic articles share no vocabulary, so matching has
+# to happen in English or not at all.
+MAX_CHARS_PER_POST = 420
+POST_BATCH = 25
+
+POST_TRIAGE_SYSTEM = f"""You triage social-media posts by named public figures \
+- journalists, politicians, academics, former ministers - for a daily digest.
+
+{BEAT_BRIEF}
+
+These are COMMENTARY, not news reports. The author is arguing, accusing, \
+defending or disclosing. Judge the post on the argument it makes.
+
+For each post return:
+- gloss_en: ONE short English sentence saying what this person is claiming or \
+arguing, naming the actors. Write it so it can stand alone next to a news \
+story: "Haddad accuses Antena 3 of platforming a Polisario figure who called \
+for Morocco's destruction", not "a post about Spanish television". Do NOT \
+translate the whole post, do NOT editorialise, and do NOT assert the claim is \
+true - attribute it to the author. Max 160 characters.
+- beat_relevance: 'central' - a disclosure, accusation or call to action about \
+this country's institutions, rights or public money that she would want to see. \
+'relevant' - a substantive argument about the country's politics, economy, \
+society or foreign relations, including a row with another state's media or \
+government. 'marginal' - on-topic but slight: a one-line reaction, a link with \
+no argument, routine promotion of the author's own article. 'off_beat' - \
+personal life, greetings, congratulations, sport banter, or a foreign matter in \
+which this country is not an actor, a party or a subject."""
+
+POST_TRIAGE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "posts": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {"type": "integer"},
+                    "gloss_en": {"type": "string"},
+                    "beat_relevance": {"type": "string", "enum": BEAT_LEVELS},
+                },
+                "required": ["id", "gloss_en", "beat_relevance"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    "required": ["posts"],
+    "additionalProperties": False,
+}
+
+
+def _post_payload(idx: int, wrapped: list[dict]) -> dict:
+    post = wrapped[0]
+    row = {
+        "id": idx,
+        "author": f"@{post.get('handle')}",
+        "lang": post.get("lang"),
+        "text": (post.get("text") or "")[:MAX_CHARS_PER_POST],
+    }
+    # A quote-post's own line is often a single word ("Total soutien !"); without
+    # the quoted material there is nothing to judge and nothing to match on.
+    if post.get("quoted"):
+        row["quoting"] = {
+            "author": f"@{post['quoted'].get('handle')}",
+            "text": (post["quoted"].get("text") or "")[:240],
+        }
+    if post.get("reply_to"):
+        row["replying_to"] = f"@{post['reply_to']}"
+    return row
+
+
+def triage_posts(
+    posts: list[dict],
+    cache_path: Path | None = None,
+    effort: str = "medium",
+) -> list[dict | None]:
+    """English gloss + beat level per post.
+
+    Each post is wrapped as a one-item cluster so it reuses the same batching,
+    schema enforcement, caching and graceful degradation as the story passes.
+    The cache keys on the post URL, so a post already judged on a previous day
+    inside the rolling window is never paid for twice.
+    """
+    results = _run_pass(
+        [[p] for p in posts],
+        system=POST_TRIAGE_SYSTEM,
+        schema=POST_TRIAGE_SCHEMA,
+        payload_fn=_post_payload,
+        batch_size=POST_BATCH,
+        max_tokens=4000,
+        cache_path=cache_path,
+        tag="x-triage",
+        effort=effort,
+        results_key="posts",
+    )
+    return results
 
 
 ADJUDICATE_SYSTEM = """You match news stories. Each pair gives two headlines \
@@ -509,6 +618,84 @@ def adjudicate_pairs(pairs: list[tuple[dict, dict]]) -> list[bool]:
                     verdicts[row["id"]] = bool(row["same_event"])
         except Exception as exc:  # noqa: BLE001 - degrade, never fail the run
             print(f"    adjudicate batch {start} failed: {type(exc).__name__}: {exc}")
+    return verdicts
+
+
+LINK_SYSTEM = """You decide whether a social-media post is commenting on a \
+news story. Each pair gives one news story (an English headline, sometimes with \
+a summary) and one post by a named public figure (an English gloss of what they \
+are arguing).
+
+Answer true only if the post is about THE SAME concrete matter the story \
+reports - the same event, decision, row or set of actors. The same broad theme \
+is not enough: a post about press freedom in general is not commenting on a \
+specific journalist's arrest, and a post about Spanish politics is not \
+commenting on a Ceuta border story unless it engages that border story.
+
+A post may comment on a story from any angle - attacking it, defending it, \
+adding a disclosure, mocking it. Angle does not matter; subject does.
+
+When genuinely unsure, say false. A post shown under the wrong story tells the \
+reader something false about who said what; an unattached post merely appears \
+lower down the page."""
+
+LINK_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "pairs": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {"type": "integer"},
+                    "comments_on": {"type": "boolean"},
+                },
+                "required": ["id", "comments_on"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    "required": ["pairs"],
+    "additionalProperties": False,
+}
+
+
+def adjudicate_post_links(pairs: list[tuple[dict, dict]]) -> list[bool]:
+    """Does this post comment on this story? For borderline TF-IDF pairs.
+
+    A one-sentence gloss and a news headline share very little vocabulary even
+    when they are about the same thing, so the sparse threshold has poor recall
+    on its own. Same adjudication role the clustering literature gives the LLM,
+    and the same failure direction: False on any error, which leaves the post in
+    the unattached section rather than under a story it does not belong to.
+    """
+    verdicts = [False] * len(pairs)
+    client = _client()
+    if client is None or not pairs:
+        return verdicts
+    for start in range(0, len(pairs), 30):
+        chunk = pairs[start : start + 30]
+        payload = [
+            {"id": start + k, "story": s, "post": p} for k, (s, p) in enumerate(chunk)
+        ]
+        try:
+            response = client.messages.create(
+                model=MODEL,
+                max_tokens=1500,
+                system=LINK_SYSTEM,
+                output_config={
+                    "format": {"type": "json_schema", "schema": LINK_SCHEMA}
+                },
+                messages=[
+                    {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}
+                ],
+            )
+            text = next(b.text for b in response.content if b.type == "text")
+            for row in json.loads(text)["pairs"]:
+                if 0 <= row["id"] < len(pairs):
+                    verdicts[row["id"]] = bool(row["comments_on"])
+        except Exception as exc:  # noqa: BLE001 - degrade, never fail the run
+            print(f"    post-link batch {start} failed: {type(exc).__name__}: {exc}")
     return verdicts
 
 
