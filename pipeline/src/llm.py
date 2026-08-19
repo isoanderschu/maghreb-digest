@@ -52,7 +52,11 @@ PROVIDERS: dict[str, dict] = {
         "kind": "openai",
         "key_env": "CEREBRAS_API_KEY",
         "base_url": "https://api.cerebras.ai/v1",
-        "model": "qwen-3-32b",
+        # Verified live 2026-08-19: /v1/models returns ONLY gpt-oss-120b and
+        # gemma-4-31b. The Qwen3 and Llama entries in Cerebras's public docs are
+        # not on this account, so do not configure them here without re-checking
+        # `GET /v1/models` first - an unavailable id fails the whole chain hop.
+        "model": "gemma-4-31b",
         "context": 8_192,
         "tpm": 60_000,
     },
@@ -276,7 +280,14 @@ def complete_json(
                 if code == 429 and i < attempts - 1:
                     time.sleep(2**i * 5)
                     continue
-                print(f"    {tag}: {name} HTTP {code}; {exc.response.text[:120] if exc.response is not None else ''}")
+                if code == 402:
+                    print(
+                        f"    {tag}: {name} HTTP 402 - no credit on this account "
+                        "(check the provider's billing tab); falling through"
+                    )
+                else:
+                    body = exc.response.text[:120] if exc.response is not None else ""
+                    print(f"    {tag}: {name} HTTP {code}; {body}")
                 break
             except Exception as exc:  # noqa: BLE001 - fall through to next provider
                 print(f"    {tag}: {name} {type(exc).__name__}: {str(exc)[:120]}")
