@@ -1,0 +1,167 @@
+country: tunisia
+country_code: TN
+display_name: Tunisia
+languages: [fr, ar]
+
+# Probed live 2026-08-19 from a residential IP. As everywhere in this repo, the
+# comment on each source says what was tried and why it is routed the way it is.
+#
+# `alignment` is an outsider's guess and drives nothing until the reader
+# confirms it - see README.
+
+sources:
+  # ---- Tier A: WordPress REST API. All three return 100 items against the 10
+  #      their RSS caps at, plus real categories, excerpts and og:image.
+  - id: lapresse
+    name: La Presse
+    method: wordpress_api
+    url: https://lapresse.tn
+    per_page: 100
+    lang: fr
+    # State-owned daily, so this is the government's own paper rather than an
+    # independent one - which is exactly why it is worth having.
+    alignment: state
+    sections:
+      from_feed_category: true
+      exclude: [culture, sport, sports, people, lifestyle, auto]
+      # `monde` is deliberately NOT excluded. La Presse files a lot of foreign
+      # wire copy there, but it also files Tunisia's own foreign relations
+      # there, and those are in scope. Triage sinks the Belgian forest fire on
+      # judgement; a structural drop would take the EU-Tunisia story with it.
+
+  - id: kapitalis
+    name: Kapitalis
+    method: wordpress_api
+    # The WordPress install lives under /tunisie, not at the domain root:
+    # kapitalis.com/wp-json 404s while kapitalis.com/tunisie/wp-json answers.
+    url: https://kapitalis.com/tunisie
+    per_page: 100
+    lang: fr
+    alignment: independent
+    sections:
+      from_feed_category: true
+      exclude: [culture, sport, sports, auto, conso, people, lifestyle, media]
+
+  - id: nawaat
+    name: Nawaat
+    method: wordpress_api
+    url: https://nawaat.org
+    per_page: 100
+    # Publishes in Arabic and French under one install; _lang_of derives the
+    # real language from the title's script, so this default only applies to
+    # Latin-script titles.
+    lang: ar
+    latin_lang: fr
+    # Investigative and civil-society; the one outlet here that reports against
+    # the state rather than around it.
+    alignment: critical
+    sections:
+      from_feed_category: true
+      # Categories are in English on this install.
+      exclude: [culture, sport, sports, blogs]
+
+  # ---- Business News: its own RSS works, but the server omits the
+  #      intermediate certificate, so `requests` fails where a browser does not
+  #      ("unable to get local issuer certificate"; valid Sectigo leaf, expires
+  #      2027). fetch._repair_chain completes the chain from the certificate's
+  #      AIA extension and verification stays ON. Measured: 10 fresh items.
+  #      Its sitemap_index is on the bare domain and behind the same TLS quirk.
+  - id: businessnews
+    name: Business News
+    method: rss
+    url: https://www.businessnews.com.tn/feed
+    lang: fr
+    alignment: independent
+
+  # ---- Tier C: no machine-readable route of their own; Google News only.
+  #      Title-only, no body, no image, and the links no longer resolve to the
+  #      publisher - the same deal as Medi1 in Morocco. Kept because they are
+  #      the broadcast and official voices, and they cost almost nothing.
+  #
+  #      TAP (the state news agency) is the painful one: an ASP.NET portal whose
+  #      articles load via JS portlets, whose root times out from here, whose
+  #      /fr/rss returns HTML rather than RSS, and which has no sitemap. It also
+  #      sits behind the same missing-intermediate TLS quirk as Business News.
+  #      Recovering it directly needs Playwright.
+  - id: tap
+    name: TAP
+    method: gnews
+    query: site:tap.info.tn
+    hl: fr
+    gl: TN
+    lang: fr
+    alignment: state
+
+  # Télévision Tunisienne. The domain matters here: watania.tn has no DNS record
+  # at all, watania1.tn resolves but is indexed by nobody, and the outlet's live
+  # news site is tunisiatv.tn - a Next.js app that answers /feed and /wp-json
+  # with 404 and every sitemap path with the 231KB homepage, and lists no
+  # sitemap in robots.txt. Google News indexes it in Arabic only: 10 items.
+  - id: watania
+    name: Télévision Tunisienne
+    method: gnews
+    query: site:tunisiatv.tn
+    hl: ar
+    gl: TN
+    lang: ar
+    alignment: state
+
+  # Nessma: robots.txt lists no sitemap, /feed and /sitemap.xml both return the
+  # homepage, /ar/rss and /fr/rss 404. Its section pages ARE server-rendered
+  # (/fr/actualites answers with real HTML), so a scraper could work later.
+  #
+  # hl MUST be `ar`. Measured: `site:nessma.tv` returns 100 items in Arabic and
+  # exactly 0 in French, even though the outlet publishes in both. The language
+  # of the Google News edition decides what is indexed, not what exists.
+  - id: nessma
+    name: Nessma TV
+    method: gnews
+    query: site:nessma.tv
+    hl: ar
+    gl: TN
+    lang: ar
+    alignment: independent
+
+  # El Hiwar El Tounsi: no route in at all. 404 on /feed, /rss, /sitemap.xml and
+  # /sitemap_index.xml, nothing in robots.txt, and Google News returns ZERO for
+  # elhiwarettounsi.com in both ar and fr and for two other domain spellings.
+  # Its site is up - it is simply not in the index. Off until someone finds a
+  # route; a headless browser against its section pages is the likely one.
+  - id: elhiwar
+    name: El Hiwar El Tounsi
+    method: gnews
+    query: site:elhiwarettounsi.com
+    hl: ar
+    gl: TN
+    lang: ar
+    alignment: independent
+    active: false
+
+  # Attessia TV: the domain does not resolve. No DNS record for attessia.tn or
+  # www.attessia.tn, checked again 2026-08-19 - this was already true in the
+  # original recon on 1 Aug, so it is not a transient outage. Left here rather
+  # than deleted so nobody re-adds it after finding it in an old list.
+  - id: attessia
+    name: Attessia TV
+    method: gnews
+    query: site:attessia.tn
+    hl: fr
+    gl: TN
+    lang: fr
+    alignment: independent
+    active: false
+
+# Gate 0 - structural pre-filter on the URL only, never on wording. Matched as
+# whole path SEGMENTS, so `sport` cannot fire inside `transport`.
+exclude_url_patterns:
+  - sport
+  - sports
+  - football
+  - people
+  - horoscope
+  - cuisine
+  - lifestyle
+  - videos
+
+# No x_accounts yet: the reader has supplied X handles for Morocco and Algeria
+# only. The layer is inert without them - see README.

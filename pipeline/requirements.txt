@@ -5,5 +5,9 @@ numpy>=1.26
 networkx>=3.1
 PyYAML>=6.0
 anthropic>=0.69
+# Completing a publisher's TLS chain from its AIA extension, for servers that
+# omit the intermediate certificate. See fetch._repair_chain.
+certifi>=2024.2
+cryptography>=41.0
 # trafilatura intentionally removed: it wedged the pipeline in
 # main_extractor._extract, holding the GIL. See enrich.enrich_item.

@@ -130,16 +130,26 @@ sources:
   #
   #      Note the flag was never about flagging state media as such. Which
   #      outlets are government-run is obvious to the reader.
-  # SNRT turned out to have a real RSS feed all along - 50 items with
-  # 1,286-char summaries - while we were reading it through Google News, which
-  # yields titles only and links that no longer resolve to the publisher.
-  # Direct RSS restores bodies, real URLs and og:image. Its output is genuinely
-  # sport-heavy (that is SNRT's editorial mix, not a filtering bug); triage
-  # sinks those.
+  # SNRT had a real RSS feed at /rss.xml carrying 50 items with 1,286-char
+  # summaries. It is GONE as of 2026-08-19: the site is an Angular app that
+  # answers unknown routes with a 200 and a "Page introuvable" shell, so
+  # /rss.xml, /feed, /rss and /sitemap_index.xml all return 76KB of HTML and the
+  # feed parser sees zero items - which is why this source silently reported 0
+  # rather than an error.
+  #
+  # robots.txt still advertises a news sitemap, and that is the right route when
+  # it works, but snrtnews.com/sitemap-news.xml is returning 502 Bad Gateway
+  # (their server, not ours). So: keep the correct primary route, and let
+  # `fallback_method` carry the source on Google News until they fix it - the
+  # same arrangement L'Économiste has for its Cloudflare challenge.
   - id: snrt
     name: SNRT News
-    method: rss
-    url: https://snrtnews.com/rss.xml
+    method: sitemap_news
+    url: https://snrtnews.com/sitemap-news.xml
+    fallback_method: gnews
+    query: site:snrtnews.com
+    hl: ar
+    gl: MA
     lang: ar
     alignment: state
 

@@ -10,6 +10,7 @@ import html
 import re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from urllib.parse import urlparse
 
 import feedparser
@@ -64,11 +65,135 @@ def url_hash(url: str) -> str:
     return hashlib.sha1(clean.encode()).hexdigest()[:16]
 
 
+# Hosts whose certificate chain we have completed ourselves, and hosts where
+# that failed. Both are per-process caches: the repair costs two extra requests
+# and we do it once, not once per feed.
+_ca_bundles: dict[str, str] = {}
+_ca_unfixable: set[str] = set()
+
+
+def _repair_chain(host: str) -> str | None:
+    """Complete a server's certificate chain from its own AIA extension.
+
+    Some publishers serve a perfectly valid leaf certificate but forget to send
+    the intermediate. Browsers paper over this by fetching the issuer named in
+    the certificate's Authority Information Access extension; OpenSSL does not,
+    so `requests` fails with "unable to get local issuer certificate" on a site
+    that loads fine in Chrome. Measured on Business News (Tunisia): valid
+    Sectigo cert, expires 2027, intermediate simply absent.
+
+    We fetch that intermediate and append it to a copy of the CA bundle, so
+    verification stays ON and the trust root is the one we already trusted. The
+    alternative - verify=False - would accept any certificate at all, which is
+    not a trade worth making for a news feed.
+
+    Returns a CA bundle path, or None if the chain could not be completed.
+    """
+    if host in _ca_unfixable:
+        return None
+    if host in _ca_bundles:
+        return _ca_bundles[host]
+
+    import socket
+    import ssl
+    import tempfile
+
+    try:
+        import certifi
+        from cryptography import x509
+        from cryptography.hazmat.primitives import serialization
+        from cryptography.x509.oid import AuthorityInformationAccessOID as _OID
+
+        pem = Path(certifi.where()).read_text()
+        seen: set[str] = set()
+        der: bytes | None = None
+
+        lax = ssl.create_default_context()
+        lax.check_hostname = False
+        lax.verify_mode = ssl.CERT_NONE
+        with socket.create_connection((host, 443), timeout=TIMEOUT) as raw:
+            with lax.wrap_socket(raw, server_hostname=host) as sock:
+                der = sock.getpeercert(binary_form=True)
+
+        def _load(raw: bytes):
+            """Parse an issuer in whichever encoding the CA happens to serve."""
+            for loader in (
+                x509.load_der_x509_certificate,
+                x509.load_pem_x509_certificate,
+            ):
+                try:
+                    return loader(raw)
+                except Exception:  # noqa: BLE001 - try the next encoding
+                    continue
+            return None
+
+        # Walk up: an intermediate can itself be missing its own issuer.
+        #
+        # Only certificates that actually PARSE are appended. An earlier version
+        # appended the raw bytes and one hop came back in an encoding OpenSSL
+        # rejected - which does not merely fail to help, it poisons the whole
+        # bundle, so every host verified against it starts failing.
+        cert = _load(der)
+        for _ in range(3):
+            if cert is None:
+                break
+            try:
+                aia = cert.extensions.get_extension_for_class(
+                    x509.AuthorityInformationAccess
+                ).value
+            except x509.ExtensionNotFound:
+                break
+            urls = [
+                d.access_location.value
+                for d in aia
+                if d.access_method == _OID.CA_ISSUERS and d.access_location.value not in seen
+            ]
+            if not urls:
+                break
+            issuer = _load(requests.get(urls[0], timeout=TIMEOUT).content)
+            if issuer is None:
+                break
+            seen.add(urls[0])
+            pem += "\n" + issuer.public_bytes(serialization.Encoding.PEM).decode()
+            cert = issuer
+
+        if not seen:
+            _ca_unfixable.add(host)
+            return None
+        handle = tempfile.NamedTemporaryFile(
+            "w", suffix=".pem", prefix=f"ca-{host}-", delete=False
+        )
+        handle.write(pem)
+        handle.close()
+        _ca_bundles[host] = handle.name
+        print(f"       {host}: completed TLS chain from AIA ({len(seen)} cert)")
+        return handle.name
+    except Exception as exc:  # noqa: BLE001 - a failed repair is just a dead source
+        print(f"       {host}: TLS chain repair failed: {type(exc).__name__}: {exc}")
+        _ca_unfixable.add(host)
+        return None
+
+
 def _get(url: str, **kw) -> requests.Response | None:
+    host = urlparse(url).netloc
+    if host in _ca_bundles:
+        kw.setdefault("verify", _ca_bundles[host])
     try:
         r = _SESSION.get(url, headers=HEADERS, timeout=TIMEOUT, **kw)
         r.raise_for_status()
         return r
+    except requests.exceptions.SSLError:
+        bundle = _repair_chain(host)
+        if not bundle:
+            return None
+        try:
+            r = _SESSION.get(
+                url, headers=HEADERS, timeout=TIMEOUT, **{**kw, "verify": bundle}
+            )
+            r.raise_for_status()
+            return r
+        except Exception:
+            return None
     except Exception:
         return None
 
@@ -487,9 +612,27 @@ def _diagnose(source: dict) -> str:
 
     Costs one extra request, only on the path where we already have nothing.
     """
-    url = source.get("url") or (
-        "https://news.google.com/rss/search" if source["method"] == "gnews" else ""
-    )
+    url = source.get("url") or ""
+    if source["method"] == "gnews" and source.get("query"):
+        # Probe the QUERY, not the bare endpoint. Reporting "HTTP 404 from
+        # news.google.com/rss/search" was worse than useless: the bare search
+        # path always 404s, so the message described our own probe rather than
+        # the source, and it read as if Google News were down when the real
+        # finding was "this outlet is not indexed".
+        hl, gl = source.get("hl", "fr"), source.get("gl", "MA")
+        query = f"{source['query']} when:1d"
+        url = (
+            "https://news.google.com/rss/search"
+            f"?q={requests.utils.quote(query)}&hl={hl}&gl={gl}&ceid={gl}:{hl}"
+        )
+        r = _get(url)
+        if r is None:
+            return f"Google News unreachable for {source['query']}"
+        n = len(feedparser.parse(r.content).entries)
+        return (
+            f"Google News returned {n} items for `{source['query']}` — "
+            "the outlet is not indexed under that domain"
+        )
     if not url:
         return "no url configured"
     # Probe the endpoint the adapter actually calls, not the site root - the
