@@ -57,8 +57,8 @@ that has not been relevance-judged is dropped rather than shown).
 so switching is config, not code:
 
 ```bash
-DIGEST_LLM=cerebras,deepinfra          # chain, tried in order
-DIGEST_LLM_MODEL=qwen-3-32b            # applies to the first provider only
+DIGEST_LLM=deepinfra,anthropic         # chain, tried in order
+DIGEST_LLM_MODEL=Qwen/Qwen3-32B        # applies to the first provider only
 ```
 
 Unset, it is `anthropic` — the original behaviour. In CI these are repo
@@ -66,8 +66,9 @@ Unset, it is `anthropic` — the original behaviour. In CI these are repo
 `DEEPINFRA_API_KEY` secrets.
 
 **Why this exists.** Measured over one real day, the three countries need
-~160,700 tokens across ~40 calls — ~$5.50/month on Haiku 4.5, versus $0 on
-Cerebras's free tier (1M tokens/day) or ~$0.74/month on DeepInfra. The work is
+~160,700 tokens across ~40 calls — ~$5.50/month on Haiku 4.5, versus ~$0.74/month
+for Qwen3-32B on DeepInfra. (Cerebras's free trial is $5 of credit, not a
+standing allowance — see below.) The work is
 translating headlines and filling a fixed enum; the part that genuinely needs
 care is **Arabic**, which is 34% of the corpus and 47% of Algeria's.
 
