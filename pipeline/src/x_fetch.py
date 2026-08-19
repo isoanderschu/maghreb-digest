@@ -58,6 +58,15 @@ class XConfigError(RuntimeError):
     """Accounts are configured but no key is present - say so, do not guess."""
 
 
+class XCreditExhausted(RuntimeError):
+    """The API key is valid but out of credit (HTTP 402).
+
+    Worth its own type because it is not a per-account failure: every remaining
+    account will fail identically, so the run should stop asking rather than
+    print the same error once per handle.
+    """
+
+
 def _key() -> str | None:
     return os.getenv("TWITTERAPI_IO_KEY") or None
 
@@ -91,6 +100,11 @@ def _call(url: str, key: str, attempts: int = 5) -> dict:
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
                 return json.load(r)
         except urllib.error.HTTPError as exc:
+            if exc.code == 402:
+                raise XCreditExhausted(
+                    "twitterapi.io credit exhausted (HTTP 402) - top up at "
+                    "twitterapi.io; the digest publishes without X until then"
+                ) from exc
             if exc.code != 429 or i == attempts - 1:
                 raise
             time.sleep(2**i)
@@ -211,6 +225,10 @@ def fetch_accounts(
         handle = account["handle"]
         try:
             raw = _search(f"from:{handle} since_time:{since}", key)
+        except XCreditExhausted as exc:
+            # Not per-account: every remaining handle fails the same way.
+            print(f"       x: STOPPED - {exc}")
+            break
         except Exception as exc:  # noqa: BLE001 - one bad account must not fail the run
             print(f"       x:{handle:18s} ERROR {type(exc).__name__}: {exc}")
             continue
