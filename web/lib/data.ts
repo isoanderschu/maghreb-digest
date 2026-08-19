@@ -178,8 +178,9 @@ export type TopicGroup = { key: string; label: string; stories: Story[] };
  *
  *  One row per STORY, not per article: the flat version listed all 214 article
  *  rows, so a story carried by 12 outlets appeared 12 times and the list read
- *  as noise. Off-beat stories are returned separately so they can be collapsed
- *  without being dropped - this view's whole job is that nothing disappears.
+ *  as noise. Stories judged not relevant are returned separately so they can be
+ *  collapsed without being dropped - this view's whole job is that nothing
+ *  disappears, our own misjudgements included.
  */
 export function groupedHeadlines(digest: Digest): {
   groups: TopicGroup[];

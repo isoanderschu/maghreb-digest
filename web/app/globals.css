@@ -237,6 +237,86 @@ a:hover { text-decoration: underline; }
 .src-lead .src-title { font-size: 16px; font-weight: 500; }
 .story-featured .src-lead .src-title { font-size: 17px; }
 
+/* ---------- view tabs ---------- */
+.viewtabs {
+  display: flex;
+  gap: 6px;
+  margin: 14px 0 0;
+}
+.vt {
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.vt:hover { border-color: var(--ink-3); }
+.vt-on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+/* All three views are in the DOM; only the attribute changes. */
+.viewroot[data-view="standard"] .x-attached { display: none; }
+.viewroot[data-view="news"] .v-x { display: none; }
+.viewroot[data-view="news"] .voices { display: none; }
+.viewroot[data-view="x"] .v-news { display: none; }
+.viewroot[data-view="x"] .v-headlines { display: none; }
+
+.xgroup { margin-bottom: 14px; }
+.xgroup-story {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--rule);
+}
+.xgroup-label {
+  margin-top: 20px;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ---------- counts ----------
+   A bare number inside a grey sentence read as decoration; these are the
+   figures that answer "how much did the ranking hide from me". */
+.count-box {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 1px 6px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.count-box-muted { color: var(--ink-3); font-weight: 600; }
+
+.allbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.allbtn:hover { border-color: var(--ink-3); color: var(--ink); text-decoration: none; }
+.allbtn .count-box { border: none; background: none; padding: 0; min-width: 0; }
+
 /* ---------- X commentary ----------
    Attached inside a story block, and visually subordinate to it: these are
    interested parties arguing about the story, not additional reporting of it. */
@@ -387,13 +467,21 @@ a:hover { text-decoration: underline; }
 }
 .hrow-more { color: var(--accent); }
 
-details.sweep > summary {
+details/* A boxed control rather than a line of grey text. This is the completeness
+   backstop - the answer to "did the ranking hide something from me" - and as a
+   bare sentence it read as a caption and went unclicked. */
+.sweep > summary {
   cursor: pointer;
   font-size: 14px;
   color: var(--ink-2);
-  padding: 14px 0;
+  padding: 11px 14px;
+  margin: 12px 0;
   list-style: none;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--surface);
 }
+.sweep > summary:hover { border-color: var(--ink-3); color: var(--ink); }
 details.sweep > summary::-webkit-details-marker { display: none; }
 details.sweep > summary::before { content: "▸ "; color: var(--ink-3); }
 details.sweep[open] > summary::before { content: "▾ "; }

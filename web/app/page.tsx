@@ -12,10 +12,17 @@ export default function TopPage() {
 
   // Per country, never pooled. The countries publish at very different volumes,
   // so one global sort would bury the quieter ones entirely.
+  //
+  // TWO stories each, not six. At six this page was the country pages printed
+  // one after another - the same blocks, the same order, just less of them -
+  // which is no reason for a page to exist. Two per country is a front page:
+  // eight blocks that fit in a screen or so and answer "is anything big
+  // happening anywhere today", with the country pages one click away for the
+  // answer to "what is happening in Morocco".
   const sections = COUNTRIES.filter((c) => available.includes(c.slug)).map(
     (c) => {
       const digest = getDigest(c.slug)!;
-      return { country: c, digest, stories: rankedStories(digest, 6) };
+      return { country: c, digest, stories: rankedStories(digest, 2) };
     },
   );
 
@@ -47,8 +54,9 @@ export default function TopPage() {
               {country.flag} {country.name}
             </h2>
             <span className="note">
-              <a href={`/${country.slug}`}>
-                all {digest.stats.visible} stories &rsaquo;
+              <a className="allbtn" href={`/${country.slug}`}>
+                All <span className="count-box">{digest.stats.visible}</span>{" "}
+                stories &rsaquo;
               </a>
             </span>
           </div>

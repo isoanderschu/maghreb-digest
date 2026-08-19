@@ -621,67 +621,90 @@ def adjudicate_pairs(pairs: list[tuple[dict, dict]]) -> list[bool]:
     return verdicts
 
 
-LINK_SYSTEM = """You decide whether a social-media post is commenting on a \
-news story. Each pair gives one news story (an English headline, sometimes with \
-a summary) and one post by a named public figure (an English gloss of what they \
-are arguing).
+LINK_SYSTEM = """You are given one social-media post by a named public figure \
+(an English gloss of what they are arguing) and a short list of candidate news \
+stories. Choose which ONE story the post is commenting on, or none of them.
 
-Answer true only if the post is about THE SAME concrete matter the story \
-reports - the same event, decision, row or set of actors. The same broad theme \
-is not enough: a post about press freedom in general is not commenting on a \
-specific journalist's arrest, and a post about Spanish politics is not \
-commenting on a Ceuta border story unless it engages that border story.
+Answer with a story only if the post is about THE SAME concrete matter that \
+story reports - the same event, decision, row, or set of actors. Sharing a \
+country, a theme or a general subject is NOT enough:
 
-A post may comment on a story from any angle - attacking it, defending it, \
-adding a disclosure, mocking it. Angle does not matter; subject does.
+- A post about Spanish media bias does NOT belong on a story about a textile \
+investment, even though both concern Morocco.
+- A post about press freedom in general does NOT belong on a story about one \
+specific journalist's expulsion.
+- A post about a PM being heckled over earthquake recovery does NOT belong on a \
+story about an earthquake in another country.
 
-When genuinely unsure, say false. A post shown under the wrong story tells the \
-reader something false about who said what; an unattached post merely appears \
-lower down the page."""
+The angle does not matter - attacking, defending, disclosing or mocking all \
+count - but the subject must be the same specific matter.
+
+MOST POSTS MATCH NOTHING. The candidates were selected by crude word overlap, \
+so it is normal and expected for all of them to be wrong. Choosing none is the \
+right answer far more often than not, and it is always the right answer when \
+you are unsure. A post shown under the wrong story tells the reader something \
+false about who said what; an unattached post merely appears lower down the \
+page."""
 
 LINK_SCHEMA = {
     "type": "object",
     "properties": {
-        "pairs": {
+        "posts": {
             "type": "array",
             "items": {
                 "type": "object",
                 "properties": {
                     "id": {"type": "integer"},
-                    "comments_on": {"type": "boolean"},
+                    # -1 rather than null: the strict schema format has no clean
+                    # nullable integer, and a sentinel keeps the enum closed.
+                    "story": {
+                        "type": "integer",
+                        "description": "index of the chosen candidate, or -1 for none",
+                    },
                 },
-                "required": ["id", "comments_on"],
+                "required": ["id", "story"],
                 "additionalProperties": False,
             },
         }
     },
-    "required": ["pairs"],
+    "required": ["posts"],
     "additionalProperties": False,
 }
 
 
-def adjudicate_post_links(pairs: list[tuple[dict, dict]]) -> list[bool]:
-    """Does this post comment on this story? For borderline TF-IDF pairs.
+def choose_post_story(items: list[tuple[dict, list[dict]]]) -> list[int | None]:
+    """Which candidate story, if any, does each post comment on?
 
-    A one-sentence gloss and a news headline share very little vocabulary even
-    when they are about the same thing, so the sparse threshold has poor recall
-    on its own. Same adjudication role the clustering literature gives the LLM,
-    and the same failure direction: False on any error, which leaves the post in
-    the unattached section rather than under a story it does not belong to.
+    Asked as ONE choose-one-or-none question per post rather than as N
+    independent yes/no pairs. That change is the fix for a measured failure: a
+    Bennis post about Spanish media bias was attached to a story about textile
+    investment, because judged in isolation each pair only has to clear "is this
+    plausibly related", and there is no competing option to lose to. Offering
+    the alternatives together - with "none" explicitly on the table - makes the
+    weak candidates visibly weak, and costs a third as many pairs.
+
+    Returns the chosen index into each post's candidate list, or None.
     """
-    verdicts = [False] * len(pairs)
+    chosen: list[int | None] = [None] * len(items)
     client = _client()
-    if client is None or not pairs:
-        return verdicts
-    for start in range(0, len(pairs), 30):
-        chunk = pairs[start : start + 30]
+    if client is None or not items:
+        return chosen
+    for start in range(0, len(items), 20):
+        chunk = items[start : start + 20]
         payload = [
-            {"id": start + k, "story": s, "post": p} for k, (s, p) in enumerate(chunk)
+            {
+                "id": start + k,
+                "post": post,
+                "candidates": [
+                    {"index": i, **story} for i, story in enumerate(stories)
+                ],
+            }
+            for k, (post, stories) in enumerate(chunk)
         ]
         try:
             response = client.messages.create(
                 model=MODEL,
-                max_tokens=1500,
+                max_tokens=2000,
                 system=LINK_SYSTEM,
                 output_config={
                     "format": {"type": "json_schema", "schema": LINK_SCHEMA}
@@ -691,12 +714,16 @@ def adjudicate_post_links(pairs: list[tuple[dict, dict]]) -> list[bool]:
                 ],
             )
             text = next(b.text for b in response.content if b.type == "text")
-            for row in json.loads(text)["pairs"]:
-                if 0 <= row["id"] < len(pairs):
-                    verdicts[row["id"]] = bool(row["comments_on"])
+            for row in json.loads(text)["posts"]:
+                i = row["id"]
+                if not 0 <= i < len(items):
+                    continue
+                pick = row["story"]
+                if 0 <= pick < len(items[i][1]):
+                    chosen[i] = pick
         except Exception as exc:  # noqa: BLE001 - degrade, never fail the run
             print(f"    post-link batch {start} failed: {type(exc).__name__}: {exc}")
-    return verdicts
+    return chosen
 
 
 def beat_weight(label: dict) -> float | None:

@@ -36,8 +36,8 @@ from fetch import fetch_source  # noqa: E402
 from label import MODEL as LABEL_MODEL  # noqa: E402
 from label import (  # noqa: E402
     adjudicate_pairs,
-    adjudicate_post_links,
     beat_weight,
+    choose_post_story,
     is_excluded,
     summarise_clusters,
     triage_clusters,
@@ -287,7 +287,7 @@ def build(
                 post["beat_relevance"] = verdict.get("beat_relevance")
         if any(verdicts):
             attachments, residue = x_attach.attach_posts(
-                posts, labels, adjudicate_fn=adjudicate_post_links
+                posts, labels, adjudicate_fn=choose_post_story
             )
             n_attached = sum(len(v) for v in attachments.values())
             dropped_posts = sum(

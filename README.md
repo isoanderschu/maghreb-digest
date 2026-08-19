@@ -314,6 +314,14 @@ wired and type-correct but unobserved. The first real run should be watched, and
 - Story persistence across days (fixes the ranking weakness above; unlocks
   "day 3" and burst scoring).
 - El Watan via residential fetch or proxy, if wanted.
-- Editorial-line entropy: computed, weighted 0, tags are an outsider's guess —
-  needs the reader's own labels before it can be turned on.
+- **Get the reader's own alignment labels.** Every `alignment:` value in the
+  repo is my guess — for the news outlets (`state`, `palace_close`,
+  `independent`, `critical`, `diaspora`) and now for the X accounts too, where
+  they are *visible on every commentary row* as "palace-close", "critical" and
+  so on. Two consequences: the editorial-line entropy signal stays weighted 0
+  until she confirms them, and until then the labels on X rows are an
+  outsider's characterisation of named living people, shown next to their
+  words. She is the one who knows whether Haddad reads as palace-close or as
+  governing-coalition, and whether Bennis belongs in the same bucket. One line
+  per account in `pipeline/config/<country>.yml`.
 - Email rendering of the same JSON (Resend + React Email).

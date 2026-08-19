@@ -109,7 +109,7 @@ def attach_posts(
             n_stories = len(story_idx)
             sim = cosine_similarity(matrix[n_stories:], matrix[:n_stories])
 
-            candidates: list[tuple[int, int, float]] = []
+            shortlists: list[tuple[int, list[int]]] = []
             for pi, post in enumerate(glossed):
                 order = np.argsort(-sim[pi])[:ATTACH_TOP_K]
                 best = int(order[0])
@@ -117,39 +117,42 @@ def attach_posts(
                     attached.setdefault(story_idx[best], []).append(post)
                     claimed.add(post["id"])
                     continue
-                for si in order:
-                    score = float(sim[pi, si])
-                    if score >= ATTACH_FLOOR:
-                        candidates.append((pi, int(si), score))
+                shortlist = [int(si) for si in order if float(sim[pi, si]) >= ATTACH_FLOOR]
+                if shortlist:
+                    shortlists.append((pi, shortlist))
 
-            if adjudicate_fn and candidates:
-                # Highest similarity first, so if the cap bites it bites the
-                # weakest candidates. The cap is a spend ceiling on a freak day,
-                # not a normal-path limit: real volume is ~15 posts x 3.
-                candidates.sort(key=lambda t: -t[2])
-                candidates = candidates[:ADJUDICATE_CAP]
-                verdicts = adjudicate_fn(
+            if adjudicate_fn and shortlists:
+                # One question per post - "which of these, or none" - rather
+                # than one per pair. See label.choose_post_story for why.
+                shortlists = shortlists[:ADJUDICATE_CAP]
+                picks = adjudicate_fn(
                     [
                         (
-                            {
-                                "headline_en": labels[story_idx[si]].get("headline_en"),
-                                "summary_en": labels[story_idx[si]].get("summary_en"),
-                            },
                             {
                                 "author": f"@{glossed[pi].get('handle')}",
                                 "gloss_en": glossed[pi].get("gloss_en"),
                             },
+                            [
+                                {
+                                    "headline_en": labels[story_idx[si]].get(
+                                        "headline_en"
+                                    ),
+                                    "summary_en": labels[story_idx[si]].get(
+                                        "summary_en"
+                                    ),
+                                }
+                                for si in shortlist
+                            ],
                         )
-                        for pi, si, _ in candidates
+                        for pi, shortlist in shortlists
                     ]
                 )
-                # A post comments on ONE story. Candidates are in descending
-                # similarity order, so the first accepted match wins and the
-                # rest are ignored.
-                for (pi, si, _), yes in zip(candidates, verdicts):
+                for (pi, shortlist), pick in zip(shortlists, picks):
+                    if pick is None:
+                        continue
                     post = glossed[pi]
-                    if yes and post["id"] not in claimed:
-                        attached.setdefault(story_idx[si], []).append(post)
+                    if post["id"] not in claimed:
+                        attached.setdefault(story_idx[shortlist[pick]], []).append(post)
                         claimed.add(post["id"])
 
     # ---- Cap 1: one voice per author per story, and a ceiling per story.
