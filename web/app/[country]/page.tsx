@@ -42,7 +42,7 @@ export default async function CountryPage({
       available={available}
     >
       <div className="section-head">
-        <h2>What&rsquo;s being discussed</h2>
+        <h2>{digest.display_name} news overview</h2>
         <span className="note">
 ordered by how many outlets carried it
         </span>
@@ -64,7 +64,7 @@ ordered by how many outlets carried it
       {(digest.voices ?? []).length > 0 && (
         <>
           <div className="section-head">
-            <h2>Elsewhere on X</h2>
+            <h2>X / Twitter</h2>
             <span className="note">
               posts matching no story in today&rsquo;s digest
             </span>
@@ -72,9 +72,9 @@ ordered by how many outlets carried it
           {/* Deliberately worded as an observation about our own coverage, not
               an inference about theirs. We cannot tell a suppressed story from
               one that is four hours early, or from a gap in our source list. */}
-          <p className="empty" style={{ marginBottom: 10 }}>
-            Relevant posts by tracked accounts that do not match anything in the
-            outlets we track today.
+          <p className="section-note">
+            That these match nothing above means the outlets we track have not
+            carried them — not that anything was suppressed.
           </p>
           <div className="voices voices-loose">
             {(digest.voices ?? []).map((p) => (

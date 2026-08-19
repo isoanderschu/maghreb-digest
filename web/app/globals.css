@@ -255,14 +255,13 @@ a:hover { text-decoration: underline; }
 .voices-loose { border-top: none; margin-top: 0; }
 
 .voice {
-  display: block;
   padding: 6px 0;
   border-top: 1px solid transparent;
-  text-decoration: none;
 }
 .voice + .voice { border-top-color: var(--rule); }
-.voice:hover { text-decoration: none; }
-.voice:hover .voice-gloss { color: var(--link); }
+.voice-main { display: block; text-decoration: none; }
+.voice-main:hover { text-decoration: none; }
+.voice-main:hover .voice-gloss { color: var(--link); }
 
 .voice-meta {
   display: flex;
@@ -276,9 +275,13 @@ a:hover { text-decoration: underline; }
 .voice-handle { color: var(--ink-3); }
 .voice-align { color: var(--ink-3); font-style: italic; }
 
+/* The English gloss carries the row: bold and full-contrast, so the eye lands
+   on the argument, while the original wording below stays quiet evidence. Kept
+   below the story headline's weight so a post never competes with a story. */
 .voice-gloss {
   display: block;
   font-size: 14px;
+  font-weight: 700;
   line-height: 1.4;
   color: var(--ink);
 }
@@ -298,9 +301,20 @@ a:hover { text-decoration: underline; }
 .voice-text[dir="rtl"] { font-size: 14px; }
 
 .voice-notes {
-  display: block;
   margin-top: 3px;
   font-size: 11.5px;
+  color: var(--ink-3);
+}
+.voice-notes a { color: var(--ink-3); text-decoration: underline; }
+.voice-notes a:hover { color: var(--link); }
+
+/* One-line caveat under a section head. Distinct from `.empty`, whose 46px of
+   padding was designed for a whole blank section. */
+.section-note {
+  margin: 8px 0 12px;
+  max-width: 68ch;
+  font-size: 13px;
+  line-height: 1.45;
   color: var(--ink-3);
 }
 

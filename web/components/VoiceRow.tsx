@@ -11,41 +11,64 @@ const ARABIC = /[؀-ۿݐ-ݿ]/;
  *  wording of an accusation is the evidence.
  *
  *  The gloss attributes rather than asserts ("Haddad accuses…", not "Antena 3
- *  platformed…") — these are claims by interested parties, not reporting. */
+ *  platformed…") — these are claims by interested parties, not reporting.
+ *
+ *  Deliberately NOT one big anchor: the "+N more today" count has to be its own
+ *  link to the account, and HTML cannot nest one anchor inside another. */
 export default function VoiceRow({ post }: { post: Post }) {
   const dir = ARABIC.test(post.text) ? "rtl" : "ltr";
   const notes: string[] = [];
   if (post.thread_parts > 1) notes.push(`thread of ${post.thread_parts}`);
   if (post.variants > 0) notes.push(`posted in ${post.variants + 1} languages`);
-  if (post.also_posted > 0) notes.push(`+${post.also_posted} more today`);
 
   return (
-    <a className="voice" href={post.url} target="_blank" rel="noopener noreferrer">
-      <span className="voice-meta">
-        <SourceMark sourceName={post.author_name ?? post.handle} size={17} />
-        <span className="src-name">{post.author_name ?? post.handle}</span>
-        <span className="voice-handle">@{post.handle}</span>
-        <span className="sep">·</span>
-        <span className="voice-align">{ALIGNMENT_LABEL[post.alignment]}</span>
-        {post.published_at && (
-          <>
-            <span className="sep">·</span>
-            <time dateTime={post.published_at}>
-              {relativeTime(post.published_at)}
-            </time>
-          </>
-        )}
-      </span>
+    <div className="voice">
+      <a
+        className="voice-main"
+        href={post.url}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span className="voice-meta">
+          <SourceMark sourceName={post.author_name ?? post.handle} size={17} />
+          <span className="src-name">{post.author_name ?? post.handle}</span>
+          <span className="voice-handle">@{post.handle}</span>
+          <span className="sep">·</span>
+          <span className="voice-align">{ALIGNMENT_LABEL[post.alignment]}</span>
+          {post.published_at && (
+            <>
+              <span className="sep">·</span>
+              <time dateTime={post.published_at}>
+                {relativeTime(post.published_at)}
+              </time>
+            </>
+          )}
+        </span>
 
-      {post.gloss_en && <span className="voice-gloss">{post.gloss_en}</span>}
+        {post.gloss_en && <span className="voice-gloss">{post.gloss_en}</span>}
 
-      <span className="voice-text" dir={dir}>
-        {post.text}
-      </span>
+        <span className="voice-text" dir={dir}>
+          {post.text}
+        </span>
+      </a>
 
-      {notes.length > 0 && (
-        <span className="voice-notes">{notes.join(" · ")}</span>
+      {(notes.length > 0 || post.also_posted > 0) && (
+        <div className="voice-notes">
+          {notes.join(" · ")}
+          {notes.length > 0 && post.also_posted > 0 && " · "}
+          {/* The suppressed posts are suppressed because they repeat this one,
+              so they belong on X rather than expanded inline here. */}
+          {post.also_posted > 0 && (
+            <a
+              href={`https://x.com/${post.handle}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              +{post.also_posted} more today
+            </a>
+          )}
+        </div>
       )}
-    </a>
+    </div>
   );
 }
