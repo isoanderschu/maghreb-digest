@@ -482,6 +482,12 @@ details/* A boxed control rather than a line of grey text. This is the completen
   background: var(--surface);
 }
 .sweep > summary:hover { border-color: var(--ink-3); color: var(--ink); }
+
+/* Two triangles were showing: ours from ::before, and the browser's own marker.
+   `list-style: none` alone no longer suppresses it — current Chrome renders the
+   marker via ::marker, not the old ::-webkit-details-marker. The `.tgroup`
+   summaries escaped this only because `display: flex` drops list-item layout. */
+.sweep > summary::marker { content: ""; }
 details.sweep > summary::-webkit-details-marker { display: none; }
 details.sweep > summary::before { content: "▸ "; color: var(--ink-3); }
 details.sweep[open] > summary::before { content: "▾ "; }

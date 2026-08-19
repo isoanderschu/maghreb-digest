@@ -31,6 +31,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -194,10 +195,57 @@ def _normalise(raw: dict, account: dict) -> dict | None:
     }
 
 
+def _load_cached(path: Path | None, accounts: list[dict]) -> list[dict]:
+    """Posts kept from previous runs, with account metadata refreshed.
+
+    Alignment and display names live in the config and can change; the cached
+    copy must not pin an old label onto a post.
+    """
+    if path is None:
+        return []
+    try:
+        rows = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return []
+    by_handle = {a["handle"].lower(): a for a in accounts}
+    out = []
+    for row in rows:
+        account = by_handle.get((row.get("handle") or "").lower())
+        if not account:
+            continue  # account removed from the config
+        try:
+            row["published_at"] = datetime.fromisoformat(row["published_at"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        row["alignment"] = account.get("alignment", "independent")
+        row["source_name"] = account.get("name") or f"@{row['handle']}"
+        out.append(row)
+    return out
+
+
+def _save_cached(path: Path | None, posts: list[dict]) -> None:
+    if path is None:
+        return
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(
+            json.dumps(
+                [
+                    {**p, "published_at": p["published_at"].isoformat()}
+                    for p in posts
+                ],
+                ensure_ascii=False,
+            )
+        )
+    except OSError as exc:  # noqa: BLE001 - a cold cache costs money, not correctness
+        print(f"       x: cache not written: {exc}")
+
+
 def fetch_accounts(
     accounts: list[dict],
     window_hours: int,
     key: str | None = None,
+    cache_path: Path | None = None,
 ) -> list[dict]:
     """Fetch recent posts for every active account.
 
@@ -205,35 +253,54 @@ def fetch_accounts(
     ordering interleaves accounts, so a loud account can push a quiet one off
     the end of the result set before pagination finishes. Twelve extra calls a
     day costs nothing and cannot silently lose an account.
+
+    Posts are CACHED between runs, which fixes two things at once:
+
+      - **The window is rebuilt, not re-fetched.** The digest covers 48h but
+        runs daily, so without a cache every post is bought twice - once on the
+        day it appears and again the next day. Asking only for what is newer
+        than the newest post we already hold halves the bill.
+      - **A failed fetch no longer empties the section.** The digest is a
+        frozen snapshot rebuilt from scratch each run, so when the API returned
+        402 the X layer silently vanished from a page that had shown it the day
+        before. Posts already paid for are still in the window and are still
+        shown; only genuinely new ones are missing.
     """
     key = key or _key()
     accounts = [a for a in accounts if a.get("active", True)]
     if not accounts:
         return []
+
+    now = datetime.now(timezone.utc)
+    cutoff = now - timedelta(hours=window_hours)
+    cached = [p for p in _load_cached(cache_path, accounts) if p["published_at"] >= cutoff]
+    by_id = {p["id"]: p for p in cached}
+
     if not key:
         raise XConfigError(
             "x_accounts configured but TWITTERAPI_IO_KEY is unset; "
             "set it in .env locally or as a repo secret in CI"
         )
 
-    since = int(
-        (datetime.now(timezone.utc) - timedelta(hours=window_hours)).timestamp()
-    )
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=window_hours)
-    out: list[dict] = []
     for account in accounts:
         handle = account["handle"]
+        # Ask only for what we do not already hold. The overlap re-fetches a
+        # little, deliberately: a post can be indexed slightly after the
+        # timestamp it carries, and missing one is worse than paying for it.
+        seen = [p["published_at"] for p in cached if p["handle"] == handle]
+        start = max(cutoff, max(seen) - timedelta(minutes=30)) if seen else cutoff
         try:
-            raw = _search(f"from:{handle} since_time:{since}", key)
+            raw = _search(f"from:{handle} since_time:{int(start.timestamp())}", key)
         except XCreditExhausted as exc:
             # Not per-account: every remaining handle fails the same way.
             print(f"       x: STOPPED - {exc}")
+            print(f"       x: serving {len(by_id)} cached post(s) still in window")
             break
         except Exception as exc:  # noqa: BLE001 - one bad account must not fail the run
             print(f"       x:{handle:18s} ERROR {type(exc).__name__}: {exc}")
             continue
 
-        posts = []
+        fresh = 0
         for row in raw:
             # A pure repost carries someone else's words; the account is the
             # filter here, so amplification without comment is not evidence of
@@ -243,9 +310,14 @@ def fetch_accounts(
                 continue
             item = _normalise(row, account)
             if item and item["published_at"] >= cutoff:
-                posts.append(item)
-        print(f"       x:{handle:18s} {len(posts):4d}")
-        out.extend(posts)
+                if item["id"] not in by_id:
+                    fresh += 1
+                by_id[item["id"]] = item
+        held = sum(1 for p in by_id.values() if p["handle"] == handle)
+        print(f"       x:{handle:18s} {held:4d} ({fresh} new)")
+
+    out = sorted(by_id.values(), key=lambda p: p["published_at"], reverse=True)
+    _save_cached(cache_path, out)
     return out
 
 

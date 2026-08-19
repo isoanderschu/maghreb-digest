@@ -131,7 +131,11 @@ def build(
     if do_x and x_accounts:
         print(f"       ({len(x_accounts)} X accounts)")
         try:
-            posts = x_fetch.fetch_accounts(x_accounts, window)
+            posts = x_fetch.fetch_accounts(
+                x_accounts,
+                window,
+                cache_path=ROOT / "cache" / f"x-posts-{country}.json",
+            )
             posts, x_stats = x_fetch.collapse_duplicates(posts)
             if x_stats:
                 print(
