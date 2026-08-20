@@ -76,7 +76,7 @@ PROVIDERS: dict[str, dict] = {
 }
 
 DEFAULT_CHAIN = "anthropic"
-TIMEOUT = 120
+TIMEOUT = 180  # DeepInfra cold starts have exceeded 120s
 
 
 def chain() -> list[str]:
