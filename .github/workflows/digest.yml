@@ -129,7 +129,19 @@ jobs:
           git add web/data
           if git diff --staged --quiet; then
             echo "No change in digest output."
-          else
-            git commit -m "digest: $(date -u +%Y-%m-%d)"
-            git push
+            exit 0
           fi
+          git commit -m "digest: $(date -u +%Y-%m-%d)"
+          # Rebase before pushing. The digest takes ~7 minutes to build, and any
+          # push to main in that window makes this a non-fast-forward - which
+          # threw the whole run away even though all three countries had built
+          # successfully. Retry because the race can recur while we rebase.
+          for attempt in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            echo "push rejected (attempt $attempt), rebasing onto origin/main"
+            git pull --rebase origin main
+          done
+          echo "::error::could not push the digest after 3 attempts"
+          exit 1
