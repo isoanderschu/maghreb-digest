@@ -246,7 +246,7 @@ def _openai_call(
         # gpt-oss-120b failed 67% of batches the same way.
         #
         # Both spellings are sent because providers disagree on which they
-        # honour, and an unrecognised extra key is ignored rather than rejected.
+        # honour. They are also both OPTIONAL - see the strip-and-retry below.
         "reasoning_effort": "none",
         "chat_template_kwargs": {"enable_thinking": False},
     }
@@ -257,12 +257,40 @@ def _openai_call(
     url = f"{spec['base_url']}/chat/completions"
 
     r = requests.post(url, headers=headers, json=body, timeout=TIMEOUT)
-    if r.status_code == 400 and "json_schema" in (r.text or "").lower():
-        body["response_format"] = {"type": "json_object"}
-        body["messages"][0]["content"] = (
-            f"{system}\n\nRespond with JSON matching this schema exactly:\n"
-            f"{json.dumps(schema, ensure_ascii=False)}"
-        )
+
+    # A 400 here is usually the provider refusing one optional key, not the
+    # request being wrong. Two of them are negotiated away rather than lost:
+    #
+    #   json_schema           - fall back to plain JSON mode, schema in prompt.
+    #   the reasoning switches - an earlier version of this file assumed "an
+    #     unrecognised extra key is ignored rather than rejected". Cerebras
+    #     disproved that on 2026-08-20 by answering HTTP 400 "property
+    #     'chat_template_kwargs' is unsupported" to EVERY batch, labelling
+    #     0/230 - a silent-shaped failure, since the chain just falls through.
+    #
+    # Dropping a reasoning switch can make a hybrid model return empty content;
+    # that raises its own named error below, which is still far better than
+    # failing every call outright.
+    for _ in range(3):
+        if r.status_code != 400:
+            break
+        blob = (r.text or "").lower()
+        if "json_schema" in blob and body["response_format"]["type"] == "json_schema":
+            body["response_format"] = {"type": "json_object"}
+            body["messages"][0]["content"] = (
+                f"{system}\n\nRespond with JSON matching this schema exactly:\n"
+                f"{json.dumps(schema, ensure_ascii=False)}"
+            )
+        else:
+            drop = next(
+                (k for k in ("chat_template_kwargs", "reasoning_effort")
+                 if k in body and k.lower() in blob),
+                None,
+            )
+            if drop is None:
+                break
+            print(f"    llm: {name} rejects {drop!r}; retrying without it")
+            del body[drop]
         r = requests.post(url, headers=headers, json=body, timeout=TIMEOUT)
     r.raise_for_status()
 

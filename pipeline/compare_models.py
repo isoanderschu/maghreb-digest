@@ -195,6 +195,7 @@ def main() -> None:
     results: dict[str, dict[str, dict]] = {}
     headlines: dict[str, dict[int, str]] = {}
     cases: dict[str, tuple] = {}
+    sample_of: str | None = None
 
     for country in args.countries:
         if not (WEB_DATA / f"{country}.json").exists():
@@ -222,9 +223,9 @@ def main() -> None:
                 f"AR agree {stats['ar']['same_bucket']:.0%}  "
                 f"FR agree {stats['fr']['same_bucket']:.0%}"
             )
-            if not headlines:
-                first = country
-            if country == first:
+            if sample_of is None:
+                sample_of = country
+            if country == sample_of:
                 arabic = [
                     i for i, c in enumerate(clusters)
                     if c[0].get("lang") == "ar" and labels[i]["labelled"]
@@ -232,8 +233,26 @@ def main() -> None:
                 headlines.setdefault(spec, {}).update(
                     {i: labels[i]["headline_en"] for i in arabic}
                 )
-                sample_country = country
 
+        # Report after EVERY country, not once at the end. Two bake-offs were
+        # killed by the workflow timeout mid-run (2026-08-20, at 30 and then at
+        # 60 minutes) and both lost every table, because the summary printed
+        # only after the last model of the last country. The per-model progress
+        # lines had streamed and survived; the tables had not. Reporting per
+        # country makes a timeout cost the unfinished country, not the run.
+        report(results, cases, headlines, sample_of)
+
+    print("\n\nFINAL")
+    report(results, cases, headlines, sample_of)
+
+
+def report(
+    results: dict[str, dict[str, dict]],
+    cases: dict[str, tuple],
+    headlines: dict[str, dict[int, str]],
+    sample_of: str | None,
+) -> None:
+    """Print every table from the results gathered so far."""
     print("\n\n=== AGREEMENT WITH BASELINE, BY LANGUAGE ===")
     print("  share of headlines whose English still lands close enough to the")
     print("  baseline's to merge the same way (TF-IDF cosine >= 0.42)\n")
@@ -253,9 +272,9 @@ def main() -> None:
         false = sum(per[c]["false_merges"] for c in cases if c in per)
         print(f"{spec:34s} {cells}   false merges {false}")
 
-    if headlines:
+    if headlines and sample_of:
         print("\n\n=== ARABIC HEADLINES, SIDE BY SIDE ===")
-        clusters = cases[args.countries[0]][0]
+        clusters = cases[sample_of][0]
         for i in next(iter(headlines.values())):
             print(f"\n  AR  {clusters[i][0]['title'][:110]}")
             for spec, hl in headlines.items():

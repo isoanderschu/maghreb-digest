@@ -8,7 +8,7 @@ on:
       models:
         description: "Space-separated provider:model specs, baseline FIRST"
         required: false
-        default: "anthropic:claude-haiku-4-5 cerebras:qwen-3-32b cerebras:llama-3.3-70b"
+        default: "anthropic:claude-haiku-4-5 deepinfra:Qwen/Qwen3-32B deepinfra:Qwen/Qwen3-235B-A22B-Instruct-2507 cerebras:gemma-4-31b"
       countries:
         description: "Space-separated countries"
         required: false
@@ -17,7 +17,7 @@ on:
 jobs:
   compare:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
