@@ -117,9 +117,35 @@ reader sees the story twice and its outlet count halves. Two metrics:
   dedup drops Arabic copies *after* merging, so only 3–23 pairs per country
   survive in the published digest.
 
-Note that Arabic is **not** in Llama 3.3's supported-language list (English,
-German, French, Italian, Portuguese, Hindi, Spanish, Thai), while Qwen3 leads
-Arabic benchmarks in its class — which is the hypothesis this is testing.
+### Bake-off results, 2026-08-19
+
+Run against 490 real clusters (Algeria + Morocco), Haiku as the baseline:
+
+| model | labelled | AR agree | FR agree | $/M in | $/M out | est. $/mo |
+|---|---|---|---|---|---|---|
+| `claude-haiku-4-5` | 490/490 | baseline | baseline | 1.00 | 5.00 | 5.50 |
+| `gemma-4-31b` (Cerebras) | 490/490 | **90%** | 96–97% | 0.99 | 1.49 | **3.02** |
+| `gpt-oss-120b` (Cerebras) | 162/490 | 86–91% | 89–98% | 0.35 | 0.75 | 1.23 |
+
+**`gpt-oss-120b` is unusable here.** It emits visible reasoning before the
+answer, which consumes `max_tokens` — 67% of batches returned empty. Raising
+`max_tokens` would work but reasoning is billed as output, so the cost advantage
+over Gemma evaporates.
+
+**Gemma is competitive on quality and twice beat Haiku**, correctly reading
+خط موريس as the *Morice Line* (Haiku: "Mauritanian language line") and keeping
+the "El País:" source attribution Haiku dropped. But it **hallucinated figures**
+once in six sampled headlines — rendering "9 provinces" as "17 provinces and
+heatwave across 6 provinces" — which the triage prompt explicitly forbids. That
+is the risk to watch, not fluency.
+
+At $3.02/month Gemma saves only 45% over Haiku, so Cerebras's per-token pricing
+undercuts its own case. Qwen3-32B on DeepInfra ($0.23/$0.40 → ~$0.74/month) is
+both cheaper and the stronger Arabic candidate, and is the next thing to test.
+
+Arabic is **not** in Llama 3.3's supported-language list (English, German,
+French, Italian, Portuguese, Hindi, Spanish, Thai), while Qwen3 leads Arabic
+benchmarks in its class.
 
 Label caches are keyed on the article-URL set **plus a hash of the prompt, the
 schema and the active provider/model**, so a persistent story is not re-labelled
