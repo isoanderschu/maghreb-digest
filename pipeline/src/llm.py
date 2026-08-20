@@ -81,9 +81,14 @@ TIMEOUT = 120
 
 def chain() -> list[str]:
     """Providers to try, in order. Unknown names are dropped with a warning."""
+    # `or DEFAULT_CHAIN`, not getenv's default argument. An unset GitHub Actions
+    # *variable* interpolates to an EMPTY STRING rather than being absent, so
+    # `getenv("DIGEST_LLM", "anthropic")` returned "" and the chain resolved to
+    # nothing. That shipped a digest with no English headlines, no summaries and
+    # no cross-language merging - silently, because every pass degrades politely.
     names = [
         n.strip()
-        for n in os.getenv("DIGEST_LLM", DEFAULT_CHAIN).split(",")
+        for n in (os.getenv("DIGEST_LLM") or DEFAULT_CHAIN).split(",")
         if n.strip()
     ]
     out = []
@@ -233,6 +238,17 @@ def _openai_call(
             "type": "json_schema",
             "json_schema": {"name": "result", "strict": True, "schema": schema},
         },
+        # Turn OFF chain-of-thought. This is not a preference, it is what makes
+        # hybrid-reasoning models usable here at all: thinking tokens are drawn
+        # from max_tokens, so on a 30-story batch the model reasons until the
+        # budget is gone and returns EMPTY content. Measured: Qwen3-32B answered
+        # a 6-story batch fine and returned nothing on every 30-story batch, and
+        # gpt-oss-120b failed 67% of batches the same way.
+        #
+        # Both spellings are sent because providers disagree on which they
+        # honour, and an unrecognised extra key is ignored rather than rejected.
+        "reasoning_effort": "none",
+        "chat_template_kwargs": {"enable_thinking": False},
     }
     headers = {
         "Authorization": f"Bearer {os.environ[spec['key_env']]}",
@@ -250,7 +266,20 @@ def _openai_call(
         r = requests.post(url, headers=headers, json=body, timeout=TIMEOUT)
     r.raise_for_status()
 
-    text = r.json()["choices"][0]["message"]["content"]
+    message = r.json()["choices"][0].get("message") or {}
+    text = message.get("content") or ""
+    # Belt and braces: if a model reasons anyway, drop the block rather than
+    # feeding it to the JSON parser.
+    text = re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()
+    if not text:
+        # Say WHY it is empty. A bare JSONDecodeError on an empty string sent me
+        # looking at the schema when the real cause was the token budget.
+        spent = len(message.get("reasoning") or "")
+        raise ValueError(
+            "empty content"
+            + (f"; model spent {spent} chars on reasoning" if spent else "")
+            + f" (max_tokens={max_tokens} - raise it, or disable reasoning)"
+        )
     # Some open models wrap JSON in a ```json fence despite JSON mode.
     fence = re.search(r"```(?:json)?\s*(.+?)\s*```", text, re.S)
     return json.loads(fence.group(1) if fence else text)

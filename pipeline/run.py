@@ -46,6 +46,7 @@ from label import (  # noqa: E402
 from quality import partition  # noqa: E402
 from score import diversify, pick_lead, score_cluster  # noqa: E402
 
+import llm  # noqa: E402
 import x_attach  # noqa: E402
 import x_fetch  # noqa: E402
 
@@ -198,7 +199,14 @@ def build(
     # which meant 80% of stories could never merge across languages - measured
     # on a real day, 5 of 8 same-event Arabic/French pairs were lost exactly
     # this way, and every one of them was a guaranteed multi-outlet cluster.
-    print(f"[5/7] label ({LABEL_MODEL})")
+    # Print the resolved chain, not a constant. The labelling passes all degrade
+    # politely when no provider answers, so a misconfigured chain produces a
+    # digest that publishes normally and is quietly missing every English
+    # headline. The one place that is cheap to notice is this line.
+    print(f"[5/7] label ({llm.describe()})")
+    if not llm.available():
+        print("       WARNING: no LLM provider available - the digest will "
+              "publish with NO English headlines, summaries or merging")
     triaged = triage_clusters(
         clusters,
         cache_path=ROOT / "cache" / f"triage-{country}.json",
