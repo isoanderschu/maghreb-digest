@@ -349,13 +349,19 @@ a:hover { text-decoration: underline; }
 .viewroot[data-view="x"] .v-headlines { display: none; }
 
 .xgroup { margin-bottom: 14px; }
+/* The story a set of posts comments on, highlighted so the eye separates it
+   from the posts under it: accent colour, an accent left-border and a faint
+   tint - the same accent the "On X" band uses. */
 .xgroup-story {
   font-family: var(--serif);
   font-size: 15px;
   font-weight: 700;
   line-height: 1.35;
-  padding-bottom: 3px;
-  border-bottom: 1px solid var(--rule);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  padding: 6px 10px;
 }
 .xgroup-label {
   margin-top: 20px;

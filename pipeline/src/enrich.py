@@ -216,11 +216,30 @@ def resolve_gnews_url(gnews_url: str) -> str | None:
 def _fetch_html(url: str) -> str | None:
     """Fetch a page with a TOTAL byte and time bound. None on any failure.
 
+    Tries `requests` first, then falls back to `urllib` on failure. This is not
+    redundancy for its own sake: Cloudflare fingerprints the TLS ClientHello, and
+    urllib3 (what requests uses) presents one that several publishers' Cloudflare
+    configs 403 - TelQuel and SNRT among them - while Python's stdlib urllib
+    presents a different one that the same host lets through. Measured: TelQuel
+    and SNRT article pages return 403 to requests and 200 to urllib with the
+    identical User-Agent, so every one of their stories was losing its og:image.
+    The fallback recovers those without a heavier scraping dependency.
+    """
+    html = _fetch_requests(url)
+    if html is not None:
+        return html
+    return _fetch_urllib(url)
+
+
+def _fetch_requests(url: str) -> str | None:
+    """`requests` with a TOTAL byte and time bound. None on any failure.
+
     requests' `timeout` is per-socket-operation, so a server that trickles bytes
     keeps resetting it and the read never ends - one such read was caught
     blocking a worker in a faulthandler dump. Streaming with our own running
     total is the only way to bound it.
     """
+    r = None
     try:
         r = _SESSION.get(
             url, headers=HEADERS, timeout=TIMEOUT, stream=True, allow_redirects=True
@@ -240,10 +259,34 @@ def _fetch_html(url: str) -> str | None:
     except Exception:
         return None
     finally:
-        try:
-            r.close()
-        except Exception:
-            pass
+        if r is not None:
+            try:
+                r.close()
+            except Exception:
+                pass
+
+
+def _fetch_urllib(url: str) -> str | None:
+    """Same bounds, via stdlib urllib - a different TLS fingerprint that gets
+    past the Cloudflare configs which 403 requests. The byte/time bound is kept
+    by reading in capped chunks against a deadline."""
+    import urllib.request
+
+    req = urllib.request.Request(url, headers=HEADERS)
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            deadline = time.monotonic() + READ_DEADLINE
+            chunks, total = [], 0
+            while total < MAX_HTML_BYTES and time.monotonic() < deadline:
+                chunk = r.read(65_536)
+                if not chunk:
+                    break
+                chunks.append(chunk)
+                total += len(chunk)
+            charset = r.headers.get_content_charset() or "utf-8"
+        return b"".join(chunks).decode(charset, errors="replace")
+    except Exception:
+        return None
 
 
 def enrich_item(item: dict) -> dict:
