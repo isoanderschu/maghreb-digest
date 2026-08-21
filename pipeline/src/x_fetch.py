@@ -38,6 +38,13 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 API = "https://api.twitterapi.io/twitter/tweet/advanced_search"
+# Balance, in credits (100,000 = $1; a post costs ~15). Free to read. Used only
+# to PRINT spend per run - the one number that turns "why did we burn $0.10 in
+# a day" from archaeology into a grep. Measured 2026-08-21: an empty search
+# consumed 0 credits, and the balance updates lazily, so per-run deltas are
+# indicative rather than exact - which is fine for a smoke alarm.
+INFO = "https://api.twitterapi.io/oapi/my/info"
+LOW_CREDITS = 5_000     # ~$0.05 ~= 4 months of measured volume; warn below this
 TIMEOUT = 30
 MAX_PAGES = 10          # 20 posts/page; 200 posts per account per run is ample
 RATE_SLEEP = 1.2        # the API 429s readily; one call every ~1.2s is accepted
@@ -66,6 +73,16 @@ class XCreditExhausted(RuntimeError):
     account will fail identically, so the run should stop asking rather than
     print the same error once per handle.
     """
+
+
+def _credits(key: str) -> int | None:
+    """Current balance, or None - never let bookkeeping break the fetch."""
+    try:
+        req = urllib.request.Request(INFO, headers={"x-api-key": key})
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            return int(json.load(r).get("recharge_credits"))
+    except Exception:  # noqa: BLE001 - instrumentation only
+        return None
 
 
 def _key() -> str | None:
@@ -282,6 +299,9 @@ def fetch_accounts(
             "set it in .env locally or as a repo secret in CI"
         )
 
+    opening = _credits(key)
+    bought = 0
+
     for account in accounts:
         handle = account["handle"]
         # Ask only for what we do not already hold. The overlap re-fetches a
@@ -300,6 +320,7 @@ def fetch_accounts(
             print(f"       x:{handle:18s} ERROR {type(exc).__name__}: {exc}")
             continue
 
+        bought += len(raw)
         fresh = 0
         for row in raw:
             # A pure repost carries someone else's words; the account is the
@@ -318,6 +339,21 @@ def fetch_accounts(
 
     out = sorted(by_id.values(), key=lambda p: p["published_at"], reverse=True)
     _save_cached(cache_path, out)
+
+    # The spend line. `bought` is what this run PAID FOR (posts returned by the
+    # API, ~15 credits each, before repost filtering); everything else in the
+    # window came from cache. If bought regularly exceeds fresh by a wide
+    # margin, the incremental since_time logic has regressed - that asymmetry
+    # is the early-warning signal the 2026-08-19 build day lacked.
+    closing = _credits(key)
+    spend = f", balance {closing:,}" if closing is not None else ""
+    if opening is not None and closing is not None and opening > closing:
+        spend += f" (-{opening - closing:,} this run)"
+    print(f"       x: bought {bought} post(s) across "
+          f"{len(accounts)} account(s){spend}")
+    if closing is not None and closing < LOW_CREDITS:
+        print(f"       x: WARNING balance below {LOW_CREDITS:,} credits - "
+              "the X layer dies into 402 soon; top up at twitterapi.io")
     return out
 
 
