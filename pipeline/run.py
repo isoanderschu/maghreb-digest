@@ -211,6 +211,7 @@ def build(
         clusters,
         cache_path=ROOT / "cache" / f"triage-{country}.json",
         effort=effort,
+        country=country,
     )
     labels = [
         {

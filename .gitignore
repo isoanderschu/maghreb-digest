@@ -12,3 +12,5 @@ pipeline/out/
 # LLM label cache: restored by GitHub Actions cache, not tracked in git.
 pipeline/cache/
 web/tsconfig.tsbuildinfo
+pipeline/gazetteer/cache/
+pipeline/gazetteer/locations.json

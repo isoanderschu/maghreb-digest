@@ -27,6 +27,7 @@ import os
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
+import gazetteer
 import llm
 
 # IPTC Media Topics, top level. A published standard rather than a homemade list:
@@ -151,7 +152,11 @@ For each story return:
 meaning rather than the same words - fix what does not survive a literal \
 rendering, keep names and places. Render place and institution names in their \
 STANDARD Latin form (Larache, not Al-Araiesh; Tetouan, not Tittawin) so the \
-same place reads identically across stories. Do NOT invent a new headline, do \
+same place reads identically across stories. When a story carries a \
+`known_names` map, it gives the canonical English for Arabic names in that \
+title - USE those spellings for any name that is actually referring to that \
+place or institution, and ignore an entry when the word is being used in its \
+ordinary sense rather than as the name. Do NOT invent a new headline, do \
 NOT summarise, do NOT add facts the title does not state.
 - beat_relevance: 'central' - she would want this near the top. 'relevant' - \
 worth her time, which includes anything involving her country's institutions, \
@@ -236,14 +241,21 @@ def _client():
     return llm.available() or None
 
 
-def _triage_payload(idx: int, cluster: list[dict]) -> dict:
-    return {
+def _triage_payload(idx: int, cluster: list[dict], country: str | None = None) -> dict:
+    payload = {
         "id": idx,
         "titles": [
             {"lang": it.get("lang"), "title": it.get("title")}
             for it in cluster[:2]
         ],
     }
+    # Canonical spellings for any Arabic place/institution names in this story,
+    # looked up (not guessed) in the gazetteer. Advisory - see TRIAGE_SYSTEM.
+    ar_titles = [it.get("title") or "" for it in cluster if it.get("lang") == "ar"]
+    names = gazetteer.match(ar_titles, country) if ar_titles else {}
+    if names:
+        payload["known_names"] = names
+    return payload
 
 
 def _summary_payload(idx: int, cluster: list[dict]) -> dict:
@@ -276,7 +288,7 @@ def _judgement_version(system: str, schema: dict) -> str:
     """
     material = json.dumps(
         [system, BEAT_LEVELS, schema, llm.describe(), MAX_ARTICLES_PER_STORY,
-         MAX_CHARS_PER_ARTICLE],
+         MAX_CHARS_PER_ARTICLE, gazetteer.version()],
         sort_keys=True, ensure_ascii=False,
     )
     return hashlib.sha256(material.encode()).hexdigest()[:8]
@@ -410,18 +422,22 @@ def triage_clusters(
     clusters: list[list[dict]],
     cache_path: Path | None = None,
     effort: str = "medium",
+    country: str | None = None,
 ) -> list[dict | None]:
     """Pass 1: English headline + beat level for EVERY story, from titles only.
 
     ~55 output tokens per story; cheap enough to run on the full corpus, which
     is the point - the English headlines feed cross-language merging, and the
     beat level replaces the regex heuristic as the ranking gatekeeper.
+
+    `country` scopes the gazetteer lookup that supplies canonical spellings for
+    Arabic place and institution names (see _triage_payload).
     """
     return _run_pass(
         clusters,
         system=TRIAGE_SYSTEM,
         schema=TRIAGE_SCHEMA,
-        payload_fn=_triage_payload,
+        payload_fn=lambda i, c: _triage_payload(i, c, country),
         batch_size=TRIAGE_BATCH,
         max_tokens=4000,
         cache_path=cache_path,

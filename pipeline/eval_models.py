@@ -117,11 +117,11 @@ def build_case(country: str) -> tuple[list[list[dict]], list[set[int]]]:
     return clusters, []
 
 
-def translate(spec: str, clusters: list[list[dict]]) -> list[dict]:
+def translate(spec: str, clusters: list[list[dict]], country: str | None = None) -> list[dict]:
     """Triage every cluster with one model, through the pipeline's real prompt."""
     use(spec)
     import label  # noqa: PLC0415
-    triaged = label.triage_clusters(clusters, cache_path=None)
+    triaged = label.triage_clusters(clusters, cache_path=None, country=country)
     return [
         {
             "headline_en": (t or {}).get("headline_en")
@@ -402,7 +402,7 @@ def main() -> None:
 
         labels: dict[str, list[dict]] = {}
         for spec in args.models:
-            labels[spec] = translate(spec, clusters)
+            labels[spec] = translate(spec, clusters, country)
             done = sum(1 for x in labels[spec] if x["labelled"])
             print(f"    translated {spec:46s} {done}/{len(clusters)}", flush=True)
 

@@ -1,0 +1,11483 @@
+[
+ {
+  "ar": [
+   "أدرار",
+   "ولاية أدرار"
+  ],
+  "en": "Adrar",
+  "fr": "Adrar",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين الدفلى‎",
+   "عين الدفلى",
+   "عين الدفلة"
+  ],
+  "en": "Ain Defla",
+  "fr": "Aïn Defla",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين وسارة",
+   "بول كازيل"
+  ],
+  "en": "Ain Oussera",
+  "fr": "Ain Oussera",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين تموشنت"
+  ],
+  "en": "Ain Temouchent",
+  "fr": "Aïn Témouchent",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الجزائر",
+   "الجزائر العاصمة",
+   "الجزائر (مدينة)",
+   "مدينة الجزائر",
+   "ولاية الجزائر"
+  ],
+  "en": "Algiers",
+  "fr": "Alger",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عنابة",
+   "ولاية عنابة",
+   "عنابا"
+  ],
+  "en": "Annaba",
+  "fr": "Bône",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أرزيو",
+   "سان لو"
+  ],
+  "en": "Arzew",
+  "fr": "Saint-Leu",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "باب الزوار"
+  ],
+  "en": "Bab Ezzouar",
+  "fr": "Bab Ezzouar",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "براقي"
+  ],
+  "en": "Baraki",
+  "fr": "Baraki",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بريكة"
+  ],
+  "en": "Barika",
+  "fr": "Barika",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "باتنة",
+   "ولاية باتنة"
+  ],
+  "en": "Batna City",
+  "fr": "Batna",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بني عباس"
+  ],
+  "en": "Beni Abbes",
+  "fr": "Beni Abbès",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بئر العاتر",
+   "بير العاتر"
+  ],
+  "en": "Bir el Ater",
+  "fr": "Bir el Ater",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بئر خادم"
+  ],
+  "en": "Birkhadem",
+  "fr": "Birkhadem",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بسكرة",
+   "ولاية بسكرة"
+  ],
+  "en": "Biskra",
+  "fr": "Biskra",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "البليدة",
+   "ولاية البليدة"
+  ],
+  "en": "Blida",
+  "fr": "Blida",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بوغني"
+  ],
+  "en": "Boghni",
+  "fr": "Boghni",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "برج بوعريريج"
+  ],
+  "en": "Bordj Bou Arreridj",
+  "fr": "Bordj-Bou-Arreridj",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "برج البحري",
+   "رأس ماتيفو",
+   "كاب ماتيفو",
+   "ماتيفو"
+  ],
+  "en": "Bordj el Bahri",
+  "fr": "Bordj el Bahri",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "برج الكيفان"
+  ],
+  "en": "Bordj el Kiffan",
+  "fr": "Bordj el Kiffan",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بوسعادة",
+   "بو سعادة",
+   "بلد السعادة",
+   "مدينة العظماء",
+   "بوابة الصحراء"
+  ],
+  "en": "Bou Saada",
+  "fr": "Bou Saada",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بودواو"
+  ],
+  "en": "Boudouaou",
+  "fr": "Boudouaou",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بومرداس",
+   "مدينة بومرداس",
+   "بو مرداس",
+   "أبو مرداس",
+   "مدينة أبو مرداس",
+   "مدينة بو مرداس",
+   "الصخرة السوداء"
+  ],
+  "en": "Boumerdas",
+  "fr": "Boumerdas",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "البويرة",
+   "دائرة البويرة"
+  ],
+  "en": "Bouïra",
+  "fr": "Bouira",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بشار",
+   "ولاية بشار"
+  ],
+  "en": "Béchar",
+  "fr": "Béchar",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بجاية",
+   "ولاية بجاية",
+   "دائرة بجاية"
+  ],
+  "en": "Béjaïa",
+  "fr": "Béjaïa",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الشلف",
+   "شلف",
+   "كاستيليوم تانجيتانيوم",
+   "كستلم تنجيتانم",
+   "أورليانفيل",
+   "الأصنام",
+   "ولاية الشلف"
+  ],
+  "en": "Chlef",
+  "fr": "Chlef",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "قسنطينة",
+   "ولاية قسنطينة"
+  ],
+  "en": "Constantine",
+  "fr": "Constantine",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "جانت"
+  ],
+  "en": "Djanet",
+  "fr": "Djanet",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ولاية الجلفة",
+   "الجلفة"
+  ],
+  "en": "Djelfa",
+  "fr": "Djelfa",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بلدية دويرة"
+  ],
+  "en": "Douéra",
+  "fr": "Douéra",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "اليشير"
+  ],
+  "en": "El Achir",
+  "fr": "El Achir",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ولاية البيض",
+   "البيض"
+  ],
+  "en": "El Bayadh",
+  "fr": "El-Bayadh",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "المنيعة"
+  ],
+  "en": "El Goléa",
+  "fr": "El Menia",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "المغير"
+  ],
+  "en": "El M'Ghair",
+  "fr": "El Meghaier",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "وادي سوف",
+   "اﻟﻮادى",
+   "الوادي",
+   "ولاية الوادي",
+   "الواد"
+  ],
+  "en": "El Oued",
+  "fr": "Oued Souf",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الطارف",
+   "ولاية الطارف"
+  ],
+  "en": "El Tarf",
+  "fr": "El Tarf",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "غرداية",
+   "ولاية غرداية"
+  ],
+  "en": "Ghardaïa",
+  "fr": "Ghardaïa",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "قالمة",
+   "ڤالمة",
+   "ولاية قالمة"
+  ],
+  "en": "Guelma",
+  "fr": "Guelma",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حاسي مسعود"
+  ],
+  "en": "Hassi Messaoud",
+  "fr": "Hassi Messaoud",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "إليزي",
+   "ولاية إليزي",
+   "إيليزي"
+  ],
+  "en": "Illizi",
+  "fr": "Illizi",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين قزام",
+   "إن قزام",
+   "المقاطعة اﻹدارية عين قزام",
+   "الولاية المنتدبة عين قزام",
+   "دائرة عين قزام",
+   "بلدية عين قزام"
+  ],
+  "en": "In Guezzam",
+  "fr": "In Guezzam",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "جيجل"
+  ],
+  "en": "Jijelli",
+  "fr": "Jijel",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "خميس مليانة",
+   "أفرفيل",
+   "الخميس",
+   "الخميس مليانة"
+  ],
+  "en": "Khemis Miliana",
+  "fr": "Affreville",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "خنشلة",
+   "ولاية خنشلة"
+  ],
+  "en": "Khenchela",
+  "fr": "Khenchela",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الأغواط",
+   "ولاية الأغواط"
+  ],
+  "en": "Laghouat",
+  "fr": "Laghouat",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الأخضرية",
+   "الأخضريه",
+   "لخضرية",
+   "باليسترو"
+  ],
+  "en": "Lakhdaria",
+  "fr": "Lakhdaria",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "المسيلة"
+  ],
+  "en": "M'Sila",
+  "fr": "M'Sila",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "معسكر‎",
+   "معسكر",
+   "ولاية معسكر"
+  ],
+  "en": "Mascara",
+  "fr": "Mascara",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "المدية",
+   "ولاية المدية"
+  ],
+  "en": "Medea",
+  "fr": "Médéa",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ميلة",
+   "ولاية ميلة"
+  ],
+  "en": "Mila",
+  "fr": "Mila",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مليانة",
+   "دائرة مليانة"
+  ],
+  "en": "Miliana",
+  "fr": "Miliana",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مستغانم",
+   "ولاية مستغانم"
+  ],
+  "en": "Mostaganem",
+  "fr": "Mostaganem",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "النعامة",
+   "ولاية النعامة"
+  ],
+  "en": "Naama",
+  "fr": "Naâma",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "وهران",
+   "ولاية وهران"
+  ],
+  "en": "Oran",
+  "fr": "Oran",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ورقلة",
+   "ولاية ورقلة",
+   "ورڤلة"
+  ],
+  "en": "Ouargla",
+  "fr": "Ouargla",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "وادي الفضة",
+   "واد فدة",
+   "واد الفضة",
+   "وادي فدة"
+  ],
+  "en": "Oued Fodda",
+  "fr": "Oued Fodda",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "وادي ارهيو",
+   "وادي رهيو"
+  ],
+  "en": "Oued Rhiou",
+  "fr": "Oued Rhiou",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أولاد جلال"
+  ],
+  "en": "Ouled Djellal",
+  "fr": "Ouled Djellal",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أم البواقي",
+   "ولاية أم البواقي"
+  ],
+  "en": "Oum el Bouaghi",
+  "fr": "Oum el Bouaghi",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "رأس الوادي",
+   "رأس الواد",
+   "توكفيل"
+  ],
+  "en": "Ras el Oued",
+  "fr": "Ras el Oued",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ولاية غليزان",
+   "غليزان"
+  ],
+  "en": "Relizane",
+  "fr": "Relizane",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الرويبة"
+  ],
+  "en": "Rouiba",
+  "fr": "Rouiba",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سعيدة",
+   "ولاية سعيدة"
+  ],
+  "en": "Saida",
+  "fr": "Saïda",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيدي بلعباس",
+   "ولاية سيدي بلعباس"
+  ],
+  "en": "Sidi Bel Abbes",
+  "fr": "Sidi-Bel-Abbès",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سكيكدة",
+   "ولاية سعيدة",
+   "فيليبفيل",
+   "ولاية سكيكدة",
+   "دائرة سكيكدة",
+   "دائرة فيليبفيل"
+  ],
+  "en": "Skikda",
+  "fr": "Skikda",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سوق أهراس",
+   "ولاية سوق أهراس"
+  ],
+  "en": "Souk Ahras",
+  "fr": "Souk Ahras",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سطيف",
+   "ولاية سطيف"
+  ],
+  "en": "Sétif",
+  "fr": "Sétif",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تامنراست",
+   "تمنراست",
+   "تامنغست"
+  ],
+  "en": "Tamanghasset",
+  "fr": "Tamanghasset",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تيارت",
+   "ولاية تيارت"
+  ],
+  "en": "Tiaret",
+  "fr": "Tiaret",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تيميمون",
+   "تميمون"
+  ],
+  "en": "Timimoun",
+  "fr": "Timimoun",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تندوف",
+   "تيندوف",
+   "ولاية تندوف",
+   "ولاية تيندوف"
+  ],
+  "en": "Tindouf",
+  "fr": "Tindouf",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تيبازة"
+  ],
+  "en": "Tipasa",
+  "fr": "Tipaza",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تسمسيلت",
+   "تيسمسيلت",
+   "فيالار",
+   "ولاية تسمسيلت",
+   "ولاية تيسمسيلت"
+  ],
+  "en": "Tissemsilt",
+  "fr": "Tissemsilt",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تيزي وزو",
+   "ولاية تيزي وزو"
+  ],
+  "en": "Tizi Ouzou",
+  "fr": "Tizi-Ouzou",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تلمسان",
+   "ولاية تلمسان"
+  ],
+  "en": "Tlemcen",
+  "fr": "Tlemcen",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تقرت",
+   "توقرت"
+  ],
+  "en": "Touggourt",
+  "fr": "Touggourt",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تبسة",
+   "ولاية تبسة"
+  ],
+  "en": "Tébessa",
+  "fr": "Tébessa",
+  "type": "city",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "العبادلة"
+  ],
+  "en": "Abadla",
+  "fr": "Abadla",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أبو الحسن"
+  ],
+  "en": "Abou El Hassane",
+  "fr": "Abou El Hassane",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عشعاشة"
+  ],
+  "en": "Achaacha",
+  "fr": "Achaacha",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أدكار"
+  ],
+  "en": "Adekar",
+  "fr": "Adekar",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أحمر العين"
+  ],
+  "en": "Ahmar El Ain",
+  "fr": "Ahmar El Ain",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين عبيد"
+  ],
+  "en": "Ain Abid",
+  "fr": "Ain Abid",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين أرنات"
+  ],
+  "en": "Ain Arnat",
+  "fr": "Ain Arnat",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين أزال"
+  ],
+  "en": "Ain Azel",
+  "fr": "Ain Azel",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين ببوش"
+  ],
+  "en": "Ain Babouche",
+  "fr": "Ain Babouche",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين البيضاء أحريش"
+  ],
+  "en": "Ain Beida Harriche",
+  "fr": "Ain Beida Harriche",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين بسام"
+  ],
+  "en": "Ain Bessem",
+  "fr": "Ain Bessem",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين بوسيف"
+  ],
+  "en": "Ain Boucif",
+  "fr": "Ain Boucif",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين الذهب"
+  ],
+  "en": "Ain Deheb",
+  "fr": "Ain Deheb",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين جاسر"
+  ],
+  "en": "Ain Djasser",
+  "fr": "Ain Djasser",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين البرد"
+  ],
+  "en": "Ain El Berd",
+  "fr": "Ain El Berd",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين الباردة"
+  ],
+  "en": "Ain El Berda",
+  "fr": "Ain El Berda",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين الحجر"
+  ],
+  "en": "Ain El Hadjar",
+  "fr": "Ain El Hadjar",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين الحجل"
+  ],
+  "en": "Ain El Hadjel",
+  "fr": "Ain El Hadjel",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين الحمام"
+  ],
+  "en": "Ain El Hammam",
+  "fr": "Ain El Hammam",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين الإبل"
+  ],
+  "en": "Ain El Ibel",
+  "fr": "Ain El Ibel",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين الملح"
+  ],
+  "en": "Ain El Melh",
+  "fr": "Ain El Melh",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين فارس"
+  ],
+  "en": "Ain Fares",
+  "fr": "Ain Fares",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين فكان"
+  ],
+  "en": "Ain Fekan",
+  "fr": "Ain Fekan",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين فكرون"
+  ],
+  "en": "Ain Fekroun",
+  "fr": "Ain Fekroun",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين حساينية"
+  ],
+  "en": "Ain Hessainia",
+  "fr": "Ain Hessainia",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين قشرة"
+  ],
+  "en": "Ain Kechra",
+  "fr": "Ain Kechra",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين كرشة"
+  ],
+  "en": "Ain Kercha",
+  "fr": "Ain Kercha",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين كرمس"
+  ],
+  "en": "Ain Kermes",
+  "fr": "Ain Kermes",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين الكيحل"
+  ],
+  "en": "Ain Kihel",
+  "fr": "Ain Kihel",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين الأربعاء"
+  ],
+  "en": "Ain Larbaa",
+  "fr": "Ain Larbaa",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين الاشياخ"
+  ],
+  "en": "Ain Lechiakh",
+  "fr": "Ain Lechiakh",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين ماضي"
+  ],
+  "en": "Ain Madhi",
+  "fr": "Ain Madhi",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين مخلوف"
+  ],
+  "en": "Ain Makhlouf",
+  "fr": "Ain Makhlouf",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين مران"
+  ],
+  "en": "Ain Merane",
+  "fr": "Ain Merane",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين نويسي"
+  ],
+  "en": "Ain Nouicy",
+  "fr": "Ain Nouicy",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين تاغروت"
+  ],
+  "en": "Ain Taghrout",
+  "fr": "Ain Taghrout",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين طارق"
+  ],
+  "en": "Ain Tarek",
+  "fr": "Ain Tarek",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين تادلس"
+  ],
+  "en": "Ain Tedeles",
+  "fr": "Ain Tedeles",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين تالوت"
+  ],
+  "en": "Ain Tellout",
+  "fr": "Ain Tellout",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين الطويلة"
+  ],
+  "en": "Ain Touila",
+  "fr": "Ain Touila",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين التوتة"
+  ],
+  "en": "Ain Touta",
+  "fr": "Ain Touta",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين الترك"
+  ],
+  "en": "Ain Turk",
+  "fr": "Ain Turk",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أميزور"
+  ],
+  "en": "Amizour",
+  "fr": "Amizour",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عماري"
+  ],
+  "en": "Ammari",
+  "fr": "Ammari",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عمي موسى"
+  ],
+  "en": "Ammi Moussa",
+  "fr": "Ammi Moussa",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عموشة"
+  ],
+  "en": "Amoucha",
+  "fr": "Amoucha",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أوقاس"
+  ],
+  "en": "Aokas",
+  "fr": "Aokas",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عوف"
+  ],
+  "en": "Aouf",
+  "fr": "Aouf",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أوقروت"
+  ],
+  "en": "Aougrout",
+  "fr": "Aougrout",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أولف"
+  ],
+  "en": "Aoulef",
+  "fr": "Aoulef",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عسلة"
+  ],
+  "en": "Asla",
+  "fr": "Asla",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أزفون"
+  ],
+  "en": "Azeffoun",
+  "fr": "Azeffoun",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عزيز"
+  ],
+  "en": "Aziz",
+  "fr": "Aziz",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عزابة"
+  ],
+  "en": "Azzaba",
+  "fr": "Azzaba",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ولاية عين الدفلى",
+   "عين الدفلى",
+   "عين الدفلة"
+  ],
+  "en": "Aïn Defla",
+  "fr": "Aïn Defla",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين تموشنت",
+   "ولاية عين تموشنت",
+   "عين تيموشنت"
+  ],
+  "en": "Aïn Témouchent",
+  "fr": "Aïn Témouchent",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "باب العسة"
+  ],
+  "en": "Bab El Assa",
+  "fr": "Bab El Assa",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "باب الوادي"
+  ],
+  "en": "Bab El Oued",
+  "fr": "Bab El Oued",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بابار"
+  ],
+  "en": "Babar",
+  "fr": "Babar",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بابور"
+  ],
+  "en": "Babor",
+  "fr": "Babor",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بغلية"
+  ],
+  "en": "Baghlia",
+  "fr": "Baghlia",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "برباشة"
+  ],
+  "en": "Barbacha",
+  "fr": "Barbacha",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بطحية"
+  ],
+  "en": "Bathia",
+  "fr": "Bathia",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ولاية باتنة",
+   "باتنة"
+  ],
+  "en": "Batna",
+  "fr": "Wilaya de Batna",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "البياضة"
+  ],
+  "en": "Bayadha",
+  "fr": "Bayadha",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بشلول"
+  ],
+  "en": "Bechloul",
+  "fr": "Bechloul",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بن عزوز"
+  ],
+  "en": "Ben Azzouz",
+  "fr": "Ben Azzouz",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بن مهيدي"
+  ],
+  "en": "Ben M'hidi",
+  "fr": "Ben M'hidi",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بن سرور"
+  ],
+  "en": "Ben Srour",
+  "fr": "Ben Srour",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بني عزيز"
+  ],
+  "en": "Beni Aziz",
+  "fr": "Beni Aziz",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بني بوسعيد"
+  ],
+  "en": "Beni Boussaid",
+  "fr": "Beni Boussaid",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بني دوالة"
+  ],
+  "en": "Beni Douala",
+  "fr": "Beni Douala",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بني حواء"
+  ],
+  "en": "Beni Haoua",
+  "fr": "Beni Haoua",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بني معوش"
+  ],
+  "en": "Beni Maouche",
+  "fr": "Beni Maouche",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بني ونيف"
+  ],
+  "en": "Beni Ounif",
+  "fr": "Beni Ounif",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بني ورتيلان"
+  ],
+  "en": "Beni Ourtilane",
+  "fr": "Beni Ourtilane",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بني سليمان"
+  ],
+  "en": "Beni Slimane",
+  "fr": "Beni Slimane",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بني سنوس"
+  ],
+  "en": "Beni Snous",
+  "fr": "Beni Snous",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بني يني"
+  ],
+  "en": "Benni Yenni",
+  "fr": "Benni Yenni",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بن سكران"
+  ],
+  "en": "Bensekrane",
+  "fr": "Bensekrane",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "برحال"
+  ],
+  "en": "Berrahal",
+  "fr": "Berrahal",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بريان"
+  ],
+  "en": "Berriane",
+  "fr": "Berriane",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "البرواقية"
+  ],
+  "en": "Berrouaghia",
+  "fr": "Berrouaghia",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "البسباس"
+  ],
+  "en": "Besbes",
+  "fr": "Besbes",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بطيوة"
+  ],
+  "en": "Bethioua",
+  "fr": "Bethioua",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بئر بوحوش"
+  ],
+  "en": "Bir Bouhouche",
+  "fr": "Bir Bouhouche",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بئر العرش"
+  ],
+  "en": "Bir El Arch",
+  "fr": "Bir El Arch",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بئر العاتر"
+  ],
+  "en": "Bir El Ater",
+  "fr": "Bir El Ater",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بئر الجير"
+  ],
+  "en": "Bir El Djir",
+  "fr": "Bir El Djir",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بئر غبالو"
+  ],
+  "en": "Bir Ghbalou",
+  "fr": "Bir Ghbalou",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بئر قاصد علي"
+  ],
+  "en": "Bir Kasdali",
+  "fr": "Bir Kasdali",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بئر مقدم"
+  ],
+  "en": "Bir Mokadem",
+  "fr": "Bir Mokadem",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بئر مراد رايس"
+  ],
+  "en": "Bir Mourad Rais",
+  "fr": "Bir Mourad Rais",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بيرين"
+  ],
+  "en": "Birine",
+  "fr": "Birine",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بئر توتة"
+  ],
+  "en": "Birtouta",
+  "fr": "Birtouta",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "برج باجي مختار"
+  ],
+  "en": "Bordj Badji Mokhtar",
+  "fr": "Bordj Badji Mokhtar",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ولاية برج بوعريريج",
+   "برج بوعريريج",
+   "برج بوعريرج"
+  ],
+  "en": "Bordj Bou Arréridj",
+  "fr": "Bordj Bou Arreridj",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "برج بونعامة"
+  ],
+  "en": "Bordj Bounaama",
+  "fr": "Bordj Bounaama",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "برج الأمير خالد"
+  ],
+  "en": "Bordj El Emir Khaled",
+  "fr": "Bordj El Emir Khaled",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "برج الأمير عبد القادر"
+  ],
+  "en": "Bordj Emir Abdelkader",
+  "fr": "Bordj Emir Abdelkader",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "برج الغدير"
+  ],
+  "en": "Bordj Ghedir",
+  "fr": "Bordj Ghedir",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "برج أوخريص"
+  ],
+  "en": "Bordj Okhriss",
+  "fr": "Bordj Okhriss",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "برج زمورة"
+  ],
+  "en": "Bordj Zemmoura",
+  "fr": "Bordj Zemmoura",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بواسماعيل"
+  ],
+  "en": "Bou Ismail",
+  "fr": "Bou Ismail",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بوعلام"
+  ],
+  "en": "Boualem",
+  "fr": "Boualem",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بوعنداس"
+  ],
+  "en": "Bouandas",
+  "fr": "Bouandas",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بوشقوف"
+  ],
+  "en": "Bouchegouf",
+  "fr": "Bouchegouf",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بوفاريك"
+  ],
+  "en": "Boufarik",
+  "fr": "Boufarik",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بوقرة"
+  ],
+  "en": "Bougara",
+  "fr": "Bougara",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بوقطب"
+  ],
+  "en": "Bougtoub",
+  "fr": "Bougtoub",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بوقيراط"
+  ],
+  "en": "Bouguirat",
+  "fr": "Bouguirat",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بوحجار"
+  ],
+  "en": "Bouhadjar",
+  "fr": "Bouhadjar",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بوحنيفية"
+  ],
+  "en": "Bouhanifia",
+  "fr": "Bouhanifia",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بوحاتم"
+  ],
+  "en": "Bouhatem",
+  "fr": "Bouhatem",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بوحمامة"
+  ],
+  "en": "Bouhmama",
+  "fr": "Bouhmama",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بوعينان"
+  ],
+  "en": "Bouinan",
+  "fr": "Bouinan",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ولاية البويرة",
+   "البويرة"
+  ],
+  "en": "Bouira",
+  "fr": "Wilaya de Bouira",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بوقادير"
+  ],
+  "en": "Boukadir",
+  "fr": "Boukadir",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بومدفع"
+  ],
+  "en": "Boumedfaa",
+  "fr": "Boumedfaa",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ولاية بومرداس",
+   "بومرداس"
+  ],
+  "en": "Boumerdes",
+  "fr": "Boumerdes",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بونورة"
+  ],
+  "en": "Bounoura",
+  "fr": "Bounoura",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بوسمغون"
+  ],
+  "en": "Boussemghoun",
+  "fr": "Boussemghoun",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بوثلجة"
+  ],
+  "en": "Bouteldja",
+  "fr": "Bouteldja",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بوتليليس"
+  ],
+  "en": "Boutlelis",
+  "fr": "Boutlelis",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بوزريعة"
+  ],
+  "en": "Bouzareah",
+  "fr": "Bouzareah",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بوزقن"
+  ],
+  "en": "Bouzeguene",
+  "fr": "Bouzeguene",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بوزينة"
+  ],
+  "en": "Bouzina",
+  "fr": "Bouzina",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بريزينة"
+  ],
+  "en": "Brezina",
+  "fr": "Brezina",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بريدة"
+  ],
+  "en": "Brida",
+  "fr": "Brida",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الشهبونية"
+  ],
+  "en": "Chahbounia",
+  "fr": "Chahbounia",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الشارف"
+  ],
+  "en": "Charef",
+  "fr": "Charef",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ششار"
+  ],
+  "en": "Chechar",
+  "fr": "Chechar",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الشقفة"
+  ],
+  "en": "Chekfa",
+  "fr": "Chekfa",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "شلال"
+  ],
+  "en": "Chellal",
+  "fr": "Chellal",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "شلالة"
+  ],
+  "en": "Chellala",
+  "fr": "Chellala",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "شلالة العذاورة"
+  ],
+  "en": "Chellalat El Adhaoura",
+  "fr": "Chellalat El Adhaoura",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "شميني"
+  ],
+  "en": "Chemini",
+  "fr": "Chemini",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الشمرة"
+  ],
+  "en": "Chemora",
+  "fr": "Chemora",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الشراقة"
+  ],
+  "en": "Cheraga",
+  "fr": "Cheraga",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الشريعة"
+  ],
+  "en": "Cheria",
+  "fr": "Cheria",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "شطايبي"
+  ],
+  "en": "Chetaibi",
+  "fr": "Chetaibi",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "شتوان"
+  ],
+  "en": "Chetouane",
+  "fr": "Chetouane",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "دحموني"
+  ],
+  "en": "Dahmouni",
+  "fr": "Dahmouni",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عين الكبيرة",
+   "دائرة عين الكبيرة",
+   "دائرة خراطة",
+   "خراطة"
+  ],
+  "en": "Daira d''Ain el Kebira",
+  "fr": "Daira d''Ain el Kebira",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أقبو",
+   "دائرة أقبو",
+   "آقبو",
+   "اقبو"
+  ],
+  "en": "Daira d'Akbou",
+  "fr": "Daira d'Akbou",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "دائرة وهران",
+   "وهران"
+  ],
+  "en": "Daira d'Oran",
+  "fr": "Daira d'Oran",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "دائرة بريكة"
+  ],
+  "en": "Daira de Barika",
+  "fr": "Daira de Barika",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "دائرة بوسعادة"
+  ],
+  "en": "Daira de Bou Saada",
+  "fr": "Daira de Bou Saada",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيدي عيش",
+   "دائرة سيدي عيش"
+  ],
+  "en": "Daira de Sidi Aich",
+  "fr": "Daira de Sidi Aich",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "دائرة تنس"
+  ],
+  "en": "Daira de Tenes",
+  "fr": "Daira de Tenes",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "دائرة تيميمون",
+   "دائرة تميمون"
+  ],
+  "en": "Daira de Timimoun",
+  "fr": "Daira de Timimoun",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الداموس"
+  ],
+  "en": "Damous",
+  "fr": "Damous",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "دار الشيوخ"
+  ],
+  "en": "Dar Chioukh",
+  "fr": "Dar Chioukh",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "درقينة"
+  ],
+  "en": "Darguina",
+  "fr": "Darguina",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الدبيلة"
+  ],
+  "en": "Debila",
+  "fr": "Debila",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "دلس"
+  ],
+  "en": "Dellys",
+  "fr": "Dellys",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الضلعة"
+  ],
+  "en": "Dhalaa",
+  "fr": "Dhalaa",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ضاية بن ضحوة"
+  ],
+  "en": "Dhayet Ben Dhahoua",
+  "fr": "Dhayet Ben Dhahoua",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "جعافرة"
+  ],
+  "en": "Djaafra",
+  "fr": "Djaafra",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "جامعة"
+  ],
+  "en": "Djamaa",
+  "fr": "Djamaa",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "جبل مساعد"
+  ],
+  "en": "Djebel Messaad",
+  "fr": "Djebel Messaad",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "جليدة"
+  ],
+  "en": "Djelida",
+  "fr": "Djelida",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "جميلة"
+  ],
+  "en": "Djemila",
+  "fr": "Djemila",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "جمورة"
+  ],
+  "en": "Djemorah",
+  "fr": "Djemorah",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "جندل"
+  ],
+  "en": "Djendel",
+  "fr": "Djendel",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الجزار"
+  ],
+  "en": "Djezzar",
+  "fr": "Djezzar",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "جديوية"
+  ],
+  "en": "Djidiouia",
+  "fr": "Djidiouia",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "جيملة"
+  ],
+  "en": "Djimla",
+  "fr": "Djimla",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ذراع بن خدة"
+  ],
+  "en": "Draa Ben Khedda",
+  "fr": "Draa Ben Khedda",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الدرارية"
+  ],
+  "en": "Draria",
+  "fr": "Draria",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "العبادية"
+  ],
+  "en": "El Abadia",
+  "fr": "El Abadia",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "العفرون"
+  ],
+  "en": "El Affroun",
+  "fr": "El Affroun",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "العامرة"
+  ],
+  "en": "El Amra",
+  "fr": "El Amra",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "العامرية"
+  ],
+  "en": "El Amria",
+  "fr": "El Amria",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "العنصر"
+  ],
+  "en": "El Ancer",
+  "fr": "El Ancer",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "العوانة"
+  ],
+  "en": "El Aouana",
+  "fr": "El Aouana",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "العطاف"
+  ],
+  "en": "El Attaf",
+  "fr": "El Attaf",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "العزيزية"
+  ],
+  "en": "El Azizia",
+  "fr": "El Azizia",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "البرج"
+  ],
+  "en": "El Bordj",
+  "fr": "El Bordj",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "البرمة"
+  ],
+  "en": "El Borma",
+  "fr": "El Borma",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "البوني"
+  ],
+  "en": "El Bouni",
+  "fr": "El Bouni",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الغيشة"
+  ],
+  "en": "El Ghicha",
+  "fr": "El Ghicha",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "القرارة"
+  ],
+  "en": "El Guerrara",
+  "fr": "El Guerrara",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الحمادنة"
+  ],
+  "en": "El H'madna",
+  "fr": "El H'madna",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الهاشمية"
+  ],
+  "en": "El Hachimia",
+  "fr": "El Hachimia",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الحدائق"
+  ],
+  "en": "El Hadaiek",
+  "fr": "El Hadaiek",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الحجار"
+  ],
+  "en": "El Hadjar",
+  "fr": "El Hadjar",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الحمادية"
+  ],
+  "en": "El Hamadia",
+  "fr": "El Hamadia",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الحامة"
+  ],
+  "en": "El Hamma",
+  "fr": "El Hamma",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الحراش"
+  ],
+  "en": "El Harrach",
+  "fr": "El Harrach",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الحروش"
+  ],
+  "en": "El Harrouch",
+  "fr": "El Harrouch",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الحساسنة"
+  ],
+  "en": "El Hassasna",
+  "fr": "El Hassasna",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الادريسية"
+  ],
+  "en": "El Idrissia",
+  "fr": "El Idrissia",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "القنطرة"
+  ],
+  "en": "El Kantara",
+  "fr": "El Kantara",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الكريمية"
+  ],
+  "en": "El Karimia",
+  "fr": "El Karimia",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الخروب"
+  ],
+  "en": "El Khroub",
+  "fr": "El Khroub",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الكويف"
+  ],
+  "en": "El Kouif",
+  "fr": "El Kouif",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "القصر"
+  ],
+  "en": "El Kseur",
+  "fr": "El Kseur",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "المعذر"
+  ],
+  "en": "El Madher",
+  "fr": "El Madher",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الماء الابيض"
+  ],
+  "en": "El Malabiod",
+  "fr": "El Malabiod",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "المالح"
+  ],
+  "en": "El Maleh",
+  "fr": "El Maleh",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "المرسى"
+  ],
+  "en": "El Marsa",
+  "fr": "El Marsa",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "المطمر"
+  ],
+  "en": "El Matmar",
+  "fr": "El Matmar",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "المنيعة"
+  ],
+  "en": "El Menia",
+  "fr": "El Menia",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "المغير"
+  ],
+  "en": "El Mghair",
+  "fr": "El Mghair",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "العقلة"
+  ],
+  "en": "El Ogla",
+  "fr": "El Ogla",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "العمارية"
+  ],
+  "en": "El Omaria",
+  "fr": "El Omaria",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الواتة"
+  ],
+  "en": "El Ouata",
+  "fr": "El Ouata",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الوطاية"
+  ],
+  "en": "El Outaya",
+  "fr": "El Outaya",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الحجيرة"
+  ],
+  "en": "El-Hadjira",
+  "fr": "El-Hadjira",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "السانية"
+  ],
+  "en": "Es Senia",
+  "fr": "Es Senia",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "فكيرينة"
+  ],
+  "en": "F'kirina",
+  "fr": "F'kirina",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "فيض البطمة"
+  ],
+  "en": "Faidh El Botma",
+  "fr": "Faidh El Botma",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "فلاوسن"
+  ],
+  "en": "Fellaoucene",
+  "fr": "Fellaoucene",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "فنوغيل"
+  ],
+  "en": "Fenoughil",
+  "fr": "Fenoughil",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "فرجيوة"
+  ],
+  "en": "Ferdjioua",
+  "fr": "Ferdjioua",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "فوغالة"
+  ],
+  "en": "Foughala",
+  "fr": "Foughala",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "فوكة"
+  ],
+  "en": "Fouka",
+  "fr": "Fouka",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "قديل"
+  ],
+  "en": "Gdyel",
+  "fr": "Gdyel",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ولاية غرداية",
+   "غرداية"
+  ],
+  "en": "Ghardaia",
+  "fr": "Ghardaia",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "غريس"
+  ],
+  "en": "Ghriss",
+  "fr": "Ghriss",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "قوراية"
+  ],
+  "en": "Gouraya",
+  "fr": "Gouraya",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "القرارم قوقة"
+  ],
+  "en": "Grarem Gouga",
+  "fr": "Grarem Gouga",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "قلعة بوصبع"
+  ],
+  "en": "Guelaat Bousbaa",
+  "fr": "Guelaat Bousbaa",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "القلب الكبير"
+  ],
+  "en": "Guelb El Kebir",
+  "fr": "Guelb El Kebir",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "قتلة سيدي سعيد"
+  ],
+  "en": "Gueltat Sidi Saad",
+  "fr": "Gueltat Sidi Saad",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "قمار"
+  ],
+  "en": "Guemar",
+  "fr": "Guemar",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "قنزات"
+  ],
+  "en": "Guenzet",
+  "fr": "Guenzet",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "قجال"
+  ],
+  "en": "Guidjel",
+  "fr": "Guidjel",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الحشم"
+  ],
+  "en": "Hachem",
+  "fr": "Hachem",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حد الصحاري"
+  ],
+  "en": "Had Sahary",
+  "fr": "Had Sahary",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الحدادة"
+  ],
+  "en": "Haddada",
+  "fr": "Haddada",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حجوط"
+  ],
+  "en": "Hadjout",
+  "fr": "Hadjout",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الحيزر"
+  ],
+  "en": "Haizer",
+  "fr": "Haizer",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حمادية"
+  ],
+  "en": "Hamadia",
+  "fr": "Hamadia",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حامة بوزيان"
+  ],
+  "en": "Hamma Bouziane",
+  "fr": "Hamma Bouziane",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حمام بوحجر"
+  ],
+  "en": "Hammam Bou Hadjar",
+  "fr": "Hammam Bou Hadjar",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حمام الضلعة"
+  ],
+  "en": "Hammam Dalaa",
+  "fr": "Hammam Dalaa",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حمام دباغ"
+  ],
+  "en": "Hammam Debagh",
+  "fr": "Hammam Debagh",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حمام قرقور"
+  ],
+  "en": "Hammam Guergour",
+  "fr": "Hammam Guergour",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حمام النبايل"
+  ],
+  "en": "Hammam N'bails",
+  "fr": "Hammam N'bails",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حمام ريغة"
+  ],
+  "en": "Hammam Righa",
+  "fr": "Hammam Righa",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حمام السخنة"
+  ],
+  "en": "Hammam Sokhna",
+  "fr": "Hammam Sokhna",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حاسي بحبح"
+  ],
+  "en": "Hassi Bahbah",
+  "fr": "Hassi Bahbah",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حاسي خليفة"
+  ],
+  "en": "Hassi Khalifa",
+  "fr": "Hassi Khalifa",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حاسي ماماش"
+  ],
+  "en": "Hassi Mameche",
+  "fr": "Hassi Mameche",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حاسي الرمل"
+  ],
+  "en": "Hassi R'mel",
+  "fr": "Hassi R'mel",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "هيليوبوليس"
+  ],
+  "en": "Heliopolis",
+  "fr": "Heliopolis",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الحناية"
+  ],
+  "en": "Hennaya",
+  "fr": "Hennaya",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "هنين"
+  ],
+  "en": "Honnaine",
+  "fr": "Honnaine",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حسين داي"
+  ],
+  "en": "Hussein Dey",
+  "fr": "Hussein Dey",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ابن زياد"
+  ],
+  "en": "Ibn Ziad",
+  "fr": "Ibn Ziad",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "إشمول"
+  ],
+  "en": "Ichemoul",
+  "fr": "Ichemoul",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "إفرحونان"
+  ],
+  "en": "Iferhounene",
+  "fr": "Iferhounene",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "إفري أوزلاقن"
+  ],
+  "en": "Ifri Ouzellaguene",
+  "fr": "Ifri Ouzellaguene",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "إغيل علي"
+  ],
+  "en": "Ighil Ali",
+  "fr": "Ighil Ali",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "إقلي"
+  ],
+  "en": "Igli",
+  "fr": "Igli",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "إن أمناس"
+  ],
+  "en": "In Amenas",
+  "fr": "In Amenas",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "إينغر"
+  ],
+  "en": "In Ghar",
+  "fr": "In Ghar",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "دائرة عين صالح",
+   "عين صالح"
+  ],
+  "en": "In Salah",
+  "fr": "In Salah",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "يسر"
+  ],
+  "en": "Isser",
+  "fr": "Isser",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ولاية جيجل",
+   "جيجل"
+  ],
+  "en": "Jijel",
+  "fr": "wilaya de Jijel",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "القادرية"
+  ],
+  "en": "Kadiria",
+  "fr": "Kadiria",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "قايس"
+  ],
+  "en": "Kais",
+  "fr": "Kais",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "القنادسة"
+  ],
+  "en": "Kenadsa",
+  "fr": "Kenadsa",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "كرزاز"
+  ],
+  "en": "Kerzaz",
+  "fr": "Kerzaz",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "خير الدين"
+  ],
+  "en": "Kheir Eddine",
+  "fr": "Kheir Eddine",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "خميس"
+  ],
+  "en": "Khemis",
+  "fr": "Khemis",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "خميس الخشنة"
+  ],
+  "en": "Khemis El Khechna",
+  "fr": "Khemis El Khechna",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "خميستي"
+  ],
+  "en": "Khemisti",
+  "fr": "Khemisti",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "خراطة"
+  ],
+  "en": "Kherrata",
+  "fr": "Kherrata",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "خزارة"
+  ],
+  "en": "Khezaras",
+  "fr": "Khezaras",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "خبانة"
+  ],
+  "en": "Khoubana",
+  "fr": "Khoubana",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "القليعة"
+  ],
+  "en": "Kolea",
+  "fr": "Kolea",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "قصر الشلالة"
+  ],
+  "en": "Ksar Chellala",
+  "fr": "Ksar Chellala",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "قصر الحيران"
+  ],
+  "en": "Ksar El Hirane",
+  "fr": "Ksar El Hirane",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "قصر الصباحي"
+  ],
+  "en": "Ksar Sbahi",
+  "fr": "Ksar Sbahi",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الأبيض سيدي الشيخ"
+  ],
+  "en": "Labiodh Sidi Cheikh",
+  "fr": "Labiodh Sidi Cheikh",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "لحمر"
+  ],
+  "en": "Lahmar",
+  "fr": "Lahmar",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الأربعاء"
+  ],
+  "en": "Larbaa",
+  "fr": "Larbaa",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "لرجام"
+  ],
+  "en": "Lardjem",
+  "fr": "Lardjem",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الأزهرية"
+  ],
+  "en": "Lazharia",
+  "fr": "Lazharia",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مشد الله"
+  ],
+  "en": "M'chedallah",
+  "fr": "M'chedallah",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مداوروش"
+  ],
+  "en": "M'daourouche",
+  "fr": "M'daourouche",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "معاتقة"
+  ],
+  "en": "Maatkas",
+  "fr": "Maatkas",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مقرة"
+  ],
+  "en": "Magra",
+  "fr": "Magra",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "المقرن"
+  ],
+  "en": "Magrane",
+  "fr": "Magrane",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مهدية"
+  ],
+  "en": "Mahdia",
+  "fr": "Mahdia",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ماكودة"
+  ],
+  "en": "Makouda",
+  "fr": "Makouda",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "المنصورة",
+   "منصورة"
+  ],
+  "en": "Mansourah",
+  "fr": "Mansourah",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ماوكلان"
+  ],
+  "en": "Maoklane",
+  "fr": "Maoklane",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مرحوم"
+  ],
+  "en": "Marhoum",
+  "fr": "Marhoum",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مرسى بن مهيدي"
+  ],
+  "en": "Marsa Ben Mehdi",
+  "fr": "Marsa Ben Mehdi",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مازونة"
+  ],
+  "en": "Mazouna",
+  "fr": "Mazouna",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مشونش"
+  ],
+  "en": "Mechouneche",
+  "fr": "Mechouneche",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مشرع الصفا"
+  ],
+  "en": "Mechraa Sfa",
+  "fr": "Mechraa Sfa",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "المشروحة"
+  ],
+  "en": "Mechroha",
+  "fr": "Mechroha",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مجانة"
+  ],
+  "en": "Medjana",
+  "fr": "Medjana",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "امجدل"
+  ],
+  "en": "Medjedel",
+  "fr": "Medjedel",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مدروسة"
+  ],
+  "en": "Medroussa",
+  "fr": "Medroussa",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مفتاح"
+  ],
+  "en": "Meftah",
+  "fr": "Meftah",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "المقارين"
+  ],
+  "en": "Megarine",
+  "fr": "Megarine",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مقلع"
+  ],
+  "en": "Mekla",
+  "fr": "Mekla",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مكمن بن عمار"
+  ],
+  "en": "Mekmen Ben Amar",
+  "fr": "Mekmen Ben Amar",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "منعة"
+  ],
+  "en": "Menaa",
+  "fr": "Menaa",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "منداس"
+  ],
+  "en": "Mendes",
+  "fr": "Mendes",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "المراهنة"
+  ],
+  "en": "Merahna",
+  "fr": "Merahna",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مرين"
+  ],
+  "en": "Merine",
+  "fr": "Merine",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مسكيانة"
+  ],
+  "en": "Meskiana",
+  "fr": "Meskiana",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ماسرة"
+  ],
+  "en": "Mesra",
+  "fr": "Mesra",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مسعد"
+  ],
+  "en": "Messaad",
+  "fr": "Messaad",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "متليلي"
+  ],
+  "en": "Metlili",
+  "fr": "Metlili",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "اميه وانسة"
+  ],
+  "en": "Mih Ouensa",
+  "fr": "Mih Ouensa",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مغرار"
+  ],
+  "en": "Moghrar",
+  "fr": "Moghrar",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مرسط"
+  ],
+  "en": "Morsott",
+  "fr": "Morsott",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مصطفى بن ابراهيم"
+  ],
+  "en": "Mostefa  Ben Brahim",
+  "fr": "Mostefa  Ben Brahim",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مولاي سليسن"
+  ],
+  "en": "Moulay Slissen",
+  "fr": "Moulay Slissen",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "موزاية"
+  ],
+  "en": "Mouzaia",
+  "fr": "Mouzaia",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ولاية المسيلة",
+   "المسيلة",
+   "مسيلة"
+  ],
+  "en": "Msila",
+  "fr": "M'Sila",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "نقاوس"
+  ],
+  "en": "N'gaous",
+  "fr": "N'gaous",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "انقوسة"
+  ],
+  "en": "N'goussa",
+  "fr": "N'goussa",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الناصرية"
+  ],
+  "en": "Naciria",
+  "fr": "Naciria",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ندرومة"
+  ],
+  "en": "Nedroma",
+  "fr": "Nedroma",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "نقرين"
+  ],
+  "en": "Negrine",
+  "fr": "Negrine",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عقاز"
+  ],
+  "en": "Oggaz",
+  "fr": "Oggaz",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "واسيف"
+  ],
+  "en": "Ouacif",
+  "fr": "Ouacif",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "واضية"
+  ],
+  "en": "Ouadhias",
+  "fr": "Ouadhias",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "واقنون"
+  ],
+  "en": "Ouaguenoun",
+  "fr": "Ouaguenoun",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عوامري"
+  ],
+  "en": "Ouamri",
+  "fr": "Ouamri",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "وادي الأبطال"
+  ],
+  "en": "Oued El Abtal",
+  "fr": "Oued El Abtal",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "وادي العلايق"
+  ],
+  "en": "Oued El Alleug",
+  "fr": "Oued El Alleug",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "وادي النجاء"
+  ],
+  "en": "Oued Endja",
+  "fr": "Oued Endja",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "وادي ليلي"
+  ],
+  "en": "Oued Lili",
+  "fr": "Oued Lili",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "وادي مرة"
+  ],
+  "en": "Oued Morra",
+  "fr": "Oued Morra",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "وادي التاغية"
+  ],
+  "en": "Oued Taria",
+  "fr": "Oued Taria",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "وادي تليلات"
+  ],
+  "en": "Oued Tlelat",
+  "fr": "Oued Tlelat",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "وادي الزناتي"
+  ],
+  "en": "Oued Zenati",
+  "fr": "Oued Zenati",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الونزة"
+  ],
+  "en": "Ouenza",
+  "fr": "Ouenza",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أولاد عنتر"
+  ],
+  "en": "Ouled Antar",
+  "fr": "Ouled Antar",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أولاد عطية"
+  ],
+  "en": "Ouled Attia",
+  "fr": "Ouled Attia",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أولاد بن عبد القادر"
+  ],
+  "en": "Ouled Ben Abdelkader",
+  "fr": "Ouled Ben Abdelkader",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أولاد ابراهيم"
+  ],
+  "en": "Ouled Brahim",
+  "fr": "Ouled Brahim",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أولاد دراج"
+  ],
+  "en": "Ouled Derradj",
+  "fr": "Ouled Derradj",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أولاد إدريس"
+  ],
+  "en": "Ouled Driss",
+  "fr": "Ouled Driss",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أولاد فارس"
+  ],
+  "en": "Ouled Fares",
+  "fr": "Ouled Fares",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أولاد خضير"
+  ],
+  "en": "Ouled Khodeir",
+  "fr": "Ouled Khodeir",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أولاد ميمون"
+  ],
+  "en": "Ouled Mimoun",
+  "fr": "Ouled Mimoun",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أولاد رشاش"
+  ],
+  "en": "Ouled Rechache",
+  "fr": "Ouled Rechache",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أولاد سي سليمان"
+  ],
+  "en": "Ouled Si Slimane",
+  "fr": "Ouled Si Slimane",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أولاد سيدي ابراهيم"
+  ],
+  "en": "Ouled Sidi Brahim",
+  "fr": "Ouled Sidi Brahim",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أولاد يعيش"
+  ],
+  "en": "Ouled Yaich",
+  "fr": "Ouled Yaich",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ولهاصة الغرابة"
+  ],
+  "en": "Oulhassa Gheraba",
+  "fr": "Oulhassa Gheraba",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أم علي"
+  ],
+  "en": "Oum Ali",
+  "fr": "Oum Ali",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أم العظايم"
+  ],
+  "en": "Oum El Adhaim",
+  "fr": "Oum El Adhaim",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أم البواقي"
+  ],
+  "en": "Oum El Bouaghi",
+  "fr": "Oum El Bouaghi",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أم الطوب"
+  ],
+  "en": "Oum Toub",
+  "fr": "Oum Toub",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أورلال"
+  ],
+  "en": "Ourlal",
+  "fr": "Ourlal",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "وزرة"
+  ],
+  "en": "Ouzera",
+  "fr": "Ouzera",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "رحوية"
+  ],
+  "en": "Rahouia",
+  "fr": "Rahouia",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "رمضان جمال"
+  ],
+  "en": "Ramdane Djamel",
+  "fr": "Ramdane Djamel",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الرمكة"
+  ],
+  "en": "Ramka",
+  "fr": "Ramka",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "رأس العيون"
+  ],
+  "en": "Ras El Aioun",
+  "fr": "Ras El Aioun",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "راس الماء"
+  ],
+  "en": "Ras El Ma",
+  "fr": "Ras El Ma",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "رأس الوادي"
+  ],
+  "en": "Ras El Oued",
+  "fr": "Ras El Oued",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "رقان"
+  ],
+  "en": "Reggane",
+  "fr": "Reggane",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الرقيبة"
+  ],
+  "en": "Reguiba",
+  "fr": "Reguiba",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الرمشي"
+  ],
+  "en": "Remchi",
+  "fr": "Remchi",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الرباح"
+  ],
+  "en": "Robbah",
+  "fr": "Robbah",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "رقاصة"
+  ],
+  "en": "Rogassa",
+  "fr": "Rogassa",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الرواشد"
+  ],
+  "en": "Rouached",
+  "fr": "Rouached",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الروينة"
+  ],
+  "en": "Rouina",
+  "fr": "Rouina",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "صبرة"
+  ],
+  "en": "Sabra",
+  "fr": "Sabra",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "صالح باي"
+  ],
+  "en": "Salah Bey",
+  "fr": "Salah Bey",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "صدوق"
+  ],
+  "en": "Seddouk",
+  "fr": "Seddouk",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سدراتة"
+  ],
+  "en": "Sedrata",
+  "fr": "Sedrata",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سقانة"
+  ],
+  "en": "Seggana",
+  "fr": "Seggana",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سغوان"
+  ],
+  "en": "Seghouane",
+  "fr": "Seghouane",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سريانة"
+  ],
+  "en": "Seriana",
+  "fr": "Seriana",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "السطارة"
+  ],
+  "en": "Settara",
+  "fr": "Settara",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سفيزف"
+  ],
+  "en": "Sfisef",
+  "fr": "Sfisef",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سفيسيفة"
+  ],
+  "en": "Sfissifa",
+  "fr": "Sfissifa",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سي المحجوب"
+  ],
+  "en": "Si Mahdjoub",
+  "fr": "Si Mahdjoub",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيدي عيسى"
+  ],
+  "en": "Sidi Aissa",
+  "fr": "Sidi Aissa",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيدي علي بن يوب"
+  ],
+  "en": "Sidi Ali Ben Youb",
+  "fr": "Sidi Ali Ben Youb",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيدي علي بوسيدي"
+  ],
+  "en": "Sidi Ali Boussidi",
+  "fr": "Sidi Ali Boussidi",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيدي أعمر"
+  ],
+  "en": "Sidi Amar",
+  "fr": "Sidi Amar",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيدي عامر"
+  ],
+  "en": "Sidi Ameur",
+  "fr": "Sidi Ameur",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ولاية سيدي بلعباس",
+   "سيدي بلعباس"
+  ],
+  "en": "Sidi Bel Abbès",
+  "fr": "Sidi Bel Abbès",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيدي بوبكر"
+  ],
+  "en": "Sidi Boubekeur",
+  "fr": "Sidi Boubekeur",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيدي الجيلالي"
+  ],
+  "en": "Sidi Djillali",
+  "fr": "Sidi Djillali",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيدي  خالد"
+  ],
+  "en": "Sidi Khaled",
+  "fr": "Sidi Khaled",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيدي خويلد"
+  ],
+  "en": "Sidi Khouiled",
+  "fr": "Sidi Khouiled",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيدي لعجال"
+  ],
+  "en": "Sidi Laadjel",
+  "fr": "Sidi Laadjel",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيدي لحسن"
+  ],
+  "en": "Sidi Lahcene",
+  "fr": "Sidi Lahcene",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيدي لخضر"
+  ],
+  "en": "Sidi Lakhdar",
+  "fr": "Sidi Lakhdar",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيدي امحمد"
+  ],
+  "en": "Sidi M'hamed",
+  "fr": "Sidi M'hamed",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيدي أمحمد بن علي"
+  ],
+  "en": "Sidi M'hamed Ben Ali",
+  "fr": "Sidi M'hamed Ben Ali",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيدي مخلوف"
+  ],
+  "en": "Sidi Makhlouf",
+  "fr": "Sidi Makhlouf",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيدي معروف"
+  ],
+  "en": "Sidi Marouf",
+  "fr": "Sidi Marouf",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيدي مروان"
+  ],
+  "en": "Sidi Merouane",
+  "fr": "Sidi Merouane",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيدي مزغيش"
+  ],
+  "en": "Sidi Mezghiche",
+  "fr": "Sidi Mezghiche",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيدي نعمان"
+  ],
+  "en": "Sidi Naamane",
+  "fr": "Sidi Naamane",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيدي عقبة"
+  ],
+  "en": "Sidi Okba",
+  "fr": "Sidi Okba",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيق"
+  ],
+  "en": "Sig",
+  "fr": "Sig",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيقوس"
+  ],
+  "en": "Sigus",
+  "fr": "Sigus",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سيلت"
+  ],
+  "en": "Silet",
+  "fr": "Silet",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "السواقي"
+  ],
+  "en": "Souaghi",
+  "fr": "Souaghi",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "السوقر"
+  ],
+  "en": "Sougueur",
+  "fr": "Sougueur",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سوق الخميس"
+  ],
+  "en": "Souk El Khemis",
+  "fr": "Souk El Khemis",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سوق الإثنين"
+  ],
+  "en": "Souk El Tenine",
+  "fr": "Souk El Tenine",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سوق نعمان"
+  ],
+  "en": "Souk Naamane",
+  "fr": "Souk Naamane",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تبلبالة"
+  ],
+  "en": "Tabelbala",
+  "fr": "Tabelbala",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تاجنانت"
+  ],
+  "en": "Tadjenanet",
+  "fr": "Tadjenanet",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تاغيت"
+  ],
+  "en": "Taghit",
+  "fr": "Taghit",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الطاهير"
+  ],
+  "en": "Taher",
+  "fr": "Taher",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الطيبات"
+  ],
+  "en": "Taibet",
+  "fr": "Taibet",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الطالب العربي"
+  ],
+  "en": "Taleb Larbi",
+  "fr": "Taleb Larbi",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تمالوس"
+  ],
+  "en": "Tamalous",
+  "fr": "Tamalous",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ولاية تمنراست",
+   "تمنراست",
+   "تامنغست"
+  ],
+  "en": "Tamanrasset",
+  "fr": "Wilaya de Tamanrasset",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تاوقريت"
+  ],
+  "en": "Taougrit",
+  "fr": "Taougrit",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تاورة"
+  ],
+  "en": "Taoura",
+  "fr": "Taoura",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تسدان حدادة"
+  ],
+  "en": "Tassadane Haddada",
+  "fr": "Tassadane Haddada",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تازملت"
+  ],
+  "en": "Tazmalt",
+  "fr": "Tazmalt",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تازولت"
+  ],
+  "en": "Tazoult",
+  "fr": "Tazoult",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تاظروك"
+  ],
+  "en": "Tazrouk",
+  "fr": "Tazrouk",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "التلاغمة"
+  ],
+  "en": "Teleghma",
+  "fr": "Teleghma",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تماسين"
+  ],
+  "en": "Temacine",
+  "fr": "Temacine",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تنيرة"
+  ],
+  "en": "Tenira",
+  "fr": "Tenira",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ترعي باينان"
+  ],
+  "en": "Terrai Bainen",
+  "fr": "Terrai Bainen",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تسالة"
+  ],
+  "en": "Tessala",
+  "fr": "Tessala",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تاكسنة"
+  ],
+  "en": "Texenna",
+  "fr": "Texenna",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الثنية"
+  ],
+  "en": "Thenia",
+  "fr": "Thenia",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ثنية العابد"
+  ],
+  "en": "Theniet El Abed",
+  "fr": "Theniet El Abed",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تيشي"
+  ],
+  "en": "Tichy",
+  "fr": "Tichy",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تيقزيرت"
+  ],
+  "en": "Tigzirt",
+  "fr": "Tigzirt",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تيمزريت"
+  ],
+  "en": "Timezrit",
+  "fr": "Timezrit",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تيمقاد"
+  ],
+  "en": "Timgad",
+  "fr": "Timgad",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تين زواتين"
+  ],
+  "en": "Tin Zouatine",
+  "fr": "Tin Zouatine",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تنركوك"
+  ],
+  "en": "Tinerkouk",
+  "fr": "Tinerkouk",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "ولاية تيبازة",
+   "تيبازة"
+  ],
+  "en": "Tipaza",
+  "fr": "Tipaza",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تيزي"
+  ],
+  "en": "Tizi",
+  "fr": "Tizi",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تيزي راشد"
+  ],
+  "en": "Tizi Rached",
+  "fr": "Tizi Rached",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تيزي غنيف"
+  ],
+  "en": "Tizi-Ghenif",
+  "fr": "Tizi-Ghenif",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تكوت"
+  ],
+  "en": "Tkout",
+  "fr": "Tkout",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "طولقة"
+  ],
+  "en": "Tolga",
+  "fr": "Tolga",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "تسابيت"
+  ],
+  "en": "Tsabit",
+  "fr": "Tsabit",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "يلل"
+  ],
+  "en": "Yellel",
+  "fr": "Yellel",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "يوب"
+  ],
+  "en": "Youb",
+  "fr": "Youb",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "زهانة"
+  ],
+  "en": "Zahana",
+  "fr": "Zahana",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "زاوية كنتة"
+  ],
+  "en": "Zaouiat Kounta",
+  "fr": "Zaouiat Kounta",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الزبوجة"
+  ],
+  "en": "Zeboudja",
+  "fr": "Zeboudja",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "زلفانة"
+  ],
+  "en": "Zelfana",
+  "fr": "Zelfana",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "زمورة"
+  ],
+  "en": "Zemmoura",
+  "fr": "Zemmoura",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "زرالدة"
+  ],
+  "en": "Zeralda",
+  "fr": "Zeralda",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "زريبة الوادي"
+  ],
+  "en": "Zeribet El Oued",
+  "fr": "Zeribet El Oued",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "زيامة منصورية"
+  ],
+  "en": "Ziamah Mansouriah",
+  "fr": "Ziamah Mansouriah",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "زيغود يوسف"
+  ],
+  "en": "Zighoud Youcef",
+  "fr": "Zighoud Youcef",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الزيتونة"
+  ],
+  "en": "Zitouna",
+  "fr": "Zitouna",
+  "type": "admin",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بوجدور"
+  ],
+  "en": "Boujdour",
+  "fr": "Boujdour",
+  "type": "city",
+  "country": "EH"
+ },
+ {
+  "ar": [
+   "الداخلة"
+  ],
+  "en": "Dakhla",
+  "fr": "Dakhla",
+  "type": "city",
+  "country": "EH"
+ },
+ {
+  "ar": [
+   "العيون"
+  ],
+  "en": "Laayoune",
+  "fr": "Laâyoune",
+  "type": "city",
+  "country": "EH"
+ },
+ {
+  "ar": [
+   "عفك"
+  ],
+  "en": "'Afak",
+  "fr": "'Afak",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "بيوك"
+  ],
+  "en": "'Akra",
+  "fr": "'Akra",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "علي الغربي"
+  ],
+  "en": "'Ali al Gharbi",
+  "fr": "'Ali al Gharbi",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "مدينة عنة الجديدة",
+   "عنة",
+   "الريحانة",
+   "عنه الجديدة"
+  ],
+  "en": "'Anah",
+  "fr": "'Anah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "شثاثة",
+   "عين التمر"
+  ],
+  "en": "'Ayn Tamr",
+  "fr": "'Ayn Tamr",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "عينكاوة",
+   "مركز عينكاوة"
+  ],
+  "en": "'Aynkawah",
+  "fr": "'Aynkawah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "ابو الخصيب",
+   "أبي الخصيب"
+  ],
+  "en": "Abi al Khasib",
+  "fr": "Abi al Khasib",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "أبو غريب",
+   "قضاء أبي غريب"
+  ],
+  "en": "Abu Ghraib",
+  "fr": "Abou Ghraib",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الدور"
+  ],
+  "en": "Ad Dawr",
+  "fr": "Ad Dawr",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "عقرة",
+   "عقره"
+  ],
+  "en": "Akre",
+  "fr": "Akre",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "العمادية"
+  ],
+  "en": "Al 'Amadiyah",
+  "fr": "Al 'Amadiyah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "العوجة",
+   "ناحية العوجة"
+  ],
+  "en": "Al 'Awjah",
+  "fr": "Al 'Awjah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "العزيزية"
+  ],
+  "en": "Al 'Aziziyah",
+  "fr": "Al 'Aziziyah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "البعاج"
+  ],
+  "en": "Al Ba'aj",
+  "fr": "Al Ba'aj",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الفاو"
+  ],
+  "en": "Al Faw",
+  "fr": "Al Faw",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الحضر"
+  ],
+  "en": "Al Hadar",
+  "fr": "Al Hadar",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الحمزة"
+  ],
+  "en": "Al Hamzah",
+  "fr": "Al Hamzah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الحقلانية"
+  ],
+  "en": "Al Haqlaniyah",
+  "fr": "Al Haqlaniyah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الهارثة"
+  ],
+  "en": "Al Harithah",
+  "fr": "Al Harithah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الهاشمية"
+  ],
+  "en": "Al Hashimiyah",
+  "fr": "Al Hashimiyah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الحويجة"
+  ],
+  "en": "Al Hawijah",
+  "fr": "Al Hawijah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الحي"
+  ],
+  "en": "Al Hayy",
+  "fr": "Al Hayy",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الهندية"
+  ],
+  "en": "Al Hindiyah",
+  "fr": "Al Hindiyah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الچبايش",
+   "الجبايش"
+  ],
+  "en": "Al Jabayish",
+  "fr": "Al Jabayish",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الكحلاء"
+  ],
+  "en": "Al Kahla'",
+  "fr": "Al Kahla'",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الخالص"
+  ],
+  "en": "Al Khalis",
+  "fr": "Al Khalis",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "المدينة"
+  ],
+  "en": "Al Madinah",
+  "fr": "Al Madinah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "المحاويل"
+  ],
+  "en": "Al Mahawil",
+  "fr": "Al Mahawil",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "المحمودية"
+  ],
+  "en": "Al Mahmudiyah",
+  "fr": "Al Mahmudiyah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "ابو صخير",
+   "المناذرة"
+  ],
+  "en": "Al Manadhirah",
+  "fr": "Al Manadhirah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الموصل الجديدة"
+  ],
+  "en": "Al Mawsil al Jadidah",
+  "fr": "Al Mawsil al Jadidah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الميمونة"
+  ],
+  "en": "Al Maymunah",
+  "fr": "Al Maymunah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "المقدادية"
+  ],
+  "en": "Al Miqdadiyah",
+  "fr": "Al Miqdadiyah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "القرنة"
+  ],
+  "en": "Al Qurnah",
+  "fr": "Al Qurnah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "العباسي",
+   "ناحية العباسي"
+  ],
+  "en": "Al `Abbasi",
+  "fr": "Al `Abbasi",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء الحمدانية"
+  ],
+  "en": "Al-Hamdaniya",
+  "fr": "Al-Hamdaniya",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "المسيب"
+  ],
+  "en": "Al-Musayab",
+  "fr": "Al-Musayab",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "القائم",
+   "حصيبة",
+   "مركز قضاء القائم"
+  ],
+  "en": "Al-Qa'im",
+  "fr": "Al-Qaïm",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "القاسم",
+   "ناحية القاسم"
+  ],
+  "en": "Al-Qasim",
+  "fr": "Al-Qasim",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "العماره",
+   "العمارة",
+   "قضاء العمارة"
+  ],
+  "en": "Amara",
+  "fr": "Amarah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "النعمانية"
+  ],
+  "en": "An Nu'maniyah",
+  "fr": "An Nu'maniyah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الرفاعي"
+  ],
+  "en": "Ar Rifa'i",
+  "fr": "Ar Rifa'i",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الرياض",
+   "ناحية الرياض"
+  ],
+  "en": "Ar Riyad",
+  "fr": "Ar Riyad",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الرميثة"
+  ],
+  "en": "Ar Rumaythah",
+  "fr": "Ar Rumaythah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الرطبة"
+  ],
+  "en": "Ar Rutbah",
+  "fr": "Ar Rutbah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "السلمان"
+  ],
+  "en": "As Salman",
+  "fr": "As Salman",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الصويرة"
+  ],
+  "en": "As Suwayrah",
+  "fr": "As Suwayrah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الشامية"
+  ],
+  "en": "Ash Shamiyah",
+  "fr": "Ash Shamiyah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الشرقاط"
+  ],
+  "en": "Ash Sharqat",
+  "fr": "Ash Sharqat",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الشطرة"
+  ],
+  "en": "Ash Shatrah",
+  "fr": "Ash Shatrah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "عين سفني"
+  ],
+  "en": "Ash Shaykhan",
+  "fr": "Ash Shaykhan",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الطارمية"
+  ],
+  "en": "At Tarmiyah",
+  "fr": "At Tarmiyah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الزبير"
+  ],
+  "en": "Az Zubayr",
+  "fr": "Az Zubayr",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "بدرة"
+  ],
+  "en": "Badrah",
+  "fr": "Badrah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "بغداد",
+   "أمانة العاصمة"
+  ],
+  "en": "Baghdad",
+  "fr": "Bagdad",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "بركه",
+   "بحركة",
+   "مركز بحركة"
+  ],
+  "en": "Baharkah",
+  "fr": "Baharkah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "بلد"
+  ],
+  "en": "Balad",
+  "fr": "Balad",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "بلدروز"
+  ],
+  "en": "Baladruz",
+  "fr": "Baladruz",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "بامرني"
+  ],
+  "en": "Bamarni",
+  "fr": "Bamarni",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "بعقوبة"
+  ],
+  "en": "Baqubah",
+  "fr": "Bakouba",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "بصرة",
+   "البصرة",
+   "محافظة البصرة"
+  ],
+  "en": "Basra",
+  "fr": "Bassorah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "باطوفة",
+   "باتيفا",
+   "باتوفا",
+   "باطوفا"
+  ],
+  "en": "Batufa",
+  "fr": "Batifa",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "بيجي"
+  ],
+  "en": "Bayji",
+  "fr": "Bayji",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "بينجوين"
+  ],
+  "en": "Baynjiwayn",
+  "fr": "Baynjiwayn",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "جومان مصطفى آغا",
+   "جومان"
+  ],
+  "en": "Choman",
+  "fr": "Choman",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "جوارتا"
+  ],
+  "en": "Chwarta",
+  "fr": "Chwarta",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "داقوق",
+   "Dāqūq"
+  ],
+  "en": "Daquq",
+  "fr": "Daquq",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "داراتو",
+   "Dārātū",
+   "دارتو",
+   "مركز دارتو"
+  ],
+  "en": "Dare Tu",
+  "fr": "Dare Tu",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "دركار عجم"
+  ],
+  "en": "Darkar",
+  "fr": "Darkar",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "دربندخان",
+   "دربنديخان"
+  ],
+  "en": "Derbendixan",
+  "fr": "Derbendixan",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "دیرلوك منطقه نهیلي"
+  ],
+  "en": "Derelok Devera Niheliya",
+  "fr": "Derelok Devera Niheliya",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "دبس"
+  ],
+  "en": "Dibis",
+  "fr": "Dibis",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الديوانية"
+  ],
+  "en": "Diwaniya",
+  "fr": "Diwaniya",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "دهوك",
+   "دَهُکْ",
+   "محافظة دهوك"
+  ],
+  "en": "Duhok",
+  "fr": "Duhok",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "Dūkān",
+   "دوكان"
+  ],
+  "en": "Dukan",
+  "fr": "Dukan",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "أربيل",
+   "اربيل",
+   "إربيل",
+   "محافظة إربل",
+   "إربل"
+  ],
+  "en": "Erbil",
+  "fr": "Erbil",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الفلوجة"
+  ],
+  "en": "Fallujah",
+  "fr": "Falloujah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "حديثة"
+  ],
+  "en": "Hadithah",
+  "fr": "Hadithah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "حلبجة",
+   "محافظة حلبجة"
+  ],
+  "en": "Halabja",
+  "fr": "Halabja",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "هلشو"
+  ],
+  "en": "Halshaw",
+  "fr": "Halshaw",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "هيرو"
+  ],
+  "en": "Hayraw",
+  "fr": "Hayraw",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الحلة"
+  ],
+  "en": "Hilla",
+  "fr": "Hilla",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "Hīrān",
+   "مركز ناحية خوشان",
+   "ناحية هيران"
+  ],
+  "en": "Hiran",
+  "fr": "Hiran",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "Hīt",
+   "هيت"
+  ],
+  "en": "Hit",
+  "fr": "Hit",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "ابراهيم الخليل"
+  ],
+  "en": "Ibrahim al Khalil",
+  "fr": "Ibrahim al Khalil",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "چمچمال",
+   "جمجمال"
+  ],
+  "en": "Jamjamal",
+  "fr": "Jamjamal",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "Kānī Māsī",
+   "كاني ماسي"
+  ],
+  "en": "Kani Masi",
+  "fr": "Kani Masi",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "كربلاء",
+   "كربلاء المقدسة",
+   "محافظة كربلاء"
+  ],
+  "en": "Karbala",
+  "fr": "Karbala",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "كلار"
+  ],
+  "en": "Kelar",
+  "fr": "Kelar",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "خالص"
+  ],
+  "en": "Khalis",
+  "fr": "Khalis",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "خانقين"
+  ],
+  "en": "Khanaqin",
+  "fr": "Khanaqin",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "كسنزان",
+   "مركز كسنزان",
+   "كسنزان اسماعيل",
+   "كسنزان سين اسماعيل"
+  ],
+  "en": "Khasnahzan",
+  "fr": "Khasnahzan",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "كفري"
+  ],
+  "en": "Kifri",
+  "fr": "Kifri",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "كركوك",
+   "محافظة كركوك",
+   "محافظة التأميم",
+   "التأميم"
+  ],
+  "en": "Kirkuk",
+  "fr": "Kirkouk",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "كويسنجق",
+   "كوية"
+  ],
+  "en": "Koysinceq",
+  "fr": "Koysinceq",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الكوفة"
+  ],
+  "en": "Kufa",
+  "fr": "Koufa",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الكوت",
+   "كوت"
+  ],
+  "en": "Kut",
+  "fr": "Kut",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "ماوت"
+  ],
+  "en": "Mawet",
+  "fr": "Mawet",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "ميركسور",
+   "ميركه سور"
+  ],
+  "en": "Mergasur",
+  "fr": "Mergasur",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "مخمور"
+  ],
+  "en": "Mexmur",
+  "fr": "Mexmur",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الموصل"
+  ],
+  "en": "Mosul",
+  "fr": "Mossoul",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "ناحية علي الشرقي"
+  ],
+  "en": "Nahiyat Ali ash Sharqi",
+  "fr": "Nahiyat Ali ash Sharqi",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "ناحية بحار"
+  ],
+  "en": "Nahiyat Bahar",
+  "fr": "Nahiyat Bahar",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "ناحية هيران"
+  ],
+  "en": "Nahiyat Hiran",
+  "fr": "Nahiyat Hiran",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "ناحية عتبة"
+  ],
+  "en": "Nahiyat `Atbah",
+  "fr": "Nahiyat `Atbah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "ناحية الإسكندرية"
+  ],
+  "en": "Nahiyat al Iskandariyah",
+  "fr": "Nahiyat al Iskandariyah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "النجف",
+   "النجف الاشرف",
+   "النجف الأشرف",
+   "محافظة النجف الأشرف"
+  ],
+  "en": "Najaf",
+  "fr": "Nadjaf",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الناصرية",
+   "الناصريه"
+  ],
+  "en": "Nasiriyah",
+  "fr": "Nasiriyah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قلعة صالح"
+  ],
+  "en": "Qal'at Salih",
+  "fr": "Qal'at Salih",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قلعة سکر"
+  ],
+  "en": "Qal'at Sukkar",
+  "fr": "Qal'at Sukkar",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قلعة دزة",
+   "قلادزي"
+  ],
+  "en": "Qeladize",
+  "fr": "Qeladize",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قره داغ",
+   "قرداغ"
+  ],
+  "en": "Qeredagh",
+  "fr": "Qeredagh",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قوش تبة",
+   "قوشتبة",
+   "مركز قوشتبة"
+  ],
+  "en": "Qushtepe",
+  "fr": "Qushtepe",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الرمادي",
+   "قضاء الرمادي"
+  ],
+  "en": "Ramadi",
+  "fr": "Ramadi",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "رانية"
+  ],
+  "en": "Ranyah",
+  "fr": "Ranyah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "راوة",
+   "قضاء راوة"
+  ],
+  "en": "Rawah",
+  "fr": "Rawah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "راوندوز",
+   "رواندز"
+  ],
+  "en": "Ruwandiz",
+  "fr": "Ruwandiz",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "مدينة الصدر"
+  ],
+  "en": "Sadr City",
+  "fr": "Sadr City",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "سامراء"
+  ],
+  "en": "Samarra",
+  "fr": "Samarra",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "السماوه"
+  ],
+  "en": "Samawah",
+  "fr": "Samawa",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "سيد صادق"
+  ],
+  "en": "Seyid Sadiq",
+  "fr": "Seyid Sadiq",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "شقلاوة"
+  ],
+  "en": "Shaqlawah",
+  "fr": "Shaqlawah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "سينة"
+  ],
+  "en": "Sinah",
+  "fr": "Sinah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "سنجار"
+  ],
+  "en": "Sinjar",
+  "fr": "Sindjar",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "السليمانية"
+  ],
+  "en": "Slemani",
+  "fr": "Souleimaniye",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "ديانا",
+   "قرية ديانا",
+   "سوران"
+  ],
+  "en": "Soran",
+  "fr": "Soran",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "سميل",
+   "سيميل"
+  ],
+  "en": "Sumayl",
+  "fr": "Sumayl",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "سوق الشيوخ"
+  ],
+  "en": "Suq ash Shuyukh",
+  "fr": "Suq ash Shuyukh",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "تلعفر",
+   "تل عفر"
+  ],
+  "en": "Tal Afar",
+  "fr": "Tal Afar",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء تلكيف",
+   "تلكيف"
+  ],
+  "en": "Tallkayf",
+  "fr": "Tallkayf",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "تكريت",
+   "قضاء تكريت"
+  ],
+  "en": "Tikrit",
+  "fr": "Tikrit",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "Ţūzkhūrmātū",
+   "طوزخورماتو",
+   "طوز",
+   "طوز خورماتو"
+  ],
+  "en": "Tuz Khurmatu",
+  "fr": "Tuz Khurmatu",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "ام قصر"
+  ],
+  "en": "Umm Qasr",
+  "fr": "Umm Qasr",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "كلك",
+   "خبات"
+  ],
+  "en": "Xebat",
+  "fr": "Xebat",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "Zākhū",
+   "زاخو",
+   "قضاء زاخو"
+  ],
+  "en": "Zakho",
+  "fr": "Zakho",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "زاويتة"
+  ],
+  "en": "Zawitah",
+  "fr": "Zawitah",
+  "type": "city",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء عين تمر"
+  ],
+  "en": "Ain Al-Tamur District",
+  "fr": "Ain Al-Tamur District",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء الرصافة"
+  ],
+  "en": "Al Rusafa",
+  "fr": "Al Rusafa",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء الطارمية"
+  ],
+  "en": "Al Tarmia District",
+  "fr": "Al Tarmia District",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء بعاج"
+  ],
+  "en": "Al-Ba'aj District",
+  "fr": "Al-Ba'aj District",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء الجبايش"
+  ],
+  "en": "Al-Chibayish",
+  "fr": "Al-Chibayish",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء الدور"
+  ],
+  "en": "Al-Daur",
+  "fr": "Al-Daur",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء الحويجة"
+  ],
+  "en": "Al-Hawija District",
+  "fr": "Al-Hawija District",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء الهنديه"
+  ],
+  "en": "Al-Hindiya District",
+  "fr": "Al-Hindiya District",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء القائم"
+  ],
+  "en": "Al-Ka'im",
+  "fr": "Al-Ka'im",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء الخضر"
+  ],
+  "en": "Al-Khidir District",
+  "fr": "Al-Khidir District",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء المدائن"
+  ],
+  "en": "Al-Mada'in District",
+  "fr": "Al-Mada'in District",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء المحاويل"
+  ],
+  "en": "Al-Mahawil District",
+  "fr": "Al-Mahawil District",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء الميمونة"
+  ],
+  "en": "Al-Maimouna",
+  "fr": "Al-Maimouna",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "المجر الكبير",
+   "قضاء المجر الكبير"
+  ],
+  "en": "Al-Mejar Al-Kabi District",
+  "fr": "Al-Mejar Al-Kabi District",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء المدينة"
+  ],
+  "en": "Al-Midaina District",
+  "fr": "Al-Midaina District",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء المقدادية"
+  ],
+  "en": "Al-Muqdadiya District",
+  "fr": "Al-Muqdadiya District",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء النعمانية"
+  ],
+  "en": "Al-Na'maniya District",
+  "fr": "Al-Na'maniya District",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "محافظة القادسية",
+   "القادسية",
+   "الديوانية"
+  ],
+  "en": "Al-Qadisiyah",
+  "fr": "Qadisiyya",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء الرميثة"
+  ],
+  "en": "Al-Rumaitha",
+  "fr": "Al-Rumaitha",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء السلمان"
+  ],
+  "en": "Al-Salman",
+  "fr": "Al-Salman",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء الشرقاط"
+  ],
+  "en": "Al-Shirqat",
+  "fr": "Al-Shirqat",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء علي الغربي"
+  ],
+  "en": "Ali Al-Gharbi",
+  "fr": "Ali Al-Gharbi",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "العمادية"
+  ],
+  "en": "Amedi",
+  "fr": "Amedi",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "محافظة الأنبار",
+   "الانبار"
+  ],
+  "en": "Anbar",
+  "fr": "Al-Anbar",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "إربل"
+  ],
+  "en": "Arbil",
+  "fr": "Arbil",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "محافظة بابل",
+   "بابل"
+  ],
+  "en": "Babil",
+  "fr": "Babil",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء بيجي"
+  ],
+  "en": "Baiji",
+  "fr": "Baiji",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء بلد"
+  ],
+  "en": "Balad District",
+  "fr": "Balad District",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء باطوفا",
+   "قضاء باطوفة"
+  ],
+  "en": "Batifa",
+  "fr": "Batifa",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء دبس"
+  ],
+  "en": "Dabes",
+  "fr": "Dabes",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء دربنديخان",
+   "قضاء دربندخان"
+  ],
+  "en": "Darbandokeh District",
+  "fr": "Darbandokeh District",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "ذي قار",
+   "الناصرية"
+  ],
+  "en": "Dhi Qar",
+  "fr": "Dhi Qar",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "محافظة ديالى",
+   "ديالى"
+  ],
+  "en": "Diyala",
+  "fr": "Diyala",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء حديثة"
+  ],
+  "en": "Haditha",
+  "fr": "Haditha",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء الحمزة"
+  ],
+  "en": "Hamza District",
+  "fr": "Hamza District",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "كربلاء",
+   "قضاء كربلاء"
+  ],
+  "en": "Kerbala District",
+  "fr": "Kerbala District",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء ماوت"
+  ],
+  "en": "Mawat District",
+  "fr": "Mawat District",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "محافظة ميسان",
+   "ميسان"
+  ],
+  "en": "Maysan",
+  "fr": "Maysan",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "محافظة المثنى",
+   "المثنى"
+  ],
+  "en": "Muthanna",
+  "fr": "Al-Muthanna",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "محافظة نينوى",
+   "نينوى"
+  ],
+  "en": "Nineveh",
+  "fr": "Ninive",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء بينجوين",
+   "قضاء بنجوين"
+  ],
+  "en": "Penjwin District",
+  "fr": "Penjwin District",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء العزيزية"
+  ],
+  "en": "Qada Al-Azezia",
+  "fr": "Qada Al-Azezia",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء أبو غريب"
+  ],
+  "en": "Qada' Abu Ghurayb",
+  "fr": "Qada' Abu Ghurayb",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء دشتي هولير",
+   "قضاء سھل أربيل"
+  ],
+  "en": "Qada' Dashti Hawlayr",
+  "fr": "Qada' Dashti Hawlayr",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء حلبچة"
+  ],
+  "en": "Qada' Halabchah",
+  "fr": "Qada' Halabchah",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء جومان"
+  ],
+  "en": "Qada' Jawman",
+  "fr": "Qada' Jawman",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء خبات"
+  ],
+  "en": "Qada' Khabat",
+  "fr": "Qada' Khabat",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء سوران"
+  ],
+  "en": "Qada' Sawran",
+  "fr": "Qada' Sawran",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء سيد صادق"
+  ],
+  "en": "Qada' Sayyid Sadiq",
+  "fr": "Qada' Sayyid Sadiq",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء الأعظمية"
+  ],
+  "en": "Qada' al A`zamiyah",
+  "fr": "Qada' al A`zamiyah",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء السليمانية"
+  ],
+  "en": "Qada' as Sulaymaniyah",
+  "fr": "Qada' as Sulaymaniyah",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء ميركسور",
+   "قضاء ميركه سور"
+  ],
+  "en": "Qeza-i Mergasur",
+  "fr": "Qeza-i Mergasur",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء قرداغ",
+   "قضاء قرةداغ"
+  ],
+  "en": "Qeza-i Qeredagh",
+  "fr": "Qeza-i Qeredagh",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء رواندز",
+   "راوندوز"
+  ],
+  "en": "Qeza-i Ruwandiz",
+  "fr": "Qeza-i Ruwandiz",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء شارزور",
+   "قضاء شهرزور"
+  ],
+  "en": "Qeza-i Sharezur",
+  "fr": "Qeza-i Sharezur",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "صلاح الدين",
+   "محافظة صلاح الدين"
+  ],
+  "en": "Salah ad Din",
+  "fr": "Salah ad-Din",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء سيميل",
+   "قضاء سميل",
+   "سميل",
+   "سيميل"
+  ],
+  "en": "Semel District",
+  "fr": "Semel District",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء شقلاوة"
+  ],
+  "en": "Shaqlawa",
+  "fr": "Shaqlawa",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "محافظة السليمانية",
+   "السليمانية‎"
+  ],
+  "en": "Sulaymaniyah",
+  "fr": "As-Sulaymaniya",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء تلكيف",
+   "قضاء تل كيف"
+  ],
+  "en": "Tel Keppe District",
+  "fr": "Tel Keppe District",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "قضاء طوز"
+  ],
+  "en": "Tooz",
+  "fr": "district de Touz",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "محافظة واسط",
+   "واسط‎"
+  ],
+  "en": "Wasit",
+  "fr": "Wasit",
+  "type": "admin",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "أكادير",
+   "أغادير",
+   "أݣادير",
+   "أگادیر"
+  ],
+  "en": "Agadir",
+  "fr": "Agadir",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "الحسيمة"
+  ],
+  "en": "Al Hoceima",
+  "fr": "Al Hoceima",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "أزرو"
+  ],
+  "en": "Azrou",
+  "fr": "Azrou",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "بني ملال"
+  ],
+  "en": "Beni Mellal",
+  "fr": "Béni Mellal",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "بركان",
+   "إقليم بركان"
+  ],
+  "en": "Berkane",
+  "fr": "Berkane",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "الدار البيضاء",
+   "كازابلانكا",
+   "أنفا",
+   "إقليم الدار البيضاء"
+  ],
+  "en": "Casablanca",
+  "fr": "Casablanca",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "شفشاون"
+  ],
+  "en": "Chefchaouen",
+  "fr": "Chefchaouen",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "الداخلة‎"
+  ],
+  "en": "Dakhla",
+  "fr": "Dakhla",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "دبدو"
+  ],
+  "en": "Debdou",
+  "fr": "Debdou",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "الرشيدية‎",
+   "الرشيدية",
+   "إقليم الرشيدية"
+  ],
+  "en": "Errachidia",
+  "fr": "Errachidia",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "فاس",
+   "إقليم فاس"
+  ],
+  "en": "Fes",
+  "fr": "Fès",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "كلميمة"
+  ],
+  "en": "Goulmima",
+  "fr": "Goulmima",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "كلميم",
+   "ڭلميم",
+   "إقليم كلميم"
+  ],
+  "en": "Guelmim",
+  "fr": "Guelmim",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إفران",
+   "إقليم إفران"
+  ],
+  "en": "Ifrane",
+  "fr": "Ifrane",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "القنيطرة"
+  ],
+  "en": "Kenitra",
+  "fr": "Kénitra",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "خنيفرة"
+  ],
+  "en": "Khenifra",
+  "fr": "Khénifra",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "خريبكة",
+   "إقليم خريبكة"
+  ],
+  "en": "Khouribga",
+  "fr": "Khouribga",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "العرائش",
+   "إقليم العرائش"
+  ],
+  "en": "Larache",
+  "fr": "Larache",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "مراكش"
+  ],
+  "en": "Marrakesh",
+  "fr": "Marrakech",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "الجديدة"
+  ],
+  "en": "Mazaghan",
+  "fr": "El Jadida",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "مكناس"
+  ],
+  "en": "Meknes",
+  "fr": "Meknès",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "الصويرة",
+   "موكادور",
+   "موغادور"
+  ],
+  "en": "Mogador",
+  "fr": "Essaouira",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "الهراويين",
+   "المحمدية",
+   "إقليم المحمدية"
+  ],
+  "en": "Mohammedia",
+  "fr": "Mohammédia",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "الناظور",
+   "إقليم الناضور",
+   "إقليم الناظور"
+  ],
+  "en": "Nador",
+  "fr": "Nador",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "ورززات",
+   "إقليم ورزازات",
+   "إقليم ورززات"
+  ],
+  "en": "Ouarzazate",
+  "fr": "Ouarzazate",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "وادي لو"
+  ],
+  "en": "Oued Laou",
+  "fr": "Oued Laou",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "وادي زم",
+   "واد زم"
+  ],
+  "en": "Oued Zem",
+  "fr": "Oued Zem",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "وجدة",
+   "وجدة-أنكاد",
+   "وجدة-أنجاد"
+  ],
+  "en": "Oujda",
+  "fr": "Oujda",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "ولماس",
+   "أولماس"
+  ],
+  "en": "Oulmes",
+  "fr": "Oulmès",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "رباط",
+   "الرباط",
+   "إقليم الرباط"
+  ],
+  "en": "Rabat",
+  "fr": "Rabat",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "الرقادة",
+   "الركادة",
+   "الرگادة"
+  ],
+  "en": "Reggada",
+  "fr": "Reggada",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "آسفي",
+   "إقليم آسفي"
+  ],
+  "en": "Safi",
+  "fr": "Safi",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "سلا"
+  ],
+  "en": "Salé",
+  "fr": "Salé",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "سطات",
+   "إقليم سطات"
+  ],
+  "en": "Settat",
+  "fr": "Settat",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "سيدي إفني"
+  ],
+  "en": "Sidi Ifni",
+  "fr": "Sidi Ifni",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "سدي قاسم",
+   "إقليم سيدي قاسم"
+  ],
+  "en": "Sidi Kacem",
+  "fr": "Sidi Kacem",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "السمارة"
+  ],
+  "en": "Smara",
+  "fr": "Smara",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "طانطان",
+   "إقليم طانطان"
+  ],
+  "en": "Tan-Tan",
+  "fr": "Tan-Tan",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "طنجة"
+  ],
+  "en": "Tangier",
+  "fr": "Tanger",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "تارودانت",
+   "إقليم تارودانت"
+  ],
+  "en": "Taroudant",
+  "fr": "Taroudant",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "تازة",
+   "إقليم تازة"
+  ],
+  "en": "Taza",
+  "fr": "Taza",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "تزنيت",
+   "إقليم تيزنيت"
+  ],
+  "en": "Tiznit",
+  "fr": "Tiznit",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "تطوان"
+  ],
+  "en": "Tétouan",
+  "fr": "Tétouan",
+  "type": "city",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم أكادير إدا وتنان"
+  ],
+  "en": "Agadir-Ida-ou-Tnan",
+  "fr": "Agadir-Ida-ou-Tnan",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم الحوز"
+  ],
+  "en": "Al Haouz",
+  "fr": "Al-Haouz",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم الحسيمة"
+  ],
+  "en": "Al-Hoceima",
+  "fr": "Al-Hoceima",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم أوسرد"
+  ],
+  "en": "Aousserd",
+  "fr": "Aousserd",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم أسا - الزاك"
+  ],
+  "en": "Assa-Zag",
+  "fr": "Assa-Zag",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم أزيلال"
+  ],
+  "en": "Azilal",
+  "fr": "Azilal",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "بني ملال - خنيفرة"
+  ],
+  "en": "Beni Mellal-Khenifra",
+  "fr": "Béni Mellal-Khénifra",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم بني ملال"
+  ],
+  "en": "Beni-Mellal",
+  "fr": "Beni-Mellal",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم بنسليمان"
+  ],
+  "en": "Benslimane",
+  "fr": "Benslimane",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم برشيد"
+  ],
+  "en": "Berrechid Province",
+  "fr": "Berrechid Province",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم بوجدور"
+  ],
+  "en": "Boujdour",
+  "fr": "Boujdour",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم بولمان"
+  ],
+  "en": "Boulemane",
+  "fr": "Boulemane",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "الدار البيضاء - سطات"
+  ],
+  "en": "Casablanca-Settat",
+  "fr": "Casablanca-Settat",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم شفشاون"
+  ],
+  "en": "Chefchaouen Province",
+  "fr": "Chefchaouen",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم شيشاوة"
+  ],
+  "en": "Chichaoua",
+  "fr": "Chichaoua",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم شتوكة أيت باها"
+  ],
+  "en": "Chtouka-Ait-Baha",
+  "fr": "Chtouka-Ait-Baha",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "الدريوش"
+  ],
+  "en": "Driouch",
+  "fr": "Driouch",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم الحاجب"
+  ],
+  "en": "El-Hajeb",
+  "fr": "El-Hajeb",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم الجديدة"
+  ],
+  "en": "El-Jadida",
+  "fr": "El-Jadida",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم السمارة"
+  ],
+  "en": "Es Semara",
+  "fr": "Es-Semara",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "الصويرة",
+   "إقليم الصويرة"
+  ],
+  "en": "Essaouira",
+  "fr": "Essaouira",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم فحص - انجرة"
+  ],
+  "en": "Fahs-Anjra",
+  "fr": "Fahs-Anjra",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "فاس-مكناس"
+  ],
+  "en": "Fes-Meknes",
+  "fr": "Fès-Meknès",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "فكيك",
+   "إقليم فكيك",
+   "إقليم فجيج"
+  ],
+  "en": "Figuig",
+  "fr": "Figuig",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم الفقيه بن صالح"
+  ],
+  "en": "Fquih Ben Salah",
+  "fr": "Fquih Ben Salah",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "كلميم وادي نون",
+   "جهة كلميم وادي نون",
+   "جهة كلميم واد نون",
+   "كلميم واد نون"
+  ],
+  "en": "Guelmim-Oued Noun",
+  "fr": "Guelmim-Oued Noun",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم جرسيف"
+  ],
+  "en": "Guercif",
+  "fr": "Guercif",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم إنزكان أيت ملول"
+  ],
+  "en": "Inezgane-Ait Melloul",
+  "fr": "Inezgane-Ait Melloul",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم جرادة"
+  ],
+  "en": "Jerada",
+  "fr": "Jerada",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم قلعة السراغنة"
+  ],
+  "en": "Kelaa-Des-Sraghna",
+  "fr": "Kelaa-Des-Sraghna",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم القنيطرة"
+  ],
+  "en": "Kenitra Province",
+  "fr": "Kenitra",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم الخميسات"
+  ],
+  "en": "Khémisset",
+  "fr": "Khemisset",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم خنيفرة"
+  ],
+  "en": "Khénifra",
+  "fr": "Khenifra",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم العيون"
+  ],
+  "en": "Laayoune",
+  "fr": "Province de  Laâyoune",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "العيون - الساقية الحمراء"
+  ],
+  "en": "Laayoune-Sakia El Hamra",
+  "fr": "Laâyoune-Sakia El Hamra",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم مراكش",
+   "مراكش"
+  ],
+  "en": "Marrakech",
+  "fr": "Marrakech",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "مراكش آسفي"
+  ],
+  "en": "Marrakesh-Safi",
+  "fr": "Marrakech-Safi",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم مكناس"
+  ],
+  "en": "Meknès",
+  "fr": "Meknes",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم مولاي يعقوب"
+  ],
+  "en": "Moulay-Yacoub",
+  "fr": "Moulay-Yacoub",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم مديونة"
+  ],
+  "en": "Médiouna",
+  "fr": "Mediouna",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم النواصر"
+  ],
+  "en": "Nouaceur",
+  "fr": "Nouaceur",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "جهة الشرق"
+  ],
+  "en": "Oriental",
+  "fr": "Oriental",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم وادي الذهب"
+  ],
+  "en": "Oued-Ed-Dahab",
+  "fr": "Oued-Ed-Dahab",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم وجدة - أنكاد"
+  ],
+  "en": "Oujda-Angad",
+  "fr": "Oujda-Angad",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم سلا"
+  ],
+  "en": "Sale",
+  "fr": "Sale",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم صفرو"
+  ],
+  "en": "Sefrou",
+  "fr": "Sefrou",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم الصخيرات - تمارة"
+  ],
+  "en": "Skhirate-Temara",
+  "fr": "Skhirate-Temara",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "سوس ماسة"
+  ],
+  "en": "Souss-Massa",
+  "fr": "Souss-Massa",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم طنجة - أصيلا"
+  ],
+  "en": "Tanger-Assilah",
+  "fr": "Tanger-Assilah",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "طنجة - تطوان - الحسيمة"
+  ],
+  "en": "Tanger-Tetouan-Al Hoceima",
+  "fr": "Tanger-Tétouan-Al Hoceïma",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم تاونات"
+  ],
+  "en": "Taounate",
+  "fr": "Taounate",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم تاوريرت"
+  ],
+  "en": "Taourirt",
+  "fr": "Taourirt",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم طاطا"
+  ],
+  "en": "Tata",
+  "fr": "Tata",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم تطوان"
+  ],
+  "en": "Tetouan",
+  "fr": "Tetouan",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم تنغير‎‎"
+  ],
+  "en": "Tinghir Province",
+  "fr": "Tinghir Province",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إقليم زاكورة"
+  ],
+  "en": "Zagora",
+  "fr": "Zagora",
+  "type": "admin",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "أريانة‎",
+   "أريانة",
+   "اريانة"
+  ],
+  "en": "Aryanah",
+  "fr": "Ariana",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "باجة"
+  ],
+  "en": "Beja",
+  "fr": "Béja",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "بن عروس",
+   "ولاية بن عروس",
+   "سورع نب"
+  ],
+  "en": "Ben Arous",
+  "fr": "Ben Arous",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "بنڤردان"
+  ],
+  "en": "Ben Gardane",
+  "fr": "Benguerdene",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "بنزرت",
+   "بنزرت,",
+   "ولاية بنزرت"
+  ],
+  "en": "Bizerte",
+  "fr": "Bizerte",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "جمال"
+  ],
+  "en": "Djemmal",
+  "fr": "Djemmal",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "حومة السوق"
+  ],
+  "en": "Djerba",
+  "fr": "Houmt Souk",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "الحامة",
+   "ةماحلا",
+   "معتمدية الحامة"
+  ],
+  "en": "El Hamma",
+  "fr": "El Hamma",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "الكاف"
+  ],
+  "en": "El Kef",
+  "fr": "Le Kef",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "فريانة",
+   "ةنايرف",
+   "معتمدية فريانة"
+  ],
+  "en": "Feriana",
+  "fr": "Feriana",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "منزل بورقيبة"
+  ],
+  "en": "Ferryville",
+  "fr": "Ferryville",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "قابس",
+   "ولاية قابس",
+   "ڤابس"
+  ],
+  "en": "Gabès",
+  "fr": "Gabès",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ڤفصة",
+   "قفصة",
+   "ولاية قفصة"
+  ],
+  "en": "Gafsa",
+  "fr": "Gafsa",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "حمام الأنف"
+  ],
+  "en": "Hammam-Lif",
+  "fr": "Hammam-Lif",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "الحمامات",
+   "تامامحلا",
+   "معتمدية الحمامات"
+  ],
+  "en": "Hammamet",
+  "fr": "Hammamet",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "جندوبة",
+   "ولاية جندوبة",
+   "ةبودنج",
+   "معتمدية جندوبة"
+  ],
+  "en": "Jendouba",
+  "fr": "Jendouba",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "القيروان",
+   "ولاية القيروان"
+  ],
+  "en": "Kairouan",
+  "fr": "Kairouan",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "القصرين",
+   "ولاية القصرين"
+  ],
+  "en": "Kasserine",
+  "fr": "Kasserine",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "قبلي",
+   "ولاية قبلي"
+  ],
+  "en": "Kebili",
+  "fr": "Kébili",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "قليبية",
+   "ةيببيلق"
+  ],
+  "en": "Kelibia",
+  "fr": "Kelibia",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "حلق الوادي",
+   "يداولا قلح",
+   "معتمدية حلق الوادي"
+  ],
+  "en": "La Goulette",
+  "fr": "La Goulette",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "باردو",
+   "ودراب",
+   "معتمدية باردو"
+  ],
+  "en": "Le Bardo",
+  "fr": "Le Bardo",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "المهدية",
+   "ةيدهملا",
+   "معتمدية المهدية",
+   "ولاية المهدية"
+  ],
+  "en": "Mahdia",
+  "fr": "Mahdia",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "منوبة",
+   "ولاية منوبة"
+  ],
+  "en": "Manouba",
+  "fr": "Manouba",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "مساكن"
+  ],
+  "en": "Masakin",
+  "fr": "M'saken",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "مدنين",
+   "ولاية مدنين"
+  ],
+  "en": "Medenine",
+  "fr": "Médenine",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "المنستير",
+   "منستير",
+   "ريتسنملا",
+   "معتمدية المنستير",
+   "ولاية المنستير"
+  ],
+  "en": "Monastir",
+  "fr": "Monastir",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نابل",
+   "ولاية نابل",
+   "لبان",
+   "معتمدية نابل"
+  ],
+  "en": "Nabeul",
+  "fr": "Nabeul",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "رادس"
+  ],
+  "en": "Rades",
+  "fr": "Rades",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "صفاقس",
+   "ولاية صفاقس"
+  ],
+  "en": "Sfax",
+  "fr": "Sfax",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "سيدي بوزيد",
+   "ولاية سيدي بوزيد"
+  ],
+  "en": "Sidi Bouzid",
+  "fr": "Sidi Bouzid",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "سليانة",
+   "ولاية سليانة"
+  ],
+  "en": "Siliana",
+  "fr": "Siliana",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "سوسة",
+   "ولاية سوسة"
+  ],
+  "en": "Sousse",
+  "fr": "Sousse",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "سكرة"
+  ],
+  "en": "Sukrah",
+  "fr": "Sukrah",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "تطاوين",
+   "ولاية تطاوين"
+  ],
+  "en": "Tataouine",
+  "fr": "Tataouine",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ريج",
+   "طبلبة",
+   "ةبلبط",
+   "معتمدية طبلبة"
+  ],
+  "en": "Teboulba",
+  "fr": "Teboulba",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "توزر",
+   "ولاية توزر",
+   "رزوت",
+   "معتمدية توزر"
+  ],
+  "en": "Tozeur",
+  "fr": "Tozeur",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "تونس",
+   "ولاية تونس"
+  ],
+  "en": "Tunis",
+  "fr": "Tunis",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "زغوان",
+   "ولاية زغوان",
+   "ناوغز",
+   "معتمدية زغوان"
+  ],
+  "en": "Zaghouan",
+  "fr": "Zaghouan",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "جرجيس",
+   "سيجرج",
+   "معتمدية جرجيس"
+  ],
+  "en": "Zarzis",
+  "fr": "Zarzis",
+  "type": "city",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "معتمدية عقارب",
+   "عقارب"
+  ],
+  "en": "Agareb",
+  "fr": "Agareb",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "مهارد نيع",
+   "معتمدية عين دراهم",
+   "عين دراهم"
+  ],
+  "en": "Ain Draham",
+  "fr": "Ain Draham",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةدوكا",
+   "معتمدية أكودة",
+   "أكودة"
+  ],
+  "en": "Akouda",
+  "fr": "Akouda",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نودمع",
+   "معتمدية عمدون",
+   "عمدون"
+  ],
+  "en": "Amdoun",
+  "fr": "Amdoun",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "أريانة",
+   "ولاية أريانة"
+  ],
+  "en": "Ariana",
+  "fr": "Ariana",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "رحبلا باب",
+   "معتمدية باب البحر",
+   "باب البحر"
+  ],
+  "en": "Bab El Bhar",
+  "fr": "Bab El Bhar",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةقيوس باب",
+   "معتمدية باب سويقة",
+   "باب سويقة"
+  ],
+  "en": "Bab Souika",
+  "fr": "Bab Souika",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ناوعوب ةطلب"
+  ],
+  "en": "Balta - Bou Aouane",
+  "fr": "Balta - Bou Aouane",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "وقرب",
+   "معتمدية برقو",
+   "برقو"
+  ],
+  "en": "Bargou",
+  "fr": "Bargou",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةطلاقبلا",
+   "معتمدية البقالطة",
+   "البقالطة"
+  ],
+  "en": "Bekalta",
+  "fr": "Bekalta",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ريخلب",
+   "معتمدية بلخير",
+   "بلخير"
+  ],
+  "en": "Belkhir",
+  "fr": "Belkhir",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةلبنب",
+   "معتمدية بنبلة",
+   "بنبلة"
+  ],
+  "en": "Bembla",
+  "fr": "Bembla",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نادرقنب"
+  ],
+  "en": "Ben Guerdane",
+  "fr": "Ben Guerdane",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ناسح ينب",
+   "معتمدية بني حسان",
+   "بني حسان"
+  ],
+  "en": "Beni Hassen",
+  "fr": "Beni Hassen",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "دلاخ ينب",
+   "معتمدية بني خلاد",
+   "بني خلاد"
+  ],
+  "en": "Beni Khalled",
+  "fr": "Beni Khalled",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "شادخ ينب"
+  ],
+  "en": "Beni Khedech",
+  "fr": "Beni Khedech",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "رايخ ينب",
+   "معتمدية بني خيار",
+   "بني خيار"
+  ],
+  "en": "Beni khiar",
+  "fr": "Beni khiar",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "يفحلا رئب",
+   "معتمدية بئر الحفي",
+   "بئر الحفي"
+  ],
+  "en": "Bir El Hafey",
+  "fr": "Bir El Hafey",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "رمحلأا رئب",
+   "معتمدية بئر الأحمر",
+   "بئر الأحمر"
+  ],
+  "en": "Bir Lahmar",
+  "fr": "Bir Lahmar",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةقراشم رئب",
+   "معتمدية بئر مشارقة",
+   "بئر مشارقة"
+  ],
+  "en": "Bir Mchergua",
+  "fr": "Bir Mchergua",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "بئر علي بن خليفة",
+   "معتمدية بئر علي بن خليفة"
+  ],
+  "en": "Bir ali Ben Kelifa",
+  "fr": "Bir ali Ben Kelifa",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيلامشلا ترزنب",
+   "معتمدية بنزرت الشمالية",
+   "بنزرت الشمالية"
+  ],
+  "en": "Bizerte Nord",
+  "fr": "Bizerte Nord",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيبونجلا ترزنب",
+   "معتمدية بنزرت الجنوبية",
+   "بنزرت الجنوبية"
+  ],
+  "en": "Bizerte Sud",
+  "fr": "Bizerte Sud",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "يرماعلا جرب",
+   "معتمدية برج العامري",
+   "برج العامري"
+  ],
+  "en": "Borj Amri",
+  "fr": "Borj Amri",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةدارعوب",
+   "معتمدية بو عرادة",
+   "بو عرادة"
+  ],
+  "en": "Bou Arada",
+  "fr": "Bou Arada",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "بوقرعوب",
+   "معتمدية بو عرقوب",
+   "بو عرقوب"
+  ],
+  "en": "Bou Argoub",
+  "fr": "Bou Argoub",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "سادرموب",
+   "معتمدية بو مرداس",
+   "بو مرداس"
+  ],
+  "en": "Bou Merdès",
+  "fr": "Bou Merdès",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نيتاسبلا لهموب",
+   "معتمدية بو مهل البساتين",
+   "بو مهل البساتين"
+  ],
+  "en": "Bou Mhel El Bassatine",
+  "fr": "Bou Mhel El Bassatine",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ملاسوب"
+  ],
+  "en": "Bou Salem",
+  "fr": "Bou Salem",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةشيفوب",
+   "معتمدية بو فيشة",
+   "بو فيشة"
+  ],
+  "en": "Bouficha",
+  "fr": "Bouficha",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "بوحجلة",
+   "معتمدية بو حجلة",
+   "بو حجلة"
+  ],
+  "en": "Bouhajla",
+  "fr": "Bouhajla",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "سيوروب"
+  ],
+  "en": "Bourouis",
+  "fr": "Bourouis",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "باجة",
+   "ولاية باجة"
+  ],
+  "en": "Béja",
+  "fr": "Béja",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيلامشلا ةجاب",
+   "معتمدية باجة الشمالية",
+   "باجة الشمالية"
+  ],
+  "en": "Béja Nord",
+  "fr": "Béja Nord",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيبونجلا ةجاب"
+  ],
+  "en": "Béja Sud",
+  "fr": "Béja Sud",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "جاطرق",
+   "معتمدية قرطاج",
+   "قرطاج"
+  ],
+  "en": "Carthage",
+  "fr": "Délégation de Carthage",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ركسع دلاوأ ةلابس",
+   "معتمدية سبالة أولاد عسكر",
+   "سبالة أولاد عسكر"
+  ],
+  "en": "Cebalet Ouled Asker",
+  "fr": "Cebalet Ouled Asker",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةباشلا"
+  ],
+  "en": "Chebba",
+  "fr": "Chebba",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نابرش",
+   "معتمدية شربان",
+   "شربان"
+  ],
+  "en": "Chorbane",
+  "fr": "Chorbane",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ءارضخلا يح",
+   "معتمدية حي الخضراء",
+   "حي الخضراء"
+  ],
+  "en": "Cité El Khadhra",
+  "fr": "Cité El Khadhra",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نماضتلا يح",
+   "معتمدية حي التضامن",
+   "حي التضامن"
+  ],
+  "en": "Cité Ettadhamen",
+  "fr": "Cité Ettadhamen",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ينامهدلا",
+   "معتمدية الدهماني",
+   "الدهماني"
+  ],
+  "en": "Dahmani",
+  "fr": "Dahmani",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "يرهفلا نابعش راد",
+   "معتمدية دار شعبان الفهري",
+   "دار شعبان الفهري"
+  ],
+  "en": "Dar Châabane El Fehri",
+  "fr": "Dar Châabane El Fehri",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "شاقد",
+   "معتمدية دقاش",
+   "دقاش"
+  ],
+  "en": "Degach",
+  "fr": "Degach",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةبيهذ",
+   "معتمدية ذهيبة",
+   "ذهيبة"
+  ],
+  "en": "Dhehiba",
+  "fr": "Dhehiba",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "دولجلا لبج",
+   "معتمدية جبل الجلود",
+   "جبل الجلود"
+  ],
+  "en": "Djebel Djelloud",
+  "fr": "Djebel Djelloud",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "جبنيانة",
+   "معتمدية جبنيانة"
+  ],
+  "en": "Djebeniana",
+  "fr": "Djebeniana",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةديدجلا",
+   "معتمدية الجديدة",
+   "الجديدة"
+  ],
+  "en": "Djedeida",
+  "fr": "Djedeida",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نايلدج"
+  ],
+  "en": "Djedeliane",
+  "fr": "Djedeliane",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ميجأ ةبرج"
+  ],
+  "en": "Djerba Ajim",
+  "fr": "Djerba Ajim",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "قوسلا ةموح ةبرج"
+  ],
+  "en": "Djerba Houmet Souk",
+  "fr": "Djerba Houmet Souk",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نوديم ةبرج"
+  ],
+  "en": "Djerba Midoun",
+  "fr": "Djerba Midoun",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةصيرجلا",
+   "معتمدية الجريصة",
+   "الجريصة"
+  ],
+  "en": "Djerissa",
+  "fr": "Djerissa",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نيموج"
+  ],
+  "en": "Djoumine",
+  "fr": "Djoumine",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "رشيه راود",
+   "معتمدية دوار هيشر",
+   "دوار هيشر"
+  ],
+  "en": "Douar Hicher",
+  "fr": "Douar Hicher",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيلامشلا زود"
+  ],
+  "en": "Douz Nord",
+  "fr": "Douz Nord",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيبونجلا زود",
+   "معتمدية دوز الجنوبية",
+   "دوز الجنوبية"
+  ],
+  "en": "Douz Sud",
+  "fr": "Douz Sud",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "راطقلا",
+   "معتمدية القطار",
+   "القطار"
+  ],
+  "en": "EL Guetar",
+  "fr": "EL Guetar",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "معتمدية الوسلاتية",
+   "الوسلاتية"
+  ],
+  "en": "EL Ouslatia",
+  "fr": "EL Ouslatia",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "معتمدية الشبيكة",
+   "الشبيكة"
+  ],
+  "en": "Echebika",
+  "fr": "Echebika",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "معتمدية الشراردة",
+   "الشراردة"
+  ],
+  "en": "Echrarda",
+  "fr": "Echrarda",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيلاعلا",
+   "معتمدية العالية",
+   "العالية"
+  ],
+  "en": "El Alia",
+  "fr": "El Alia",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "معتمدية العلا",
+   "العلا",
+   "العلاء"
+  ],
+  "en": "El Alâa",
+  "fr": "El Alâa",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "معتمدية العامرة",
+   "العامرة"
+  ],
+  "en": "El Amra",
+  "fr": "El Amra",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةسورعلا",
+   "معتمدية العروسة",
+   "العروسة"
+  ],
+  "en": "El Aroussa",
+  "fr": "El Aroussa",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نويعلا"
+  ],
+  "en": "El Ayoun",
+  "fr": "El Ayoun",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ناطبلا",
+   "معتمدية البطان",
+   "البطان"
+  ],
+  "en": "El Battane",
+  "fr": "El Battane",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "مجلا",
+   "معتمدية الجم",
+   "الجم"
+  ],
+  "en": "El Djem",
+  "fr": "El Djem",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "صحفلا",
+   "معتمدية الفحص",
+   "الفحص"
+  ],
+  "en": "El Fahs",
+  "fr": "El Fahs",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيراوهلا",
+   "معتمدية الهوارية",
+   "الهوارية"
+  ],
+  "en": "El Haouaria",
+  "fr": "El Haouaria",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "معتمدية الحنشة",
+   "الحنشة"
+  ],
+  "en": "El Hencha",
+  "fr": "El Hencha",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيرئارحلا",
+   "معتمدية الحرائرية",
+   "الحرائرية"
+  ],
+  "en": "El Hrairia",
+  "fr": "El Hrairia",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيرابكلا",
+   "معتمدية الكبارية",
+   "الكبارية"
+  ],
+  "en": "El Kabaria",
+  "fr": "El Kabaria",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "بيركلا"
+  ],
+  "en": "El Krib",
+  "fr": "El Krib",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "رصقلا",
+   "معتمدية القصر",
+   "القصر"
+  ],
+  "en": "El Ksar",
+  "fr": "El Ksar",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "روصقلا",
+   "معتمدية القصور",
+   "القصور"
+  ],
+  "en": "El Ksour",
+  "fr": "El Ksour",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "هزنملا",
+   "معتمدية المنزه",
+   "المنزه"
+  ],
+  "en": "El Menzah",
+  "fr": "El Menzah",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيوطملا",
+   "معتمدية المطوية",
+   "المطوية"
+  ],
+  "en": "El Metouia",
+  "fr": "El Metouia",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةديملا",
+   "معتمدية الميدة",
+   "الميدة"
+  ],
+  "en": "El Mida",
+  "fr": "El Mida",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةلهينملا",
+   "معتمدية المنيهلة",
+   "المنيهلة"
+  ],
+  "en": "El Mnihla",
+  "fr": "El Mnihla",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "جورملا",
+   "معتمدية المروج",
+   "المروج"
+  ],
+  "en": "El Mourouj",
+  "fr": "El Mourouj",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نارمعلا",
+   "معتمدية العمران",
+   "العمران"
+  ],
+  "en": "El Omrane",
+  "fr": "El Omrane",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ىلعلاا نارمعلا",
+   "معتمدية العمران الأعلى",
+   "العمران الأعلى"
+  ],
+  "en": "El Omrane Supérieur",
+  "fr": "El Omrane Supérieur",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيدرولا",
+   "معتمدية الوردية",
+   "الوردية"
+  ],
+  "en": "El Ouardia",
+  "fr": "El Ouardia",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "روظانلا"
+  ],
+  "en": "En-Nadhour",
+  "fr": "En-Nadhour",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةضيفنلا"
+  ],
+  "en": "Enfidha",
+  "fr": "Enfidha",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيحورلا",
+   "معتمدية الروحية",
+   "الروحية"
+  ],
+  "en": "Er-Rouhia",
+  "fr": "Er-Rouhia",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "سرسلا"
+  ],
+  "en": "Es-Sers",
+  "fr": "Es-Sers",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "يساوسلا",
+   "معتمدية السواسي",
+   "السواسي"
+  ],
+  "en": "Essouassi",
+  "fr": "Essouassi",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ريرحتلا",
+   "معتمدية التحرير",
+   "التحرير"
+  ],
+  "en": "Ettahrir",
+  "fr": "Ettahrir",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةبيرزلا",
+   "معتمدية الزريبة",
+   "الزريبة"
+  ],
+  "en": "Ez-Zeriba",
+  "fr": "Ez-Zeriba",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ءارهزلا",
+   "معتمدية الزهراء",
+   "الزهراء"
+  ],
+  "en": "Ezzahra",
+  "fr": "Ezzahra",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "روهزلا",
+   "معتمدية الزهور",
+   "الزهور"
+  ],
+  "en": "Ezzouhour",
+  "fr": "Ezzouhour",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "راوف",
+   "معتمدية الفوار",
+   "الفوار",
+   "فوار"
+  ],
+  "en": "Faouar",
+  "fr": "Faouar",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةنانرف"
+  ],
+  "en": "Fernana",
+  "fr": "Fernana",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةناشوف",
+   "معتمدية فوشانة",
+   "فوشانة"
+  ],
+  "en": "Fouchana",
+  "fr": "Fouchana",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةناسوف"
+  ],
+  "en": "Foussana",
+  "fr": "Foussana",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةنيدملا سباق",
+   "معتمدية قابس المدينة",
+   "قابس المدينة"
+  ],
+  "en": "Gabes Medina",
+  "fr": "Gabes Medina",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيبرغلا سباق",
+   "معتمدية قابس الغربية",
+   "قابس الغربية"
+  ],
+  "en": "Gabes Ouest",
+  "fr": "Gabes Ouest",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيبونجلا سباق",
+   "معتمدية قابس الجنوبية",
+   "قابس الجنوبية"
+  ],
+  "en": "Gabes Sud",
+  "fr": "Gabes Sud",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيلامشلا ةصفق",
+   "معتمدية قفصة الشمالية",
+   "قفصة الشمالية"
+  ],
+  "en": "Gafsa Nord",
+  "fr": "Gafsa Nord",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيبونجلا ةصفق"
+  ],
+  "en": "Gafsa Sud",
+  "fr": "Gafsa Sud",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "روفعق",
+   "معتمدية قعفور",
+   "قعفور"
+  ],
+  "en": "Gaâfour",
+  "fr": "Gaâfour",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "شونغ",
+   "معتمدية غنوش",
+   "غنوش"
+  ],
+  "en": "Ghanouch",
+  "fr": "Ghanouch",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "حلملا راغ",
+   "معتمدية غار الملح",
+   "غار الملح"
+  ],
+  "en": "Ghar El Meleh",
+  "fr": "Ghar El Meleh",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ءامدلا راغ",
+   "معتمدية غار الدماء",
+   "غار الدماء"
+  ],
+  "en": "Ghardimaou",
+  "fr": "Ghardimaou",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةلازغ"
+  ],
+  "en": "Ghezala",
+  "fr": "Ghezala",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نسارمغ",
+   "معتمدية غمراسن",
+   "غمراسن"
+  ],
+  "en": "Ghomrassen",
+  "fr": "Ghomrassen",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "معتمدية الغريبة",
+   "الغريبة"
+  ],
+  "en": "Ghraiba",
+  "fr": "Ghraiba",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "طلابق"
+  ],
+  "en": "Goubellat",
+  "fr": "Goubellat",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيلابمرق",
+   "معتمدية قرمبالية",
+   "قرمبالية",
+   "معتمدية قرنبالية",
+   "قرنبالية"
+  ],
+  "en": "Grombalia",
+  "fr": "Grombalia",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "حفوز",
+   "معتمدية حفوز"
+  ],
+  "en": "Haffouz",
+  "fr": "Haffouz",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "حاجب العيون",
+   "معتمدية حاجب العيون"
+  ],
+  "en": "Hajeb el Ayoun",
+  "fr": "Hajeb el Ayoun",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "طشلا مامح",
+   "معتمدية حمام الشط",
+   "حمام الشط"
+  ],
+  "en": "Hammam Chôtt",
+  "fr": "Hammam Chôtt",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "زازغلأا مامح",
+   "معتمدية حمام الأغزاز",
+   "حمام الأغزاز",
+   "معتمدية حمام الغزاز",
+   "حمام الغزاز"
+  ],
+  "en": "Hammam El Guezaz",
+  "fr": "Hammam El Guezaz",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "فنلأا مامح",
+   "معتمدية حمام الأنف",
+   "حمام الأنف"
+  ],
+  "en": "Hammam Lif",
+  "fr": "Hammam Lif",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةسوس مامح",
+   "معتمدية حمام سوسة",
+   "حمام سوسة"
+  ],
+  "en": "Hammam Sousse",
+  "fr": "Hammam Sousse",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ديرفلا يساح",
+   "معتمدية حاسي الفريد",
+   "حاسي الفريد"
+  ],
+  "en": "Hassi Ferid",
+  "fr": "Hassi Ferid",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةوزح",
+   "معتمدية حزوة",
+   "حزوة"
+  ],
+  "en": "Hazoua",
+  "fr": "Hazoua",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةريبه",
+   "معتمدية هبيرة",
+   "هبيرة"
+  ],
+  "en": "Hebira",
+  "fr": "Hebira",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةلقره",
+   "معتمدية هرقلة",
+   "هرقلة"
+  ],
+  "en": "Hergla",
+  "fr": "Hergla",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةرديح"
+  ],
+  "en": "Hidra",
+  "fr": "Hidra",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "لامج",
+   "معتمدية جمال",
+   "جمال"
+  ],
+  "en": "Jammel",
+  "fr": "Jammel",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيلامشلا ةبودنج"
+  ],
+  "en": "Jendouba Nord",
+  "fr": "Jendouba Nord",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةملج",
+   "معتمدية جلمة",
+   "جلمة"
+  ],
+  "en": "Jilma",
+  "fr": "Jilma",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "معتمدية القيروان الشمالية",
+   "القيروان الشمالية"
+  ],
+  "en": "Kairouan Nord",
+  "fr": "Kairouan Nord",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "معتمدية القيروان الجنوبية",
+   "القيروان الجنوبية"
+  ],
+  "en": "Kairouan Sud",
+  "fr": "Kairouan Sud",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ىربكلا ةعلقلا",
+   "معتمدية القلعة الكبرى",
+   "القلعة الكبرى"
+  ],
+  "en": "Kalaâ Kebira",
+  "fr": "Kalaâ Kebira",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ىرغصلا ةعلقلا",
+   "معتمدية القلعة الصغرى",
+   "القلعة الصغرى"
+  ],
+  "en": "Kalaâ Seghira",
+  "fr": "Kalaâ Seghira",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "سلدنلأا ةعلق",
+   "معتمدية قلعة الأندلس",
+   "قلعة الأندلس"
+  ],
+  "en": "Kalaât El Andalous",
+  "fr": "Kalaât El Andalous",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ءابصخلا ةعلقلا",
+   "معتمدية القلعة الخصباء",
+   "القلعة الخصباء"
+  ],
+  "en": "Kalâat Khasbah",
+  "fr": "Kalâat Khasbah",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نانس ةعلق",
+   "معتمدية قلعة سنان",
+   "قلعة سنان"
+  ],
+  "en": "Kalâat Snan",
+  "fr": "Kalâat Snan",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيلامشلا نيرصقلا",
+   "معتمدية القصرين الشمالية",
+   "القصرين الشمالية"
+  ],
+  "en": "Kasserine Nord",
+  "fr": "Kasserine Nord",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيبونجلا نيرصقلا",
+   "معتمدية القصرين الجنوبية",
+   "القصرين الجنوبية"
+  ],
+  "en": "Kasserine Sud",
+  "fr": "Kasserine Sud",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيلامشلا يلبق",
+   "معتمدية قبلي الشمالية",
+   "قبلي الشمالية"
+  ],
+  "en": "Kebeli Nord",
+  "fr": "Kebeli Nord",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيبونجلا يلبق",
+   "معتمدية قبلي الجنوبية",
+   "قبلي الجنوبية"
+  ],
+  "en": "Kebili Sud",
+  "fr": "Kebili Sud",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "الكاف",
+   "ولاية الكاف"
+  ],
+  "en": "Kef",
+  "fr": "Kef",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيقرشلا فاكلا",
+   "معتمدية الكاف الشرقية",
+   "الكاف الشرقية"
+  ],
+  "en": "Kef Est",
+  "fr": "Kef Est",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيبرغلا فاكلا"
+  ],
+  "en": "Kef Ouest",
+  "fr": "Kef Ouest",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "قرقنة",
+   "معتمدية قرقنة"
+  ],
+  "en": "Kerkenah",
+  "fr": "Kerkenah",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ىرسك",
+   "معتمدية كسرى",
+   "كسرى"
+  ],
+  "en": "Kesra",
+  "fr": "Kesra",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "رادنك",
+   "معتمدية كندار",
+   "كندار"
+  ],
+  "en": "Kondar",
+  "fr": "Kondar",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةبرق",
+   "معتمدية قربة",
+   "قربة"
+  ],
+  "en": "Korba",
+  "fr": "Korba",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "للاه رصق",
+   "معتمدية قصر هلال",
+   "قصر هلال"
+  ],
+  "en": "Ksar Helal",
+  "fr": "Ksar Helal",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ينويدملا ةبيصق",
+   "معتمدية قصيبة المديوني",
+   "قصيبة المديوني"
+  ],
+  "en": "Ksibet El Mediouni",
+  "fr": "Ksibet El Mediouni",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "فاسلا روصق",
+   "معتمدية قصور الساف",
+   "قصور الساف"
+  ],
+  "en": "Ksour Essef",
+  "fr": "Ksour Essef",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ىسرملا",
+   "المرسى",
+   "معتمدية المرسى"
+  ],
+  "en": "La Marsa",
+  "fr": "La Marsa",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةنيدملا",
+   "معتمدية المدينة",
+   "المدينة"
+  ],
+  "en": "La Medina",
+  "fr": "La Medina",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةديدجلا ةنيدملا",
+   "معتمدية المدينة الجديدة",
+   "المدينة الجديدة"
+  ],
+  "en": "La Nouvelle Medina",
+  "fr": "La Nouvelle Medina",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "مركلا",
+   "معتمدية الكرم",
+   "الكرم"
+  ],
+  "en": "Le Kram",
+  "fr": "Le Kram",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةنيدملاةنايرا",
+   "معتمدية أريانة المدينة",
+   "أريانة المدينة"
+  ],
+  "en": "L’Ariana Ville",
+  "fr": "L’Ariana Ville",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "المحرس"
+  ],
+  "en": "Mahres",
+  "fr": "Mahres",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "سابعلاب لجام",
+   "معتمدية ماجل بالعباس",
+   "ماجل بالعباس"
+  ],
+  "en": "Majel Bel Abbès",
+  "fr": "Majel Bel Abbès",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "رثكم",
+   "مكثر"
+  ],
+  "en": "Makthar",
+  "fr": "Makthar",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةبونم"
+  ],
+  "en": "Mannouba",
+  "fr": "Mannouba",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ثرام",
+   "معتمدية مارث",
+   "مارث"
+  ],
+  "en": "Mareth",
+  "fr": "Mareth",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "رطام",
+   "معتمدية ماطر",
+   "ماطر"
+  ],
+  "en": "Mateur",
+  "fr": "Mateur",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةطامطم",
+   "معتمدية مطماطة",
+   "مطماطة"
+  ],
+  "en": "Matmata",
+  "fr": "Matmata",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةليضملا",
+   "معتمدية المظيلة",
+   "المظيلة",
+   "المضيلة"
+  ],
+  "en": "Mdhila",
+  "fr": "Mdhila",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيلامشلا نيندم"
+  ],
+  "en": "Medenine Nord",
+  "fr": "Medenine Nord",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيبونجلا نيندم",
+   "معتمدية مدنين االجنوبية",
+   "مدنين الجنوبية"
+  ],
+  "en": "Medenine Sud",
+  "fr": "Medenine Sud",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "بابلا زاجم",
+   "معتمدية مجاز الباب",
+   "مجاز الباب"
+  ],
+  "en": "Medjez El Bab",
+  "fr": "Medjez El Bab",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نيرقم",
+   "معتمدية مقرين",
+   "مقرين"
+  ],
+  "en": "Megrine",
+  "fr": "Megrine",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "يسانكملا",
+   "معتمدية المكناسي",
+   "المكناسي"
+  ],
+  "en": "Meknassy",
+  "fr": "Meknassy",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "شلولم",
+   "معتمدية ملولش",
+   "ملولش"
+  ],
+  "en": "Melloulech",
+  "fr": "Melloulech",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةبيقروب لزنم"
+  ],
+  "en": "Menzel Bourguiba",
+  "fr": "Menzel Bourguiba",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نايزوب لزنم",
+   "معتمدية منزل بو زيان",
+   "منزل بو زيان"
+  ],
+  "en": "Menzel Bouzaïenne",
+  "fr": "Menzel Bouzaïenne",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةفلزوب لزنم",
+   "معتمدية منزل بو زلفة",
+   "منزل بو زلفة"
+  ],
+  "en": "Menzel Bouzelfa",
+  "fr": "Menzel Bouzelfa",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "منزل شاكر",
+   "معتمدية منزل شاكر"
+  ],
+  "en": "Menzel Chaker",
+  "fr": "Menzel Chaker",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ليمج لزنم",
+   "معتمدية منزل جميل",
+   "منزل جميل"
+  ],
+  "en": "Menzel Djemil",
+  "fr": "Menzel Djemil",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "بيبحلا لزنم"
+  ],
+  "en": "Menzel El Habib",
+  "fr": "Menzel El Habib",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ميمت لزنم",
+   "معتمدية منزل تميم",
+   "منزل تميم"
+  ],
+  "en": "Menzel Temime",
+  "fr": "Menzel Temime",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "يولتملا",
+   "معتمدية المتلوي",
+   "المتلوي"
+  ],
+  "en": "Metlaoui",
+  "fr": "Metlaoui",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةنوزملا",
+   "معتمدية المزونة",
+   "المزونة"
+  ],
+  "en": "Mezzouna",
+  "fr": "Mezzouna",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيدمحملا",
+   "معتمدية المحمدية",
+   "المحمدية"
+  ],
+  "en": "Mohamedia",
+  "fr": "Mohamedia",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نينكملا",
+   "معتمدية المكنين",
+   "المكنين"
+  ],
+  "en": "Moknine",
+  "fr": "Moknine",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "قانرم",
+   "معتمدية مرناق",
+   "مرناق"
+  ],
+  "en": "Mornag",
+  "fr": "Mornag",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيقانرملا",
+   "معتمدية المرناقية",
+   "المرناقية"
+  ],
+  "en": "Mornaguia",
+  "fr": "Mornaguia",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نكاسم",
+   "معتمدية مساكن",
+   "مساكن"
+  ],
+  "en": "M’saken",
+  "fr": "M’saken",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نصر الل",
+   "معتمدية نصر الله",
+   "نصر الله"
+  ],
+  "en": "Nasrallah",
+  "fr": "Nasrallah",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ربن"
+  ],
+  "en": "Nebeur",
+  "fr": "Nebeur",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةطفن",
+   "معتمدية نفطة",
+   "نفطة"
+  ],
+  "en": "Nefta",
+  "fr": "Nefta",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةزفن",
+   "معتمدية نفزة",
+   "نفزة"
+  ],
+  "en": "Nefza",
+  "fr": "Nefza",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةديدجلا ةطامطم",
+   "معتمدية مطماطة الجديدة",
+   "مطماطة الجديدة"
+  ],
+  "en": "Nouvelle Matmata",
+  "fr": "Nouvelle Matmata",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ليللا يداو",
+   "معتمدية وادي الليل",
+   "وادي الليل"
+  ],
+  "en": "Oued Ellil",
+  "fr": "Oued Ellil",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "زيلم يداو"
+  ],
+  "en": "Oued Meliz",
+  "fr": "Oued Meliz",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نينادرولا",
+   "معتمدية الوردانين",
+   "الوردانين"
+  ],
+  "en": "Ouerdanine",
+  "fr": "Ouerdanine",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "خماش دلاوأ",
+   "معتمدية أولاد شامخ",
+   "أولاد شامخ"
+  ],
+  "en": "Ouled Chamekh",
+  "fr": "Ouled Chamekh",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "زوفح دلاوأ",
+   "معتمدية أولاد حفوز",
+   "أولاد حفوز"
+  ],
+  "en": "Ouled Haffouz",
+  "fr": "Ouled Haffouz",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "سئارعلا مأ",
+   "معتمدية أم العرائس",
+   "أم العرائس",
+   "أم العرايس"
+  ],
+  "en": "Oum El Araies",
+  "fr": "Oum El Araies",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "سدار",
+   "معتمدية رادس",
+   "رادس"
+  ],
+  "en": "Radès",
+  "fr": "Radès",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "داور"
+  ],
+  "en": "Raoued",
+  "fr": "Raoued",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "لبجلا سار"
+  ],
+  "en": "Ras Djebel",
+  "fr": "Ras Djebel",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "فيدرلا"
+  ],
+  "en": "Redeyef",
+  "fr": "Redeyef",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "باقرلا",
+   "معتمدية الرقاب",
+   "الرقاب"
+  ],
+  "en": "Regueb",
+  "fr": "Regueb",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةدامر",
+   "معتمدية رمادة",
+   "رمادة"
+  ],
+  "en": "Remada",
+  "fr": "Remada",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نيلحاسلا",
+   "معتمدية الساحلين",
+   "الساحلين"
+  ],
+  "en": "Sahline",
+  "fr": "Sahline",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "معتمدية ساقية الدائر",
+   "ساقية الدائر"
+  ],
+  "en": "Sakiet Eddaïer",
+  "fr": "Sakiet Eddaïer",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "معتمدية ساقية الزيت",
+   "ساقية الزيت"
+  ],
+  "en": "Sakiet Ezzit",
+  "fr": "Sakiet Ezzit",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "فسوي يديس ةيقاس",
+   "معتمدية ساقية سيدي يوسف",
+   "ساقية سيدي يوسف"
+  ],
+  "en": "Sakiet Sidi Youssef",
+  "fr": "Sakiet Sidi Youssef",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "فاوص",
+   "معتمدية صواف",
+   "صواف"
+  ],
+  "en": "Saouaf",
+  "fr": "Saouaf",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "رجحوب - ةطمل - ةدايص",
+   "معتمدية صيادة-لمطة-بو حجر",
+   "صيادة-لمطة-بو حجر"
+  ],
+  "en": "Sayada-Lamta Bou-Hjar",
+  "fr": "Sayada-Lamta Bou-Hjar",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةلطيبس",
+   "معتمدية سبيطلة",
+   "سبيطلة"
+  ],
+  "en": "Sbeitla",
+  "fr": "Sbeitla",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةبيبس"
+  ],
+  "en": "Sbiba",
+  "fr": "Sbiba",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "السبيخة",
+   "معتمدية السبيخة"
+  ],
+  "en": "Sbikha",
+  "fr": "Sbikha",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نانجس"
+  ],
+  "en": "Sedjnane",
+  "fr": "Sedjnane",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "صفاقس الغريبة",
+   "معتمدية صفاقس الغربية",
+   "صفاقس الغربية"
+  ],
+  "en": "Sfax Ouest",
+  "fr": "Sfax Ouest",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "معتمدية صفاقس الجنوبية",
+   "صفاقس الجنوبية"
+  ],
+  "en": "Sfax Sud",
+  "fr": "Sfax Sud",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "معتمدية صفاقس المدينة",
+   "صفاقس المدينة"
+  ],
+  "en": "Sfax Ville",
+  "fr": "Sfax Ville",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نوع نب يلع يديس",
+   "معتمدية سيدي علي بن عون",
+   "سيدي علي بن عون"
+  ],
+  "en": "Sidi Ali Ben Aoûn",
+  "fr": "Sidi Ali Ben Aoûn",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ناولع يديس",
+   "معتمدية سيدي علوان",
+   "سيدي علوان"
+  ],
+  "en": "Sidi Alouane",
+  "fr": "Sidi Alouane",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "شيع يديس",
+   "معتمدية سيدي عيش",
+   "سيدي عيش"
+  ],
+  "en": "Sidi Aïch",
+  "fr": "Sidi Aïch",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "يلعوب يديس",
+   "معتمدية سيدي بو علي",
+   "سيدي بو علي"
+  ],
+  "en": "Sidi Bou Ali",
+  "fr": "Sidi Bou Ali",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيقرشلا ديزوب يديس",
+   "معتمدية سيدي بو زيد الشرقية",
+   "سيدي بو زيد الشرقية"
+  ],
+  "en": "Sidi Bouzid Est",
+  "fr": "Sidi Bouzid Est",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيبرغلا ديزوب يديس",
+   "معتمدية سيدي بو زيد الغربية",
+   "سيدي بو زيد الغربية"
+  ],
+  "en": "Sidi Bouzid Ouest",
+  "fr": "Sidi Bouzid Ouest",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ريشبلا يديس",
+   "معتمدية سيدي البشير",
+   "سيدي البشير"
+  ],
+  "en": "Sidi El Béchir",
+  "fr": "Sidi El Béchir",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "يناهلا يديس",
+   "معتمدية سيدي الهاني",
+   "سيدي الهاني"
+  ],
+  "en": "Sidi El Héni",
+  "fr": "Sidi El Héni",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نيسح يديس"
+  ],
+  "en": "Sidi Hassine",
+  "fr": "Sidi Hassine",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "فولخم يديس"
+  ],
+  "en": "Sidi Makhloulf",
+  "fr": "Sidi Makhloulf",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "تباث يديس",
+   "معتمدية سيدي ثابت",
+   "سيدي ثابت"
+  ],
+  "en": "Sidi Thabet",
+  "fr": "Sidi Thabet",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "يموجيسلا"
+  ],
+  "en": "Sijoumi",
+  "fr": "Sijoumi",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيلامشلا ةنايلس"
+  ],
+  "en": "Siliana Nord",
+  "fr": "Siliana Nord",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيبونجلا ةنايلس",
+   "معتمدية سليانة الجنوبية",
+   "سليانة الجنوبية"
+  ],
+  "en": "Siliana Sud",
+  "fr": "Siliana Sud",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "معتمدية الصخيرة",
+   "الصخيرة"
+  ],
+  "en": "Skhira",
+  "fr": "Skhira",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "رامصلا",
+   "معتمدية الصمار",
+   "الصمار"
+  ],
+  "en": "Smâr",
+  "fr": "Smâr",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "دنسلا",
+   "معتمدية السند",
+   "السند"
+  ],
+  "en": "Sned",
+  "fr": "Sned",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ناميلس",
+   "معتمدية سليمان",
+   "سليمان"
+  ],
+  "en": "Soliman",
+  "fr": "Soliman",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "دحلأا قوس",
+   "معتمدية سوق الأحد",
+   "سوق الأحد"
+  ],
+  "en": "Souk El Ahed",
+  "fr": "Souk El Ahed",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ديدجلا قوس",
+   "معتمدية سوق الجديد",
+   "سوق الجديد"
+  ],
+  "en": "Souk Jedid",
+  "fr": "Souk Jedid",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةركس",
+   "معتمدية سكرة",
+   "سكرة"
+  ],
+  "en": "Soukra",
+  "fr": "Soukra",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةرهوج ةسوس",
+   "سوسة جوهرة",
+   "معتمدية سوسة جوهرة"
+  ],
+  "en": "Sousse Jawhara",
+  "fr": "Sousse Jawhara",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةنيدملا ةسوس",
+   "معتمدية سوسة المدينة",
+   "سوسة المدينة"
+  ],
+  "en": "Sousse Medina",
+  "fr": "Sousse Medina",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ضايرلا ةسوس",
+   "معتمدية سوسة الرياض",
+   "سوسة الرياض"
+  ],
+  "en": "Sousse Riadh",
+  "fr": "Sousse Riadh",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ديمحلا دبع يديس ةسوس",
+   "معتمدية سوسة سيدي عبد الحميد",
+   "سوسة سيدي عبد الحميد"
+  ],
+  "en": "Sousse Sidi Abdelhamid",
+  "fr": "Sousse Sidi Abdelhamid",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةقربط",
+   "معتمدية طبرقة",
+   "طبرقة"
+  ],
+  "en": "Tabarka",
+  "fr": "Tabarka",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نيورجات",
+   "معتمدية تاجروين",
+   "تاجروين"
+  ],
+  "en": "Tajerouine",
+  "fr": "Tajerouine",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةسلكات",
+   "معتمدية تاكلسة",
+   "تاكلسة"
+  ],
+  "en": "Takelsa",
+  "fr": "Takelsa",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةزغمت",
+   "معتمدية تمغزة",
+   "تمغزة"
+  ],
+  "en": "Tameghza",
+  "fr": "Tameghza",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيلامشلا نيواطت",
+   "معتمدية تطاوين الشمالية",
+   "تطاوين الشمالية"
+  ],
+  "en": "Tataouine Nord",
+  "fr": "Tataouine Nord",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةيبونجلا نيواطت",
+   "معتمدية تطاوين الجنوبية",
+   "تطاوين الجنوبية"
+  ],
+  "en": "Tataouine Sud",
+  "fr": "Tataouine Sud",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةبربط",
+   "معتمدية طبربة",
+   "طبربة"
+  ],
+  "en": "Tebourba",
+  "fr": "Tebourba",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "قسربت",
+   "معتمدية تبرسق",
+   "تبرسق"
+  ],
+  "en": "Teboursouk",
+  "fr": "Teboursouk",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "روتست",
+   "معتمدية تستور",
+   "تستور"
+  ],
+  "en": "Testour",
+  "fr": "Testour",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةلات",
+   "معتمدية تالة",
+   "تالة"
+  ],
+  "en": "Thala",
+  "fr": "Thala",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "رابيت",
+   "معتمدية تيبار",
+   "تيبار"
+  ],
+  "en": "Tibar",
+  "fr": "Tibar",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "معتمدية طينة",
+   "طينة"
+  ],
+  "en": "Tina",
+  "fr": "Tina",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةجنيت",
+   "معتمدية تينجة",
+   "تينجة"
+  ],
+  "en": "Tinja",
+  "fr": "Tinja",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "كيتوأ",
+   "معتمدية أوتيك",
+   "أوتيك"
+  ],
+  "en": "Utique",
+  "fr": "Utique",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "تايرثلا - ةبيصقلا - ةيوازلا",
+   "معتمدية الزاوية-القصيبة-الثريات",
+   "الزاوية-القصيبة-الثريات"
+  ],
+  "en": "Zaouia - Ksiba - Thrayet",
+  "fr": "Zaouia - Ksiba - Thrayet",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ةنوزرج",
+   "معتمدية جرزونة",
+   "جرزونة"
+  ],
+  "en": "Zarzouna",
+  "fr": "Zarzouna",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نيدمرز",
+   "معتمدية زرمدين",
+   "زرمدين"
+  ],
+  "en": "Zermadine",
+  "fr": "Zermadine",
+  "type": "admin",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "وزارة"
+  ],
+  "en": "Ministry",
+  "fr": "Ministry",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "وزير"
+  ],
+  "en": "Minister",
+  "fr": "Minister",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "رئيس الحكومة",
+   "الوزير الأول"
+  ],
+  "en": "Head of Government",
+  "fr": "Head of Government",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "رئيس الجمهورية"
+  ],
+  "en": "President of the Republic",
+  "fr": "President of the Republic",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "رئاسة الجمهورية"
+  ],
+  "en": "Presidency of the Republic",
+  "fr": "Presidency of the Republic",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "الحكومة"
+  ],
+  "en": "the Government",
+  "fr": "the Government",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "البرلمان"
+  ],
+  "en": "Parliament",
+  "fr": "Parliament",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "مجلس النواب"
+  ],
+  "en": "House of Representatives",
+  "fr": "House of Representatives",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "مجلس الأمة"
+  ],
+  "en": "Council of the Nation",
+  "fr": "Council of the Nation",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "الوالي"
+  ],
+  "en": "Governor (Wali)",
+  "fr": "Governor (Wali)",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "العامل"
+  ],
+  "en": "Governor",
+  "fr": "Governor",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "البلدية"
+  ],
+  "en": "Municipality",
+  "fr": "Municipality",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "الجماعة"
+  ],
+  "en": "Commune",
+  "fr": "Commune",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "المجلس البلدي"
+  ],
+  "en": "Municipal Council",
+  "fr": "Municipal Council",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "المحكمة"
+  ],
+  "en": "Court",
+  "fr": "Court",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "المجلس الدستوري"
+  ],
+  "en": "Constitutional Council",
+  "fr": "Constitutional Council",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "المحكمة الدستورية"
+  ],
+  "en": "Constitutional Court",
+  "fr": "Constitutional Court",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "المجلس الأعلى للقضاء",
+   "مجلس القضاء الأعلى"
+  ],
+  "en": "Supreme Judicial Council",
+  "fr": "Supreme Judicial Council",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "النيابة العامة"
+  ],
+  "en": "Public Prosecution",
+  "fr": "Public Prosecution",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "النائب العام",
+   "وكيل الجمهورية"
+  ],
+  "en": "Attorney General",
+  "fr": "Attorney General",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "الأمن الوطني"
+  ],
+  "en": "National Security",
+  "fr": "National Security",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "الدرك الوطني"
+  ],
+  "en": "National Gendarmerie",
+  "fr": "National Gendarmerie",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "الشرطة"
+  ],
+  "en": "Police",
+  "fr": "Police",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "الجيش"
+  ],
+  "en": "the Army",
+  "fr": "the Army",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "القوات المسلحة"
+  ],
+  "en": "the Armed Forces",
+  "fr": "the Armed Forces",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "السفير"
+  ],
+  "en": "Ambassador",
+  "fr": "Ambassador",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "السفارة"
+  ],
+  "en": "Embassy",
+  "fr": "Embassy",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "القنصلية"
+  ],
+  "en": "Consulate",
+  "fr": "Consulate",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "وزارة الخارجية"
+  ],
+  "en": "Ministry of Foreign Affairs",
+  "fr": "Ministry of Foreign Affairs",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "وزارة الداخلية"
+  ],
+  "en": "Ministry of the Interior",
+  "fr": "Ministry of the Interior",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "وزارة العدل"
+  ],
+  "en": "Ministry of Justice",
+  "fr": "Ministry of Justice",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "وزارة المالية"
+  ],
+  "en": "Ministry of Finance",
+  "fr": "Ministry of Finance",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "وزارة الصحة"
+  ],
+  "en": "Ministry of Health",
+  "fr": "Ministry of Health",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "وزارة التربية الوطنية",
+   "وزارة التربية"
+  ],
+  "en": "Ministry of National Education",
+  "fr": "Ministry of National Education",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "وزارة التعليم العالي"
+  ],
+  "en": "Ministry of Higher Education",
+  "fr": "Ministry of Higher Education",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "وزارة الفلاحة"
+  ],
+  "en": "Ministry of Agriculture",
+  "fr": "Ministry of Agriculture",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "وزارة الطاقة"
+  ],
+  "en": "Ministry of Energy",
+  "fr": "Ministry of Energy",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "وزارة الدفاع الوطني",
+   "وزارة الدفاع"
+  ],
+  "en": "Ministry of National Defence",
+  "fr": "Ministry of National Defence",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "وزارة الشؤون الخارجية"
+  ],
+  "en": "Ministry of Foreign Affairs",
+  "fr": "Ministry of Foreign Affairs",
+  "type": "gov",
+  "country": null
+ },
+ {
+  "ar": [
+   "المجلس الشعبي الوطني"
+  ],
+  "en": "People's National Assembly",
+  "fr": "People's National Assembly",
+  "type": "gov",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "المجلس الشعبي الولائي"
+  ],
+  "en": "Provincial People's Assembly",
+  "fr": "Provincial People's Assembly",
+  "type": "gov",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "المجلس الشعبي البلدي"
+  ],
+  "en": "Municipal People's Assembly",
+  "fr": "Municipal People's Assembly",
+  "type": "gov",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "جبهة التحرير الوطني"
+  ],
+  "en": "National Liberation Front (FLN)",
+  "fr": "National Liberation Front (FLN)",
+  "type": "gov",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "التجمع الوطني الديمقراطي"
+  ],
+  "en": "National Rally for Democracy (RND)",
+  "fr": "National Rally for Democracy (RND)",
+  "type": "gov",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "المحكمة العليا"
+  ],
+  "en": "Supreme Court",
+  "fr": "Supreme Court",
+  "type": "gov",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سوناطراك"
+  ],
+  "en": "Sonatrach",
+  "fr": "Sonatrach",
+  "type": "gov",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سونلغاز"
+  ],
+  "en": "Sonelgaz",
+  "fr": "Sonelgaz",
+  "type": "gov",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "مجلس المستشارين"
+  ],
+  "en": "House of Councillors",
+  "fr": "House of Councillors",
+  "type": "gov",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "حزب العدالة والتنمية"
+  ],
+  "en": "Justice and Development Party (PJD)",
+  "fr": "Justice and Development Party (PJD)",
+  "type": "gov",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "التجمع الوطني للأحرار"
+  ],
+  "en": "National Rally of Independents (RNI)",
+  "fr": "National Rally of Independents (RNI)",
+  "type": "gov",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "حزب الأصالة والمعاصرة"
+  ],
+  "en": "Authenticity and Modernity Party (PAM)",
+  "fr": "Authenticity and Modernity Party (PAM)",
+  "type": "gov",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "حزب الاستقلال"
+  ],
+  "en": "Istiqlal Party",
+  "fr": "Istiqlal Party",
+  "type": "gov",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "المخزن"
+  ],
+  "en": "the Makhzen",
+  "fr": "the Makhzen",
+  "type": "gov",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "المجلس الأعلى للحسابات"
+  ],
+  "en": "Court of Auditors",
+  "fr": "Court of Auditors",
+  "type": "gov",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "الديوان الملكي"
+  ],
+  "en": "the Royal Cabinet",
+  "fr": "the Royal Cabinet",
+  "type": "gov",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "مجلس النواب"
+  ],
+  "en": "House of Representatives",
+  "fr": "House of Representatives",
+  "type": "gov",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "مجلس نواب الشعب"
+  ],
+  "en": "Assembly of the Representatives of the People",
+  "fr": "Assembly of the Representatives of the People",
+  "type": "gov",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "حركة النهضة"
+  ],
+  "en": "Ennahda Movement",
+  "fr": "Ennahda Movement",
+  "type": "gov",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "الاتحاد العام التونسي للشغل"
+  ],
+  "en": "Tunisian General Labour Union (UGTT)",
+  "fr": "Tunisian General Labour Union (UGTT)",
+  "type": "gov",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "الهيئة العليا المستقلة للانتخابات"
+  ],
+  "en": "Independent High Authority for Elections (ISIE)",
+  "fr": "Independent High Authority for Elections (ISIE)",
+  "type": "gov",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "مجلس النواب العراقي"
+  ],
+  "en": "Council of Representatives",
+  "fr": "Council of Representatives",
+  "type": "gov",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الحشد الشعبي"
+  ],
+  "en": "Popular Mobilization Forces (PMF)",
+  "fr": "Popular Mobilization Forces (PMF)",
+  "type": "gov",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الإطار التنسيقي"
+  ],
+  "en": "Coordination Framework",
+  "fr": "Coordination Framework",
+  "type": "gov",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "إقليم كردستان"
+  ],
+  "en": "Kurdistan Region",
+  "fr": "Kurdistan Region",
+  "type": "gov",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الحكومة الاتحادية"
+  ],
+  "en": "Federal Government",
+  "fr": "Federal Government",
+  "type": "gov",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "المحكمة الاتحادية العليا"
+  ],
+  "en": "Federal Supreme Court",
+  "fr": "Federal Supreme Court",
+  "type": "gov",
+  "country": "IQ"
+ }
+]

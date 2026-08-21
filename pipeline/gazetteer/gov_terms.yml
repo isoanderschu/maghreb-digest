@@ -1,0 +1,90 @@
+# Government titles, words and institutions — the curated half of the gazetteer.
+#
+# Unlike the locations (pulled from GeoNames), these are hand-written, because
+# there is no single authoritative dump of "how this ministry's name is rendered
+# in English". They are kept to STANDARD, verifiable renderings: MSA government
+# vocabulary that any dictionary agrees on, plus the well-known named
+# institutions of each country. Anything country-specific and contested is left
+# out rather than guessed - a missing term degrades to the model's own output,
+# which is the current behaviour, so omission never regresses anything.
+#
+# `en` is the fix injected into the prompt. Multi-word Arabic keys are preferred
+# over bare ambiguous ones (ولاية alone is province/state/guardianship, so only
+# "ولاية <place>" appears, in locations, never here).
+
+# Shared Modern-Standard-Arabic government vocabulary (any country).
+shared:
+  - {ar: [وزارة], en: Ministry}
+  - {ar: [وزير], en: Minister}
+  - {ar: [رئيس الحكومة, الوزير الأول], en: Head of Government}
+  - {ar: [رئيس الجمهورية], en: President of the Republic}
+  - {ar: [رئاسة الجمهورية], en: Presidency of the Republic}
+  - {ar: [الحكومة], en: the Government}
+  - {ar: [البرلمان], en: Parliament}
+  - {ar: [مجلس النواب], en: House of Representatives}
+  - {ar: [مجلس الأمة], en: Council of the Nation}
+  - {ar: [الوالي], en: Governor (Wali)}
+  - {ar: [العامل], en: Governor}
+  - {ar: [البلدية], en: Municipality}
+  - {ar: [الجماعة], en: Commune}
+  - {ar: [المجلس البلدي], en: Municipal Council}
+  - {ar: [المحكمة], en: Court}
+  - {ar: [المجلس الدستوري], en: Constitutional Council}
+  - {ar: [المحكمة الدستورية], en: Constitutional Court}
+  - {ar: [المجلس الأعلى للقضاء, مجلس القضاء الأعلى], en: Supreme Judicial Council}
+  - {ar: [النيابة العامة], en: Public Prosecution}
+  - {ar: [النائب العام, وكيل الجمهورية], en: Attorney General}
+  - {ar: [الأمن الوطني], en: National Security}
+  - {ar: [الدرك الوطني], en: National Gendarmerie}
+  - {ar: [الشرطة], en: Police}
+  - {ar: [الجيش], en: the Army}
+  - {ar: [القوات المسلحة], en: the Armed Forces}
+  - {ar: [السفير], en: Ambassador}
+  - {ar: [السفارة], en: Embassy}
+  - {ar: [القنصلية], en: Consulate}
+  - {ar: [وزارة الخارجية], en: Ministry of Foreign Affairs}
+  - {ar: [وزارة الداخلية], en: Ministry of the Interior}
+  - {ar: [وزارة العدل], en: Ministry of Justice}
+  - {ar: [وزارة المالية], en: Ministry of Finance}
+  - {ar: [وزارة الصحة], en: Ministry of Health}
+  - {ar: [وزارة التربية الوطنية, وزارة التربية], en: Ministry of National Education}
+  - {ar: [وزارة التعليم العالي], en: Ministry of Higher Education}
+  - {ar: [وزارة الفلاحة], en: Ministry of Agriculture}
+  - {ar: [وزارة الطاقة], en: Ministry of Energy}
+  - {ar: [وزارة الدفاع الوطني, وزارة الدفاع], en: Ministry of National Defence}
+  - {ar: [وزارة الشؤون الخارجية], en: Ministry of Foreign Affairs}
+
+DZ:
+  - {ar: [المجلس الشعبي الوطني], en: People's National Assembly}
+  - {ar: [المجلس الشعبي الولائي], en: Provincial People's Assembly}
+  - {ar: [المجلس الشعبي البلدي], en: Municipal People's Assembly}
+  - {ar: [جبهة التحرير الوطني], en: National Liberation Front (FLN)}
+  - {ar: [التجمع الوطني الديمقراطي], en: National Rally for Democracy (RND)}
+  - {ar: [المحكمة العليا], en: Supreme Court}
+  - {ar: [سوناطراك], en: Sonatrach}
+  - {ar: [سونلغاز], en: Sonelgaz}
+
+MA:
+  - {ar: [مجلس المستشارين], en: House of Councillors}
+  - {ar: [حزب العدالة والتنمية], en: Justice and Development Party (PJD)}
+  - {ar: [التجمع الوطني للأحرار], en: National Rally of Independents (RNI)}
+  - {ar: [حزب الأصالة والمعاصرة], en: Authenticity and Modernity Party (PAM)}
+  - {ar: [حزب الاستقلال], en: Istiqlal Party}
+  - {ar: [المخزن], en: the Makhzen}
+  - {ar: [المجلس الأعلى للحسابات], en: Court of Auditors}
+  - {ar: [الديوان الملكي], en: the Royal Cabinet}
+  - {ar: [مجلس النواب], en: House of Representatives}
+
+TN:
+  - {ar: [مجلس نواب الشعب], en: Assembly of the Representatives of the People}
+  - {ar: [حركة النهضة], en: Ennahda Movement}
+  - {ar: [الاتحاد العام التونسي للشغل], en: Tunisian General Labour Union (UGTT)}
+  - {ar: [الهيئة العليا المستقلة للانتخابات], en: Independent High Authority for Elections (ISIE)}
+
+IQ:
+  - {ar: [مجلس النواب العراقي], en: Council of Representatives}
+  - {ar: [الحشد الشعبي], en: Popular Mobilization Forces (PMF)}
+  - {ar: [الإطار التنسيقي], en: Coordination Framework}
+  - {ar: [إقليم كردستان], en: Kurdistan Region}
+  - {ar: [الحكومة الاتحادية], en: Federal Government}
+  - {ar: [المحكمة الاتحادية العليا], en: Federal Supreme Court}
