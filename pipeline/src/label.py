@@ -24,6 +24,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 import llm
@@ -93,6 +94,16 @@ EFFORT_CAPABLE = ("opus-5", "opus-4", "sonnet-5", "fable")
 # Triage batches are big because each story is only a title or two.
 TRIAGE_BATCH = 30
 SUMMARY_BATCH = 12
+
+# Batches within a pass are independent HTTP calls writing to independent result
+# slots, so they run concurrently. This is the lever for the slow providers:
+# sequential, Qwen3-32B triaged 265 Moroccan clusters in 334s (9 batches, ~37s
+# each of DeepInfra latency) against Haiku's 102s; the calls do not depend on
+# one another, so waiting for each before starting the next was the whole cost.
+# The per-call token-bucket in llm.py still throttles the rate-limited providers
+# (Cerebras 5 RPM), so a worker count above their limit simply queues on the
+# bucket rather than earning a 429. Override with DIGEST_LABEL_CONCURRENCY.
+LABEL_CONCURRENCY = max(1, int(os.getenv("DIGEST_LABEL_CONCURRENCY", "6")))
 
 # Only the first few articles of a story, truncated: the summariser needs enough
 # to identify and summarise the event, not the full text of every report.
@@ -350,16 +361,34 @@ def _run_pass(
     if reused:
         print(f"    {tag}: {reused} reused from cache, {len(todo)} to fetch")
 
-    for start in range(0, len(todo), batch_size):
-        idxs = todo[start : start + batch_size]
+    batches = [
+        (start, todo[start : start + batch_size])
+        for start in range(0, len(todo), batch_size)
+    ]
+
+    def _fetch(start: int, idxs: list[int]):
         payload = [payload_fn(i, clusters[i]) for i in idxs]
-        data = llm.complete_json(
+        return llm.complete_json(
             system=system,
             payload=payload,
             schema=schema,
             max_tokens=max_tokens,
             tag=f"{tag} batch {start}",
         )
+
+    # The network calls fan out; the result and cache writes stay on this thread,
+    # so `results` and `cache` are only ever touched by one thread and need no
+    # lock of their own. workers=1 keeps the exact sequential path.
+    workers = min(LABEL_CONCURRENCY, len(batches)) or 1
+    if workers == 1:
+        outcomes = ((start, _fetch(start, idxs)) for start, idxs in batches)
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = {pool.submit(_fetch, start, idxs): start
+                       for start, idxs in batches}
+            outcomes = [(futures[f], f.result()) for f in as_completed(futures)]
+
+    for start, data in outcomes:
         if not data:
             continue
         try:
