@@ -5,11 +5,15 @@ Tunisia and Iraq. One question per country: *what is this country arguing about
 today.* Built for one reader: a political scientist who loses Factiva in autumn
 2026.
 
-**Status (2026-08-19):** Morocco, Algeria and Tunisia are live; Iraq is the one
+**Status (2026-08-21):** Morocco, Algeria and Tunisia are live; Iraq is the one
 country still unwritten. The nightly workflow is **enabled** and builds all
-three at 03:30 UTC (`gh workflow disable digest.yml` to pause it). The X/Twitter
-commentary layer is built and has run end to end, but **twitterapi.io is out of
-credit**, so the digest currently publishes without it — see *X / Twitter*.
+three at 03:30 UTC (`gh workflow disable digest.yml` to pause it). The labelling
+model is **Qwen3-32B on DeepInfra** (Haiku only as an outage fallback), chosen
+after the reference-free evaluation below. The X/Twitter commentary layer is
+**live**: twitterapi.io is funded, the LLM passes run, and posts attach to
+stories. A **gazetteer** now supplies canonical spellings for Arabic place and
+institution names (see `pipeline/gazetteer/`). Each published digest carries a
+`provenance` block recording the model, prompt versions and gazetteer version.
 
 ## How it works
 
@@ -181,8 +185,11 @@ before the answer, which consumes `max_tokens` — 67% of batches returned empty
 Raising `max_tokens` would work but reasoning is billed as output, so the cost
 advantage evaporates.
 
-**Nothing has been switched.** `DIGEST_LLM` is unset and the digest runs on
-Haiku, pending the reference-free evaluation.
+**Switched (2026-08-21).** After `eval_models.py` (below) confirmed Qwen3-32B is
+the best merger and cleanest on numbers at ~7% of Haiku's cost, `DIGEST_LLM` is
+set to `deepinfra,anthropic` with `DIGEST_LLM_MODEL=Qwen/Qwen3-32B`. Qwen does
+all the work; Haiku stays in the chain only as an outage fallback. The gazetteer
+patches Qwen's one real weakness (proper-noun transliteration).
 
 Arabic is **not** in Llama 3.3's supported-language list (English, German,
 French, Italian, Portuguese, Hindi, Spanish, Thai), while Qwen3 leads Arabic
@@ -432,16 +439,14 @@ with a stubbed judge; the rendering, with real posts injected into the digest;
 graceful degradation with no key (`x: skipped`, and posts fetched but untriaged
 are dropped rather than shown unjudged).
 
-**Not verified: the LLM passes have never run.** There is no `ANTHROPIC_API_KEY`
-on the development machine, so `triage_posts` and `adjudicate_post_links` are
-wired and type-correct but unobserved. The first real run should be watched, and
-`gloss_en` quality and attachment precision checked by hand.
+**Verified live (2026-08-21).** `triage_posts` and `adjudicate_post_links` ran
+against a real key: Morocco attached 5 posts, `gloss_en` reads as attribution
+("Haddad argues…", "Bennis claims…") not assertion, and attachment placed posts
+under the right stories on inspection. Still worth periodic spot-checks as the
+account lists grow.
 
 ## To do
 
-- **Watch the first X run that has an LLM key.** The triage and adjudication
-  passes have never executed. Check `gloss_en` reads as attribution rather than
-  assertion, and that attachment is not putting posts under wrong stories.
 - **More Algerian X accounts.** The current four produced 2 posts in a week,
   both textless. The layer is live for Algeria and will simply render nothing
   until the list grows — a question for the reader.
