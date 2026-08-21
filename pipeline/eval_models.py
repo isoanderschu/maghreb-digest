@@ -210,11 +210,10 @@ QUALITY_SCHEMA = {
                                     "type": "array",
                                     "items": {"type": "string", "enum": ERROR_TYPES},
                                 },
-                                "faithful": {
-                                    "type": "integer",
-                                    "minimum": 1,
-                                    "maximum": 5,
-                                },
+                                # 1-5; Anthropic's structured-output subset
+                                # rejects minimum/maximum, so the range lives
+                                # in the prompt and is clamped on read.
+                                "faithful": {"type": "integer"},
                             },
                         },
                     },
@@ -278,7 +277,7 @@ def judge_quality(
                 name = keymap[n][pos]
                 rec = out[name]
                 rec["n"] += 1
-                rec["faithful"] += int(v.get("faithful") or 0)
+                rec["faithful"] += max(1, min(5, int(v.get("faithful") or 0)))
                 errs = [e for e in (v.get("errors") or []) if e in ERROR_TYPES]
                 for e in errs:
                     rec["errors"][e] += 1
@@ -319,7 +318,7 @@ SAMEEVENT_SCHEMA = {
                 "properties": {
                     "i": {"type": "integer"},
                     "same_event": {"type": "boolean"},
-                    "confidence": {"type": "integer", "minimum": 1, "maximum": 5},
+                    "confidence": {"type": "integer"},  # 1-5, clamped on read
                 },
             },
         }
