@@ -1,6 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
 
+export {
+  ALIGNMENT_LABEL,
+  lettermark,
+  relativeTime,
+  type Alignment,
+} from "@/lib/format";
+import { type Alignment } from "@/lib/format";
+
 export type Article = {
   source_name: string;
   /** Editorial organisation. Hespress AR and FR share one - see outletCount. */
@@ -45,6 +53,9 @@ export type Post = {
   also_posted: number;
   quoted: { handle: string | null; text: string } | null;
   reply_to: string | null;
+  /** Local path to the account's avatar, resolved in getDigest. Null falls back
+   *  to a lettermark. Not in the published JSON - injected at load. */
+  avatar?: string | null;
 };
 
 export type Story = {
@@ -83,23 +94,6 @@ export type Digest = {
   voices?: Post[];
 };
 
-export type Alignment =
-  | "state"
-  | "palace_close"
-  | "independent"
-  | "critical"
-  | "diaspora";
-
-/** Reader-facing labels. These are a first pass and should be confirmed by her
- *  before the alignment-spread signal is trusted. */
-export const ALIGNMENT_LABEL: Record<Alignment, string> = {
-  state: "state",
-  palace_close: "palace-close",
-  independent: "independent",
-  critical: "critical",
-  diaspora: "diaspora",
-};
-
 export const COUNTRIES = [
   { slug: "morocco", name: "Morocco", flag: "🇲🇦" },
   { slug: "algeria", name: "Algeria", flag: "🇩🇿" },
@@ -112,7 +106,17 @@ const DATA_DIR = path.join(process.cwd(), "data");
 export function getDigest(country: string): Digest | null {
   const file = path.join(DATA_DIR, `${country}.json`);
   if (!fs.existsSync(file)) return null;
-  return JSON.parse(fs.readFileSync(file, "utf8")) as Digest;
+  const digest = JSON.parse(fs.readFileSync(file, "utf8")) as Digest;
+
+  // Resolve each post's avatar here, on the server, where the manifest lives.
+  // VoiceRow is a client component (it toggles the post text open), so it
+  // cannot read the filesystem itself - the path has to arrive as data.
+  const attach = (p: Post) => {
+    p.avatar = avatarFor(p.handle);
+  };
+  for (const story of digest.stories) (story.posts ?? []).forEach(attach);
+  (digest.voices ?? []).forEach(attach);
+  return digest;
 }
 
 export function availableCountries(): string[] {
@@ -271,26 +275,25 @@ export function logoFor(sourceName: string): string | null {
   return name ? `/logos/${name}` : null;
 }
 
-/** Stable colour for a lettermark, so an outlet always looks the same. */
-export function lettermark(sourceName: string): { text: string; hue: number } {
-  const words = sourceName.replace(/[^\p{L}\s]/gu, " ").trim().split(/\s+/);
-  const text =
-    words.length > 1
-      ? (words[0][0] + words[1][0]).toUpperCase()
-      : sourceName.slice(0, 2).toUpperCase();
-  let hash = 0;
-  for (const ch of sourceName) hash = (hash * 31 + ch.charCodeAt(0)) % 360;
-  return { text, hue: hash };
+/** X account avatars, fetched at build time by pipeline/fetch_avatars.py and
+ *  stored locally for the same privacy reason as the logos: the reader's
+ *  browser talks to us, never to pbs.twimg.com. Keyed by handle, case-folded so
+ *  a config using @Lahcenhaddad and a post carrying "lahcenhaddad" both hit. */
+let avatarCache: Record<string, string> | null = null;
+export function avatarFor(handle: string): string | null {
+  if (avatarCache === null) {
+    const file = path.join(process.cwd(), "public", "avatars", "manifest.json");
+    const raw: Record<string, string> = fs.existsSync(file)
+      ? (JSON.parse(fs.readFileSync(file, "utf8")) as Record<string, string>)
+      : {};
+    avatarCache = {};
+    for (const [k, v] of Object.entries(raw)) avatarCache[k.toLowerCase()] = v;
+  }
+  const name = avatarCache[handle.toLowerCase()];
+  return name ? `/avatars/${name}` : null;
 }
 
-export function relativeTime(iso: string | null): string {
-  if (!iso) return "";
-  const hours = (Date.now() - new Date(iso).getTime()) / 3_600_000;
-  if (hours < 1) return "just now";
-  if (hours < 24) return `${Math.round(hours)}h ago`;
-  const days = Math.round(hours / 24);
-  return `${days}d ago`;
-}
+
 
 /** Normalised entropy over the alignment mix — low means one camp is talking
  *  (an announcement), high means the coverage is genuinely contested. */

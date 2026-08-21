@@ -184,6 +184,11 @@ def _normalise(raw: dict, account: dict) -> dict | None:
         "source_id": f"x:{handle.lower()}",
         "source_name": account.get("name") or f"@{handle}",
         "alignment": account.get("alignment", "independent"),
+        # The account's real avatar, straight off the author object we already
+        # bought - stored locally at build (fetch_avatars.py) so the reader's
+        # browser never announces itself to pbs.twimg.com, the same privacy line
+        # the outlet logos hold.
+        "avatar_url": (raw.get("author") or {}).get("profilePicture") or None,
         "text": text,
         # `title` so the post can flow through code written for articles.
         "title": text[:180],

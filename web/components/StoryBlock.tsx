@@ -1,3 +1,4 @@
+import Collapse from "@/components/Collapse";
 import SourceMark from "@/components/SourceMark";
 import Thumb from "@/components/Thumb";
 import VoiceRow from "@/components/VoiceRow";
@@ -108,10 +109,23 @@ export default function StoryBlock({
         {story.image_url && (
           <Thumb src={story.image_url} href={lead.url} featured={featured} />
         )}
+        {/* Show the lead plus three more outlets; anything past four collapses
+            behind a button. Who else carried a story is the most useful thing
+            about a cluster, so it is one click away, never truncated — but a
+            story a dozen papers ran should not bury the X commentary under it
+            or push the next story off the screen. */}
         <div className="sources">
           <SourceRow article={lead} lead />
-          {rich &&
-            rest.map((a) => <SourceRow key={a.url} article={a} />)}
+          {rich && rest.slice(0, 3).map((a) => (
+            <SourceRow key={a.url} article={a} />
+          ))}
+          {rich && rest.length > 3 && (
+            <Collapse count={outlets} label="Show all {n} outlets reporting this">
+              {rest.slice(3).map((a) => (
+                <SourceRow key={a.url} article={a} />
+              ))}
+            </Collapse>
+          )}
         </div>
       </div>
 

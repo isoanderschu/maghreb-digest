@@ -29,6 +29,7 @@ LOGO_DIR = ROOT.parent / "web" / "public" / "logos"
 # Google News's favicon service is used only as a last resort, at build time -
 # never from the reader's browser.
 FALLBACK_DOMAIN = {
+    # Morocco
     "hespress_ar": "hespress.com",
     "hespress_fr": "fr.hespress.com",
     "telquel": "telquel.ma",
@@ -39,6 +40,26 @@ FALLBACK_DOMAIN = {
     "snrt": "snrtnews.com",
     "medi1": "medi1tv.com",
     "map": "mapnews.ma",
+    # Algeria
+    "elwatan": "elwatan.dz",
+    "tsa": "tsa-algerie.com",
+    "echorouk": "echoroukonline.com",
+    "elkhabar_ar": "elkhabar.com",
+    "elkhabar_fr": "elkhabar.com",
+    "oran": "lequotidien-oran.dz",
+    "aps": "aps.dz",
+    "entv": "entv.dz",
+    "radiom": "radiom.info",
+    # Tunisia
+    "lapresse": "lapresse.tn",
+    "kapitalis": "kapitalis.com",
+    "nawaat": "nawaat.org",
+    "businessnews": "businessnews.com.tn",
+    "tap": "tap.info.tn",
+    "watania": "watania.tn",
+    "nessma": "nessma.tv",
+    "elhiwar": "elhiwarettounsi.com",
+    "attessia": "attessia.tn",
 }
 
 # Below this, an icon looks worse than a clean lettermark at display size.
@@ -158,26 +179,38 @@ def best_icon(source_id: str, domain: str) -> tuple[str, int] | None:
 def main() -> None:
     import json
 
-    country = sys.argv[1] if len(sys.argv) > 1 else "morocco"
-    cfg = yaml.safe_load((ROOT / "config" / f"{country}.yml").read_text())
+    countries = sys.argv[1:] or ["morocco", "algeria", "tunisia"]
+
+    # Accumulate onto whatever is already there. Each country runs independently
+    # (some sites 403 datacenter IPs on the day), and overwriting the manifest
+    # per country was silently dropping every logo but the last country's.
+    out = LOGO_DIR / "manifest.json"
     manifest: dict[str, str] = {}
-    for source in cfg["sources"]:
-        sid = source["id"]
-        domain = FALLBACK_DOMAIN.get(sid)
-        if not domain:
-            print(f"  {sid:14s} no domain mapped")
-            continue
-        got = best_icon(sid, domain)
-        if got and got[1] >= MIN_USABLE_PX:
-            manifest[source["name"]] = got[0]
-            print(f"  {source['name']:22s} {got[0]:24s} {got[1]}px")
-        else:
-            px = got[1] if got else 0
-            print(f"  {source['name']:22s} {'lettermark':24s} "
-                  f"({px}px is below {MIN_USABLE_PX}px - a blurry icon reads worse)")
+    if out.exists():
+        manifest = json.loads(out.read_text())
+
+    for country in countries:
+        cfg = yaml.safe_load((ROOT / "config" / f"{country}.yml").read_text())
+        print(f"=== {country} ===")
+        for source in cfg["sources"]:
+            sid = source["id"]
+            domain = FALLBACK_DOMAIN.get(sid)
+            if not domain:
+                print(f"  {sid:14s} no domain mapped")
+                continue
+            got = best_icon(sid, domain)
+            if got and got[1] >= MIN_USABLE_PX:
+                manifest[source["name"]] = got[0]
+                print(f"  {source['name']:24s} {got[0]:26s} {got[1]}px")
+            else:
+                px = got[1] if got else 0
+                # Keep any logo a previous run found rather than regress to a
+                # lettermark because the site happened to 403 this time.
+                kept = " (keeping earlier)" if source["name"] in manifest else ""
+                print(f"  {source['name']:24s} {'lettermark':26s} "
+                      f"({px}px < {MIN_USABLE_PX}px){kept}")
 
     # Keyed by display name so the UI needs no id mapping.
-    out = LOGO_DIR / "manifest.json"
     out.write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
     print(f"\n{len(manifest)} usable logos; manifest -> {out.relative_to(ROOT.parent)}")
 
