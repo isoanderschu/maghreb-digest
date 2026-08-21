@@ -38,6 +38,13 @@ export default function Shell({
             </a>
           );
         })}
+        <a
+          className="nav-feedback"
+          href="/feedback"
+          aria-current={current === "feedback" ? "page" : undefined}
+        >
+          Feedback
+        </a>
       </nav>
 
       {children}

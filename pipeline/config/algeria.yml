@@ -223,3 +223,11 @@ x_accounts:
   - handle: TebbouneAmadjid
     name: Abdelmadjid Tebboune
     alignment: state
+
+  # Maghreb-wide economic-news outlet (Interface Médias), 77k followers. Reader-
+  # added 2026-08-21. Note this is the X account of the site whose RSS was
+  # judged noise as a SOURCE - here it is a publisher's own feed of commentary,
+  # a different thing, so it is worth its own trial.
+  - handle: Maghrebemergent
+    name: Maghreb Émergent
+    alignment: independent

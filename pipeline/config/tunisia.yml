@@ -163,5 +163,36 @@ exclude_url_patterns:
   - lifestyle
   - videos
 
-# No x_accounts yet: the reader has supplied X handles for Morocco and Algeria
-# only. The layer is inert without them - see README.
+# Reader-supplied 2026-08-21. Alignment values are a first-pass GUESS from each
+# bio and are shown on every commentary row, so she should confirm them - the
+# same caveat that holds for the Morocco and Algeria lists.
+x_accounts:
+  # Ennahda leader, former Speaker of parliament, now the imprisoned face of the
+  # opposition to Kaïs Saïed. 180k followers, posts mostly in Arabic.
+  - handle: R_Ghannouchi
+    name: Rached Ghannouchi
+    alignment: critical
+
+  # Riadh Guerfali - law PhD, Nawaat co-founder, long-standing anti-censorship
+  # and human-rights activist.
+  - handle: Astrubaal
+    name: Riadh Guerfali
+    alignment: critical
+
+  # Researcher at IREMAM, author of a critical book on Kaïs Saïed
+  # ("Notre ami Kaïs Saïed", 2024). Writes in French.
+  - handle: HatemNafti
+    name: Hatem Nafti
+    alignment: critical
+
+  # Cyberdissident since 2000; France-based, writes in French.
+  - handle: Gargabil
+    name: Gargabil
+    alignment: critical
+
+  # Dr Ghazi Ben Ahmed - economic reformer, pro-Western strategic anchoring
+  # (MNNA); runs the Mediterranean Development Initiative. Not Saïed-opposition
+  # in the same sense as the others, hence a distinct label to confirm.
+  - handle: Gbaghazi
+    name: Ghazi Ben Ahmed
+    alignment: independent
