@@ -44,7 +44,13 @@ export default async function CountryPage({
   return (
     <Shell
       title={digest.display_name}
-      meta={`${digest.digest_date} · last ${digest.window_hours}h · ${digest.stats.articles} articles from ${digest.source_health.length} sources · ${digest.stats.stories} stories`}
+      date={digest.digest_date}
+      stats={[
+        `last ${digest.window_hours}h`,
+        `${digest.stats.articles} articles`,
+        `${digest.source_health.length} sources`,
+        `${digest.stats.stories} stories`,
+      ]}
       current={country}
       available={available}
     >

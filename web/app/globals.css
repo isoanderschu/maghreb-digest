@@ -59,6 +59,12 @@ a:hover { text-decoration: underline; }
   margin-bottom: 6px;
   padding: 28px 0 12px;
 }
+.masthead-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
 .masthead h1 {
   font-family: var(--serif);
   font-size: 30px;
@@ -66,10 +72,35 @@ a:hover { text-decoration: underline; }
   letter-spacing: -0.01em;
   margin: 0;
 }
+/* Date sits at the right of the title row, more prominent than the stat boxes
+   below - the one number the reader checks first. */
+.masthead-date {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-2);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
 .masthead .meta {
   color: var(--ink-3);
   font-size: 13px;
   margin-top: 4px;
+}
+/* The rest of the run's facts, as quiet boxes. */
+.masthead-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.masthead-stats .stat {
+  font-size: 12px;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 3px 9px;
+  white-space: nowrap;
 }
 
 .nav { display: flex; gap: 4px; flex-wrap: wrap; margin: 14px 0 26px; }
@@ -99,11 +130,15 @@ a:hover { text-decoration: underline; }
   padding-bottom: 8px;
   border-bottom: 1px solid var(--ink);
 }
+/* The per-page section heads carry the page, so they are large and coloured to
+   stand clearly above the stories under them - not just a heavier body line. */
 .section-head h2 {
   font-family: var(--serif);
-  font-size: 20px;
+  font-size: 25px;
   margin: 0;
   font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--accent);
 }
 .section-head .note { color: var(--ink-3); font-size: 12.5px; }
 

@@ -3,12 +3,20 @@ import { COUNTRIES } from "@/lib/data";
 export default function Shell({
   title,
   meta,
+  date,
+  stats,
   current,
   available,
   children,
 }: {
   title: string;
+  /** Simple one-line subtitle (feedback page). Ignored when `stats`/`date` are
+   *  given, which render the richer masthead. */
   meta?: string;
+  /** Shown on the right of the title, more prominent than the stat boxes. */
+  date?: string;
+  /** Small boxed facts under the title: ["last 48h", "345 articles", …]. */
+  stats?: string[];
   current: string;
   available: string[];
   children: React.ReactNode;
@@ -16,8 +24,21 @@ export default function Shell({
   return (
     <div className="wrap">
       <header className="masthead">
-        <h1>{title}</h1>
-        {meta && <div className="meta">{meta}</div>}
+        <div className="masthead-top">
+          <h1>{title}</h1>
+          {date && <div className="masthead-date">{date}</div>}
+        </div>
+        {stats && stats.length > 0 ? (
+          <div className="masthead-stats">
+            {stats.map((s) => (
+              <span className="stat" key={s}>
+                {s}
+              </span>
+            ))}
+          </div>
+        ) : (
+          meta && <div className="meta">{meta}</div>
+        )}
       </header>
 
       <nav className="nav">
