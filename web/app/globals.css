@@ -386,7 +386,7 @@ a:hover { text-decoration: underline; }
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-3);
+  color: var(--accent);
   margin-bottom: 4px;
 }
 .voices-loose { border-top: none; margin-top: 0; }

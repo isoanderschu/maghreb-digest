@@ -105,14 +105,6 @@ export default async function CountryPage({
           {residue.length > 0 && (
             <>
               <div className="xgroup-label">Matching no story today</div>
-              {/* Deliberately worded as an observation about our own coverage,
-                  not an inference about theirs. We cannot tell a suppressed
-                  story from one that is four hours early, or from a gap in our
-                  own source list. */}
-              <p className="section-note">
-                That these match nothing above means the outlets we track have
-                not carried them — not that anything was suppressed.
-              </p>
               <div className="voices voices-loose">
                 {residue.map((p) => (
                   <VoiceRow key={p.id} post={p} />
