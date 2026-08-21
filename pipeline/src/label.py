@@ -772,3 +772,16 @@ def is_excluded(label: dict) -> bool:
     An unlabelled story is never hidden, because we have no judgement on it.
     """
     return label.get("beat_relevance") == "off_beat"
+
+
+def provenance() -> dict:
+    """What produced this digest's labels, stamped into the JSON so a specific
+    day is reproducible after the fact. The published snapshot used to record
+    nothing about the model or prompts, so a past digest could not be tied to
+    the exact configuration that made it."""
+    return {
+        "llm": llm.describe(),
+        "triage_prompt": _judgement_version(TRIAGE_SYSTEM, TRIAGE_SCHEMA),
+        "summary_prompt": _judgement_version(SUMMARY_SYSTEM, SUMMARY_SCHEMA),
+        "gazetteer": gazetteer.version(),
+    }

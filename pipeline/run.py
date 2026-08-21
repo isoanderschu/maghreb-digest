@@ -39,6 +39,7 @@ from label import (  # noqa: E402
     beat_weight,
     choose_post_story,
     is_excluded,
+    provenance,
     summarise_clusters,
     triage_clusters,
     triage_posts,
@@ -409,6 +410,9 @@ def build(
         "generated_at": _iso(now),
         "digest_date": f"{now:%Y-%m-%d}",
         "window_hours": window,
+        # What produced these labels, so a given day is reproducible: model
+        # chain, prompt versions, gazetteer version.
+        "provenance": provenance(),
         "stats": {
             "articles": len(items),
             "stories": len(stories),

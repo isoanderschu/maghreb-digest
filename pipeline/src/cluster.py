@@ -85,6 +85,36 @@ MAX_DF_ARABIC = 3           # Arabic has no case, so lean harder on rarity
 MIN_SHARED_TERMS = {"ar": 2}
 MIN_TERM_LEN = 5
 
+# Common capitalised words that lead or fill an English headline without naming
+# an entity - excluded so they do not count as a shared or a conflicting name.
+_EN_TEMPLATE = {
+    "earthquake", "magnitude", "strikes", "hits", "region", "islands", "island",
+    "south", "north", "east", "west", "new", "breaking", "opinion", "video",
+    "the", "a", "an", "of", "in", "on", "at", "and", "or", "to", "for",
+}
+
+
+def _en_name_terms(text: str) -> set[str]:
+    """Name-shaped tokens in an English headline: capitalised words (not the very
+    first, which is capitalised by sentence case) and multi-digit numbers, minus
+    the boilerplate above. These are what individuate the event."""
+    words = re.findall(r"[A-Za-zÀ-ɏ]+|\d[\d.,]*", text)
+    out: set[str] = set()
+    for k, w in enumerate(words):
+        if any(c.isdigit() for c in w) and len(re.sub(r"\D", "", w)) >= 1:
+            out.add(re.sub(r"[.,]", "", w))
+        elif k > 0 and w[:1].isupper() and w.lower() not in _EN_TEMPLATE:
+            out.add(w.lower())
+    return out
+
+
+def _en_entities_conflict(a: str, b: str) -> bool:
+    """True when two English headlines both name something and share NO name -
+    different named entities, so different events. Only decisive when both sides
+    actually carry names; a generic headline (empty set) never conflicts."""
+    na, nb = _en_name_terms(a), _en_name_terms(b)
+    return bool(na and nb and not (na & nb))
+
 
 def _rare_terms(items: list[dict], lang: str) -> list[set[str]]:
     """Per-item set of terms specific enough to individuate an event.
@@ -207,6 +237,19 @@ def cluster_items(items: list[dict]) -> list[list[dict]]:
                     need = MIN_SHARED_TERMS.get(lang, 1)
                     if len(rare[i] & rare[j]) < need:
                         continue
+                # Above STRONG_EDGE the similarity is normally trusted on its own
+                # - but a boilerplate headline can clear it while naming a
+                # DIFFERENT place. "Un séisme de magnitude 7,2 frappe le sud du
+                # Pérou" and "Un séisme de magnitude 5,4 frappe la région de
+                # Flores, en Indonésie" are >0.35 alike on the template alone and
+                # fused five distinct earthquakes (Peru, Indonesia, Kuriles) into
+                # one Tunisia cluster. So even here: if both sides carry
+                # name-shaped terms and share NONE, the named entities conflict,
+                # which per the module's premise means different events. Veto.
+                # Only fires when both sides actually name something - a generic
+                # or title-only headline (empty term set) still merges on score.
+                elif rare[i] and rare[j] and not (rare[i] & rare[j]):
+                    continue
                 pi, pj = group[i].get("published_at"), group[j].get("published_at")
                 if pi and pj:
                     score *= _time_factor(pi, pj)
@@ -341,12 +384,21 @@ def merge_by_english(
             cross_lang = not (
                 {i.get("lang") for i in ca} & {i.get("lang") for i in cb}
             )
-            if score >= threshold and cross_lang:
+            if score >= threshold and cross_lang and not _en_entities_conflict(
+                texts[a], texts[b]
+            ):
                 # Auto-merge stays cross-language only. A same-language pair
                 # this similar in ENGLISH but unmerged by Stage 1's sharper
                 # original-language features is suspicious, not obvious - two
                 # different "Interior Ministry investigates X" stories read
                 # nearly alike once translated. Those go to the judge instead.
+                #
+                # And a pair whose English names DIFFERENT places is not
+                # auto-merged even at high score - the same templated-headline
+                # trap as Stage 1 ("Earthquake magnitude X strikes Peru" vs
+                # "...strikes the Kuril Islands"). It is not dropped, it goes to
+                # the adjudicator, which sees the original titles and settles it:
+                # a false conflict costs one judge call, never a lost merge.
                 ra, rb = find(a), find(b)
                 if ra != rb:
                     parent[max(ra, rb)] = min(ra, rb)
