@@ -103,45 +103,86 @@ the hourly/daily caps entirely (1M TPM / 1K RPM on gpt-oss-120b).
 Haiku 4.5's minimum cacheable prefix is 4,096 tokens and the system prompt is
 1,007, so it would never fire.
 
-### Choosing a model
+### Choosing a model: two tests, and only one of them ranks quality
 
-`pipeline/compare_models.py` (and the `compare-models.yml` workflow) measures
-the thing that actually breaks. A weak Arabic translation does not read wrong —
-it stops the Arabic and French clusters of one event from matching, so the
-reader sees the story twice and its outlet count halves. Two metrics:
+**`compare_models.py` / `compare-models.yml` is a FIDELITY test.** It asks *can
+I switch without changing behaviour*, which is the right question when you trust
+what you already have, and it measures the thing that actually breaks: a weak
+Arabic translation does not read wrong, it stops the Arabic and French clusters
+of one event from matching, so the reader sees the story twice and its outlet
+count halves.
 
-- **Agreement with the baseline, per language** — for every headline, is the
-  candidate's English close enough to the current model's to merge the same way
-  (TF-IDF cosine ≥ 0.42, the merger's own threshold)? Runs on all ~880 rows.
-- **Recall on known cross-language pairs** — honest but small: the newsroom
-  dedup drops Arabic copies *after* merging, so only 3–23 pairs per country
-  survive in the published digest.
+- **Agreement with the baseline, per language** — is the candidate's English
+  close enough to the current model's to merge the same way (TF-IDF cosine
+  ≥ 0.42, the merger's own threshold)?
+- **Recall on known cross-language pairs** — small: newsroom dedup drops Arabic
+  copies *after* merging, so few pairs survive in the published digest.
 
-### Bake-off results, 2026-08-19
+**It cannot tell you which model is better, and two of its three numbers cannot
+even in principle.** Agreement is cosine against the baseline's own English, so
+the baseline scores 1.0 against itself by construction and can never lose —
+a candidate that translates *better* is penalised exactly as hard as one that
+translates worse. Measured 2026-08-20: for `وزارة التربية تفند` (تفند =
+*refutes*) Haiku produced "addresses concerns", Qwen "debunks", gemma "Refutes";
+the two accurate renderings both scored as deviations from the vague one.
+`false_merges` has the same shape — a merged group counts as wrong unless it is
+a *subset* of the incumbent's published output, so a correct merge the incumbent
+missed is an error.
 
-Run against 490 real clusters (Algeria + Morocco), Haiku as the baseline:
+Recall is the exception and is *not* capped: the baseline scored **1/5 on
+Algeria and 2/5 on Morocco against ground truth derived from its own live
+output**, because the live merge runs *with* the LLM adjudicator while the
+bake-off deliberately runs without it, and Qwen3-32B beat it 3/5 on Algeria. But
+n=5 per country, from a day the live run merged 39 pairs.
 
-| model | labelled | AR agree | FR agree | $/M in | $/M out | est. $/mo |
-|---|---|---|---|---|---|---|
-| `claude-haiku-4-5` | 490/490 | baseline | baseline | 1.00 | 5.00 | 5.50 |
-| `gemma-4-31b` (Cerebras) | 490/490 | **90%** | 96–97% | 0.99 | 1.49 | **3.02** |
-| `gpt-oss-120b` (Cerebras) | 162/490 | 86–91% | 89–98% | 0.35 | 0.75 | 1.23 |
+**`eval_models.py` / `eval-models.yml` is the quality test**, built to take the
+incumbent out of the ground truth entirely:
 
-**`gpt-oss-120b` is unusable here.** It emits visible reasoning before the
-answer, which consumes `max_tokens` — 67% of batches returned empty. Raising
-`max_tokens` would work but reasoning is billed as output, so the cost advantage
-over Gemma evaporates.
+- a judge sees the Arabic source and every candidate in a **per-row shuffled**
+  order with no provenance, and returns **typed errors** — hallucinated_figure,
+  wrong_entity, dropped/added_information, mistransliteration, meaning_reversed
+  — rather than a preference. Typed errors are auditable; "which is nicer" is not.
+- **one row in four carries a deliberately corrupted extra candidate**, and the
+  report states the catch rate. A judge that misses planted errors is not
+  measuring anything, and the run says so instead of producing a ranking anyway.
+- **two judges from different families, reported separately.** Every candidate is
+  Anthropic, Alibaba or Google; DeepSeek is none of those and judges first. The
+  gap between the two judges is what family bias looks like.
+- **merge truth is rebuilt without an incumbent**: every cross-language pair any
+  model proposes goes into one pool, and the neutral judge rules same-event from
+  the **original** Arabic and French titles, having never seen a translation.
+  The pool is a shared recall ceiling — a limit, but not a bias toward any model.
 
-**Gemma is competitive on quality and twice beat Haiku**, correctly reading
-خط موريس as the *Morice Line* (Haiku: "Mauritanian language line") and keeping
-the "El País:" source attribution Haiku dropped. But it **hallucinated figures**
-once in six sampled headlines — rendering "9 provinces" as "17 provinces and
-heatwave across 6 provinces" — which the triage prompt explicitly forbids. That
-is the risk to watch, not fluency.
+### Bake-off results, 2026-08-20 (fidelity, not quality — read the caveat above)
 
-At $3.02/month Gemma saves only 45% over Haiku, so Cerebras's per-token pricing
-undercuts its own case. Qwen3-32B on DeepInfra ($0.23/$0.40 → ~$0.74/month) is
-both cheaper and the stronger Arabic candidate, and is the next thing to test.
+Against the 2026-08-20 digest, 162 Algerian and 265 Moroccan clusters:
+
+| model | AR agree alg/mor | FR agree alg/mor | recall | cold triage, 265 | est. $/mo |
+|---|---|---|---|---|---|
+| `claude-haiku-4-5` | 100 / 100 | 100 / 100 | 1/5, 2/5 | 102s | 5.50 |
+| `Qwen3-32B` (DeepInfra) | 92 / 87 | 96 / 96 | **3/5**, 0/5 | 334s | **0.36** |
+| `Qwen3-235B-A22B` (DeepInfra) | **94 / 88** | 93 / 96 | 1/5, 1/5 | 617s | 0.56 |
+| `gemma-4-31b` (Cerebras) | 92 / **92** | 92 / 96 | 2/5, 2/5 | **49s** | 3.02 |
+
+Neither Qwen hallucinated a figure across 16 numeric Arabic headlines
+deliberately oversampled for digits — the failure that disqualified gemma at one
+in six on 19 Aug. Both are weak on **proper nouns**, which is the risk that
+actually costs merges: عجال became "Ajal" (Haiku), "Agaad" (32B) and "Adjali"
+(235B); اليزمي was right in 32B and wrong in 235B.
+
+**Cold triage time is a real constraint, not a footnote.** `WATCHDOG_SECONDS` in
+`run.py` is 900 for the *whole* run, and switching model invalidates every cached
+label, so the first night after a switch is guaranteed cold. At 617s for Morocco
+alone, Qwen3-235B leaves under 10% margin once enrichment (bounded at 150s) and
+the remaining passes are counted. Qwen3-32B leaves roughly double that.
+
+**`gpt-oss-120b` is unusable here** (measured 19 Aug). It emits visible reasoning
+before the answer, which consumes `max_tokens` — 67% of batches returned empty.
+Raising `max_tokens` would work but reasoning is billed as output, so the cost
+advantage evaporates.
+
+**Nothing has been switched.** `DIGEST_LLM` is unset and the digest runs on
+Haiku, pending the reference-free evaluation.
 
 Arabic is **not** in Llama 3.3's supported-language list (English, German,
 French, Italian, Portuguese, Hindi, Spanish, Thai), while Qwen3 leads Arabic
