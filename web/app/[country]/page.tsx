@@ -46,7 +46,6 @@ export default async function CountryPage({
       title={digest.display_name}
       date={digest.digest_date}
       stats={[
-        `last ${digest.window_hours}h`,
         `${digest.stats.articles} articles`,
         `${digest.source_health.length} sources`,
         `${digest.stats.stories} stories`,
