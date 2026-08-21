@@ -177,20 +177,6 @@ a:hover { text-decoration: underline; }
 }
 .badge-count { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 
-/* Beat-fit tag. Central is filled and strongest (it leads the ranking); relevant
-   is outlined; marginal is quiet, so the eye reads the tier at a glance. */
-.badge-beat { border-color: var(--rule); }
-.badge-beat[data-beat="central"] {
-  color: var(--paper);
-  background: var(--accent);
-  border-color: var(--accent);
-}
-.badge-beat[data-beat="relevant"] {
-  color: var(--accent);
-  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-}
-.badge-beat[data-beat="marginal"] { color: var(--ink-3); }
-
 /* Day-of tag. Deliberately not a .badge: on a 03:30 run most stories honestly
    read "yesterday", and twelve identical bordered pills would drown out the
    outlet count, which is the signal that actually separates one story from
@@ -233,6 +219,29 @@ a:hover { text-decoration: underline; }
   border-radius: 4px;
   background: var(--rule);
   display: block;
+}
+/* Shown when a story carries no image (Google-News feeds carry none) or the
+   image fails to load: the lead outlet's logo on a card tinted toward that
+   outlet's colour, so every story has a picture and the column never collapses. */
+.thumb-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, hsl(var(--hue) 45% 50%) 12%, var(--surface));
+  border: 1px solid var(--rule);
+}
+.thumb-fallback-logo {
+  width: 46%;
+  max-width: 96px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.thumb-fallback-mark {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(20px, 5vw, 40px);
+  letter-spacing: -0.02em;
 }
 .sources { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 

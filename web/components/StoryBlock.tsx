@@ -4,6 +4,7 @@ import Thumb from "@/components/Thumb";
 import VoiceRow from "@/components/VoiceRow";
 import {
   dayLabel,
+  logoFor,
   outletCount,
   relativeTime,
   type Article,
@@ -96,13 +97,6 @@ export default function StoryBlock({
           {story.headline_en || lead.title}
         </h3>
         <div className="tags">
-          {/* The beat-fit judgement that now drives the ranking, shown so the
-              order is legible: this is why a story sits where it does. */}
-          {story.beat_relevance && story.beat_relevance !== "off_beat" && (
-            <span className="badge badge-beat" data-beat={story.beat_relevance}>
-              {story.beat_relevance}
-            </span>
-          )}
           {outlets > 1 && (
             <span className="badge badge-count">{`${outlets} outlets`}</span>
           )}
@@ -113,9 +107,13 @@ export default function StoryBlock({
       {story.summary_en && <p className="summary">{story.summary_en}</p>}
 
       <div className="story-body">
-        {story.image_url && (
-          <Thumb src={story.image_url} href={lead.url} featured={featured} />
-        )}
+        <Thumb
+          src={story.image_url}
+          href={lead.url}
+          featured={featured}
+          logo={logoFor(lead.source_name)}
+          name={lead.source_name}
+        />
         {/* Show the lead plus three more outlets; anything past four collapses
             behind a button. Who else carried a story is the most useful thing
             about a cluster, so it is one click away, never truncated — but a

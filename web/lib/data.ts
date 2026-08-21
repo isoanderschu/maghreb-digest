@@ -154,15 +154,22 @@ function beatRank(s: Story): number {
  *  "what did many outlets repeat" - and put a marginal royal commemoration
  *  above a central story on the day's actual argument.
  *
- *  WITHIN a tier, salience decides, so breadth of coverage still counts: a
- *  central story three papers ran outranks a central story one paper ran
- *  (salience is 40% distinct outlets, 40% beat, 20% recency). The tier gate is
- *  what stops a heavily-repeated marginal item from crowding out the beat.
+ *  WITHIN a tier, outlet count decides, so breadth of coverage plainly counts -
+ *  a central story two papers ran sits above a central story one paper ran -
+ *  with salience only breaking a tie between equal outlet counts. (Sorting the
+ *  tier by salience instead let recency float a fresh single-outlet story over
+ *  a better-covered one, which read as broken.) The tier gate is what stops a
+ *  heavily-repeated marginal item from crowding out the beat.
  */
 export function rankedStories(digest: Digest, limit = 10): Story[] {
   return digest.stories
     .filter((s) => !s.excluded)
-    .sort((a, b) => beatRank(b) - beatRank(a) || b.salience - a.salience)
+    .sort(
+      (a, b) =>
+        beatRank(b) - beatRank(a) ||
+        outletCount(b) - outletCount(a) ||
+        b.salience - a.salience,
+    )
     .slice(0, limit);
 }
 

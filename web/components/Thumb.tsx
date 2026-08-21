@@ -1,30 +1,62 @@
 "use client";
 
 import { useState } from "react";
+import { lettermark } from "@/lib/format";
 
-/** Story thumbnail.
+/** Story thumbnail, with a guaranteed fallback so every story has a picture.
  *
- *  Loads through our own /img proxy first, so the reader's browser does not
- *  announce her IP and reading habits to nine publishers on every page view.
- *
- *  If the proxy fails, it falls back to the publisher URL directly rather than
- *  showing nothing. That trade is deliberate: a proxy failure is invisible to us
- *  in production, and a page with no pictures is a worse outcome than a page
- *  where a few images were fetched directly. Only if BOTH fail does the image
- *  remove itself, because an empty grey rectangle holding open a column reads
- *  worse than no image at all.
- */
+ *  A real image loads through our own /img proxy first, so the reader's browser
+ *  does not announce her IP and reading habits to publishers on every page view;
+ *  if the proxy fails it tries the publisher URL directly (a page with pictures
+ *  beats an invisible proxy failure). If there is no image at all - many stories
+ *  come from Google-News feeds that carry none - or both loads fail, it shows a
+ *  tinted card with the lead outlet's logo rather than a hole in the layout. */
 export default function Thumb({
   src,
   href,
   featured = false,
+  logo,
+  name,
 }: {
-  src: string;
+  src?: string | null;
   href: string;
   featured?: boolean;
+  logo?: string | null;
+  name: string;
 }) {
-  const [stage, setStage] = useState<"proxy" | "direct" | "failed">("proxy");
-  if (stage === "failed") return null;
+  const [stage, setStage] = useState<"proxy" | "direct" | "fallback">(
+    src ? "proxy" : "fallback",
+  );
+
+  const { text, hue } = lettermark(name);
+
+  const inner =
+    src && stage !== "fallback" ? (
+      <img
+        className="thumb"
+        src={stage === "proxy" ? `/img?u=${encodeURIComponent(src)}` : src}
+        alt=""
+        loading={featured ? "eager" : "lazy"}
+        referrerPolicy="no-referrer"
+        onError={() => setStage(stage === "proxy" ? "direct" : "fallback")}
+      />
+    ) : (
+      <div
+        className="thumb thumb-fallback"
+        style={{ ["--hue" as string]: String(hue) }}
+      >
+        {logo ? (
+          <img className="thumb-fallback-logo" src={logo} alt="" loading="lazy" />
+        ) : (
+          <span
+            className="thumb-fallback-mark"
+            style={{ color: `hsl(${hue} 42% 42%)` }}
+          >
+            {text}
+          </span>
+        )}
+      </div>
+    );
 
   return (
     <a
@@ -35,16 +67,7 @@ export default function Thumb({
       aria-hidden="true"
       tabIndex={-1}
     >
-      <img
-        className="thumb"
-        src={stage === "proxy" ? `/img?u=${encodeURIComponent(src)}` : src}
-        alt=""
-        loading={featured ? "eager" : "lazy"}
-        // Keep the direct fallback from leaking a referrer header to the
-        // publisher; it still sees the IP, but not which page sent her.
-        referrerPolicy="no-referrer"
-        onError={() => setStage(stage === "proxy" ? "direct" : "failed")}
-      />
+      {inner}
     </a>
   );
 }
