@@ -133,19 +133,36 @@ export function outletCount(story: Story): number {
   return new Set(story.articles.map((a) => a.newsroom ?? a.source_name)).size;
 }
 
-/** Ranked view, ordered by how many outlets carried the story.
+/** How on-beat a story is, as a sort tier. central > relevant > marginal, with
+ *  an unlabelled story treated as marginal so a degraded run still orders by
+ *  salience within the tail. off_beat never reaches here (it is excluded). */
+const BEAT_RANK: Record<string, number> = {
+  central: 3,
+  relevant: 2,
+  marginal: 1,
+  off_beat: 0,
+};
+function beatRank(s: Story): number {
+  return BEAT_RANK[s.beat_relevance ?? "marginal"] ?? 1;
+}
+
+/** Ranked view: hybrid ordering — beat tier first, salience within.
  *
- *  Breadth of coverage is the primary sort: a story four papers ran is the one
- *  the country is actually talking about. Salience (beat relevance, recency)
- *  breaks ties within a tier, so the single-outlet stories are still ordered by
- *  how much they matter to her rather than arbitrarily.
+ *  The purpose is "what is this country arguing about", so the on-beat judgement
+ *  leads: every `central` story sits above every `relevant`, above every
+ *  `marginal`. Sorting by outlet count first answered a different question -
+ *  "what did many outlets repeat" - and put a marginal royal commemoration
+ *  above a central story on the day's actual argument.
+ *
+ *  WITHIN a tier, salience decides, so breadth of coverage still counts: a
+ *  central story three papers ran outranks a central story one paper ran
+ *  (salience is 40% distinct outlets, 40% beat, 20% recency). The tier gate is
+ *  what stops a heavily-repeated marginal item from crowding out the beat.
  */
 export function rankedStories(digest: Digest, limit = 10): Story[] {
   return digest.stories
     .filter((s) => !s.excluded)
-    .sort(
-      (a, b) => outletCount(b) - outletCount(a) || b.salience - a.salience,
-    )
+    .sort((a, b) => beatRank(b) - beatRank(a) || b.salience - a.salience)
     .slice(0, limit);
 }
 

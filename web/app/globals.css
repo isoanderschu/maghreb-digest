@@ -177,6 +177,20 @@ a:hover { text-decoration: underline; }
 }
 .badge-count { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 
+/* Beat-fit tag. Central is filled and strongest (it leads the ranking); relevant
+   is outlined; marginal is quiet, so the eye reads the tier at a glance. */
+.badge-beat { border-color: var(--rule); }
+.badge-beat[data-beat="central"] {
+  color: var(--paper);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.badge-beat[data-beat="relevant"] {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.badge-beat[data-beat="marginal"] { color: var(--ink-3); }
+
 /* Day-of tag. Deliberately not a .badge: on a 03:30 run most stories honestly
    read "yesterday", and twelve identical bordered pills would drown out the
    outlet count, which is the signal that actually separates one story from

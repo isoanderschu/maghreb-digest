@@ -96,6 +96,13 @@ export default function StoryBlock({
           {story.headline_en || lead.title}
         </h3>
         <div className="tags">
+          {/* The beat-fit judgement that now drives the ranking, shown so the
+              order is legible: this is why a story sits where it does. */}
+          {story.beat_relevance && story.beat_relevance !== "off_beat" && (
+            <span className="badge badge-beat" data-beat={story.beat_relevance}>
+              {story.beat_relevance}
+            </span>
+          )}
           {outlets > 1 && (
             <span className="badge badge-count">{`${outlets} outlets`}</span>
           )}
