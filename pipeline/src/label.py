@@ -173,8 +173,12 @@ an export deal, a diplomatic row, its minister representing it abroad.
 - CULTURE: a festival line-up is not her beat. A banned film, a prosecuted \
 writer or musician, a censored exhibition, or a cultural institution in \
 financial collapse ARE.
-- WEATHER: a forecast is not her beat. A flood, a heatwave death toll, a \
-wildfire or an evacuation ARE.
+- WEATHER: a forecast is not her beat, and an official WARNING, ALERT or \
+vigilance bulletin about weather that has not happened yet is still a forecast \
+-> marginal, however extreme the numbers ("record heat wave of 49C expected", \
+"heavy rain in 19 provinces"). What IS her beat is realised impact and the \
+state's handling of it: a flood, a heatwave DEATH TOLL, a wildfire burning now, \
+an evacuation, or a row about the response.
 
 === ROUTINE STATE ACTIVITY IS NOT AN ARGUMENT ===
 An institution simply DOING ITS JOB, with nobody contesting it, is marginal even \
@@ -183,7 +187,11 @@ dispute, a failure, a cost scandal or a rights question:
   - daily service bulletins (civil protection did N interventions, N accidents \
 on the roads last week)
   - ceremonies, commemorations, anniversaries, condolence and congratulation \
-messages, official holiday announcements
+messages, official holiday announcements. A head of state mourning a public \
+figure's death is a CONDOLENCE, not a story about that person -> marginal, \
+unless the death itself is contested (in custody, or an inquiry is demanded)
+  - administrative notices: applications open, admission or recruitment rounds, \
+deadlines, competition timetables, appointments to routine posts
   - routine procurement and equipment decrees (N pools get solar heaters, a \
 charity donates hospital equipment)
   - preparatory or coordination meetings that announce no decision
