@@ -2,40 +2,40 @@
   "country": "algeria",
   "display_name": "Algeria",
   "country_code": "DZ",
-  "generated_at": "2026-08-22T21:09:45.697697+00:00",
+  "generated_at": "2026-08-22T22:26:20.143561+00:00",
   "digest_date": "2026-08-22",
   "window_hours": 48,
   "provenance": {
     "llm": "deepinfra:Qwen/Qwen3-32B -> anthropic:claude-haiku-4-5",
-    "triage_prompt": "b49fb13b",
+    "triage_prompt": "c4808dea",
     "summary_prompt": "20927a79",
     "gazetteer": "f3203493"
   },
   "stats": {
     "articles": 188,
-    "stories": 136,
-    "visible": 117,
+    "stories": 130,
+    "visible": 118,
     "corroboration_only": 0,
     "dropped_gate0": 0,
     "dropped_junk": 0,
-    "labelled": 136,
+    "labelled": 130,
     "x_posts": 1,
-    "x_attached": 1,
-    "x_unattached": 0
+    "x_attached": 0,
+    "x_unattached": 1
   },
   "topics": {
-    "crime, law and justice": 13,
-    "society": 18,
-    "politics": 31,
-    "health": 6,
-    "education": 9,
+    "crime, law and justice": 10,
+    "society": 14,
+    "politics": 33,
     "economy, business and finance": 21,
-    "sport": 25,
-    "arts, culture, entertainment and media": 2,
-    "disaster, accident and emergency incident": 3,
+    "environment": 2,
+    "health": 5,
+    "education": 8,
+    "sport": 26,
+    "arts, culture, entertainment and media": 4,
+    "weather": 4,
     "religion": 2,
-    "weather": 2,
-    "conflict, war and peace": 4
+    "conflict, war and peace": 1
   },
   "junk_dropped": {},
   "source_health": [
@@ -73,8 +73,8 @@
   "stories": [
     {
       "id": "al-20260822-002",
-      "headline_en": "Drug: dismantling of a vast international network and record seizure of 10.4 million pregabalin capsules",
-      "summary_en": "A major international drug network dismantled between Morocco, the UAE, and France, with record seizures of 10.4 million pregabalin capsules and 33 kg of cocaine.",
+      "headline_en": "Drugs: dismantling of a vast international network and record seizure of 10.4 million pregabalin capsules",
+      "summary_en": "Large international drug network dismantled with record seizure of 10.4 million pregabalin capsules and 33 kg of cocaine.",
       "topic": "crime, law and justice",
       "beat_relevance": "central",
       "labelled": true,
@@ -82,11 +82,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T08:15:10+00:00",
-      "salience": 0.7597,
+      "salience": 0.7913,
       "components": {
         "attention_mass": 0.6092,
         "alignment_entropy": -0.0,
-        "recency": 0.5799,
+        "recency": 0.7381,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -96,6 +96,26 @@
       "image_url": "https://lequotidien-oran.dz/pwa-icon-q-512.png",
       "articles": [
         {
+          "source_name": "El Khabar FR",
+          "newsroom": "elkhabar",
+          "alignment": "independent",
+          "title": "Un magazine autrichien épingle le Makhzen - Monde : El Khabar",
+          "url": "https://www.elkhabar.com/fr/monde/un-magazine-autrichien-epingle-le-makhzen-264569",
+          "lang": "fr",
+          "published_at": "2026-08-22T15:09:00+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "El Khabar FR",
+          "newsroom": "elkhabar",
+          "alignment": "independent",
+          "title": "Madrid répond fermement aux visées expansionnistes du régime du Makhzen - Monde : El Khabar",
+          "url": "https://www.elkhabar.com/fr/monde/madrid-repond-fermement-aux-visees-expansionnistes-du-regime-du-makhzen-264563",
+          "lang": "fr",
+          "published_at": "2026-08-22T09:40:00+00:00",
+          "is_lead": false
+        },
+        {
           "source_name": "TSA Algérie",
           "newsroom": "tsa",
           "alignment": "independent",
@@ -103,6 +123,16 @@
           "url": "https://www.tsa-algerie.com/affaire-des-104-millions-de-psychotropes-lidentite-des-25-narcotrafiquants-arretes-devoilee/",
           "lang": "fr",
           "published_at": "2026-08-22T08:05:05+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "El Khabar FR",
+          "newsroom": "elkhabar",
+          "alignment": "independent",
+          "title": "Mohammed VI et le régime du Makhzen devant la Cour pénale internationale - Monde : El Khabar",
+          "url": "https://www.elkhabar.com/fr/monde/mohammed-vi-et-le-regime-du-makhzen-devant-la-cour-penale-internationale-264556",
+          "lang": "fr",
+          "published_at": "2026-08-21T15:30:00+00:00",
           "is_lead": false
         },
         {
@@ -116,13 +146,13 @@
           "is_lead": true
         },
         {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
+          "source_name": "El Khabar FR",
+          "newsroom": "elkhabar",
           "alignment": "independent",
-          "title": "قضية ضبط 10 ملايين قرص “بريغابالين”.. 50 متورطا ونيابة الجمهورية تكشف أسماءهم",
-          "url": "https://www.echoroukonline.com/%d9%82%d8%b6%d9%8a%d8%a9-%d8%b6%d8%a8%d8%b7-10-%d9%85%d9%84%d8%a7%d9%8a%d9%8a%d9%86-%d9%82%d8%b1%d8%b5-%d8%a8%d8%b1%d9%8a%d8%ba%d8%a7%d8%a8%d8%a7%d9%84%d9%8a%d9%86-50-%d9%85%d8%aa%d9%88%d8%b1",
-          "lang": "ar",
-          "published_at": "2026-08-21T09:12:01+00:00",
+          "title": "De nouveaux détails sur l’affaire du réseau criminel - Nation : El Khabar",
+          "url": "https://www.elkhabar.com/fr/nation/de-nouveaux-details-sur-l-affaire-du-reseau-criminel-264550",
+          "lang": "fr",
+          "published_at": "2026-08-21T12:32:00+00:00",
           "is_lead": false
         },
         {
@@ -133,6 +163,16 @@
           "url": "https://www.elkhabar.com/fr/nation/drogue-demantelement-d-un-vaste-reseau-international-et-saisie-record-de-10-4-millions-de-capsules-de-pregabaline-264547",
           "lang": "fr",
           "published_at": "2026-08-21T09:06:00+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "DGSN: Coup de filet historique contre les barons de la drogue",
+          "url": "https://www.echoroukonline.com/dgsn-coup-de-filet-historique-contre-les-barons-de-la-drogue",
+          "lang": "fr",
+          "published_at": "2026-08-21T08:56:19+00:00",
           "is_lead": false
         },
         {
@@ -150,7 +190,7 @@
     },
     {
       "id": "al-20260822-003",
-      "headline_en": "Khenchela: a large popular initiative to save Hammam es-Salihin forests after fires broke out this morning Saturday",
+      "headline_en": "Khenchela: large popular mobilization to save Hammam es-Salihin forests after fires broke out this morning Saturday",
       "summary_en": "Wildfires in Khenchela: two suspects arrested, a third at large; civilian and military efforts contained the blaze after four hours.",
       "topic": "society",
       "beat_relevance": "central",
@@ -159,11 +199,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T15:21:00+00:00",
-      "salience": 0.6866,
+      "salience": 0.6773,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.8937,
+        "recency": 0.8475,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -206,55 +246,45 @@
       "posts": []
     },
     {
-      "id": "al-20260822-039",
-      "headline_en": "New details on the criminal network case",
-      "summary_en": "Further details emerge on a major drug bust, with significant quantities of narcotics and psychotropic substances seized.",
-      "topic": "crime, law and justice",
+      "id": "al-20260822-061",
+      "headline_en": "Ceuta and Melilla... Why does Rabat need them more as a pressure card than as land?",
+      "summary_en": "Commentary on Ceuta and Melilla: why Rabat needs them more as leverage than as territory.",
+      "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-21T12:32:00+00:00",
-      "salience": 0.6657,
+      "day_n": 1,
+      "first_published": "2026-08-22T19:31:54+00:00",
+      "salience": 0.5772,
       "components": {
-        "attention_mass": 0.2696,
-        "alignment_entropy": -0.0,
-        "recency": 0.7892,
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8859,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/airport.png",
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/abta.png",
       "articles": [
         {
           "source_name": "Echorouk",
           "newsroom": "echorouk",
           "alignment": "independent",
-          "title": "الطوقُ المُحكِم لاستئصال الكيان المُجرِم",
-          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d8%b7%d9%88%d9%82%d9%8f-%d8%a7%d9%84%d9%85%d9%8f%d8%ad%d9%83%d9%90%d9%85-%d9%84%d8%a7%d8%b3%d8%aa%d8%a6%d8%b5%d8%a7%d9%84-%d8%a7%d9%84%d9%83%d9%8a%d8%a7%d9%86-%d8%a7%d9%84%d9%85%d9%8f",
+          "title": "سبتة ومليلية… لماذا تحتاجهما الرباط كورقة ضغط أكثر مما تحتاجهما كأرض؟",
+          "url": "https://www.echoroukonline.com/%d8%b3%d8%a8%d8%aa%d8%a9-%d9%88%d9%85%d9%84%d9%8a%d9%84%d9%8a%d8%a9-%d9%84%d9%85%d8%a7%d8%b0%d8%a7-%d8%aa%d8%ad%d8%aa%d8%a7%d8%ac%d9%87%d9%85%d8%a7-%d8%a7%d9%84%d8%b1%d8%a8%d8%a7%d8%b7-%d9%83%d9%88",
           "lang": "ar",
-          "published_at": "2026-08-22T15:28:49+00:00",
+          "published_at": "2026-08-22T19:31:54+00:00",
           "is_lead": true
-        },
-        {
-          "source_name": "El Khabar FR",
-          "newsroom": "elkhabar",
-          "alignment": "independent",
-          "title": "De nouveaux détails sur l’affaire du réseau criminel - Nation : El Khabar",
-          "url": "https://www.elkhabar.com/fr/nation/de-nouveaux-details-sur-l-affaire-du-reseau-criminel-264550",
-          "lang": "fr",
-          "published_at": "2026-08-21T12:32:00+00:00",
-          "is_lead": false
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20260822-068",
-      "headline_en": "The first concerns of the tenth-term Parliament deputies",
+      "id": "al-20260822-065",
+      "headline_en": "The first concerns of the tenth parliamentary term's deputies",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "central",
@@ -263,11 +293,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T19:04:33+00:00",
-      "salience": 0.5833,
+      "salience": 0.5738,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9167,
+        "recency": 0.8692,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -290,58 +320,21 @@
       "posts": []
     },
     {
-      "id": "al-20260822-131",
-      "headline_en": "War on Drugs: The Inevitable Confrontation",
-      "summary_en": "Statements reveal a growing trend in the influx of narcotics into Algeria, highlighting an escalating drug crisis.",
-      "topic": "crime, law and justice",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-22T18:36:00+00:00",
-      "salience": 0.5797,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.8987,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.elkhabar.com/storage/images/article/51a4bca328fed7a1f9e7c8736ed40c80.webp",
-      "articles": [
-        {
-          "source_name": "El Khabar",
-          "newsroom": "elkhabar",
-          "alignment": "independent",
-          "title": "حرب المخدرات.. المواجهة المفروضة - الوطن : الخبر",
-          "url": "https://www.elkhabar.com/nation/%D8%AD%D8%B1%D8%A8-%D8%A7%D9%84%D9%85%D8%AE%D8%AF%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9-%D8%A7%D9%84%D9%85%D9%81%D8%B1%D9%88%D8%B6%D8%A9-274027",
-          "lang": "ar",
-          "published_at": "2026-08-22T18:36:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-069",
-      "headline_en": "Inspection of hotels in Algeria and the seizure of 55,000 beds in 14 provinces!",
+      "id": "al-20260822-066",
+      "headline_en": "Raids on hotels in Algeria and the seizure of 55,000 beds in 14 provinces!",
       "summary_en": "",
-      "topic": "health",
+      "topic": "economy, business and finance",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T18:59:16+00:00",
-      "salience": 0.5827,
+      "salience": 0.5732,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9134,
+        "recency": 0.8661,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -364,8 +357,82 @@
       "posts": []
     },
     {
-      "id": "al-20260822-089",
-      "headline_en": "Private clinics without air conditioning or functioning toilets... and patients complain",
+      "id": "al-20260822-092",
+      "headline_en": "Ain Temouchent... tourists turn beaches into garbage dumps",
+      "summary_en": "",
+      "topic": "environment",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-22T15:25:08+00:00",
+      "salience": 0.5493,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7464,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/plage.png",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "عين تموشنت… مصطافون يحوّلون الشواطئ إلى مفرغات للقمامة",
+          "url": "https://www.echoroukonline.com/%d8%b9%d9%8a%d9%86-%d8%aa%d9%85%d9%88%d8%b4%d9%86%d8%aa-%d9%85%d8%b5%d8%b7%d8%a7%d9%81%d9%88%d9%86-%d9%8a%d8%ad%d9%88%d9%91%d9%84%d9%88%d9%86-%d8%a7%d9%84%d8%b4%d9%88%d8%a7%d8%b7%d8%a6-%d8%a5%d9%84",
+          "lang": "ar",
+          "published_at": "2026-08-22T15:25:08+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260822-080",
+      "headline_en": "The liberation battle is over, but today’s generation is fighting another battle",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-22T16:50:15+00:00",
+      "salience": 0.5584,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7918,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/ben-mebarak.png",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "معركة التحرير انتهت لكن جيل اليوم يخوض معركة أخرى",
+          "url": "https://www.echoroukonline.com/%d9%85%d8%b9%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d8%aa%d8%ad%d8%b1%d9%8a%d8%b1-%d8%a7%d9%86%d8%aa%d9%87%d8%aa-%d9%84%d9%83%d9%86-%d8%ac%d9%8a%d9%84-%d8%a7%d9%84%d9%8a%d9%88%d9%85-%d9%8a%d8%ae%d9%88%d8%b6",
+          "lang": "ar",
+          "published_at": "2026-08-22T16:50:15+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260822-086",
+      "headline_en": "Private clinics without air conditioning and locked toilets... and patients complain",
       "summary_en": "Patients complain of poor conditions in private clinics, including lack of air conditioning and closed restrooms.",
       "topic": "health",
       "beat_relevance": "central",
@@ -374,11 +441,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T16:18:51+00:00",
-      "salience": 0.5634,
+      "salience": 0.555,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8171,
+        "recency": 0.7748,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -401,7 +468,81 @@
       "posts": []
     },
     {
-      "id": "al-20260822-026",
+      "id": "al-20260822-014",
+      "headline_en": "Morocco: Algerian and Tunisian travelers refused entry at Casablanca airport",
+      "summary_en": "Algerian and Tunisian travelers face new entry restrictions at Casablanca airport, requiring hotel bookings and return tickets.",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-22T14:40:48+00:00",
+      "salience": 0.5448,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7238,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/Design-sans-titre-28-1.png",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "Maroc : des voyageurs algériens et tunisiens refoulés de l’aéroport de Casablanca",
+          "url": "https://www.tsa-algerie.com/maroc-des-voyageurs-algeriens-et-tunisiens-refoules-de-laeroport-de-casablanca/",
+          "lang": "fr",
+          "published_at": "2026-08-22T14:40:48+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260822-095",
+      "headline_en": "Algeria calls for enhancing African integration between human rights, peace and security",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-22T14:16:15+00:00",
+      "salience": 0.5423,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7115,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/06/africa.png",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "الجزائر تدعو إلى تعزيز التكامل الإفريقي بين حقوق الإنسان والسلم والأمن",
+          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1-%d8%aa%d8%af%d8%b9%d9%88-%d8%a5%d9%84%d9%89-%d8%aa%d8%b9%d8%b2%d9%8a%d8%b2-%d8%a7%d9%84%d8%aa%d9%83%d8%a7%d9%85%d9%84-%d8%a7%d9%84%d8%a5%d9%81%d8%b1%d9%8a",
+          "lang": "ar",
+          "published_at": "2026-08-22T14:16:15+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260822-028",
       "headline_en": "Arrest of an individual inciting hatred against women",
       "summary_en": "A man arrested for inciting hatred against women, according to a gendarmerie statement.",
       "topic": "crime, law and justice",
@@ -411,11 +552,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T17:30:00+00:00",
-      "salience": 0.5717,
+      "salience": 0.5628,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8585,
+        "recency": 0.814,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -438,8 +579,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-133",
-      "headline_en": "“Avis” Technology Reveals Identities of Those Involved in Jewelry Theft in El Bayadh",
+      "id": "al-20260822-127",
+      "headline_en": "Avis Technology Identifies Suspects in Jewelry Theft in El Bayadh",
       "summary_en": "",
       "topic": "crime, law and justice",
       "beat_relevance": "central",
@@ -448,11 +589,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T09:10:00+00:00",
-      "salience": 0.5213,
+      "salience": 0.515,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6066,
+        "recency": 0.5752,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -475,35 +616,35 @@
       "posts": []
     },
     {
-      "id": "al-20260822-048",
-      "headline_en": "The Ministry of Education ends the controversy",
-      "summary_en": "The Ministry of Education clarifies recruitment procedures for 2025, addressing ambiguities around the status of contract teachers.",
-      "topic": "education",
+      "id": "al-20260822-039",
+      "headline_en": "50 kilograms of cannabis seized, eight arrests",
+      "summary_en": "Dismantling of a drug trafficking network in Chlef, with 50 kg of treated cannabis and 40 million foreign currency seized.",
+      "topic": "crime, law and justice",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T07:00:00+00:00",
-      "salience": 0.5109,
+      "salience": 0.5051,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5543,
+        "recency": 0.5256,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://lequotidien-oran.dz/uploads/upload_6a8900dc5416e0.13915531.webp",
+      "image_url": "https://lequotidien-oran.dz/pwa-icon-q-512.png",
       "articles": [
         {
           "source_name": "Le Quotidien d'Oran",
           "newsroom": "oran",
           "alignment": "independent",
-          "title": "Le ministère de l’Éducation met fin à la polémique",
-          "url": "https://lequotidien-oran.dz/evenement/le-ministere-de-l-education-met-fin-a-la-polemique",
+          "title": "50 kilos de kif saisis, huit arrestations",
+          "url": "https://lequotidien-oran.dz/oranie/50-kilos-de-kif-saisis-huit-arrestations",
           "lang": "fr",
           "published_at": "2026-08-22T07:00:00+00:00",
           "is_lead": true
@@ -513,7 +654,7 @@
     },
     {
       "id": "al-20260822-008",
-      "headline_en": "Boudjellaba participates in the 'AGRA 2026' exhibition in Slovenia",
+      "headline_en": "Beddar participates in the 'AGRA 2026' exhibition in Slovenia",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
@@ -522,11 +663,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T10:16:21+00:00",
-      "salience": 0.5171,
+      "salience": 0.5104,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.6462,
+        "recency": 0.6127,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -559,46 +700,56 @@
       "posts": []
     },
     {
-      "id": "al-20260822-060",
-      "headline_en": "Between literary freedom and the duty of memory",
-      "summary_en": "Reflection on the tension between artistic freedom and the responsibility to preserve historical truth in literature.",
-      "topic": "crime, law and justice",
-      "beat_relevance": "central",
+      "id": "al-20260822-046",
+      "headline_en": "Funding of up to 90% for the purchase of new buses",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-22T07:00:00+00:00",
-      "salience": 0.5109,
+      "day_n": 2,
+      "first_published": "2026-08-21T18:00:33+00:00",
+      "salience": 0.4929,
       "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.5543,
+        "attention_mass": 0.2696,
+        "alignment_entropy": -0.0,
+        "recency": 0.5256,
         "burst": 0.0,
-        "beat_affinity": 1.0
+        "beat_affinity": 0.7
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://lequotidien-oran.dz/pwa-icon-q-512.png",
+      "image_url": "https://lequotidien-oran.dz/uploads/upload_6a890298c78634.81304330.webp",
       "articles": [
         {
           "source_name": "Le Quotidien d'Oran",
           "newsroom": "oran",
           "alignment": "independent",
-          "title": "Entre liberté littéraire et devoir de mémoire",
-          "url": "https://lequotidien-oran.dz/analyse/entre-liberte-litteraire-et-devoir-de-memoire",
+          "title": "Un financement allant jusqu’à 90% pour l’acquisition de nouveaux bus",
+          "url": "https://lequotidien-oran.dz/evenement/un-financement-allant-jusqu-a-90-pour-l-acquisition-de-nouveaux-bus",
           "lang": "fr",
           "published_at": "2026-08-22T07:00:00+00:00",
           "is_lead": true
+        },
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "تجنيد كل البنوك العمومية وسباق مصرفي لتجديد حافلات الجزائر!",
+          "url": "https://www.echoroukonline.com/%d8%aa%d8%ac%d9%86%d9%8a%d8%af-%d9%83%d9%84-%d8%a7%d9%84%d8%a8%d9%86%d9%88%d9%83-%d8%a7%d9%84%d8%b9%d9%85%d9%88%d9%85%d9%8a%d8%a9-%d9%88%d8%b3%d8%a8%d8%a7%d9%82-%d9%85%d8%b5%d8%b1%d9%81%d9%8a-%d9%84",
+          "lang": "ar",
+          "published_at": "2026-08-21T18:00:33+00:00",
+          "is_lead": false
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20260822-058",
-      "headline_en": "School and languages: war, infighting or guerrilla?",
-      "summary_en": "Debate over language policy in education, with reflections on the Arabization of Algerian universities from 1965.",
+      "id": "al-20260822-045",
+      "headline_en": "The Ministry of Education puts an end to the controversy",
+      "summary_en": "The Ministry of Education clarifies recruitment procedures for 2025, addressing ambiguities around the status of contract teachers.",
       "topic": "education",
       "beat_relevance": "central",
       "labelled": true,
@@ -606,25 +757,25 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T07:00:00+00:00",
-      "salience": 0.5109,
+      "salience": 0.5051,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5543,
+        "recency": 0.5256,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://lequotidien-oran.dz/pwa-icon-q-512.png",
+      "image_url": "https://lequotidien-oran.dz/uploads/upload_6a8900dc5416e0.13915531.webp",
       "articles": [
         {
           "source_name": "Le Quotidien d'Oran",
           "newsroom": "oran",
           "alignment": "independent",
-          "title": "École et langues : guerre, guéguerres ou guérillas ?",
-          "url": "https://lequotidien-oran.dz/raina-raikoum/ecole-et-langues-guerre-gueguerres-ou-guerillas",
+          "title": "Le ministère de l’Éducation met fin à la polémique",
+          "url": "https://lequotidien-oran.dz/evenement/le-ministere-de-l-education-met-fin-a-la-polemique",
           "lang": "fr",
           "published_at": "2026-08-22T07:00:00+00:00",
           "is_lead": true
@@ -633,8 +784,45 @@
       "posts": []
     },
     {
-      "id": "al-20260822-057",
-      "headline_en": "Closure of the Sahrawi State Cadres University and the Polisario Front",
+      "id": "al-20260822-096",
+      "headline_en": "Five models of the Francophone discourse on French in Algeria",
+      "summary_en": "Discussion on the French language's declining role in Algerian schools, framed as a national tragedy by some Francophone voices.",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-22T11:04:24+00:00",
+      "salience": 0.5246,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.6228,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/فرنسية.jpg",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "5 نماذج للخطاب الفرنكفوني حول الفرنسية في الجزائر",
+          "url": "https://www.echoroukonline.com/5-%d9%86%d9%85%d8%a7%d8%b0%d8%ac-%d9%84%d9%84%d8%ae%d8%b7%d8%a7%d8%a8-%d8%a7%d9%84%d9%81%d8%b1%d9%86%d9%83%d9%81%d9%88%d9%86%d9%8a-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d9%81%d8%b1%d9%86%d8%b3%d9%8a%d8%a9",
+          "lang": "ar",
+          "published_at": "2026-08-22T11:04:24+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260822-054",
+      "headline_en": "Closure of the leadership training university of the Sahrawi state and the Polisario Front",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "central",
@@ -643,11 +831,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T07:00:00+00:00",
-      "salience": 0.5109,
+      "salience": 0.5051,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5543,
+        "recency": 0.5256,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -670,21 +858,21 @@
       "posts": []
     },
     {
-      "id": "al-20260822-054",
-      "headline_en": "Illegal enclosures and extensions removed at the base of blocks",
-      "summary_en": "Unauthorized fencing and extensions at the base of buildings in Oran removed, as part of a campaign to restore public space and aesthetics.",
-      "topic": "crime, law and justice",
+      "id": "al-20260822-051",
+      "headline_en": "Enclosures and illegal extensions at the base of blocks dismantled",
+      "summary_en": "",
+      "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T07:00:00+00:00",
-      "salience": 0.5109,
+      "salience": 0.5051,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5543,
+        "recency": 0.5256,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -707,83 +895,83 @@
       "posts": []
     },
     {
-      "id": "al-20260822-064",
-      "headline_en": "Ceuta and Melilla... Why does Rabat need them more as leverage than as territory?",
+      "id": "al-20260822-118",
+      "headline_en": "Media personality insults with Quranic language and fights her family!",
       "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "relevant",
+      "topic": "crime, law and justice",
+      "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-22T19:31:54+00:00",
-      "salience": 0.4669,
+      "day_n": 2,
+      "first_published": "2026-08-21T15:06:32+00:00",
+      "salience": 0.4542,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9343,
+        "recency": 0.2711,
         "burst": 0.0,
-        "beat_affinity": 0.7
+        "beat_affinity": 1.0
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/abta.png",
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2024/08/coran.jpg",
       "articles": [
         {
           "source_name": "Echorouk",
           "newsroom": "echorouk",
           "alignment": "independent",
-          "title": "سبتة ومليلية… لماذا تحتاجهما الرباط كورقة ضغط أكثر مما تحتاجهما كأرض؟",
-          "url": "https://www.echoroukonline.com/%d8%b3%d8%a8%d8%aa%d8%a9-%d9%88%d9%85%d9%84%d9%8a%d9%84%d9%8a%d8%a9-%d9%84%d9%85%d8%a7%d8%b0%d8%a7-%d8%aa%d8%ad%d8%aa%d8%a7%d8%ac%d9%87%d9%85%d8%a7-%d8%a7%d9%84%d8%b1%d8%a8%d8%a7%d8%b7-%d9%83%d9%88",
+          "title": "إعلامية تسترزق بلغة القرآن وتحارب أهله!",
+          "url": "https://www.echoroukonline.com/%d8%a5%d8%b9%d9%84%d8%a7%d9%85%d9%8a%d8%a9-%d8%aa%d8%b3%d8%aa%d8%b1%d8%b2%d9%82-%d8%a8%d9%84%d8%ba%d8%a9-%d8%a7%d9%84%d9%82%d8%b1%d8%a2%d9%86-%d9%88%d8%aa%d8%ad%d8%a7%d8%b1%d8%a8-%d8%a3%d9%87%d9%84",
           "lang": "ar",
-          "published_at": "2026-08-22T19:31:54+00:00",
+          "published_at": "2026-08-21T15:06:32+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20260822-066",
-      "headline_en": "Selection process launched for admission to Army schools and institutions",
+      "id": "al-20260822-109",
+      "headline_en": "The 'Ifri Ouzlagn' region in Béjaïa hosts the official ceremony for the 70th anniversary of the Soummam Conference",
       "summary_en": "",
       "topic": "politics",
-      "beat_relevance": "relevant",
+      "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-22T19:08:21+00:00",
-      "salience": 0.4638,
+      "day_n": 2,
+      "first_published": "2026-08-21T16:18:56+00:00",
+      "salience": 0.457,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9191,
+        "recency": 0.285,
         "burst": 0.0,
-        "beat_affinity": 0.7
+        "beat_affinity": 1.0
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/07/وزارة-الدفاع-الوطني.webp",
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/لاررلا3.jpg",
       "articles": [
         {
           "source_name": "Echorouk",
           "newsroom": "echorouk",
           "alignment": "independent",
-          "title": "الشروع في عملية الانتقاء للالتحاق بمدارس ومؤسسات الجيش",
-          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d8%b4%d8%b1%d9%88%d8%b9-%d9%81%d9%8a-%d8%b9%d9%85%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%a7%d9%86%d8%aa%d9%82%d8%a7%d8%a1-%d9%84%d9%84%d8%a7%d9%84%d8%aa%d8%ad%d8%a7%d9%82-%d8%a8%d9%85%d8%af",
+          "title": "منطقة “إيفري أوزلاقن” ببجاية تحتضن المراسم الرسمية للذكرى الـ 70 لمؤتمر الصومام",
+          "url": "https://www.echoroukonline.com/%d9%85%d9%86%d8%b7%d9%82%d8%a9-%d8%a5%d9%8a%d9%81%d8%b1%d9%8a-%d8%a3%d9%88%d8%b2%d9%84%d8%a7%d9%82%d9%86-%d8%a8%d8%a8%d8%ac%d8%a7%d9%8a%d8%a9-%d8%aa%d8%ad%d8%aa%d8%b6%d9%86-%d8%a7%d9%84%d9%85",
           "lang": "ar",
-          "published_at": "2026-08-22T19:08:21+00:00",
+          "published_at": "2026-08-21T16:18:56+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20260822-102",
-      "headline_en": "Leadership changes at the Democratic National Rally ahead of upcoming local elections",
-      "summary_en": "Leadership changes in the National Democratic Assembly (RND) ahead of upcoming local elections.",
+      "id": "al-20260822-099",
+      "headline_en": "Changes at the head of the Democratic National Rally in preparation for upcoming local elections",
+      "summary_en": "",
       "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
@@ -791,11 +979,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T19:14:26+00:00",
-      "salience": 0.4679,
+      "salience": 0.4644,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3396,
+        "recency": 0.322,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -818,7 +1006,7 @@
       "posts": []
     },
     {
-      "id": "al-20260822-021",
+      "id": "al-20260822-022",
       "headline_en": "CAGEX clarifies new export insurance rules",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -828,11 +1016,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T18:29:33+00:00",
-      "salience": 0.4589,
+      "salience": 0.4497,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8947,
+        "recency": 0.8484,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -855,82 +1043,119 @@
       "posts": []
     },
     {
-      "id": "al-20260822-084",
-      "headline_en": "Advanced pace for the Souk Ahras railway work (photos)",
+      "id": "al-20260822-105",
+      "headline_en": "Morocco faces risk of electricity and gas cut!",
       "summary_en": "",
       "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
+      "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-22T16:32:07+00:00",
-      "salience": 0.4449,
+      "day_n": 2,
+      "first_published": "2026-08-21T16:44:11+00:00",
+      "salience": 0.458,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8246,
+        "recency": 0.2901,
         "burst": 0.0,
-        "beat_affinity": 0.7
+        "beat_affinity": 1.0
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-22-at-17.30.16.jpeg",
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/Sans-titre-1-6.png",
       "articles": [
         {
           "source_name": "Echorouk",
           "newsroom": "echorouk",
           "alignment": "independent",
-          "title": "“وتيرة متقدّمة” لأشغال السكة الحديدية الدريعة-واد الكبريت بسوق أهراس (صور)",
-          "url": "https://www.echoroukonline.com/%d9%88%d8%aa%d9%8a%d8%b1%d8%a9-%d9%85%d8%aa%d9%82%d8%af%d9%91%d9%85%d8%a9-%d9%84%d8%a3%d8%b4%d8%ba%d8%a7%d9%84-%d8%a7%d9%84%d8%b3%d9%83%d8%a9-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%af%d9%8a%d8%a9",
+          "title": "المغرب تحت خطر قطع الكهرباء والغاز!",
+          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d8%aa%d8%ad%d8%aa-%d8%ae%d8%b7%d8%b1-%d9%82%d8%b7%d8%b9-%d8%a7%d9%84%d9%83%d9%87%d8%b1%d8%a8%d8%a7%d8%a1-%d9%88%d8%a7%d9%84%d8%ba%d8%a7%d8%b2",
           "lang": "ar",
-          "published_at": "2026-08-22T16:32:07+00:00",
+          "published_at": "2026-08-21T16:44:11+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20260822-095",
-      "headline_en": "Ain Temouchent... tourists turn beaches into trash dumps",
+      "id": "al-20260822-063",
+      "headline_en": "Initiation of the selection process for joining the schools and institutions of the Army",
       "summary_en": "",
-      "topic": "society",
+      "topic": "politics",
       "beat_relevance": "relevant",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-08-22T15:25:08+00:00",
-      "salience": 0.4374,
+      "first_published": "2026-08-22T19:08:21+00:00",
+      "salience": 0.4543,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7872,
+        "recency": 0.8715,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/plage.png",
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/07/وزارة-الدفاع-الوطني.webp",
       "articles": [
         {
           "source_name": "Echorouk",
           "newsroom": "echorouk",
           "alignment": "independent",
-          "title": "عين تموشنت… مصطافون يحوّلون الشواطئ إلى مفرغات للقمامة",
-          "url": "https://www.echoroukonline.com/%d8%b9%d9%8a%d9%86-%d8%aa%d9%85%d9%88%d8%b4%d9%86%d8%aa-%d9%85%d8%b5%d8%b7%d8%a7%d9%81%d9%88%d9%86-%d9%8a%d8%ad%d9%88%d9%91%d9%84%d9%88%d9%86-%d8%a7%d9%84%d8%b4%d9%88%d8%a7%d8%b7%d8%a6-%d8%a5%d9%84",
+          "title": "الشروع في عملية الانتقاء للالتحاق بمدارس ومؤسسات الجيش",
+          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d8%b4%d8%b1%d9%88%d8%b9-%d9%81%d9%8a-%d8%b9%d9%85%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%a7%d9%86%d8%aa%d9%82%d8%a7%d8%a1-%d9%84%d9%84%d8%a7%d9%84%d8%aa%d8%ad%d8%a7%d9%82-%d8%a8%d9%85%d8%af",
           "lang": "ar",
-          "published_at": "2026-08-22T15:25:08+00:00",
+          "published_at": "2026-08-22T19:08:21+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20260822-087",
-      "headline_en": "Civil defense warns of the dangers of fireworks and firecrackers",
+      "id": "al-20260822-120",
+      "headline_en": "10 years' imprisonment for a repeat offender who defiled the national flag in Guelma",
+      "summary_en": "",
+      "topic": "crime, law and justice",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-21T14:56:44+00:00",
+      "salience": 0.4538,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2692,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/gulma.png",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "10 سنوات حبسا نافذا لمسبوق قضائيا دنّس الراية الوطنية بقالمة",
+          "url": "https://www.echoroukonline.com/10-%d8%b3%d9%86%d9%88%d8%a7%d8%aa-%d8%ad%d8%a8%d8%b3%d8%a7-%d9%86%d8%a7%d9%81%d8%b0%d8%a7-%d9%84%d9%85%d8%b3%d8%a8%d9%88%d9%82-%d9%82%d8%b6%d8%a7%d8%a6%d9%8a%d8%a7-%d8%af%d9%86%d9%91%d8%b3-%d8%a7",
+          "lang": "ar",
+          "published_at": "2026-08-21T14:56:44+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260822-084",
+      "headline_en": "Civil protection warns of firework and explosive dangers",
       "summary_en": "",
       "topic": "society",
       "beat_relevance": "relevant",
@@ -939,11 +1164,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T16:24:53+00:00",
-      "salience": 0.4441,
+      "salience": 0.4356,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8205,
+        "recency": 0.778,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -967,7 +1192,7 @@
     },
     {
       "id": "al-20260822-006",
-      "headline_en": "The Presidency of the Republic condoles the death of journalist Hamid Tahri",
+      "headline_en": "Presidency of the Republic condoles the death of journalist Hamid Tahri",
       "summary_en": "",
       "topic": "society",
       "beat_relevance": "marginal",
@@ -976,11 +1201,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T20:00:00+00:00",
-      "salience": 0.4563,
+      "salience": 0.4495,
       "components": {
         "attention_mass": 0.4608,
         "alignment_entropy": -0.0,
-        "recency": 0.6597,
+        "recency": 0.6256,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -1023,8 +1248,45 @@
       "posts": []
     },
     {
-      "id": "al-20260822-096",
-      "headline_en": "The director general of Sidical inspects innovative drug production projects in Constantine",
+      "id": "al-20260822-081",
+      "headline_en": "Advanced pace for the work of the Souk Ahras Driouch–Wadi al-Kabir railway line (photos)",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-22T16:32:07+00:00",
+      "salience": 0.4364,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7819,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-22-at-17.30.16.jpeg",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "“وتيرة متقدّمة” لأشغال السكة الحديدية الدريعة-واد الكبريت بسوق أهراس (صور)",
+          "url": "https://www.echoroukonline.com/%d9%88%d8%aa%d9%8a%d8%b1%d8%a9-%d9%85%d8%aa%d9%82%d8%af%d9%91%d9%85%d8%a9-%d9%84%d8%a3%d8%b4%d8%ba%d8%a7%d9%84-%d8%a7%d9%84%d8%b3%d9%83%d8%a9-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%af%d9%8a%d8%a9",
+          "lang": "ar",
+          "published_at": "2026-08-22T16:32:07+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260822-093",
+      "headline_en": "The General Director of Sidali inspects innovative drug production projects in Constantine",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
@@ -1033,11 +1295,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T15:20:05+00:00",
-      "salience": 0.4369,
+      "salience": 0.4288,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7844,
+        "recency": 0.7438,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -1060,92 +1322,55 @@
       "posts": []
     },
     {
-      "id": "al-20260822-125",
-      "headline_en": "10 years imprisonment for a repeat offender who defiled the national flag in Guelma",
+      "id": "al-20260822-035",
+      "headline_en": "Syria: 12 countries, including Algeria, condemn Zionist strikes",
       "summary_en": "",
-      "topic": "crime, law and justice",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-21T14:56:44+00:00",
-      "salience": 0.4568,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2839,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/gulma.png",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "10 سنوات حبسا نافذا لمسبوق قضائيا دنّس الراية الوطنية بقالمة",
-          "url": "https://www.echoroukonline.com/10-%d8%b3%d9%86%d9%88%d8%a7%d8%aa-%d8%ad%d8%a8%d8%b3%d8%a7-%d9%86%d8%a7%d9%81%d8%b0%d8%a7-%d9%84%d9%85%d8%b3%d8%a8%d9%88%d9%82-%d9%82%d8%b6%d8%a7%d8%a6%d9%8a%d8%a7-%d8%af%d9%86%d9%91%d8%b3-%d8%a7",
-          "lang": "ar",
-          "published_at": "2026-08-21T14:56:44+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-019",
-      "headline_en": "Chicken price surge: ONAB releases frozen chicken at 350 DA per kg",
-      "summary_en": "",
-      "topic": "economy, business and finance",
+      "topic": "politics",
       "beat_relevance": "relevant",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
-      "first_published": "2026-08-21T08:28:34+00:00",
-      "salience": 0.4425,
+      "first_published": "2026-08-21T14:55:00+00:00",
+      "salience": 0.4418,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.2736,
+        "recency": 0.2696,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/Design-sans-titre-21-1.png",
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2022/01/وزارة-الشؤون-الخارجية.jpg",
       "articles": [
-        {
-          "source_name": "TSA Algérie",
-          "newsroom": "tsa",
-          "alignment": "independent",
-          "title": "Flambée du poulet : l’ONAB sort le congelé à 350 DA le kg",
-          "url": "https://www.tsa-algerie.com/flambee-du-poulet-lonab-sort-le-congele-a-350-da-le-kg/",
-          "lang": "fr",
-          "published_at": "2026-08-21T14:03:14+00:00",
-          "is_lead": true
-        },
         {
           "source_name": "Echorouk",
           "newsroom": "echorouk",
           "alignment": "independent",
-          "title": "Marché : L’ONAB poursuit le déstockage du poulet via ses 143 points de vente à prix réduit",
-          "url": "https://www.echoroukonline.com/marche-lonab-poursuit-le-destockage-du-poulet-via-ses-143-points-de-vente-a-prix-reduit",
+          "title": "12 دولة بينها الجزائر تدين الاستهداف المستمر للأراضي السورية",
+          "url": "https://www.echoroukonline.com/12-%d8%af%d9%88%d9%84%d8%a9-%d8%a8%d9%8a%d9%86%d9%87%d8%a7-%d8%a7%d9%84%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1-%d8%aa%d8%af%d9%8a%d9%86-%d8%a7%d9%84%d8%a7%d8%b3%d8%aa%d9%87%d8%af%d8%a7%d9%81-%d8%a7%d9%84%d9%85",
+          "lang": "ar",
+          "published_at": "2026-08-21T14:58:49+00:00",
+          "is_lead": true
+        },
+        {
+          "source_name": "El Khabar FR",
+          "newsroom": "elkhabar",
+          "alignment": "independent",
+          "title": "Syrie : 12 pays, dont l’Algérie, condamnent les frappes sionistes - Monde : El Khabar",
+          "url": "https://www.elkhabar.com/fr/monde/syrie-12-pays-dont-l-algerie-condamnent-les-frappes-sionistes-264554",
           "lang": "fr",
-          "published_at": "2026-08-21T08:28:34+00:00",
+          "published_at": "2026-08-21T14:55:00+00:00",
           "is_lead": false
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20260822-078",
-      "headline_en": "These are the conditions for successfully implementing the 'informatics' curriculum in secondary schools",
+      "id": "al-20260822-076",
+      "headline_en": "Coverage for 40,000 students through specialized educational institutions",
       "summary_en": "",
       "topic": "education",
       "beat_relevance": "relevant",
@@ -1153,36 +1378,110 @@
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-08-22T17:25:51+00:00",
-      "salience": 0.4512,
+      "first_published": "2026-08-22T17:06:59+00:00",
+      "salience": 0.4402,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.856,
+        "recency": 0.8011,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/enfant-1.png",
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2025/11/وزارة-التضامن.jpeg",
       "articles": [
         {
           "source_name": "Echorouk",
           "newsroom": "echorouk",
           "alignment": "independent",
-          "title": "هذه شروط إنجاح مشروع تدريس “المعلوماتية” في الثانوي",
-          "url": "https://www.echoroukonline.com/%d9%87%d8%b0%d9%87-%d8%b4%d8%b1%d9%88%d8%b7-%d8%a5%d9%86%d8%ac%d8%a7%d8%ad-%d9%85%d8%b4%d8%b1%d9%88%d8%b9-%d8%aa%d8%af%d8%b1%d9%8a%d8%b3-%d8%a7%d9%84%d9%85%d8%b9%d9%84%d9%88%d9%85%d8%a7%d8%aa%d9%8a",
+          "title": "التكفل بـ40 ألف تلميذ عبر المؤسسات التعليمية المتخصصة",
+          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d8%aa%d9%83%d9%81%d9%84-%d8%a8%d9%8040-%d8%a3%d9%84%d9%81-%d8%aa%d9%84%d9%85%d9%8a%d8%b0-%d8%b9%d8%a8%d8%b1-%d8%a7%d9%84%d9%85%d8%a4%d8%b3%d8%b3%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d8%b9%d9%84",
           "lang": "ar",
-          "published_at": "2026-08-22T17:25:51+00:00",
+          "published_at": "2026-08-22T17:06:59+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20260822-097",
-      "headline_en": "The Union of Traders' proactive plan for an affordable school year",
+      "id": "al-20260822-128",
+      "headline_en": "Oran: Fire at Warehouse Controlled",
+      "summary_en": "",
+      "topic": "crime, law and justice",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-21T10:18:00+00:00",
+      "salience": 0.4444,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2218,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.elkhabar.com/storage/images/article/764557d3462bf8ec0b8eedfc453221bc.webp",
+      "articles": [
+        {
+          "source_name": "El Khabar",
+          "newsroom": "elkhabar",
+          "alignment": "independent",
+          "title": "وهران: السيطرة على حريق مستودع بالكرمة - مجتمع : الخبر",
+          "url": "https://www.elkhabar.com/societe/%D9%88%D9%87%D8%B1%D8%A7%D9%86-%D8%A7%D9%84%D8%B3%D9%8A%D8%B7%D8%B1%D8%A9-%D8%B9%D9%84%D9%89-%D8%AD%D8%B1%D9%8A%D9%82-%D9%85%D8%B3%D8%AA%D9%88%D8%AF%D8%B9-%D8%A8%D8%A7%D9%84%D9%83%D8%B1%D9%85%D8%A9-273996",
+          "lang": "ar",
+          "published_at": "2026-08-21T10:18:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260822-083",
+      "headline_en": "The luxury ship 'Aroya'... the first floating sports village in the history of the Mediterranean Games",
+      "summary_en": "",
+      "topic": "sport",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-22T16:27:26+00:00",
+      "salience": 0.4359,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7794,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/jhjhjhjh.jpg",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "الباخرة الفاخرة “أرويا”… أول قرية رياضية عائمة في تاريخ الألعاب المتوسطية",
+          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d8%a8%d8%a7%d8%ae%d8%b1%d8%a9-%d8%a7%d9%84%d9%81%d8%a7%d8%ae%d8%b1%d8%a9-%d8%a3%d8%b1%d9%88%d9%8a%d8%a7-%d8%a3%d9%88%d9%84-%d9%82%d8%b1%d9%8a%d8%a9-%d8%b1%d9%8a%d8%a7%d8%b6%d9%8a",
+          "lang": "ar",
+          "published_at": "2026-08-22T16:27:26+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260822-094",
+      "headline_en": "This is the Union of Traders' proactive plan for an affordable school entry",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
@@ -1191,11 +1490,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T15:07:50+00:00",
-      "salience": 0.4356,
+      "salience": 0.4275,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7778,
+        "recency": 0.7375,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -1218,8 +1517,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-098",
-      "headline_en": "Algeria calls for strengthening African integration on human rights, peace and security",
+      "id": "al-20260822-013",
+      "headline_en": "Ties with Morocco: Amar Belani criticizes former Tunisian president Moncef Marzouki",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "relevant",
@@ -1227,60 +1526,110 @@
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-08-22T14:16:15+00:00",
-      "salience": 0.4301,
+      "first_published": "2026-08-22T16:14:14+00:00",
+      "salience": 0.4345,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7504,
+        "recency": 0.7723,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/06/africa.png",
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/Design-sans-titre-29.png",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "Liens avec le Maroc : Amar Belani enfonce l’ex-président tunisien Moncef Marzouki",
+          "url": "https://www.tsa-algerie.com/liens-avec-le-maroc-amar-belani-enfonce-lex-president-tunisien-moncef-marzouki/",
+          "lang": "fr",
+          "published_at": "2026-08-22T16:14:14+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260822-075",
+      "headline_en": "These are the conditions for the success of the 'informatics' teaching project in secondary schools",
+      "summary_en": "",
+      "topic": "education",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-22T17:25:51+00:00",
+      "salience": 0.4423,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8117,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/enfant-1.png",
       "articles": [
         {
           "source_name": "Echorouk",
           "newsroom": "echorouk",
           "alignment": "independent",
-          "title": "الجزائر تدعو إلى تعزيز التكامل الإفريقي بين حقوق الإنسان والسلم والأمن",
-          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1-%d8%aa%d8%af%d8%b9%d9%88-%d8%a5%d9%84%d9%89-%d8%aa%d8%b9%d8%b2%d9%8a%d8%b2-%d8%a7%d9%84%d8%aa%d9%83%d8%a7%d9%85%d9%84-%d8%a7%d9%84%d8%a5%d9%81%d8%b1%d9%8a",
+          "title": "هذه شروط إنجاح مشروع تدريس “المعلوماتية” في الثانوي",
+          "url": "https://www.echoroukonline.com/%d9%87%d8%b0%d9%87-%d8%b4%d8%b1%d9%88%d8%b7-%d8%a5%d9%86%d8%ac%d8%a7%d8%ad-%d9%85%d8%b4%d8%b1%d9%88%d8%b9-%d8%aa%d8%af%d8%b1%d9%8a%d8%b3-%d8%a7%d9%84%d9%85%d8%b9%d9%84%d9%88%d9%85%d8%a7%d8%aa%d9%8a",
           "lang": "ar",
-          "published_at": "2026-08-22T14:16:15+00:00",
+          "published_at": "2026-08-22T17:25:51+00:00",
           "is_lead": true
         }
       ],
-      "posts": [
-        {
-          "id": "2090566944319799469",
-          "handle": "lahiani42",
-          "author_name": "Otmane Lahiani",
-          "alignment": "independent",
-          "gloss_en": "Lahiani argues Algeria and Niger present a creative model for redefining cooperation and geography beyond traditional approaches.",
-          "text": "مقالي الإسبوعي تقدّم الجزائر والنيجر نموذجا خلاقا لتحويل العلاقات التقليدية إلى علاقات منتجة للتنمية والبنى التحتية والاقتصاد والتجارة والأمن، انه نموذج خلاق يعيد تعريف التعاون والجغرافية،ويبتعد بمسافة عن المقاربات التقليدية إلى المعالجات العملية للأزمات https://t.co/6TeTDghpQP",
-          "lang": "ar",
-          "url": "https://twitter.com/lahiani42/status/2090566944319799469",
-          "published_at": "2026-08-20T22:29:35+00:00",
-          "beat_relevance": "central",
-          "engagement": {
-            "likes": 17,
-            "reposts": 2,
-            "replies": 1,
-            "views": 2031
-          },
-          "thread_parts": 1,
-          "variants": 0,
-          "also_posted": 0,
-          "quoted": null,
-          "reply_to": null
-        }
-      ]
+      "posts": []
     },
     {
-      "id": "al-20260822-121",
-      "headline_en": "A man arrested at the head of an international network for forging gray cards in Oran",
+      "id": "al-20260822-089",
+      "headline_en": "Morocco... reading the crisis of the big escape from the 'encircled island'",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-22T15:32:36+00:00",
+      "salience": 0.4301,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7503,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/mroco.png",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "المغرب.. قراءة في أزمة الهروب الكبير من “الجزيرة المطوَّقة”",
+          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d9%82%d8%b1%d8%a7%d8%a1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b2%d9%85%d8%a9-%d8%a7%d9%84%d9%87%d8%b1%d9%88%d8%a8-%d8%a7%d9%84%d9%83%d8%a8%d9%8a%d8%b1-%d9%85%d9%86",
+          "lang": "ar",
+          "published_at": "2026-08-22T15:32:36+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260822-116",
+      "headline_en": "A man arrested at the head of an international network forging gray cards in Oran",
       "summary_en": "",
       "topic": "crime, law and justice",
       "beat_relevance": "central",
@@ -1289,11 +1638,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T15:25:02+00:00",
-      "salience": 0.4579,
+      "salience": 0.4549,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2896,
+        "recency": 0.2746,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1316,82 +1665,45 @@
       "posts": []
     },
     {
-      "id": "al-20260822-025",
-      "headline_en": "DGSN: Historic crackdown on drug lords",
+      "id": "al-20260822-029",
+      "headline_en": "Baddari: Food sovereignty, a imperative for national security and strategic independence",
       "summary_en": "",
-      "topic": "crime, law and justice",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-21T08:56:19+00:00",
-      "salience": 0.4442,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2211,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/7275275.png",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "DGSN: Coup de filet historique contre les barons de la drogue",
-          "url": "https://www.echoroukonline.com/dgsn-coup-de-filet-historique-contre-les-barons-de-la-drogue",
-          "lang": "fr",
-          "published_at": "2026-08-21T08:56:19+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-027",
-      "headline_en": "An Austrian magazine criticizes the Makhzen",
-      "summary_en": "",
-      "topic": "politics",
+      "topic": "economy, business and finance",
       "beat_relevance": "relevant",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-08-22T15:09:00+00:00",
-      "salience": 0.4357,
+      "first_published": "2026-08-22T13:48:00+00:00",
+      "salience": 0.4195,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7784,
+        "recency": 0.6977,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://www.elkhabar.com/storage/images/article/d21edc5b8b4bd58687ac3f2951eea319.webp",
+      "image_url": "https://www.elkhabar.com/storage/images/article/4c0aae5a6b7d433c1da8c984fa358c9e.webp",
       "articles": [
         {
           "source_name": "El Khabar FR",
           "newsroom": "elkhabar",
           "alignment": "independent",
-          "title": "Un magazine autrichien épingle le Makhzen - Monde : El Khabar",
-          "url": "https://www.elkhabar.com/fr/monde/un-magazine-autrichien-epingle-le-makhzen-264569",
+          "title": "Baddari : la souveraineté alimentaire, un impératif pour la sécurité nationale et l’indépendance stratégique - Economie : El Khabar",
+          "url": "https://www.elkhabar.com/fr/economie/baddari-la-souverainete-alimentaire-un-imperatif-pour-la-securite-nationale-et-l-independance-strategique-264568",
           "lang": "fr",
-          "published_at": "2026-08-22T15:09:00+00:00",
+          "published_at": "2026-08-22T13:48:00+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20260822-029",
-      "headline_en": "A German mission to arrive soon in Algeria",
+      "id": "al-20260822-030",
+      "headline_en": "A German delegation to visit Algeria soon",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
@@ -1400,11 +1712,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T12:43:00+00:00",
-      "salience": 0.4207,
+      "salience": 0.4134,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7033,
+        "recency": 0.6669,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -1427,45 +1739,45 @@
       "posts": []
     },
     {
-      "id": "al-20260822-013",
-      "headline_en": "Morocco: Algerian and Tunisian travelers turned back at Casablanca airport",
+      "id": "al-20260822-015",
+      "headline_en": "First in Algeria: Chahids Mahmoudi hospital obtains Agrément Canada certification",
       "summary_en": "",
-      "topic": "politics",
+      "topic": "health",
       "beat_relevance": "relevant",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-08-22T14:40:48+00:00",
-      "salience": 0.4327,
+      "first_published": "2026-08-22T11:11:15+00:00",
+      "salience": 0.4051,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7633,
+        "recency": 0.6257,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/Design-sans-titre-28-1.png",
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/hopital-Chahids-Mahmoudi.jpg",
       "articles": [
         {
           "source_name": "TSA Algérie",
           "newsroom": "tsa",
           "alignment": "independent",
-          "title": "Maroc : des voyageurs algériens et tunisiens refoulés de l’aéroport de Casablanca",
-          "url": "https://www.tsa-algerie.com/maroc-des-voyageurs-algeriens-et-tunisiens-refoules-de-laeroport-de-casablanca/",
+          "title": "Une première en Algérie : l’hôpital Chahids Mahmoudi obtient la certification d’Agrément Canada",
+          "url": "https://www.tsa-algerie.com/une-premiere-en-algerie-lhopital-chahids-mahmoudi-obtient-la-certification-dagrement-canada/",
           "lang": "fr",
-          "published_at": "2026-08-22T14:40:48+00:00",
+          "published_at": "2026-08-22T11:11:15+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20260822-053",
-      "headline_en": "713 households connected to energy",
+      "id": "al-20260822-031",
+      "headline_en": "Car prices could fall by up to 100 million centimes",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
@@ -1473,73 +1785,36 @@
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-08-22T07:00:00+00:00",
-      "salience": 0.3909,
+      "first_published": "2026-08-22T10:13:00+00:00",
+      "salience": 0.4002,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5543,
+        "recency": 0.6009,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://lequotidien-oran.dz/uploads/upload_6a890d40ac2687.11644282.webp",
+      "image_url": "https://www.elkhabar.com/storage/images/article/a81764b5f5454fc42f5159738462f023.webp",
       "articles": [
         {
-          "source_name": "Le Quotidien d'Oran",
-          "newsroom": "oran",
+          "source_name": "El Khabar FR",
+          "newsroom": "elkhabar",
           "alignment": "independent",
-          "title": "713 foyers raccordés à l’énergie",
-          "url": "https://lequotidien-oran.dz/oran/713-foyers-raccordes-a-l-energie",
+          "title": "Vers une baisse des prix des voitures pouvant atteindre 100 millions de centimes - Economie : El Khabar",
+          "url": "https://www.elkhabar.com/fr/economie/vers-une-baisse-des-prix-des-voitures-pouvant-atteindre-100-millions-de-centimes-264565",
           "lang": "fr",
-          "published_at": "2026-08-22T07:00:00+00:00",
+          "published_at": "2026-08-22T10:13:00+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20260822-099",
-      "headline_en": "Five models of the Francophone discourse on French in Algeria",
-      "summary_en": "",
-      "topic": "education",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-22T11:04:24+00:00",
-      "salience": 0.4114,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.6568,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/فرنسية.jpg",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "5 نماذج للخطاب الفرنكفوني حول الفرنسية في الجزائر",
-          "url": "https://www.echoroukonline.com/5-%d9%86%d9%85%d8%a7%d8%b0%d8%ac-%d9%84%d9%84%d8%ae%d8%b7%d8%a7%d8%a8-%d8%a7%d9%84%d9%81%d8%b1%d9%86%d9%83%d9%81%d9%88%d9%86%d9%8a-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d9%81%d8%b1%d9%86%d8%b3%d9%8a%d8%a9",
-          "lang": "ar",
-          "published_at": "2026-08-22T11:04:24+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-052",
-      "headline_en": "Nearly 11,000 teaching posts for the October session",
+      "id": "al-20260822-049",
+      "headline_en": "Almost 11,000 teaching positions for the October session",
       "summary_en": "",
       "topic": "education",
       "beat_relevance": "relevant",
@@ -1548,11 +1823,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T07:00:00+00:00",
-      "salience": 0.3909,
+      "salience": 0.3851,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5543,
+        "recency": 0.5256,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -1575,8 +1850,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-049",
-      "headline_en": "Financing up to 90% for the purchase of new buses",
+      "id": "al-20260822-050",
+      "headline_en": "713 households connected to energy",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
@@ -1585,25 +1860,99 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T07:00:00+00:00",
-      "salience": 0.3909,
+      "salience": 0.3851,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5543,
+        "recency": 0.5256,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://lequotidien-oran.dz/uploads/upload_6a890298c78634.81304330.webp",
+      "image_url": "https://lequotidien-oran.dz/uploads/upload_6a890d40ac2687.11644282.webp",
       "articles": [
         {
           "source_name": "Le Quotidien d'Oran",
           "newsroom": "oran",
           "alignment": "independent",
-          "title": "Un financement allant jusqu’à 90% pour l’acquisition de nouveaux bus",
-          "url": "https://lequotidien-oran.dz/evenement/un-financement-allant-jusqu-a-90-pour-l-acquisition-de-nouveaux-bus",
+          "title": "713 foyers raccordés à l’énergie",
+          "url": "https://lequotidien-oran.dz/oran/713-foyers-raccordes-a-l-energie",
+          "lang": "fr",
+          "published_at": "2026-08-22T07:00:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260822-055",
+      "headline_en": "Schools and languages: war, rivalries or guerrilla?",
+      "summary_en": "",
+      "topic": "education",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-22T07:00:00+00:00",
+      "salience": 0.3851,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.5256,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://lequotidien-oran.dz/pwa-icon-q-512.png",
+      "articles": [
+        {
+          "source_name": "Le Quotidien d'Oran",
+          "newsroom": "oran",
+          "alignment": "independent",
+          "title": "École et langues : guerre, guéguerres ou guérillas ?",
+          "url": "https://lequotidien-oran.dz/raina-raikoum/ecole-et-langues-guerre-gueguerres-ou-guerillas",
+          "lang": "fr",
+          "published_at": "2026-08-22T07:00:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260822-057",
+      "headline_en": "Between literary freedom and the duty of memory",
+      "summary_en": "",
+      "topic": "arts, culture, entertainment and media",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-08-22T07:00:00+00:00",
+      "salience": 0.3851,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.5256,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://lequotidien-oran.dz/pwa-icon-q-512.png",
+      "articles": [
+        {
+          "source_name": "Le Quotidien d'Oran",
+          "newsroom": "oran",
+          "alignment": "independent",
+          "title": "Entre liberté littéraire et devoir de mémoire",
+          "url": "https://lequotidien-oran.dz/analyse/entre-liberte-litteraire-et-devoir-de-memoire",
           "lang": "fr",
           "published_at": "2026-08-22T07:00:00+00:00",
           "is_lead": true
@@ -1613,27 +1962,27 @@
     },
     {
       "id": "al-20260822-004",
-      "headline_en": "Warning: a record heat wave reaches 49°C on Sunday and Monday",
+      "headline_en": "Warning: record heat wave reaches 49°C on Sunday and Monday",
       "summary_en": "",
-      "topic": "society",
+      "topic": "weather",
       "beat_relevance": "marginal",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-21T07:26:10+00:00",
-      "salience": 0.3913,
+      "day_n": 1,
+      "first_published": "2026-08-22T12:21:05+00:00",
+      "salience": 0.3838,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.7171,
+        "recency": 0.68,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2024/10/موجة-حر.webp",
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/06/موجة-حر-2.webp",
       "articles": [
         {
           "source_name": "El Khabar FR",
@@ -1653,63 +2002,6 @@
           "url": "https://www.echoroukonline.com/%d8%aa%d8%ad%d8%b0%d9%8a%d8%b1-%d9%85%d9%88%d8%ac%d8%a9-%d8%ad%d8%b1-%d9%82%d9%8a%d8%a7%d8%b3%d9%8a%d8%a9-%d8%aa%d8%b5%d9%84-%d8%a5%d9%84%d9%89-49%d9%8a%d9%88%d9%85%d9%8a-%d8%a7%d9%84%d8%a3",
           "lang": "ar",
           "published_at": "2026-08-22T12:21:05+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "El Khabar FR",
-          "newsroom": "elkhabar",
-          "alignment": "independent",
-          "title": "Pluies et canicule dans 19 wilayas - Nation : El Khabar",
-          "url": "https://www.elkhabar.com/fr/nation/pluies-et-canicule-dans-19-wilayas-264548",
-          "lang": "fr",
-          "published_at": "2026-08-21T09:23:00+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "تنبيه جديد: موجة حر وأمطار غزيرة عبر 19 ولاية",
-          "url": "https://www.echoroukonline.com/%d8%aa%d9%86%d8%a8%d9%8a%d9%87-%d8%ac%d8%af%d9%8a%d8%af-%d9%85%d9%88%d8%ac%d8%a9-%d8%ad%d8%b1-%d9%88%d8%a3%d9%85%d8%b7%d8%a7%d8%b1-%d8%ba%d8%b2%d9%8a%d8%b1%d8%a9-%d8%b9%d8%a8%d8%b1-19-%d9%88%d9%84",
-          "lang": "ar",
-          "published_at": "2026-08-21T07:26:10+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-032",
-      "headline_en": "Madrid firmly responds to the expansionist ambitions of the Makhzen regime",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-22T09:40:00+00:00",
-      "salience": 0.4039,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.6194,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.elkhabar.com/storage/images/article/14ce33389a77e882742682cc4d142c94.webp",
-      "articles": [
-        {
-          "source_name": "El Khabar FR",
-          "newsroom": "elkhabar",
-          "alignment": "independent",
-          "title": "Madrid répond fermement aux visées expansionnistes du régime du Makhzen - Monde : El Khabar",
-          "url": "https://www.elkhabar.com/fr/monde/madrid-repond-fermement-aux-visees-expansionnistes-du-regime-du-makhzen-264563",
-          "lang": "fr",
-          "published_at": "2026-08-22T09:40:00+00:00",
           "is_lead": true
         }
       ],
@@ -1726,11 +2018,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T11:24:00+00:00",
-      "salience": 0.383,
+      "salience": 0.376,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.6756,
+        "recency": 0.6406,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -1764,7 +2056,7 @@
     },
     {
       "id": "al-20260822-001",
-      "headline_en": "Road over speeding: Nearly 350 reports received daily",
+      "headline_en": "Road overruns: Nearly 350 reports received daily",
       "summary_en": "",
       "topic": "society",
       "beat_relevance": "marginal",
@@ -1773,11 +2065,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T07:00:00+00:00",
-      "salience": 0.3705,
+      "salience": 0.3641,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.6133,
+        "recency": 0.5815,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -1810,7 +2102,64 @@
       "posts": []
     },
     {
-      "id": "al-20260822-055",
+      "id": "al-20260822-024",
+      "headline_en": "Italy: Sifi Ghrieb meets members of the national delegation participating in the Mediterranean Games",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "marginal",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-21T11:43:31+00:00",
+      "salience": 0.3587,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": -0.0,
+        "recency": 0.5542,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/image-2-4.webp",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "Italie: Sifi Ghrieb rencontre les membres de la délégation nationale participant aux Jeux méditerranéens",
+          "url": "https://www.echoroukonline.com/italie-sifi-ghrieb-rencontre-les-membres-de-la-delegation-nationale-participant-aux-jeux-mediterraneens",
+          "lang": "fr",
+          "published_at": "2026-08-22T08:16:27+00:00",
+          "is_lead": true
+        },
+        {
+          "source_name": "El Khabar FR",
+          "newsroom": "elkhabar",
+          "alignment": "independent",
+          "title": "L’Algérie et l’Italie réaffirment la solidité de leurs relations - Nation : El Khabar",
+          "url": "https://www.elkhabar.com/fr/nation/l-algerie-et-l-italie-reaffirment-la-solidite-de-leurs-relations-264559",
+          "lang": "fr",
+          "published_at": "2026-08-21T17:16:00+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "Le Premier ministreen Italie pour assister à la cérémonie d’ouverture des Jeux méditerranéens",
+          "url": "https://www.echoroukonline.com/le-premier-ministreen-italie-pour-assister-a-la-ceremonie-douverture-des-jeux-mediterraneens",
+          "lang": "fr",
+          "published_at": "2026-08-21T11:43:31+00:00",
+          "is_lead": false
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260822-052",
       "headline_en": "The start of the championship postponed to September 11 and 12",
       "summary_en": "",
       "topic": "sport",
@@ -1820,11 +2169,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T18:24:10+00:00",
-      "salience": 0.3587,
+      "salience": 0.3529,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.5543,
+        "recency": 0.5256,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -1857,45 +2206,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-107",
-      "headline_en": "All public banks mobilized and a banking race to renew Algiers' buses!",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-21T18:00:33+00:00",
-      "salience": 0.3445,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3226,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/bus.png",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "تجنيد كل البنوك العمومية وسباق مصرفي لتجديد حافلات الجزائر!",
-          "url": "https://www.echoroukonline.com/%d8%aa%d8%ac%d9%86%d9%8a%d8%af-%d9%83%d9%84-%d8%a7%d9%84%d8%a8%d9%86%d9%88%d9%83-%d8%a7%d9%84%d8%b9%d9%85%d9%88%d9%85%d9%8a%d8%a9-%d9%88%d8%b3%d8%a8%d8%a7%d9%82-%d9%85%d8%b5%d8%b1%d9%81%d9%8a-%d9%84",
-          "lang": "ar",
-          "published_at": "2026-08-21T18:00:33+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-034",
-      "headline_en": "Algeria and Italy reaffirm the strength of their relations",
+      "id": "al-20260822-017",
+      "headline_en": "Residence permit in France: how an Algerian reversed a 'critical situation'",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "relevant",
@@ -1903,36 +2215,36 @@
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
-      "first_published": "2026-08-21T17:16:00+00:00",
-      "salience": 0.3426,
+      "first_published": "2026-08-21T18:52:42+00:00",
+      "salience": 0.3434,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3128,
+        "recency": 0.3172,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://www.elkhabar.com/storage/images/article/a4ef41486871d70668ad3cd27233997c.webp",
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/prefecture-france-min-1-1-1.jpg",
       "articles": [
         {
-          "source_name": "El Khabar FR",
-          "newsroom": "elkhabar",
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
           "alignment": "independent",
-          "title": "L’Algérie et l’Italie réaffirment la solidité de leurs relations - Nation : El Khabar",
-          "url": "https://www.elkhabar.com/fr/nation/l-algerie-et-l-italie-reaffirment-la-solidite-de-leurs-relations-264559",
+          "title": "Titre de séjour en France : comment un Algérien a renversé une « situation critique »",
+          "url": "https://www.tsa-algerie.com/titre-de-sejour-en-france-comment-un-algerien-a-renverse-une-situation-critique/",
           "lang": "fr",
-          "published_at": "2026-08-21T17:16:00+00:00",
+          "published_at": "2026-08-21T18:52:42+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20260822-113",
-      "headline_en": "Algeria-Mauritania: Agreement to transport 100,000 tons of construction materials",
+      "id": "al-20260822-108",
+      "headline_en": "Algeria-Mauritania: Agreement to transport 100,000 tons of building materials",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
@@ -1941,11 +2253,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T16:21:05+00:00",
-      "salience": 0.3402,
+      "salience": 0.3371,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3011,
+        "recency": 0.2855,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -1968,45 +2280,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-114",
-      "headline_en": "The region of Ifri Ouzliten in Béjaïa hosts the official ceremony for the 70th anniversary of the Soummam Conference",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-21T16:18:56+00:00",
-      "salience": 0.3401,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3006,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/لاررلا3.jpg",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "منطقة “إيفري أوزلاقن” ببجاية تحتضن المراسم الرسمية للذكرى الـ 70 لمؤتمر الصومام",
-          "url": "https://www.echoroukonline.com/%d9%85%d9%86%d8%b7%d9%82%d8%a9-%d8%a5%d9%8a%d9%81%d8%b1%d9%8a-%d8%a3%d9%88%d8%b2%d9%84%d8%a7%d9%82%d9%86-%d8%a8%d8%a8%d8%ac%d8%a7%d9%8a%d8%a9-%d8%aa%d8%ad%d8%aa%d8%b6%d9%86-%d8%a7%d9%84%d9%85",
-          "lang": "ar",
-          "published_at": "2026-08-21T16:18:56+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-116",
-      "headline_en": "Tachograph in Algeria… from the legal text to smart monitoring of professional transport",
+      "id": "al-20260822-111",
+      "headline_en": "Tachograph in Algeria… from the legal text to smart oversight of professional transport",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
@@ -2015,11 +2290,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T16:07:29+00:00",
-      "salience": 0.3396,
+      "salience": 0.3366,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2982,
+        "recency": 0.2828,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2042,8 +2317,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-124",
-      "headline_en": "These are the conditions for the success of the program to train university professors to teach in English",
+      "id": "al-20260822-119",
+      "headline_en": "These are the conditions for success of the program to train university professors to teach in English",
       "summary_en": "",
       "topic": "education",
       "beat_relevance": "relevant",
@@ -2052,11 +2327,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T15:06:23+00:00",
-      "salience": 0.3372,
+      "salience": 0.3342,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2858,
+        "recency": 0.271,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2079,8 +2354,82 @@
       "posts": []
     },
     {
-      "id": "al-20260822-010",
-      "headline_en": "The Legend of Boualem Sansal: an announced best-seller, a proven flop",
+      "id": "al-20260822-020",
+      "headline_en": "Chicken price surge: ONAB releases frozen chicken at 350 DA per kg",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-21T14:03:14+00:00",
+      "salience": 0.3319,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2594,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/Design-sans-titre-21-1.png",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "Flambée du poulet : l’ONAB sort le congelé à 350 DA le kg",
+          "url": "https://www.tsa-algerie.com/flambee-du-poulet-lonab-sort-le-congele-a-350-da-le-kg/",
+          "lang": "fr",
+          "published_at": "2026-08-21T14:03:14+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260822-037",
+      "headline_en": "Oil prices decline",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-21T11:46:00+00:00",
+      "salience": 0.3272,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2358,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.elkhabar.com/storage/images/article/1167d5a4ee74ddeec6dc78acf997fa7a.webp",
+      "articles": [
+        {
+          "source_name": "El Khabar FR",
+          "newsroom": "elkhabar",
+          "alignment": "independent",
+          "title": "Les prix du pétrole reculent - Economie : El Khabar",
+          "url": "https://www.elkhabar.com/fr/economie/les-prix-du-petrole-reculent-264549",
+          "lang": "fr",
+          "published_at": "2026-08-21T11:46:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260822-011",
+      "headline_en": "The Legend of Boualem Sansal: a best-seller announced, a flop confirmed",
       "summary_en": "",
       "topic": "arts, culture, entertainment and media",
       "beat_relevance": "marginal",
@@ -2089,11 +2438,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T20:24:14+00:00",
-      "salience": 0.3338,
+      "salience": 0.3237,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9689,
+        "recency": 0.9187,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2116,21 +2465,21 @@
       "posts": []
     },
     {
-      "id": "al-20260822-062",
-      "headline_en": "I have never seen the Union fight like this",
+      "id": "al-20260822-059",
+      "headline_en": "I have never seen the union fight like this",
       "summary_en": "",
-      "topic": "politics",
+      "topic": "sport",
       "beat_relevance": "marginal",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T19:37:25+00:00",
-      "salience": 0.3276,
+      "salience": 0.3179,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9379,
+        "recency": 0.8893,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2153,21 +2502,21 @@
       "posts": []
     },
     {
-      "id": "al-20260822-065",
-      "headline_en": "Ghouri is the man of the match and Abdelili returns with Zhaaf as guest of honor",
+      "id": "al-20260822-062",
+      "headline_en": "Ghoury is the man of the match and Abdelili returns with Zhaaf as guest of honor",
       "summary_en": "",
       "topic": "sport",
       "beat_relevance": "marginal",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-21T16:32:17+00:00",
-      "salience": 0.3249,
+      "day_n": 1,
+      "first_published": "2026-08-22T19:16:50+00:00",
+      "salience": 0.3153,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9246,
+        "recency": 0.8767,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2185,23 +2534,13 @@
           "lang": "ar",
           "published_at": "2026-08-22T19:16:50+00:00",
           "is_lead": true
-        },
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "هذا هو سعر غويري كما اشترطته إدارة مرسيليا",
-          "url": "https://www.echoroukonline.com/%d9%87%d8%b0%d8%a7-%d9%87%d9%88-%d8%b3%d8%b9%d8%b1-%d8%ba%d9%88%d9%8a%d8%b1%d9%8a-%d9%83%d9%85%d8%a7-%d8%a7%d8%b4%d8%aa%d8%b1%d8%b7%d8%aa%d9%87-%d8%a5%d8%af%d8%a7%d8%b1%d8%a9-%d9%85%d8%b1%d8%b3%d9%8a",
-          "lang": "ar",
-          "published_at": "2026-08-21T16:32:17+00:00",
-          "is_lead": false
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20260822-067",
-      "headline_en": "A new mission for Yahiya",
+      "id": "al-20260822-064",
+      "headline_en": "A new mission for Yahiya Entar",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "marginal",
@@ -2210,11 +2549,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T19:06:09+00:00",
-      "salience": 0.3235,
+      "salience": 0.314,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9177,
+        "recency": 0.8702,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2237,8 +2576,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-070",
-      "headline_en": "The emptiness",
+      "id": "al-20260822-067",
+      "headline_en": "The Void",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "marginal",
@@ -2247,11 +2586,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T18:58:33+00:00",
-      "salience": 0.3226,
+      "salience": 0.3131,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9129,
+        "recency": 0.8656,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2274,8 +2613,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-071",
-      "headline_en": "“With all due respect... withdraw!”",
+      "id": "al-20260822-068",
+      "headline_en": "“With all respect... withdraw”",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "marginal",
@@ -2284,11 +2623,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T18:56:53+00:00",
-      "salience": 0.3224,
+      "salience": 0.3129,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9119,
+        "recency": 0.8646,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2311,8 +2650,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-011",
-      "headline_en": "Noureddine Melikechi: 'I found a resemblance between the Tassili N'Ajjer and Mars'",
+      "id": "al-20260822-012",
+      "headline_en": "Noureddine Melikechi: 'I found a resemblance between Tassili N'Ajjer and Mars'",
       "summary_en": "",
       "topic": "arts, culture, entertainment and media",
       "beat_relevance": "marginal",
@@ -2321,11 +2660,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T18:36:30+00:00",
-      "salience": 0.3198,
+      "salience": 0.3105,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.899,
+        "recency": 0.8525,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2348,8 +2687,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-072",
-      "headline_en": "Hossam Awar angry despite the win",
+      "id": "al-20260822-069",
+      "headline_en": "Hassam Awar angry despite the win",
       "summary_en": "",
       "topic": "sport",
       "beat_relevance": "marginal",
@@ -2358,11 +2697,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T18:27:36+00:00",
-      "salience": 0.3187,
+      "salience": 0.3094,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8935,
+        "recency": 0.8472,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2385,8 +2724,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-073",
-      "headline_en": "The CAF launches a tender for media broadcasting rights in Africa for 2027",
+      "id": "al-20260822-070",
+      "headline_en": "The CAF launches the tender for media broadcasting rights in Africa 2027",
       "summary_en": "",
       "topic": "sport",
       "beat_relevance": "marginal",
@@ -2395,11 +2734,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T18:11:52+00:00",
-      "salience": 0.3168,
+      "salience": 0.3076,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8838,
+        "recency": 0.838,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2422,8 +2761,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-074",
-      "headline_en": "New details about Ghammies and the summer transfer market",
+      "id": "al-20260822-071",
+      "headline_en": "New news regarding Goujmi and the summer transfer market",
       "summary_en": "",
       "topic": "sport",
       "beat_relevance": "marginal",
@@ -2432,11 +2771,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T18:08:15+00:00",
-      "salience": 0.3163,
+      "salience": 0.3072,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8816,
+        "recency": 0.8359,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2459,7 +2798,7 @@
       "posts": []
     },
     {
-      "id": "al-20260822-075",
+      "id": "al-20260822-072",
       "headline_en": "We await the medical diagnosis of Ben Rahma's injury",
       "summary_en": "",
       "topic": "sport",
@@ -2469,11 +2808,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T17:49:28+00:00",
-      "salience": 0.314,
+      "salience": 0.305,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8701,
+        "recency": 0.8251,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2496,8 +2835,55 @@
       "posts": []
     },
     {
-      "id": "al-20260822-076",
-      "headline_en": "Sghati second with his best timing of the season",
+      "id": "al-20260822-058",
+      "headline_en": "A violent fire brought under control in a plastic warehouse",
+      "summary_en": "",
+      "topic": "society",
+      "beat_relevance": "marginal",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-21T15:00:39+00:00",
+      "salience": 0.3025,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": -0.0,
+        "recency": 0.2733,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://lequotidien-oran.dz/uploads/upload_6a886804bc16b6.90845323.webp",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "البليدة: إخماد حريق التهم 8 حافلات ببني مراد",
+          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d8%a8%d9%84%d9%8a%d8%af%d8%a9-%d8%a5%d8%ae%d9%85%d8%a7%d8%af-%d8%ad%d8%b1%d9%8a%d9%82-%d8%a7%d9%84%d8%aa%d9%87%d9%85-8-%d8%ad%d8%a7%d9%81%d9%84%d8%a7%d8%aa-%d8%a8%d8%a8%d9%86%d9%8a",
+          "lang": "ar",
+          "published_at": "2026-08-21T15:18:21+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "Le Quotidien d'Oran",
+          "newsroom": "oran",
+          "alignment": "independent",
+          "title": "Un violent incendie maîtrisé dans un entrepôt de plastique",
+          "url": "https://lequotidien-oran.dz/evenement/un-violent-incendie-maitrise-dans-un-entrepot-de-plastique",
+          "lang": "fr",
+          "published_at": "2026-08-21T15:00:39+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260822-073",
+      "headline_en": "Seghatty second with his best time of the season",
       "summary_en": "",
       "topic": "sport",
       "beat_relevance": "marginal",
@@ -2506,11 +2892,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T17:27:32+00:00",
-      "salience": 0.3114,
+      "salience": 0.3025,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.857,
+        "recency": 0.8126,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2533,8 +2919,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-077",
-      "headline_en": "First Mediterranean rain... A bronze medal for Algeria",
+      "id": "al-20260822-074",
+      "headline_en": "First Mediterranean rain... Algerian bronze",
       "summary_en": "",
       "topic": "sport",
       "beat_relevance": "marginal",
@@ -2543,11 +2929,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T17:26:45+00:00",
-      "salience": 0.3113,
+      "salience": 0.3024,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8565,
+        "recency": 0.8122,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2570,45 +2956,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-079",
-      "headline_en": "Support for 40,000 students through specialized educational institutions",
-      "summary_en": "",
-      "topic": "education",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-22T17:06:59+00:00",
-      "salience": 0.309,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.8449,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2025/11/وزارة-التضامن.jpeg",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "التكفل بـ40 ألف تلميذ عبر المؤسسات التعليمية المتخصصة",
-          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d8%aa%d9%83%d9%81%d9%84-%d8%a8%d9%8040-%d8%a3%d9%84%d9%81-%d8%aa%d9%84%d9%85%d9%8a%d8%b0-%d8%b9%d8%a8%d8%b1-%d8%a7%d9%84%d9%85%d8%a4%d8%b3%d8%b3%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d8%b9%d9%84",
-          "lang": "ar",
-          "published_at": "2026-08-22T17:06:59+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-080",
-      "headline_en": "Zidane's debut... and a 10-man victory",
+      "id": "al-20260822-077",
+      "headline_en": "Zidane's start... and a 10-man win",
       "summary_en": "",
       "topic": "sport",
       "beat_relevance": "marginal",
@@ -2617,11 +2966,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T17:01:00+00:00",
-      "salience": 0.3083,
+      "salience": 0.2996,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8413,
+        "recency": 0.7978,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2644,7 +2993,7 @@
       "posts": []
     },
     {
-      "id": "al-20260822-081",
+      "id": "al-20260822-078",
       "headline_en": "Wastefulness versus threat... ends the era of the great powers!",
       "summary_en": "",
       "topic": "politics",
@@ -2654,11 +3003,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T16:55:30+00:00",
-      "salience": 0.3076,
+      "salience": 0.2989,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8381,
+        "recency": 0.7947,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2681,8 +3030,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-082",
-      "headline_en": "A festival and digital platform for exchanging read books in Algeria",
+      "id": "al-20260822-079",
+      "headline_en": "A festival and digital platform to exchange read books in Algeria",
       "summary_en": "",
       "topic": "education",
       "beat_relevance": "marginal",
@@ -2691,11 +3040,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T16:52:57+00:00",
-      "salience": 0.3073,
+      "salience": 0.2987,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8367,
+        "recency": 0.7933,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2718,139 +3067,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-083",
-      "headline_en": "The liberation battle has ended, but today's generation is waging another",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-22T16:50:15+00:00",
-      "salience": 0.307,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.8351,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/ben-mebarak.png",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "معركة التحرير انتهت لكن جيل اليوم يخوض معركة أخرى",
-          "url": "https://www.echoroukonline.com/%d9%85%d8%b9%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d8%aa%d8%ad%d8%b1%d9%8a%d8%b1-%d8%a7%d9%86%d8%aa%d9%87%d8%aa-%d9%84%d9%83%d9%86-%d8%ac%d9%8a%d9%84-%d8%a7%d9%84%d9%8a%d9%88%d9%85-%d9%8a%d8%ae%d9%88%d8%b6",
-          "lang": "ar",
-          "published_at": "2026-08-22T16:50:15+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-036",
-      "headline_en": "A fire destroys 8 university transport buses",
-      "summary_en": "",
-      "topic": "disaster, accident and emergency incident",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-21T15:13:00+00:00",
-      "salience": 0.3055,
-      "components": {
-        "attention_mass": 0.2696,
-        "alignment_entropy": -0.0,
-        "recency": 0.2882,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/إخماد-حريق-حظيرة-للحافلات-بولاية-البليدة.jpg",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "البليدة: إخماد حريق التهم 8 حافلات ببني مراد",
-          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d8%a8%d9%84%d9%8a%d8%af%d8%a9-%d8%a5%d8%ae%d9%85%d8%a7%d8%af-%d8%ad%d8%b1%d9%8a%d9%82-%d8%a7%d9%84%d8%aa%d9%87%d9%85-8-%d8%ad%d8%a7%d9%81%d9%84%d8%a7%d8%aa-%d8%a8%d8%a8%d9%86%d9%8a",
-          "lang": "ar",
-          "published_at": "2026-08-21T15:18:21+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "El Khabar FR",
-          "newsroom": "elkhabar",
-          "alignment": "independent",
-          "title": "Un incendie ravage 8 bus de transport universitaire - Société : El Khabar",
-          "url": "https://www.elkhabar.com/fr/societe/un-incendie-ravage-8-bus-de-transport-universitaire-264555",
-          "lang": "fr",
-          "published_at": "2026-08-21T15:13:00+00:00",
-          "is_lead": false
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-061",
-      "headline_en": "A violent fire brought under control in a plastic warehouse",
-      "summary_en": "",
-      "topic": "disaster, accident and emergency incident",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-21T10:18:00+00:00",
-      "salience": 0.3048,
-      "components": {
-        "attention_mass": 0.2696,
-        "alignment_entropy": -0.0,
-        "recency": 0.2847,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://lequotidien-oran.dz/uploads/upload_6a886804bc16b6.90845323.webp",
-      "articles": [
-        {
-          "source_name": "Le Quotidien d'Oran",
-          "newsroom": "oran",
-          "alignment": "independent",
-          "title": "Un violent incendie maîtrisé dans un entrepôt de plastique",
-          "url": "https://lequotidien-oran.dz/evenement/un-violent-incendie-maitrise-dans-un-entrepot-de-plastique",
-          "lang": "fr",
-          "published_at": "2026-08-21T15:00:39+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "El Khabar",
-          "newsroom": "elkhabar",
-          "alignment": "independent",
-          "title": "وهران: السيطرة على حريق مستودع بالكرمة - مجتمع : الخبر",
-          "url": "https://www.elkhabar.com/societe/%D9%88%D9%87%D8%B1%D8%A7%D9%86-%D8%A7%D9%84%D8%B3%D9%8A%D8%B7%D8%B1%D8%A9-%D8%B9%D9%84%D9%89-%D8%AD%D8%B1%D9%8A%D9%82-%D9%85%D8%B3%D8%AA%D9%88%D8%AF%D8%B9-%D8%A8%D8%A7%D9%84%D9%83%D8%B1%D9%85%D8%A9-273996",
-          "lang": "ar",
-          "published_at": "2026-08-21T10:18:00+00:00",
-          "is_lead": false
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-085",
-      "headline_en": "A Mediterranean victory for Algeria's under-23s by the feet of Paradou",
+      "id": "al-20260822-082",
+      "headline_en": "By video: A Mediterranean win for the Algerian under-23 team on the feet of Paradou club",
       "summary_en": "",
       "topic": "sport",
       "beat_relevance": "marginal",
@@ -2859,11 +3077,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T16:30:57+00:00",
-      "salience": 0.3048,
+      "salience": 0.2963,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.824,
+        "recency": 0.7813,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2886,45 +3104,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-086",
-      "headline_en": "The luxury barge 'Aroya'... the first floating sports village in the history of the Mediterranean Games",
-      "summary_en": "",
-      "topic": "sport",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-22T16:27:26+00:00",
-      "salience": 0.3044,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.822,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/jhjhjhjh.jpg",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "الباخرة الفاخرة “أرويا”… أول قرية رياضية عائمة في تاريخ الألعاب المتوسطية",
-          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d8%a8%d8%a7%d8%ae%d8%b1%d8%a9-%d8%a7%d9%84%d9%81%d8%a7%d8%ae%d8%b1%d8%a9-%d8%a3%d8%b1%d9%88%d9%8a%d8%a7-%d8%a3%d9%88%d9%84-%d9%82%d8%b1%d9%8a%d8%a9-%d8%b1%d9%8a%d8%a7%d8%b6%d9%8a",
-          "lang": "ar",
-          "published_at": "2026-08-22T16:27:26+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-088",
-      "headline_en": "The Prophet's birthday... a fragrance of memory and a pulse of longing",
+      "id": "al-20260822-085",
+      "headline_en": "The Prophet’s birthday... fragrance of memory and beating of longings",
       "summary_en": "",
       "topic": "religion",
       "beat_relevance": "marginal",
@@ -2933,11 +3114,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T16:21:21+00:00",
-      "salience": 0.3037,
+      "salience": 0.2952,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8185,
+        "recency": 0.7761,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2960,8 +3141,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-090",
-      "headline_en": "A historic match for 'Blomi'",
+      "id": "al-20260822-087",
+      "headline_en": "By video: A historic match for 'Boulemi'",
       "summary_en": "",
       "topic": "sport",
       "beat_relevance": "marginal",
@@ -2970,11 +3151,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T16:14:33+00:00",
-      "salience": 0.3029,
+      "salience": 0.2945,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8146,
+        "recency": 0.7725,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2997,8 +3178,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-091",
-      "headline_en": "Zocq el-Souf... present in the city of Khenchela and its past",
+      "id": "al-20260822-088",
+      "headline_en": "Souq el-Souf... present in the city of Khenchela and its past",
       "summary_en": "",
       "topic": "society",
       "beat_relevance": "marginal",
@@ -3007,11 +3188,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T15:40:23+00:00",
-      "salience": 0.2991,
+      "salience": 0.2909,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7955,
+        "recency": 0.7543,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3034,8 +3215,55 @@
       "posts": []
     },
     {
-      "id": "al-20260822-093",
-      "headline_en": "The first decisive pass for 'Maza'... and qualification",
+      "id": "al-20260822-009",
+      "headline_en": "New warning: heat wave and heavy rain in 19 provinces",
+      "summary_en": "",
+      "topic": "weather",
+      "beat_relevance": "marginal",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-21T07:26:10+00:00",
+      "salience": 0.2905,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": -0.0,
+        "recency": 0.2135,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2024/10/موجة-حر.webp",
+      "articles": [
+        {
+          "source_name": "El Khabar FR",
+          "newsroom": "elkhabar",
+          "alignment": "independent",
+          "title": "Pluies et canicule dans 19 wilayas - Nation : El Khabar",
+          "url": "https://www.elkhabar.com/fr/nation/pluies-et-canicule-dans-19-wilayas-264548",
+          "lang": "fr",
+          "published_at": "2026-08-21T09:23:00+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "تنبيه جديد: موجة حر وأمطار غزيرة عبر 19 ولاية",
+          "url": "https://www.echoroukonline.com/%d8%aa%d9%86%d8%a8%d9%8a%d9%87-%d8%ac%d8%af%d9%8a%d8%af-%d9%85%d9%88%d8%ac%d8%a9-%d8%ad%d8%b1-%d9%88%d8%a3%d9%85%d8%b7%d8%a7%d8%b1-%d8%ba%d8%b2%d9%8a%d8%b1%d8%a9-%d8%b9%d8%a8%d8%b1-19-%d9%88%d9%84",
+          "lang": "ar",
+          "published_at": "2026-08-21T07:26:10+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260822-090",
+      "headline_en": "By video: First decisive pass for 'Maza'... and qualification",
       "summary_en": "",
       "topic": "sport",
       "beat_relevance": "marginal",
@@ -3044,11 +3272,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T15:30:58+00:00",
-      "salience": 0.2981,
+      "salience": 0.2899,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7904,
+        "recency": 0.7494,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3071,8 +3299,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-094",
-      "headline_en": "Anfuntino stirs the emotions of Arabs and Muslims",
+      "id": "al-20260822-091",
+      "headline_en": "Anfountino stirs the feelings of Arabs and Muslims",
       "summary_en": "",
       "topic": "religion",
       "beat_relevance": "marginal",
@@ -3081,11 +3309,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T15:29:47+00:00",
-      "salience": 0.2979,
+      "salience": 0.2898,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7897,
+        "recency": 0.7488,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3108,119 +3336,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-028",
-      "headline_en": "Baddari: Food sovereignty, a imperative for national security and strategic independence",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-22T13:48:00+00:00",
-      "salience": 0.2872,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.7358,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.elkhabar.com/storage/images/article/4c0aae5a6b7d433c1da8c984fa358c9e.webp",
-      "articles": [
-        {
-          "source_name": "El Khabar FR",
-          "newsroom": "elkhabar",
-          "alignment": "independent",
-          "title": "Baddari : la souveraineté alimentaire, un impératif pour la sécurité nationale et l’indépendance stratégique - Economie : El Khabar",
-          "url": "https://www.elkhabar.com/fr/economie/baddari-la-souverainete-alimentaire-un-imperatif-pour-la-securite-nationale-et-l-independance-strategique-264568",
-          "lang": "fr",
-          "published_at": "2026-08-22T13:48:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-014",
-      "headline_en": "First in Algeria: Chahids Mahmoudi hospital obtains Canadian accreditation certification",
-      "summary_en": "",
-      "topic": "health",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-22T11:11:15+00:00",
-      "salience": 0.272,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.6599,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/hopital-Chahids-Mahmoudi.jpg",
-      "articles": [
-        {
-          "source_name": "TSA Algérie",
-          "newsroom": "tsa",
-          "alignment": "independent",
-          "title": "Une première en Algérie : l’hôpital Chahids Mahmoudi obtient la certification d’Agrément Canada",
-          "url": "https://www.tsa-algerie.com/une-premiere-en-algerie-lhopital-chahids-mahmoudi-obtient-la-certification-dagrement-canada/",
-          "lang": "fr",
-          "published_at": "2026-08-22T11:11:15+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-030",
-      "headline_en": "A potential drop in car prices of up to 100 million centimes",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-22T10:13:00+00:00",
-      "salience": 0.2668,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.6338,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.elkhabar.com/storage/images/article/a81764b5f5454fc42f5159738462f023.webp",
-      "articles": [
-        {
-          "source_name": "El Khabar FR",
-          "newsroom": "elkhabar",
-          "alignment": "independent",
-          "title": "Vers une baisse des prix des voitures pouvant atteindre 100 millions de centimes - Economie : El Khabar",
-          "url": "https://www.elkhabar.com/fr/economie/vers-une-baisse-des-prix-des-voitures-pouvant-atteindre-100-millions-de-centimes-264565",
-          "lang": "fr",
-          "published_at": "2026-08-22T10:13:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-031",
-      "headline_en": "Heavy rains in 22 provinces",
+      "id": "al-20260822-032",
+      "headline_en": "Heavy rain in 22 provinces",
       "summary_en": "",
       "topic": "weather",
       "beat_relevance": "marginal",
@@ -3229,11 +3346,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T09:48:00+00:00",
-      "salience": 0.2646,
+      "salience": 0.2581,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6229,
+        "recency": 0.5906,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3257,7 +3374,7 @@
     },
     {
       "id": "al-20260822-007",
-      "headline_en": "The Head of Government leaves Italy after attending the Mediterranean Games opening",
+      "headline_en": "Head of Government leaves Italy after attending the opening of the Mediterranean Games",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "marginal",
@@ -3265,59 +3382,59 @@
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
-      "first_published": "2026-08-21T11:43:31+00:00",
-      "salience": 0.2569,
+      "first_published": "2026-08-21T10:16:32+00:00",
+      "salience": 0.2518,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5845,
+        "recency": 0.5592,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/image-2-4.webp",
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/الوزير-1-3.png",
       "articles": [
         {
           "source_name": "Echorouk",
           "newsroom": "echorouk",
           "alignment": "independent",
-          "title": "Italie: Sifi Ghrieb rencontre les membres de la délégation nationale participant aux Jeux méditerranéens",
-          "url": "https://www.echoroukonline.com/italie-sifi-ghrieb-rencontre-les-membres-de-la-delegation-nationale-participant-aux-jeux-mediterraneens",
-          "lang": "fr",
-          "published_at": "2026-08-22T08:16:27+00:00",
+          "title": "الوزير الأول يغادر إيطاليا بعد حضور افتتاح ألعاب المتوسط",
+          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d9%88%d8%b2%d9%8a%d8%b1-%d8%a7%d9%84%d8%a3%d9%88%d9%84-%d9%8a%d8%ba%d8%a7%d8%af%d8%b1-%d8%a5%d9%8a%d8%b7%d8%a7%d9%84%d9%8a%d8%a7-%d8%a8%d8%b9%d8%af-%d8%ad%d8%b6%d9%88%d8%b1-%d8%a7%d9%81",
+          "lang": "ar",
+          "published_at": "2026-08-22T08:29:24+00:00",
           "is_lead": true
         },
         {
           "source_name": "Echorouk",
           "newsroom": "echorouk",
           "alignment": "independent",
-          "title": "Le Premier ministreen Italie pour assister à la cérémonie d’ouverture des Jeux méditerranéens",
-          "url": "https://www.echoroukonline.com/le-premier-ministreen-italie-pour-assister-a-la-ceremonie-douverture-des-jeux-mediterraneens",
-          "lang": "fr",
-          "published_at": "2026-08-21T11:43:31+00:00",
+          "title": "الوزير الأول يحلّ بتارانتو لحضور افتتاح ألعاب البحر الأبيض المتوسط",
+          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d9%88%d8%b2%d9%8a%d8%b1-%d8%a7%d9%84%d8%a3%d9%88%d9%84-%d9%8a%d8%ad%d9%84%d9%91-%d8%a8%d8%aa%d8%a7%d8%b1%d8%a7%d9%86%d8%aa%d9%88-%d9%84%d8%ad%d8%b6%d9%88%d8%b1-%d8%a7%d9%81%d8%aa%d8%aa",
+          "lang": "ar",
+          "published_at": "2026-08-21T10:16:32+00:00",
           "is_lead": false
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20260822-015",
-      "headline_en": "Sihem Djoudi, an Algerian doctor, appointed head of a new clinic in Canada",
+      "id": "al-20260822-016",
+      "headline_en": "Sihem Djoudi, Algerian doctor, appointed head of a new clinic in Canada",
       "summary_en": "",
-      "topic": "economy, business and finance",
+      "topic": "health",
       "beat_relevance": "marginal",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T07:00:05+00:00",
-      "salience": 0.2509,
+      "salience": 0.2451,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5543,
+        "recency": 0.5256,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3340,7 +3457,7 @@
       "posts": []
     },
     {
-      "id": "al-20260822-041",
+      "id": "al-20260822-038",
       "headline_en": "New urban improvement projects launched",
       "summary_en": "",
       "topic": "society",
@@ -3350,11 +3467,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T07:00:00+00:00",
-      "salience": 0.2509,
+      "salience": 0.2451,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5543,
+        "recency": 0.5256,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3377,44 +3494,7 @@
       "posts": []
     },
     {
-      "id": "al-20260822-042",
-      "headline_en": "50 kg of cannabis seized, eight arrests",
-      "summary_en": "",
-      "topic": "crime, law and justice",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-08-22T07:00:00+00:00",
-      "salience": 0.2509,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.5543,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://lequotidien-oran.dz/pwa-icon-q-512.png",
-      "articles": [
-        {
-          "source_name": "Le Quotidien d'Oran",
-          "newsroom": "oran",
-          "alignment": "independent",
-          "title": "50 kilos de kif saisis, huit arrestations",
-          "url": "https://lequotidien-oran.dz/oranie/50-kilos-de-kif-saisis-huit-arrestations",
-          "lang": "fr",
-          "published_at": "2026-08-22T07:00:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-043",
+      "id": "al-20260822-040",
       "headline_en": "Compensation for affected cereal farmers launched",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3424,11 +3504,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T07:00:00+00:00",
-      "salience": 0.2509,
+      "salience": 0.2451,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5543,
+        "recency": 0.5256,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3451,7 +3531,7 @@
       "posts": []
     },
     {
-      "id": "al-20260822-044",
+      "id": "al-20260822-041",
       "headline_en": "Several inaugurations in the East of the country",
       "summary_en": "",
       "topic": "society",
@@ -3461,11 +3541,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T07:00:00+00:00",
-      "salience": 0.2509,
+      "salience": 0.2451,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5543,
+        "recency": 0.5256,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3488,21 +3568,21 @@
       "posts": []
     },
     {
-      "id": "al-20260822-045",
-      "headline_en": "200,000 hectares have burned but the worst is yet to come",
+      "id": "al-20260822-042",
+      "headline_en": "200,000 hectares burned but the worst is yet to come",
       "summary_en": "",
-      "topic": "disaster, accident and emergency incident",
+      "topic": "environment",
       "beat_relevance": "marginal",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T07:00:00+00:00",
-      "salience": 0.2509,
+      "salience": 0.2451,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5543,
+        "recency": 0.5256,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3525,7 +3605,7 @@
       "posts": []
     },
     {
-      "id": "al-20260822-046",
+      "id": "al-20260822-043",
       "headline_en": "Six new services related to the energy sector",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3535,11 +3615,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T07:00:00+00:00",
-      "salience": 0.2509,
+      "salience": 0.2451,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5543,
+        "recency": 0.5256,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3562,21 +3642,21 @@
       "posts": []
     },
     {
-      "id": "al-20260822-050",
+      "id": "al-20260822-047",
       "headline_en": "A man dies after falling from a building",
       "summary_en": "",
-      "topic": "crime, law and justice",
+      "topic": "society",
       "beat_relevance": "marginal",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T07:00:00+00:00",
-      "salience": 0.2509,
+      "salience": 0.2451,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5543,
+        "recency": 0.5256,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3599,8 +3679,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-051",
-      "headline_en": "Eight wanted individuals arrested, 12 tasers seized",
+      "id": "al-20260822-048",
+      "headline_en": "Eight individuals wanted arrested, 12 tasers seized",
       "summary_en": "",
       "topic": "crime, law and justice",
       "beat_relevance": "marginal",
@@ -3609,11 +3689,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T07:00:00+00:00",
-      "salience": 0.2509,
+      "salience": 0.2451,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5543,
+        "recency": 0.5256,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3636,8 +3716,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-056",
-      "headline_en": "The maternity ward of the polyclinic resumes operations",
+      "id": "al-20260822-053",
+      "headline_en": "The maternity ward at the polyclinic resumes operation",
       "summary_en": "",
       "topic": "health",
       "beat_relevance": "marginal",
@@ -3646,11 +3726,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T07:00:00+00:00",
-      "salience": 0.2509,
+      "salience": 0.2451,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5543,
+        "recency": 0.5256,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3673,8 +3753,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-059",
-      "headline_en": "The regularity of the accepted bad news",
+      "id": "al-20260822-056",
+      "headline_en": "The regularity of the swallowing of sad news",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "marginal",
@@ -3683,11 +3763,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-08-22T07:00:00+00:00",
-      "salience": 0.2509,
+      "salience": 0.2451,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5543,
+        "recency": 0.5256,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3710,7 +3790,7 @@
       "posts": []
     },
     {
-      "id": "al-20260822-100",
+      "id": "al-20260822-097",
       "headline_en": "Weather",
       "summary_en": "",
       "topic": "weather",
@@ -3720,11 +3800,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T19:33:51+00:00",
-      "salience": 0.2088,
+      "salience": 0.2053,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3442,
+        "recency": 0.3264,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3747,7 +3827,7 @@
       "posts": []
     },
     {
-      "id": "al-20260822-101",
+      "id": "al-20260822-098",
       "headline_en": "An Algerian player will miss the Mediterranean Games",
       "summary_en": "",
       "topic": "sport",
@@ -3756,12 +3836,12 @@
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
-      "first_published": "2026-08-21T19:32:17+00:00",
-      "salience": 0.2088,
+      "first_published": "2026-08-21T18:41:01+00:00",
+      "salience": 0.2052,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3438,
+        "recency": 0.326,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3779,13 +3859,23 @@
           "lang": "ar",
           "published_at": "2026-08-21T19:32:17+00:00",
           "is_lead": true
+        },
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "إيمان خليف توضح حقيقة إدراج اسمها في قائمة ألعاب البحر الأبيض المتوسط",
+          "url": "https://www.echoroukonline.com/%d8%a5%d9%8a%d9%85%d8%a7%d9%86-%d8%ae%d9%84%d9%8a%d9%81-%d8%aa%d9%88%d8%b6%d8%ad-%d8%ad%d9%82%d9%8a%d9%82%d8%a9-%d8%a5%d8%af%d8%b1%d8%a7%d8%ac-%d8%a7%d8%b3%d9%85%d9%87%d8%a7-%d9%81%d9%8a-%d9%82%d8%a7",
+          "lang": "ar",
+          "published_at": "2026-08-21T18:41:01+00:00",
+          "is_lead": false
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20260822-103",
-      "headline_en": "Chouaibi starts the season with a (11-0) record",
+      "id": "al-20260822-100",
+      "headline_en": "Chuhibi starts the season with (11-0)",
       "summary_en": "",
       "topic": "sport",
       "beat_relevance": "marginal",
@@ -3794,11 +3884,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T19:10:55+00:00",
-      "salience": 0.2077,
+      "salience": 0.2042,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3387,
+        "recency": 0.3212,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3821,81 +3911,7 @@
       "posts": []
     },
     {
-      "id": "al-20260822-016",
-      "headline_en": "Residence title in France: how an Algerian man reversed a 'critical situation'",
-      "summary_en": "",
-      "topic": "society",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-21T18:52:42+00:00",
-      "salience": 0.2069,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3345,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/prefecture-france-min-1-1-1.jpg",
-      "articles": [
-        {
-          "source_name": "TSA Algérie",
-          "newsroom": "tsa",
-          "alignment": "independent",
-          "title": "Titre de séjour en France : comment un Algérien a renversé une « situation critique »",
-          "url": "https://www.tsa-algerie.com/titre-de-sejour-en-france-comment-un-algerien-a-renverse-une-situation-critique/",
-          "lang": "fr",
-          "published_at": "2026-08-21T18:52:42+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-104",
-      "headline_en": "Imane Khelif clarifies the truth about her inclusion on the Mediterranean Games list",
-      "summary_en": "",
-      "topic": "sport",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-21T18:41:01+00:00",
-      "salience": 0.2064,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3318,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2024/08/iman-1.jpg",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "إيمان خليف توضح حقيقة إدراج اسمها في قائمة ألعاب البحر الأبيض المتوسط",
-          "url": "https://www.echoroukonline.com/%d8%a5%d9%8a%d9%85%d8%a7%d9%86-%d8%ae%d9%84%d9%8a%d9%81-%d8%aa%d9%88%d8%b6%d8%ad-%d8%ad%d9%82%d9%8a%d9%82%d8%a9-%d8%a5%d8%af%d8%b1%d8%a7%d8%ac-%d8%a7%d8%b3%d9%85%d9%87%d8%a7-%d9%81%d9%8a-%d9%82%d8%a7",
-          "lang": "ar",
-          "published_at": "2026-08-21T18:41:01+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-105",
+      "id": "al-20260822-101",
       "headline_en": "By video: Bounjghach opens the new season with a goal",
       "summary_en": "",
       "topic": "sport",
@@ -3905,11 +3921,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T18:35:12+00:00",
-      "salience": 0.2061,
+      "salience": 0.2027,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3304,
+        "recency": 0.3133,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3932,8 +3948,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-106",
-      "headline_en": "The future of Qabbal is decided",
+      "id": "al-20260822-102",
+      "headline_en": "The fate of Kabal will be decided",
       "summary_en": "",
       "topic": "sport",
       "beat_relevance": "marginal",
@@ -3942,11 +3958,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T18:21:06+00:00",
-      "salience": 0.2054,
+      "salience": 0.2021,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3272,
+        "recency": 0.3103,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3979,11 +3995,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T17:58:00+00:00",
-      "salience": 0.2044,
+      "salience": 0.2011,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.322,
+        "recency": 0.3053,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4006,8 +4022,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-109",
-      "headline_en": "How Blaali squandered his football career in trouble",
+      "id": "al-20260822-103",
+      "headline_en": "How Balaïdi squandered his football career in trouble",
       "summary_en": "",
       "topic": "sport",
       "beat_relevance": "marginal",
@@ -4016,11 +4032,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T17:38:32+00:00",
-      "salience": 0.2035,
+      "salience": 0.2002,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3177,
+        "recency": 0.3012,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4043,8 +4059,45 @@
       "posts": []
     },
     {
-      "id": "al-20260822-112",
-      "headline_en": "“I integrated quickly and the Algerian fans' support is a source of pride for me”",
+      "id": "al-20260822-104",
+      "headline_en": "FIFA imposes heavy sanctions on the Argentine team",
+      "summary_en": "",
+      "topic": "sport",
+      "beat_relevance": "marginal",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-21T17:13:43+00:00",
+      "salience": 0.1992,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2961,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/fgfgfg-1.jpg",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "“الفيفا” تسلّط عقوبات مغلّظة على منتخب الأرجنتين",
+          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d9%81%d9%8a%d9%81%d8%a7-%d8%aa%d8%b3%d9%84%d9%91%d8%b7-%d8%b9%d9%82%d9%88%d8%a8%d8%a9-%d9%85%d8%ba%d9%84%d9%91%d8%b8%d8%a9-%d8%b9%d9%84%d9%89-%d9%85%d9%86%d8%aa%d8%ae%d8%a8-%d8%a7",
+          "lang": "ar",
+          "published_at": "2026-08-21T17:13:43+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260822-106",
+      "headline_en": "“I merged quickly and the Algerian fans' support is a pride for me”",
       "summary_en": "",
       "topic": "sport",
       "beat_relevance": "marginal",
@@ -4053,11 +4106,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T16:36:03+00:00",
-      "salience": 0.2008,
+      "salience": 0.1977,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3042,
+        "recency": 0.2884,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4080,8 +4133,45 @@
       "posts": []
     },
     {
-      "id": "al-20260822-115",
-      "headline_en": "The future battle of wills",
+      "id": "al-20260822-107",
+      "headline_en": "This is the price of Ghouri, as requested by Marseille's management",
+      "summary_en": "",
+      "topic": "sport",
+      "beat_relevance": "marginal",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-21T16:32:17+00:00",
+      "salience": 0.1975,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2877,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/2233.jpg",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "هذا هو سعر غويري كما اشترطته إدارة مرسيليا",
+          "url": "https://www.echoroukonline.com/%d9%87%d8%b0%d8%a7-%d9%87%d9%88-%d8%b3%d8%b9%d8%b1-%d8%ba%d9%88%d9%8a%d8%b1%d9%8a-%d9%83%d9%85%d8%a7-%d8%a7%d8%b4%d8%aa%d8%b1%d8%b7%d8%aa%d9%87-%d8%a5%d8%af%d8%a7%d8%b1%d8%a9-%d9%85%d8%b1%d8%b3%d9%8a",
+          "lang": "ar",
+          "published_at": "2026-08-21T16:32:17+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260822-110",
+      "headline_en": "The future struggle of wills",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "marginal",
@@ -4090,11 +4180,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T16:08:33+00:00",
-      "salience": 0.1997,
+      "salience": 0.1966,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2984,
+        "recency": 0.283,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4117,8 +4207,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-118",
-      "headline_en": "Birouk leads Al-Wakra to an exciting draw against Al-Rayyan",
+      "id": "al-20260822-113",
+      "headline_en": "Borjan leads his team Al Wakrah to a thrilling draw against Al Qadsia",
       "summary_en": "",
       "topic": "sport",
       "beat_relevance": "marginal",
@@ -4127,11 +4217,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T16:05:36+00:00",
-      "salience": 0.1996,
+      "salience": 0.1965,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2978,
+        "recency": 0.2824,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4154,8 +4244,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-119",
-      "headline_en": "Update on Ammoura's condition",
+      "id": "al-20260822-114",
+      "headline_en": "Update on Amara's condition",
       "summary_en": "",
       "topic": "sport",
       "beat_relevance": "marginal",
@@ -4164,11 +4254,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T16:02:44+00:00",
-      "salience": 0.1994,
+      "salience": 0.1964,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2972,
+        "recency": 0.2818,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4191,8 +4281,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-120",
-      "headline_en": "Algerians spend their holidays at restaurants and shopping centers...",
+      "id": "al-20260822-115",
+      "headline_en": "Algerians spend their holidays in restaurants and shopping centers…",
       "summary_en": "",
       "topic": "society",
       "beat_relevance": "marginal",
@@ -4201,11 +4291,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T15:42:42+00:00",
-      "salience": 0.1986,
+      "salience": 0.1956,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2931,
+        "recency": 0.278,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4228,8 +4318,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-122",
-      "headline_en": "Ronaldo returns at 46 and joins this club",
+      "id": "al-20260822-117",
+      "headline_en": "Ronaldo returns at age 46 and joins this club",
       "summary_en": "",
       "topic": "sport",
       "beat_relevance": "marginal",
@@ -4238,11 +4328,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T15:20:50+00:00",
-      "salience": 0.1977,
+      "salience": 0.1948,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2887,
+        "recency": 0.2738,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4265,45 +4355,45 @@
       "posts": []
     },
     {
-      "id": "al-20260822-123",
-      "headline_en": "A media personality speaks in the language of the Quran and fights her family!",
+      "id": "al-20260822-034",
+      "headline_en": "A fire destroys 8 university transport buses",
       "summary_en": "",
-      "topic": "society",
+      "topic": "crime, law and justice",
       "beat_relevance": "marginal",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
-      "first_published": "2026-08-21T15:06:32+00:00",
-      "salience": 0.1972,
+      "first_published": "2026-08-21T15:13:00+00:00",
+      "salience": 0.1945,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2859,
+        "recency": 0.2723,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2024/08/coran.jpg",
+      "image_url": "https://www.elkhabar.com/storage/images/article/a533848b8c56342e631f6c25ce8a9346.webp",
       "articles": [
         {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
+          "source_name": "El Khabar FR",
+          "newsroom": "elkhabar",
           "alignment": "independent",
-          "title": "إعلامية تسترزق بلغة القرآن وتحارب أهله!",
-          "url": "https://www.echoroukonline.com/%d8%a5%d8%b9%d9%84%d8%a7%d9%85%d9%8a%d8%a9-%d8%aa%d8%b3%d8%aa%d8%b1%d8%b2%d9%82-%d8%a8%d9%84%d8%ba%d8%a9-%d8%a7%d9%84%d9%82%d8%b1%d8%a2%d9%86-%d9%88%d8%aa%d8%ad%d8%a7%d8%b1%d8%a8-%d8%a3%d9%87%d9%84",
-          "lang": "ar",
-          "published_at": "2026-08-21T15:06:32+00:00",
+          "title": "Un incendie ravage 8 bus de transport universitaire - Société : El Khabar",
+          "url": "https://www.elkhabar.com/fr/societe/un-incendie-ravage-8-bus-de-transport-universitaire-264555",
+          "lang": "fr",
+          "published_at": "2026-08-21T15:13:00+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20260822-018",
-      "headline_en": "Algeria: 10,000 DA fine for driving at night with lights off",
+      "id": "al-20260822-019",
+      "headline_en": "Algeria: 10,000 DA fine for driving at night with headlights off",
       "summary_en": "",
       "topic": "society",
       "beat_relevance": "marginal",
@@ -4312,11 +4402,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T14:29:22+00:00",
-      "salience": 0.1957,
+      "salience": 0.1928,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2786,
+        "recency": 0.2642,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4339,21 +4429,21 @@
       "posts": []
     },
     {
-      "id": "al-20260822-126",
-      "headline_en": "Minister of Religious Affairs participates in the funeral ceremony of Sheikh Mohamed El-Aid El-Tayyani of the Temacine Zawiya",
+      "id": "al-20260822-121",
+      "headline_en": "Minister of Religious Affairs participates in the funeral ceremony of Sheikh Muhammad El-Aid El-Tijani of the Temacine Sufi order",
       "summary_en": "",
-      "topic": "society",
+      "topic": "politics",
       "beat_relevance": "marginal",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T13:50:16+00:00",
-      "salience": 0.1942,
+      "salience": 0.1914,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2711,
+        "recency": 0.2571,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4376,7 +4466,7 @@
       "posts": []
     },
     {
-      "id": "al-20260822-038",
+      "id": "al-20260822-036",
       "headline_en": "Communiqué from Algérie Ferries",
       "summary_en": "",
       "topic": "society",
@@ -4386,11 +4476,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T13:48:00+00:00",
-      "salience": 0.1941,
+      "salience": 0.1913,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2707,
+        "recency": 0.2567,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4413,8 +4503,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-040",
-      "headline_en": "Oil prices fall",
+      "id": "al-20260822-129",
+      "headline_en": "National Maritime Transport Company Issues Statement",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "marginal",
@@ -4422,35 +4512,146 @@
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
-      "first_published": "2026-08-21T11:46:00+00:00",
-      "salience": 0.1897,
+      "first_published": "2026-08-21T09:57:00+00:00",
+      "salience": 0.1837,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2487,
+        "recency": 0.2186,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://www.elkhabar.com/storage/images/article/1167d5a4ee74ddeec6dc78acf997fa7a.webp",
+      "image_url": "https://www.elkhabar.com/storage/images/article/0ea1deb0337aa17b26c9702eac70a090.webp",
       "articles": [
         {
-          "source_name": "El Khabar FR",
+          "source_name": "El Khabar",
           "newsroom": "elkhabar",
           "alignment": "independent",
-          "title": "Les prix du pétrole reculent - Economie : El Khabar",
-          "url": "https://www.elkhabar.com/fr/economie/les-prix-du-petrole-reculent-264549",
-          "lang": "fr",
-          "published_at": "2026-08-21T11:46:00+00:00",
+          "title": "المؤسسة الوطنية للنقل البحري تصدر بيانا - مجتمع : الخبر",
+          "url": "https://www.elkhabar.com/societe/%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D8%A9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D9%84%D9%84%D9%86%D9%82%D9%84-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A-%D8%AA%D8%B5%D8%AF%D8%B1-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7-273995",
+          "lang": "ar",
+          "published_at": "2026-08-21T09:57:00+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20260822-063",
+      "id": "al-20260822-123",
+      "headline_en": "4 Practical Steps to Reduce Sugar Consumption",
+      "summary_en": "",
+      "topic": "health",
+      "beat_relevance": "marginal",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-21T08:41:08+00:00",
+      "salience": 0.1815,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2074,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/استهلاك-السكر.png",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "4 خطوات عملية للتقليل من استهلاك السكر",
+          "url": "https://www.echoroukonline.com/4-%d8%ae%d8%b7%d9%88%d8%a7%d8%aa-%d8%b9%d9%85%d9%84%d9%8a%d8%a9-%d9%84%d9%84%d8%aa%d9%82%d9%84%d9%8a%d9%84-%d9%85%d9%86-%d8%a7%d8%b3%d8%aa%d9%87%d9%84%d8%a7%d9%83-%d8%a7%d9%84%d8%b3%d9%83%d8%b1",
+          "lang": "ar",
+          "published_at": "2026-08-21T08:41:08+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260822-027",
+      "headline_en": "Market: ONAB continues chicken stock reduction via its 143 discounted sales points",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "marginal",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-21T08:28:34+00:00",
+      "salience": 0.1811,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2056,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/onab-poulet-20.08.26.webp",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "Marché : L’ONAB poursuit le déstockage du poulet via ses 143 points de vente à prix réduit",
+          "url": "https://www.echoroukonline.com/marche-lonab-poursuit-le-destockage-du-poulet-via-ses-143-points-de-vente-a-prix-reduit",
+          "lang": "fr",
+          "published_at": "2026-08-21T08:28:34+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260822-021",
+      "headline_en": "Sheep: Algerian Ouled Djellal breed recommended for Egyptian farmers",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "marginal",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-08-21T07:13:22+00:00",
+      "salience": 0.179,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.1951,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/moutons-2.jpeg",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "Moutons : la race algérienne Ouled Djellal recommandée aux éleveurs égyptiens",
+          "url": "https://www.tsa-algerie.com/moutons-la-race-algerienne-ouled-djellal-recommandee-aux-eleveurs-egyptiens/",
+          "lang": "fr",
+          "published_at": "2026-08-21T07:13:22+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260822-060",
       "headline_en": "The Malian Prime Minister in Algeria this Monday",
       "summary_en": "",
       "topic": "politics",
@@ -4460,11 +4661,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-22T19:37:06+00:00",
-      "salience": 0.1875,
+      "salience": 0.1778,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9377,
+        "recency": 0.8891,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -4497,11 +4698,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-21T19:03:05+00:00",
-      "salience": 0.1867,
+      "salience": 0.1771,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9336,
+        "recency": 0.8853,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -4544,156 +4745,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-134",
-      "headline_en": "National Maritime Transport Agency Issues Statement",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-21T09:57:00+00:00",
-      "salience": 0.1861,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2306,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.elkhabar.com/storage/images/article/0ea1deb0337aa17b26c9702eac70a090.webp",
-      "articles": [
-        {
-          "source_name": "El Khabar",
-          "newsroom": "elkhabar",
-          "alignment": "independent",
-          "title": "المؤسسة الوطنية للنقل البحري تصدر بيانا - مجتمع : الخبر",
-          "url": "https://www.elkhabar.com/societe/%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D8%A9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D9%84%D9%84%D9%86%D9%82%D9%84-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A-%D8%AA%D8%B5%D8%AF%D8%B1-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7-273995",
-          "lang": "ar",
-          "published_at": "2026-08-21T09:57:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-128",
-      "headline_en": "4 Practical Steps to Reduce Sugar Consumption",
-      "summary_en": "",
-      "topic": "health",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-21T08:41:08+00:00",
-      "salience": 0.1837,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2187,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/استهلاك-السكر.png",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "4 خطوات عملية للتقليل من استهلاك السكر",
-          "url": "https://www.echoroukonline.com/4-%d8%ae%d8%b7%d9%88%d8%a7%d8%aa-%d8%b9%d9%85%d9%84%d9%8a%d8%a9-%d9%84%d9%84%d8%aa%d9%82%d9%84%d9%8a%d9%84-%d9%85%d9%86-%d8%a7%d8%b3%d8%aa%d9%87%d9%84%d8%a7%d9%83-%d8%a7%d9%84%d8%b3%d9%83%d8%b1",
-          "lang": "ar",
-          "published_at": "2026-08-21T08:41:08+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-135",
-      "headline_en": "Weather Forecast Issues Warning",
-      "summary_en": "",
-      "topic": "health",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-21T08:40:00+00:00",
-      "salience": 0.1837,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2186,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.elkhabar.com/storage/images/article/96ef7e10549023b5dcee014d0f6c2867.webp",
-      "articles": [
-        {
-          "source_name": "El Khabar",
-          "newsroom": "elkhabar",
-          "alignment": "independent",
-          "title": "الأرصاد الجوية تحذر.. - مجتمع : الخبر",
-          "url": "https://www.elkhabar.com/societe/%D8%A7%D9%84%D8%A3%D8%B1%D8%B5%D8%A7%D8%AF-%D8%A7%D9%84%D8%AC%D9%88%D9%8A%D8%A9-%D8%AA%D8%AD%D8%B0%D8%B1-273992",
-          "lang": "ar",
-          "published_at": "2026-08-21T08:40:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-020",
-      "headline_en": "Sheep: the Algerian Ouled Djellal breed recommended for Egyptian breeders",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-08-21T07:13:22+00:00",
-      "salience": 0.1812,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2058,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/moutons-2.jpeg",
-      "articles": [
-        {
-          "source_name": "TSA Algérie",
-          "newsroom": "tsa",
-          "alignment": "independent",
-          "title": "Moutons : la race algérienne Ouled Djellal recommandée aux éleveurs égyptiens",
-          "url": "https://www.tsa-algerie.com/moutons-la-race-algerienne-ouled-djellal-recommandee-aux-eleveurs-egyptiens/",
-          "lang": "fr",
-          "published_at": "2026-08-21T07:13:22+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-130",
-      "headline_en": "Programming the Third Level of Training for “CAF A” in Tlemcen",
+      "id": "al-20260822-125",
+      "headline_en": "Third Training Session for 'CAF A' License in Tlemcen",
       "summary_en": "",
       "topic": "education",
       "beat_relevance": "marginal",
@@ -4702,11 +4755,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-08-21T01:38:38+00:00",
-      "salience": 0.1726,
+      "salience": 0.1709,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1631,
+        "recency": 0.1547,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4729,8 +4782,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-009",
-      "headline_en": "Turkey issues an international arrest warrant for Netanyahu",
+      "id": "al-20260822-010",
+      "headline_en": "Turkey issues international arrest warrant for Netanyahu",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "off_beat",
@@ -4739,11 +4792,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-21T12:54:24+00:00",
-      "salience": 0.1674,
+      "salience": 0.1643,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.2979,
+        "recency": 0.2825,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -4776,129 +4829,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-037",
-      "headline_en": "Syria: 12 countries, including Algeria, condemn Zionist strikes",
-      "summary_en": "",
-      "topic": "conflict, war and peace",
-      "beat_relevance": "off_beat",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": true,
-      "day_n": 2,
-      "first_published": "2026-08-21T14:55:00+00:00",
-      "salience": 0.1647,
-      "components": {
-        "attention_mass": 0.2696,
-        "alignment_entropy": -0.0,
-        "recency": 0.2843,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2022/01/وزارة-الشؤون-الخارجية.jpg",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "12 دولة بينها الجزائر تدين الاستهداف المستمر للأراضي السورية",
-          "url": "https://www.echoroukonline.com/12-%d8%af%d9%88%d9%84%d8%a9-%d8%a8%d9%8a%d9%86%d9%87%d8%a7-%d8%a7%d9%84%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1-%d8%aa%d8%af%d9%8a%d9%86-%d8%a7%d9%84%d8%a7%d8%b3%d8%aa%d9%87%d8%af%d8%a7%d9%81-%d8%a7%d9%84%d9%85",
-          "lang": "ar",
-          "published_at": "2026-08-21T14:58:49+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "El Khabar FR",
-          "newsroom": "elkhabar",
-          "alignment": "independent",
-          "title": "Syrie : 12 pays, dont l’Algérie, condamnent les frappes sionistes - Monde : El Khabar",
-          "url": "https://www.elkhabar.com/fr/monde/syrie-12-pays-dont-l-algerie-condamnent-les-frappes-sionistes-264554",
-          "lang": "fr",
-          "published_at": "2026-08-21T14:55:00+00:00",
-          "is_lead": false
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-012",
-      "headline_en": "Links with Morocco: Amar Belani criticizes former Tunisian president Moncef Marzouki",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "off_beat",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": true,
-      "day_n": 1,
-      "first_published": "2026-08-22T16:14:14+00:00",
-      "salience": 0.1629,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.8145,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/08/Design-sans-titre-29.png",
-      "articles": [
-        {
-          "source_name": "TSA Algérie",
-          "newsroom": "tsa",
-          "alignment": "independent",
-          "title": "Liens avec le Maroc : Amar Belani enfonce l’ex-président tunisien Moncef Marzouki",
-          "url": "https://www.tsa-algerie.com/liens-avec-le-maroc-amar-belani-enfonce-lex-president-tunisien-moncef-marzouki/",
-          "lang": "fr",
-          "published_at": "2026-08-22T16:14:14+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-092",
-      "headline_en": "Morocco... an analysis of the crisis of the 'encircled island' exodus",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "off_beat",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": true,
-      "day_n": 1,
-      "first_published": "2026-08-22T15:32:36+00:00",
-      "salience": 0.1583,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.7913,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/mroco.png",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "المغرب.. قراءة في أزمة الهروب الكبير من “الجزيرة المطوَّقة”",
-          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d9%82%d8%b1%d8%a7%d8%a1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b2%d9%85%d8%a9-%d8%a7%d9%84%d9%87%d8%b1%d9%88%d8%a8-%d8%a7%d9%84%d9%83%d8%a8%d9%8a%d8%b1-%d9%85%d9%86",
-          "lang": "ar",
-          "published_at": "2026-08-22T15:32:36+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-022",
-      "headline_en": "European Commission and seven additional countries call on Israel to abandon the E1 colonization project",
+      "id": "al-20260822-023",
+      "headline_en": "European Commission and seven additional countries call on Israel to abandon E1 colonization project",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "off_beat",
@@ -4907,11 +4839,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-22T11:30:04+00:00",
-      "salience": 0.1337,
+      "salience": 0.1268,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6686,
+        "recency": 0.634,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -4934,7 +4866,7 @@
       "posts": []
     },
     {
-      "id": "al-20260822-132",
+      "id": "al-20260822-126",
       "headline_en": "U.S. Court Overturns Trump's Decision",
       "summary_en": "",
       "topic": "politics",
@@ -4944,11 +4876,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-22T10:23:00+00:00",
-      "salience": 0.1276,
+      "salience": 0.121,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6382,
+        "recency": 0.6051,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -4971,21 +4903,21 @@
       "posts": []
     },
     {
-      "id": "al-20260822-047",
+      "id": "al-20260822-044",
       "headline_en": "Trump announces new sanctions against Iran",
       "summary_en": "",
-      "topic": "conflict, war and peace",
+      "topic": "politics",
       "beat_relevance": "off_beat",
       "labelled": true,
       "corroboration_only": false,
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-08-22T07:00:00+00:00",
-      "salience": 0.1109,
+      "salience": 0.1051,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5543,
+        "recency": 0.5256,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5008,8 +4940,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-023",
-      "headline_en": "Condemnation grows against the Makhzen over incitement targeting Sahrawi activists",
+      "id": "al-20260822-025",
+      "headline_en": "Condemnation mounts against The Makhzen over incitement targeting Sahrawi activists",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "off_beat",
@@ -5018,11 +4950,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-21T18:59:09+00:00",
-      "salience": 0.0672,
+      "salience": 0.0637,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.336,
+        "recency": 0.3186,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5045,119 +4977,8 @@
       "posts": []
     },
     {
-      "id": "al-20260822-108",
-      "headline_en": "Gheir is received by the President of Italy",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "off_beat",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": true,
-      "day_n": 2,
-      "first_published": "2026-08-21T17:52:14+00:00",
-      "salience": 0.0641,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3207,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/سيفي-غريب-يُستقبل-من-طرف-رئيس-إيطاليا.jpg",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "سيفي غريب يُستقبل من طرف رئيس إيطاليا",
-          "url": "https://www.echoroukonline.com/%d8%b3%d9%8a%d9%81%d9%8a-%d8%ba%d8%b1%d9%8a%d8%a8-%d9%8a%d9%8f%d8%b3%d8%aa%d9%82%d8%a8%d9%84-%d9%85%d9%86-%d8%b7%d8%b1%d9%81-%d8%b1%d8%a6%d9%8a%d8%b3-%d8%a5%d9%8a%d8%b7%d8%a7%d9%84%d9%8a%d8%a7",
-          "lang": "ar",
-          "published_at": "2026-08-21T17:52:14+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-110",
-      "headline_en": "FIFA imposes severe penalties on the Argentina team",
-      "summary_en": "",
-      "topic": "sport",
-      "beat_relevance": "off_beat",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": true,
-      "day_n": 2,
-      "first_published": "2026-08-21T17:13:43+00:00",
-      "salience": 0.0625,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3123,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/fgfgfg-1.jpg",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "“الفيفا” تسلّط عقوبات مغلّظة على منتخب الأرجنتين",
-          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d9%81%d9%8a%d9%81%d8%a7-%d8%aa%d8%b3%d9%84%d9%91%d8%b7-%d8%b9%d9%82%d9%88%d8%a8%d8%a9-%d9%85%d8%ba%d9%84%d9%91%d8%b8%d8%a9-%d8%b9%d9%84%d9%89-%d9%85%d9%86%d8%aa%d8%ae%d8%a8-%d8%a7",
-          "lang": "ar",
-          "published_at": "2026-08-21T17:13:43+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-111",
-      "headline_en": "Morocco under threat of electricity and gas cuts!",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "off_beat",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": true,
-      "day_n": 2,
-      "first_published": "2026-08-21T16:44:11+00:00",
-      "salience": 0.0612,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3059,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/Sans-titre-1-6.png",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "المغرب تحت خطر قطع الكهرباء والغاز!",
-          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d8%aa%d8%ad%d8%aa-%d8%ae%d8%b7%d8%b1-%d9%82%d8%b7%d8%b9-%d8%a7%d9%84%d9%83%d9%87%d8%b1%d8%a8%d8%a7%d8%a1-%d9%88%d8%a7%d9%84%d8%ba%d8%a7%d8%b2",
-          "lang": "ar",
-          "published_at": "2026-08-21T16:44:11+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-117",
-      "headline_en": "Obama lashes out at Trump",
+      "id": "al-20260822-112",
+      "headline_en": "Obama slams Trump",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "off_beat",
@@ -5166,11 +4987,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-21T16:07:00+00:00",
-      "salience": 0.0596,
+      "salience": 0.0565,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2981,
+        "recency": 0.2827,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5193,21 +5014,21 @@
       "posts": []
     },
     {
-      "id": "al-20260822-017",
-      "headline_en": "Léna Situations: the Franco-Algerian influencer targeted by pro-Israeli critics",
+      "id": "al-20260822-018",
+      "headline_en": "Léna Situations: Franco-Algerian influencer targeted by pro-Israeli supporters",
       "summary_en": "",
-      "topic": "society",
+      "topic": "arts, culture, entertainment and media",
       "beat_relevance": "off_beat",
       "labelled": true,
       "corroboration_only": false,
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-21T15:50:01+00:00",
-      "salience": 0.0589,
+      "salience": 0.0559,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2946,
+        "recency": 0.2794,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5230,44 +5051,7 @@
       "posts": []
     },
     {
-      "id": "al-20260822-035",
-      "headline_en": "Mohammed VI and the Makhzen regime before the International Criminal Court",
-      "summary_en": "",
-      "topic": "conflict, war and peace",
-      "beat_relevance": "off_beat",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": true,
-      "day_n": 2,
-      "first_published": "2026-08-21T15:30:00+00:00",
-      "salience": 0.0581,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2906,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.elkhabar.com/storage/images/article/715cf5b1d4eae70bacf0d5833d9982fa.webp",
-      "articles": [
-        {
-          "source_name": "El Khabar FR",
-          "newsroom": "elkhabar",
-          "alignment": "independent",
-          "title": "Mohammed VI et le régime du Makhzen devant la Cour pénale internationale - Monde : El Khabar",
-          "url": "https://www.elkhabar.com/fr/monde/mohammed-vi-et-le-regime-du-makhzen-devant-la-cour-penale-internationale-264556",
-          "lang": "fr",
-          "published_at": "2026-08-21T15:30:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260822-127",
+      "id": "al-20260822-122",
       "headline_en": "“I missed you”… Melania Trump appears amid a storm of speculation",
       "summary_en": "",
       "topic": "politics",
@@ -5277,11 +5061,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-21T11:16:21+00:00",
-      "salience": 0.0487,
+      "salience": 0.0462,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2436,
+        "recency": 0.231,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5304,21 +5088,21 @@
       "posts": []
     },
     {
-      "id": "al-20260822-024",
-      "headline_en": "The UK, Italy, France and Germany urge Israel to abandon its expansion in the occupied West Bank",
+      "id": "al-20260822-026",
+      "headline_en": "UK, Italy, France and Germany urge Israel to abandon expansion in occupied West Bank",
       "summary_en": "",
-      "topic": "conflict, war and peace",
+      "topic": "politics",
       "beat_relevance": "off_beat",
       "labelled": true,
       "corroboration_only": false,
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-21T11:02:28+00:00",
-      "salience": 0.0483,
+      "salience": 0.0458,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2413,
+        "recency": 0.2288,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5341,21 +5125,21 @@
       "posts": []
     },
     {
-      "id": "al-20260822-129",
-      "headline_en": "“Hardest Punishments in History”: Washington Escalates Against Tehran",
+      "id": "al-20260822-124",
+      "headline_en": "\"Hardest Punishments in History\": Washington Escalates Against Tehran",
       "summary_en": "",
-      "topic": "politics",
+      "topic": "conflict, war and peace",
       "beat_relevance": "off_beat",
       "labelled": true,
       "corroboration_only": false,
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-08-21T08:14:36+00:00",
-      "salience": 0.0429,
+      "salience": 0.0407,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2147,
+        "recency": 0.2036,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5378,5 +5162,29 @@
       "posts": []
     }
   ],
-  "voices": []
+  "voices": [
+    {
+      "id": "2090566944319799469",
+      "handle": "lahiani42",
+      "author_name": "Otmane Lahiani",
+      "alignment": "independent",
+      "gloss_en": "Lahiani argues Algeria and Niger present a creative model for redefining cooperation and geography beyond traditional approaches.",
+      "text": "مقالي الإسبوعي تقدّم الجزائر والنيجر نموذجا خلاقا لتحويل العلاقات التقليدية إلى علاقات منتجة للتنمية والبنى التحتية والاقتصاد والتجارة والأمن، انه نموذج خلاق يعيد تعريف التعاون والجغرافية،ويبتعد بمسافة عن المقاربات التقليدية إلى المعالجات العملية للأزمات https://t.co/6TeTDghpQP",
+      "lang": "ar",
+      "url": "https://twitter.com/lahiani42/status/2090566944319799469",
+      "published_at": "2026-08-20T22:29:35+00:00",
+      "beat_relevance": "central",
+      "engagement": {
+        "likes": 17,
+        "reposts": 2,
+        "replies": 1,
+        "views": 2043
+      },
+      "thread_parts": 1,
+      "variants": 0,
+      "also_posted": 0,
+      "quoted": null,
+      "reply_to": null
+    }
+  ]
 }
