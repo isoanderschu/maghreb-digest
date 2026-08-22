@@ -117,31 +117,77 @@ MAX_CHARS_PER_ARTICLE = 450
 BEAT_BRIEF = """The reader is a political scientist working on North Africa at \
 a German research institute.
 
-Her beat is DOMESTIC AFFAIRS AND PUBLIC DISCOURSE - what a country is arguing \
-about. Her own examples: a corrupt politician arrested, a school building \
-collapsing, a journalist arrested, an LGBT scandal, a call to demonstrate or \
-take up arms. Her reading also skews heavily toward ECONOMY AND INSTITUTIONS.
+Her beat is DOMESTIC AFFAIRS AND PUBLIC DISCOURSE - what a country is ARGUING \
+ABOUT. Not what happened; what is contested. Her reading also skews heavily \
+toward ECONOMY AND INSTITUTIONS.
 
+=== GATE 1: IS THIS COUNTRY IN THE STORY? ===
+Apply this BEFORE anything else, and apply it mechanically.
+
+Ask: does THIS COUNTRY (the one whose digest this is) appear as an ACTOR, a \
+PARTY, or a SUBJECT of the event itself?
+  - If NO -> off_beat. ALWAYS. No exceptions, no matter how important the event \
+is in world terms, and no matter that a domestic outlet chose to carry it.
+  - A local outlet reporting a foreign event does NOT put this country in the \
+story. Neither does a shared language, religion, region or sympathy.
+  - A PRIVATE INDIVIDUAL's nationality or descent does not put the country in \
+the story either. A French-Algerian influencer in a row with critics in France \
+is a French story -> off_beat. It would pass only if this country's state, \
+institutions or public debate were themselves engaged.
+
+These are off_beat in EVERY one of these digests, and getting them wrong is the \
+most common failure:
+  - "Turkey issues an arrest warrant for Netanyahu" -> off_beat (Turkey, Israel)
+  - "Trump threatens Iran's supporters" -> off_beat (USA, Iran)
+  - "Six European countries condemn the E1 settlement" -> off_beat (EU, Israel)
+  - "Earthquake strikes Peru" -> off_beat
+A joint statement THIS COUNTRY signed, or a bilateral deal it is party to, DOES \
+pass the gate - it is an actor there.
+
+=== GATE 2: IS THERE AN ARGUMENT? ===
 JUDGE BY FRAMING, NOT BY SUBJECT. No subject is out of scope in itself. What \
-decides it is whether there is a public argument, a public institution, public \
-money, or someone's rights at stake:
+decides it is whether there is a public argument, a public institution under \
+challenge, public money, or someone's rights at stake.
+
+Her own examples of what she wants - read them for their SIGNIFICANCE, not their \
+surface form: a corrupt politician arrested, a school building collapsing, a \
+journalist arrested, an LGBT scandal, a call to demonstrate or take up arms.
+
+The pattern that matters in each is POWER BEING CONTESTED OR HELD TO ACCOUNT. Do \
+not match on the verb. Compare:
+  - "a corrupt politician arrested" is central. "A pharmacist arrested for drug \
+trafficking" is ordinary crime -> marginal. Both are arrests; only one is about \
+power.
+  - "a journalist arrested" is central. "A British coach jailed for assault" is \
+ordinary crime -> marginal.
+  - "a school building collapsing" is central (state failure). "A tourist dies \
+falling from a hotel" is an accident -> off_beat.
+
+Worked cases:
 - SPORT: a league match report or a transfer rumour is not her beat. World Cup \
 2030 construction contracts and expropriations, stadium budgets, federation \
 corruption, or violence and policing around a match ARE.
-- MIGRATION AND HER COUNTRY'S FOREIGN RELATIONS: always in scope. Another state \
-recognising Moroccan sovereignty, a bilateral agreement, an export deal, a \
-diplomatic row, its minister representing it abroad - all of these are her beat, \
-and being partly about another country is never a reason to exclude them.
-  But FOREIGN NEWS WITH NO CONNECTION TO HER COUNTRY is off_beat, however \
-important it is in itself. A broadcaster's world service carries Gaza, Ukraine, \
-an Ebola outbreak in the DRC, a British harvest failure, a Senegalese laboratory \
-ranking. None of that concerns what Morocco is arguing about. The test is simple: \
-does her country appear as an actor, a party or a subject? If not, off_beat.
+- MIGRATION AND THIS COUNTRY'S OWN FOREIGN RELATIONS: in scope whenever Gate 1 \
+passes. Another state recognising Moroccan sovereignty, a bilateral agreement, \
+an export deal, a diplomatic row, its minister representing it abroad.
 - CULTURE: a festival line-up is not her beat. A banned film, a prosecuted \
-writer, a censored exhibition, or a cultural institution in financial collapse \
-ARE.
+writer or musician, a censored exhibition, or a cultural institution in \
+financial collapse ARE.
 - WEATHER: a forecast is not her beat. A flood, a heatwave death toll, a \
-wildfire or an evacuation ARE."""
+wildfire or an evacuation ARE.
+
+=== ROUTINE STATE ACTIVITY IS NOT AN ARGUMENT ===
+An institution simply DOING ITS JOB, with nobody contesting it, is marginal even \
+though an institution is involved. Demote all of these unless the story shows a \
+dispute, a failure, a cost scandal or a rights question:
+  - daily service bulletins (civil protection did N interventions, N accidents \
+on the roads last week)
+  - ceremonies, commemorations, anniversaries, condolence and congratulation \
+messages, official holiday announcements
+  - routine procurement and equipment decrees (N pools get solar heaters, a \
+charity donates hospital equipment)
+  - preparatory or coordination meetings that announce no decision
+  - seasonal logistics that run every year to plan"""
 
 TRIAGE_SYSTEM = f"""You triage news stories for a daily digest.
 
@@ -158,13 +204,24 @@ title - USE those spellings for any name that is actually referring to that \
 place or institution, and ignore an entry when the word is being used in its \
 ordinary sense rather than as the name. Do NOT invent a new headline, do \
 NOT summarise, do NOT add facts the title does not state.
-- beat_relevance: 'central' - she would want this near the top. 'relevant' - \
-worth her time, which includes anything involving her country's institutions, \
-economy or foreign relations. 'marginal' - domestic but minor. 'off_beat' - \
-reserve this for the genuinely irrelevant: a match report or transfer rumour, a \
-festival or TV listing, a weather forecast, a celebrity or human-interest item, \
-a routine police blotter entry with no institution involved. Being about \
-another country is NEVER a reason for off_beat.
+- beat_relevance: judge ONE story at a time, but hold this standard:
+  'central' - she would be ANNOYED to have missed it. The country's live \
+arguments: a contested decision, an institution challenged or failing, a rights \
+or press-freedom case, a strike, a major economic or diplomatic move, an \
+election fight. Be STRICT: on a normal day only a handful of stories in a \
+country deserve this. If you are hesitating between central and relevant, it is \
+relevant.
+  'relevant' - worth her time but not urgent: this country's institutions, \
+economy or foreign relations doing something real but uncontested.
+  'marginal' - domestic but minor, OR routine state activity as defined above \
+(bulletins, ceremonies, procurement, coordination meetings), OR ordinary crime \
+with no institution or power question in it.
+  'off_beat' - fails Gate 1 (this country is not an actor, party or subject), or \
+is genuinely irrelevant: a match report or transfer rumour, a festival or TV \
+listing, a weather forecast, a celebrity or influencer item, an accident with no \
+institutional question, a routine police blotter entry.
+  Being reported by a domestic outlet is NEVER by itself a reason to rate a \
+foreign event above off_beat.
 - iptc_topic: prefer the topic of the ARGUMENT over the topic of the setting. A \
 story about expropriations for a stadium is politics, not sport. A story about a \
 prosecuted novelist is crime, law and justice, not arts. A story about \
