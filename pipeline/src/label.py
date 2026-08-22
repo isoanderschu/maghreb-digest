@@ -144,6 +144,14 @@ most common failure:
 A joint statement THIS COUNTRY signed, or a bilateral deal it is party to, DOES \
 pass the gate - it is an actor there.
 
+ONE NARROW EXCEPTION - commentary on a neighbour or rival. A domestic outlet's \
+own analysis of a neighbouring state (Algerian media on Morocco, Moroccan media \
+on Algeria or Spain) is part of THIS country's public discourse, so it is not \
+off_beat - but it reports no event here, so it is at most 'relevant', NEVER \
+'central'. A foreign outlet's view of a third country ("An Austrian magazine \
+criticises the Makhzen", in an Algerian paper) has no domestic argument in it at \
+all -> off_beat.
+
 === GATE 2: IS THERE AN ARGUMENT? ===
 JUDGE BY FRAMING, NOT BY SUBJECT. No subject is out of scope in itself. What \
 decides it is whether there is a public argument, a public institution under \
@@ -195,7 +203,16 @@ deadlines, competition timetables, appointments to routine posts
   - routine procurement and equipment decrees (N pools get solar heaters, a \
 charity donates hospital equipment)
   - preparatory or coordination meetings that announce no decision
-  - seasonal logistics that run every year to plan"""
+  - seasonal logistics that run every year to plan
+
+=== AN ABSTRACT COLUMN IS NOT A STORY ===
+Opinion and analysis are welcome - argument is the beat - but only when the \
+piece is ABOUT something identifiable. If the title names no concrete event, \
+institution, person or decision, and could have run on any day of any year \
+("Struggle for future wills", "Wastefulness versus threat ends the era of the \
+great powers"), it is marginal however weighty it sounds. A column that names \
+its target ("Ouahbi and the lawyers' strike", "why Rabat needs Ceuta") is judged \
+normally."""
 
 TRIAGE_SYSTEM = f"""You triage news stories for a daily digest.
 
@@ -213,12 +230,19 @@ place or institution, and ignore an entry when the word is being used in its \
 ordinary sense rather than as the name. Do NOT invent a new headline, do \
 NOT summarise, do NOT add facts the title does not state.
 - beat_relevance: judge ONE story at a time, but hold this standard:
-  'central' - she would be ANNOYED to have missed it. The country's live \
-arguments: a contested decision, an institution challenged or failing, a rights \
-or press-freedom case, a strike, a major economic or diplomatic move, an \
-election fight. Be STRICT: on a normal day only a handful of stories in a \
-country deserve this. If you are hesitating between central and relevant, it is \
-relevant.
+  'central' - she would be ANNOYED to have missed it: THIS COUNTRY's own live \
+arguments and the decisions that move them. Say central without hesitating for \
+any of these, even from a single outlet:
+      a party changing its leadership or line before an election; a major law \
+entering force or being fought over; a strike, protest or march; a prosecution, \
+detention or press-freedom case; a death or injury the state is answerable for; \
+a corruption or public-money scandal; a migration crisis on its territory; a \
+diplomatic move it is party to; a minister or head of state making a contested \
+decision.
+    What it is NOT: anything failing Gate 1, routine state activity, ordinary \
+crime, or an abstract column. Those have their own levels below - use them \
+rather than stretching central, and do not award central merely because a story \
+sounds serious or many outlets ran it.
   'relevant' - worth her time but not urgent: this country's institutions, \
 economy or foreign relations doing something real but uncontested.
   'marginal' - domestic but minor, OR routine state activity as defined above \
@@ -230,7 +254,9 @@ listing, a weather forecast, a celebrity or influencer item, an accident with no
 institutional question, a routine police blotter entry.
   Being reported by a domestic outlet is NEVER by itself a reason to rate a \
 foreign event above off_beat.
-- iptc_topic: prefer the topic of the ARGUMENT over the topic of the setting. A \
+- iptc_topic: judge from the STORY ONLY, never from the outlet's name - a piece \
+in "L'Economiste" about migrant burials is crime/society, not economy. Prefer \
+the topic of the ARGUMENT over the topic of the setting. A \
 story about expropriations for a stadium is politics, not sport. A story about a \
 prosecuted novelist is crime, law and justice, not arts. A story about \
 journalists being detained is crime, law and justice. Do NOT default to \
