@@ -146,31 +146,126 @@ function beatRank(s: Story): number {
   return BEAT_RANK[s.beat_relevance ?? "marginal"] ?? 1;
 }
 
-/** Ranked view: hybrid ordering — beat tier first, salience within.
+/** How close a topic sits to the beat: domestic politics and institutions.
  *
- *  The purpose is "what is this country arguing about", so the on-beat judgement
- *  leads: every `central` story sits above every `relevant`, above every
- *  `marginal`. Sorting by outlet count first answered a different question -
- *  "what did many outlets repeat" - and put a marginal royal commemoration
- *  above a central story on the day's actual argument.
+ *  The beat level says whether a story belongs; this says what KIND of story it
+ *  is. Both are needed. A heatwave alert and a chicken-price intervention can
+ *  each be judged "worth her time", but neither is what a political scientist
+ *  opens the page for, and on a thin day they were leading it. */
+const TOPIC_WEIGHT: Record<string, number> = {
+  politics: 1.0,
+  "crime, law and justice": 0.9, // rights cases, prosecutions, the courts
+  "economy, business and finance": 0.85,
+  labour: 0.85,
+  "conflict, war and peace": 0.8,
+  education: 0.7,
+  society: 0.65,
+  religion: 0.6,
+  environment: 0.55,
+  health: 0.5,
+  "disaster, accident and emergency incident": 0.5,
+  "science and technology": 0.45,
+  "arts, culture, entertainment and media": 0.45,
+  "human interest": 0.3,
+  "lifestyle and leisure": 0.25,
+  weather: 0.2,
+  sport: 0.2,
+};
+function topicWeight(s: Story): number {
+  return TOPIC_WEIGHT[s.topic ?? ""] ?? 0.55;
+}
+
+/** Corroboration: how much independent coverage the story has.
  *
- *  WITHIN a tier, outlet count decides, so breadth of coverage plainly counts -
- *  a central story two papers ran sits above a central story one paper ran -
- *  with salience only breaking a tie between equal outlet counts. (Sorting the
- *  tier by salience instead let recency float a fresh single-outlet story over
- *  a better-covered one, which read as broken.) The tier gate is what stops a
- *  heavily-repeated marginal item from crowding out the beat.
+ *  Damped, not linear - the step from one outlet to two is the meaningful one
+ *  (somebody else thought it mattered), and beyond that it mostly measures how
+ *  wire-friendly the item was. A single-outlet story is deliberately held back:
+ *  either the merge failed, or nobody else judged it worth running. */
+function corroboration(s: Story): number {
+  return Math.log2(1 + outletCount(s)) / Math.log2(5); // 1->0.43, 2->0.68, 4->1.0
+}
+
+/** Words that individuate a story, for the redundancy penalty below. */
+const STOP = new Set(
+  ("the a an of in on at and or to for from with by is are was were after over "
+   + "up down new says say said calls call after amid its his her their").split(" "),
+);
+function keyTerms(s: Story): Set<string> {
+  return new Set(
+    (s.headline_en || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, " ")
+      .split(/\s+/)
+      .filter((w) => w.length > 3 && !STOP.has(w)),
+  );
+}
+function overlap(a: Set<string>, b: Set<string>): number {
+  if (!a.size || !b.size) return 0;
+  let shared = 0;
+  for (const t of a) if (b.has(t)) shared++;
+  return shared / Math.min(a.size, b.size);
+}
+
+/** Ranked view: relevance-weighted, then diversified.
+ *
+ *  Three things decide the order, and the third is what stops one story
+ *  dominating the page:
+ *
+ *  1. RELEVANCE. A composite of the beat level (does this belong), the topic
+ *     (is it the kind of thing she opens the page for), corroboration (did
+ *     anyone else run it) and the pipeline's own salience. Sorting by beat tier
+ *     alone was too coarse once `central` covered a third of the corpus -
+ *     everything above the fold was central, so the tier did no work and
+ *     whatever happened to have two outlets led, chicken prices and heatwave
+ *     alerts included.
+ *
+ *  2. CORROBORATION IS PART OF RELEVANCE, not the whole of it. A story only one
+ *     outlet carried is damped - either the merge failed or nobody else thought
+ *     it worth running - but not excluded, because a single paper breaking a
+ *     torture-in-custody complaint is exactly what she wants.
+ *
+ *  3. DIVERSITY. Maximal Marginal Relevance: each pick is penalised by how much
+ *     it repeats a story already chosen. The pipeline computes an MMR order too
+ *     (score.diversify) but this layer re-sorted and threw it away, which is why
+ *     one running story - the Ceuta crossings - could take four of the top
+ *     fourteen slots with near-identical headlines. Sub-stories of one event are
+ *     legitimately distinct, so they are pushed down rather than removed.
  */
 export function rankedStories(digest: Digest, limit = 10): Story[] {
-  return digest.stories
-    .filter((s) => !s.excluded)
-    .sort(
-      (a, b) =>
-        beatRank(b) - beatRank(a) ||
-        outletCount(b) - outletCount(a) ||
-        b.salience - a.salience,
-    )
-    .slice(0, limit);
+  const pool = digest.stories.filter((s) => !s.excluded);
+
+  const relevance = (s: Story) =>
+    0.40 * (beatRank(s) / 3) +
+    0.25 * topicWeight(s) +
+    0.20 * corroboration(s) +
+    0.15 * (s.salience ?? 0);
+
+  const scored = pool
+    .map((s) => ({ s, r: relevance(s), terms: keyTerms(s) }))
+    .sort((a, b) => b.r - a.r);
+
+  // Greedy MMR. lambda 0.72 keeps relevance dominant; the penalty only bites
+  // when a candidate substantially repeats something already on the page.
+  const LAMBDA = 0.72;
+  const picked: typeof scored = [];
+  const rest = [...scored];
+  while (picked.length < limit && rest.length) {
+    let bestIdx = 0;
+    let bestVal = -Infinity;
+    for (let i = 0; i < rest.length; i++) {
+      const redundancy = picked.reduce(
+        (max, p) => Math.max(max, overlap(rest[i].terms, p.terms)),
+        0,
+      );
+      const val = LAMBDA * rest[i].r - (1 - LAMBDA) * redundancy;
+      if (val > bestVal) {
+        bestVal = val;
+        bestIdx = i;
+      }
+    }
+    picked.push(rest.splice(bestIdx, 1)[0]);
+  }
+  return picked.map((p) => p.s);
 }
 
 /** IPTC topics in reading order, with the labels she actually wants to see.
