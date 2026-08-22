@@ -144,13 +144,18 @@ most common failure:
 A joint statement THIS COUNTRY signed, or a bilateral deal it is party to, DOES \
 pass the gate - it is an actor there.
 
-ONE NARROW EXCEPTION - commentary on a neighbour or rival. A domestic outlet's \
-own analysis of a neighbouring state (Algerian media on Morocco, Moroccan media \
-on Algeria or Spain) is part of THIS country's public discourse, so it is not \
-off_beat - but it reports no event here, so it is at most 'relevant', NEVER \
-'central'. A foreign outlet's view of a third country ("An Austrian magazine \
-criticises the Makhzen", in an Algerian paper) has no domestic argument in it at \
-all -> off_beat.
+ONE NARROW EXCEPTION - ANALYSIS of a neighbour or rival, and only analysis. A \
+domestic outlet arguing about what a neighbouring state's behaviour means FOR \
+THIS COUNTRY ("why Rabat needs Ceuta as leverage", in an Algerian paper) is part \
+of this country's own discourse -> at most 'relevant', NEVER 'central'.
+
+That exception does NOT cover a neighbour's INTERNAL news reported straight. \
+"Tunisia: the commerce minister is sacked" or "a Tunisian NGO calls Saied's \
+speech racist", carried by a Moroccan broadcaster, are Tunisian domestic stories \
+in which Morocco is neither actor, party nor subject -> off_beat. The Maghreb \
+being one region is NOT a connection; ask only whether THIS country is in the \
+event. Likewise a foreign outlet's view of a third country ("An Austrian \
+magazine criticises the Makhzen", in an Algerian paper) -> off_beat.
 
 === GATE 2: IS THERE AN ARGUMENT? ===
 JUDGE BY FRAMING, NOT BY SUBJECT. No subject is out of scope in itself. What \
@@ -250,8 +255,13 @@ sounds serious or many outlets ran it.
   'relevant' - worth her time but not urgent: this country's institutions, \
 economy or foreign relations doing something real but uncontested.
   'marginal' - domestic but minor, OR routine state activity as defined above \
-(bulletins, ceremonies, procurement, coordination meetings), OR ordinary crime \
-with no institution or power question in it.
+(bulletins, ceremonies, procurement, coordination meetings), OR ORDINARY CRIME. \
+Ordinary crime is marginal however large the numbers or dramatic the wording: a \
+drug seizure or trafficking bust of any tonnage, a theft or robbery, a single \
+arrest, a fraud ring, a police operation. It becomes central only when the \
+power question is the story - an official implicated, a death in custody, a \
+prosecution used against a journalist or critic, a scandal reaching an \
+institution.
   'off_beat' - fails Gate 1 (this country is not an actor, party or subject), or \
 is genuinely irrelevant: a match report or transfer rumour, a festival or TV \
 listing, a weather forecast, a celebrity or influencer item, an accident with no \
@@ -528,9 +538,24 @@ def triage_clusters(
     `country` scopes the gazetteer lookup that supplies canonical spellings for
     Arabic place and institution names (see _triage_payload).
     """
+    # NAME THE COUNTRY. Gate 1 asks whether "THIS COUNTRY" is in the story, but
+    # the country was never actually stated anywhere in the prompt or payload -
+    # the model had to infer it from the headlines themselves. That works until a
+    # Moroccan broadcaster runs a Tunisian domestic story, where the only country
+    # visible IS Tunisia, so the gate passes and it is rated central in Morocco's
+    # digest. Measured: "Tunisia: the commerce minister is sacked" and "a Tunisian
+    # NGO calls Saied's speech racist" both came out central for Morocco even
+    # after the rule was written out with those exact examples.
+    system = TRIAGE_SYSTEM
+    if country:
+        system = (
+            f"THIS DIGEST IS FOR: {country.upper()}. Everywhere below, "
+            f'"this country" means {country.upper()} and nothing else.\n\n'
+            + TRIAGE_SYSTEM
+        )
     return _run_pass(
         clusters,
-        system=TRIAGE_SYSTEM,
+        system=system,
         schema=TRIAGE_SCHEMA,
         payload_fn=lambda i, c: _triage_payload(i, c, country),
         batch_size=TRIAGE_BATCH,
