@@ -57,7 +57,7 @@ export default async function CountryPage({
         <section className="v-news">
           <div className="section-head">
             <h2>{digest.display_name} news overview</h2>
-            <span className="note">ordered by how many outlets carried it</span>
+            <span className="note">most relevant first, and varied</span>
           </div>
 
           {ranked.length === 0 ? (

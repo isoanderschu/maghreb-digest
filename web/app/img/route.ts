@@ -16,6 +16,11 @@ import { NextRequest } from "next/server";
  *  could point the endpoint at arbitrary URLs and use our deployment to fetch
  *  and cache them.
  *
+ *  Covers all three countries' publishers. An earlier list held only the
+ *  Moroccan domains, so every Tunisian and Algerian image failed the proxy and
+ *  fell through to a DIRECT publisher load - exactly the IP leak the proxy
+ *  exists to prevent, silently, for two thirds of the site.
+ *
  *  It matches PUBLISHER DOMAINS and permits their subdomains, rather than
  *  enumerating hostnames. A first version listed exact hosts I guessed by hand
  *  and silently blocked i1.hespress.com - 39 of 74 images, the largest single
@@ -24,15 +29,30 @@ import { NextRequest } from "next/server";
  *  Thumb removes itself on error.
  */
 const ALLOWED_DOMAINS = [
-  "hespress.com",
-  "telquel.ma",
+  "aps.dz",
+  "attessia.tn",
   "aujourdhui.ma",
-  "yabiladi.com",
+  "businessnews.com.tn",
+  "echoroukonline.com",
+  "elhiwarettounsi.com",
+  "elkhabar.com",
+  "elwatan.dz",
+  "hespress.com",
+  "kapitalis.com",
+  "lapresse.tn",
   "le360.ma",
   "leconomiste.com",
-  "snrtnews.com",
+  "lequotidien-oran.dz",
+  "mapnews.ma",
   "medi1tv.com",
-  "map.ma",
+  "nawaat.org",
+  "nessma.tv",
+  "radiom.info",
+  "snrtnews.com",
+  "tap.info.tn",
+  "telquel.ma",
+  "tsa-algerie.com",
+  "watania.tn",
 ];
 
 /** Exact domain, or a subdomain of it. The leading dot matters: without it
