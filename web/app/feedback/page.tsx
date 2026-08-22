@@ -19,7 +19,10 @@ export default function FeedbackPage() {
           maintainer.
         </p>
 
-        <FeedbackForm />
+        {/* Whether the deployment can actually send mail is known here, on the
+            server, so the form can render the right control from the start
+            instead of discovering it by failing a request. */}
+        <FeedbackForm emailReady={Boolean(process.env.RESEND_API_KEY)} />
 
         <details className="fb-shots">
           <summary>How to take a screenshot</summary>

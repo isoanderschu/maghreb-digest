@@ -14,7 +14,14 @@ const MAX_BYTES = 6_000_000; // per image, before base64
  *  submit it POSTs to /api/feedback, which emails the maintainer. If email is
  *  not configured on the deployment the form falls back to a prefilled mailto,
  *  so a reader is never left with no way to send. */
-export default function FeedbackForm() {
+export default function FeedbackForm({
+  emailReady = false,
+}: {
+  /** True when the deployment has RESEND_API_KEY and can send directly. When
+   *  false the form composes a mail in the reader's own client instead - which
+   *  always works, needs no configuration, and is not an error state. */
+  emailReady?: boolean;
+}) {
   const [note, setNote] = useState("");
   const [images, setImages] = useState<Img[]>([]);
   const [status, setStatus] = useState<
@@ -76,10 +83,20 @@ export default function FeedbackForm() {
     e.target.value = "";
   }
 
+  const mailtoHref =
+    `mailto:tonio.isenschmid@gmail.com?subject=${encodeURIComponent("Digest feedback")}` +
+    `&body=${encodeURIComponent(note || "")}`;
+
   async function submit() {
     setError("");
     if (!note.trim() && images.length === 0) {
       setError("Add a note or a screenshot first.");
+      return;
+    }
+    // No mail backend on this deployment: hand off to the reader's mail client
+    // rather than firing a request we know will 503.
+    if (!emailReady) {
+      window.location.href = mailtoHref;
       return;
     }
     setStatus("sending");
@@ -118,10 +135,6 @@ export default function FeedbackForm() {
       setError("Could not send. Check your connection and retry.");
     }
   }
-
-  const mailtoHref =
-    `mailto:tonio.isenschmid@gmail.com?subject=${encodeURIComponent("Digest feedback")}` +
-    `&body=${encodeURIComponent(note || "")}`;
 
   if (status === "sent") {
     return (
@@ -205,11 +218,23 @@ export default function FeedbackForm() {
           onClick={submit}
           disabled={status === "sending"}
         >
-          {status === "sending" ? "Sending…" : "Send feedback"}
+          {status === "sending"
+            ? "Sending…"
+            : emailReady
+              ? "Send feedback"
+              : "Open in email app"}
         </button>
       </div>
 
       {error && <p className="fb-error">{error}</p>}
+
+      {!emailReady && (
+        <p className="fb-hint">
+          This opens a pre-filled mail in your own email app. Screenshots stay
+          in the box above — attach them in your mail client, or ask the
+          maintainer to switch on direct sending.
+        </p>
+      )}
 
       {status === "mailto" && (
         <p className="fb-error">
