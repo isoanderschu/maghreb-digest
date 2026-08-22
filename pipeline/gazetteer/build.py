@@ -15,6 +15,7 @@ from pathlib import Path
 import yaml
 
 import build_locations
+import build_people
 
 HERE = Path(__file__).parent
 COUNTRY_OF = {"DZ": "algeria", "MA": "morocco", "TN": "tunisia", "IQ": "iraq", "EH": "morocco"}
@@ -33,6 +34,17 @@ def main() -> None:
         else:
             merged[k] = dict(r)
     entries = list(merged.values())
+
+    # People and parties (Wikipedia-sourced spellings; see build_people.py).
+    # Cached in people.json because resolving them hits the API ~250 times;
+    # delete the file to force a refresh.
+    people_path = HERE / "people.json"
+    if people_path.exists():
+        people = json.loads(people_path.read_text())
+    else:
+        people = build_people.core_entries() + build_people.build()
+        people_path.write_text(json.dumps(people, ensure_ascii=False, indent=1) + "\n")
+    entries.extend(people)
 
     gov = yaml.safe_load((HERE / "gov_terms.yml").read_text())
     for scope, items in gov.items():

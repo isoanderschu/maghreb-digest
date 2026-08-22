@@ -1,0 +1,2291 @@
+[
+ {
+  "ar": [
+   "حزب التجمع الوطني للأحرار",
+   "الأحرار",
+   "التجمع الوطني للأحرار"
+  ],
+  "en": "National Rally of Independents",
+  "fr": "National Rally of Independents",
+  "type": "party",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "حزب الاستقلال",
+   "الاستقلال"
+  ],
+  "en": "Istiqlal Party",
+  "fr": "Istiqlal Party",
+  "type": "party",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "حزب العدالة والتنمية",
+   "العدالة والتنمية",
+   "البيجيدي"
+  ],
+  "en": "Justice and Development Party",
+  "fr": "Justice and Development Party",
+  "type": "party",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "حزب الأصالة والمعاصرة",
+   "الأصالة والمعاصرة",
+   "البام"
+  ],
+  "en": "Authenticity and Modernity Party",
+  "fr": "Authenticity and Modernity Party",
+  "type": "party",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "حزب الاتحاد الاشتراكي للقوات الشعبية",
+   "الاتحاد الاشتراكي"
+  ],
+  "en": "Socialist Union of Popular Forces",
+  "fr": "Socialist Union of Popular Forces",
+  "type": "party",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "حزب الحركة الشعبية",
+   "الحركة الشعبية"
+  ],
+  "en": "Popular Movement",
+  "fr": "Popular Movement",
+  "type": "party",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "حزب التقدم والاشتراكية",
+   "التقدم والاشتراكية"
+  ],
+  "en": "Party of Progress and Socialism",
+  "fr": "Party of Progress and Socialism",
+  "type": "party",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "محمد السادس"
+  ],
+  "en": "Mohammed VI",
+  "fr": "Mohammed VI",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "الحسن بن محمد"
+  ],
+  "en": "Moulay Hassan, Crown Prince of Morocco",
+  "fr": "Moulay Hassan, Crown Prince of Morocco",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "عزيز أخنوش"
+  ],
+  "en": "Aziz Akhannouch",
+  "fr": "Aziz Akhannouch",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "فوزي لقجع",
+   "لقجع"
+  ],
+  "en": "Fouzi Lekjaa",
+  "fr": "Fouzi Lekjaa",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "نزار بركة"
+  ],
+  "en": "Nizar Baraka",
+  "fr": "Nizar Baraka",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "عبد اللطيف وهبي"
+  ],
+  "en": "Abdellatif Ouahbi",
+  "fr": "Abdellatif Ouahbi",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "فاطمة الزهراء المنصوري"
+  ],
+  "en": "Fatima Ezzahra El Mansouri",
+  "fr": "Fatima Ezzahra El Mansouri",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "ناصر بوريطة"
+  ],
+  "en": "Nasser Bourita",
+  "fr": "Nasser Bourita",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "عبد الوافي لفتيت"
+  ],
+  "en": "Abdelouafi Laftit",
+  "fr": "Abdelouafi Laftit",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "نادية فتاح العلوي"
+  ],
+  "en": "Nadia Fettah Alaoui",
+  "fr": "Nadia Fettah Alaoui",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "عبد اللطيف الحموشي"
+  ],
+  "en": "Abdellatif Hammouchi",
+  "fr": "Abdellatif Hammouchi",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "عبد الإله ابن كيران"
+  ],
+  "en": "Abdelilah Benkirane",
+  "fr": "Abdelilah Benkirane",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "سعد الدين العثماني"
+  ],
+  "en": "Saadeddine Othmani",
+  "fr": "Saadeddine Othmani",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إدريس لشكر"
+  ],
+  "en": "Driss Lachgar",
+  "fr": "Driss Lachgar",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "محمد أوجار",
+   "أوجار"
+  ],
+  "en": "Mohamed Aujjar",
+  "fr": "Mohamed Aujjar",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "شكيب بن موسى"
+  ],
+  "en": "Chakib Benmoussa",
+  "fr": "Chakib Benmoussa",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "يونس سكوري"
+  ],
+  "en": "Younes Sekkouri",
+  "fr": "Younes Sekkouri",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "جبهة التحرير الوطني",
+   "الأفلان"
+  ],
+  "en": "National Liberation Front",
+  "fr": "National Liberation Front",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "التجمع الوطني الديمقراطي",
+   "الأرندي"
+  ],
+  "en": "Democratic National Rally",
+  "fr": "Democratic National Rally",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حركة مجتمع السلم",
+   "حمس"
+  ],
+  "en": "Movement of Society for Peace",
+  "fr": "Movement of Society for Peace",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "جبهة القوى الاشتراكية"
+  ],
+  "en": "Socialist Forces Front",
+  "fr": "Socialist Forces Front",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "التجمع من أجل الثقافة والديمقراطية"
+  ],
+  "en": "Rally for Culture and Democracy",
+  "fr": "Rally for Culture and Democracy",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حزب العمال الجزائري",
+   "حزب العمال"
+  ],
+  "en": "Workers' Party",
+  "fr": "Workers' Party",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عبد المجيد تبون"
+  ],
+  "en": "Abdelmadjid Tebboune",
+  "fr": "Abdelmadjid Tebboune",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "السعيد شنقريحة"
+  ],
+  "en": "Said Chengriha",
+  "fr": "Said Chengriha",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أحمد عطاف"
+  ],
+  "en": "Ahmed Attaf",
+  "fr": "Ahmed Attaf",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "نذير العرباوي"
+  ],
+  "en": "Nadir Larbaoui",
+  "fr": "Nadir Larbaoui",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "لويزة حنون"
+  ],
+  "en": "Louisa Hanoune",
+  "fr": "Louisa Hanoune",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حركة النهضة",
+   "النهضة"
+  ],
+  "en": "Ennahda Movement",
+  "fr": "Ennahda Movement",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "الحزب الدستوري الحر"
+  ],
+  "en": "Free Destourian Party",
+  "fr": "Free Destourian Party",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "حركة الشعب"
+  ],
+  "en": "People's Movement",
+  "fr": "People's Movement",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "حزب قلب تونس",
+   "قلب تونس"
+  ],
+  "en": "Heart of Tunisia",
+  "fr": "Heart of Tunisia",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "التيار الديمقراطي"
+  ],
+  "en": "Democratic Current",
+  "fr": "Democratic Current",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "قيس سعيد"
+  ],
+  "en": "Kais Saied",
+  "fr": "Kais Saied",
+  "type": "person",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "راشد الغنوشي"
+  ],
+  "en": "Rached Ghannouchi",
+  "fr": "Rached Ghannouchi",
+  "type": "person",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "عبير موسي"
+  ],
+  "en": "Abir Moussi",
+  "fr": "Abir Moussi",
+  "type": "person",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "أحمد الحشاني"
+  ],
+  "en": "Ahmed Hachani",
+  "fr": "Ahmed Hachani",
+  "type": "person",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "نبيل عمار"
+  ],
+  "en": "Nabil Ammar",
+  "fr": "Nabil Ammar",
+  "type": "person",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "التيار الوطني الشيعي",
+   "التيار الصدري"
+  ],
+  "en": "Sadrist Movement",
+  "fr": "Sadrist Movement",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "ائتلاف دولة القانون",
+   "دولة القانون"
+  ],
+  "en": "State of Law Coalition",
+  "fr": "State of Law Coalition",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الحزب الديمقراطي الكردستاني"
+  ],
+  "en": "Kurdistan Democratic Party",
+  "fr": "Kurdistan Democratic Party",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الاتحاد الوطني الكردستاني"
+  ],
+  "en": "Patriotic Union of Kurdistan",
+  "fr": "Patriotic Union of Kurdistan",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "ائتلاف الفتح",
+   "تحالف الفتح"
+  ],
+  "en": "Fatah Alliance",
+  "fr": "Fatah Alliance",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "محمد شياع السوداني"
+  ],
+  "en": "Mohammed Shia' Al Sudani",
+  "fr": "Mohammed Shia' Al Sudani",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "عبد اللطيف رشيد"
+  ],
+  "en": "Abdul Latif Rashid",
+  "fr": "Abdul Latif Rashid",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "مقتدى الصدر"
+  ],
+  "en": "Muqtada al-Sadr",
+  "fr": "Muqtada al-Sadr",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "نوري المالكي"
+  ],
+  "en": "Nouri al-Maliki",
+  "fr": "Nouri al-Maliki",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "مسعود بارزاني"
+  ],
+  "en": "Masoud Barzani",
+  "fr": "Masoud Barzani",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "نيجيرفان بارزاني"
+  ],
+  "en": "Nechirvan Barzani",
+  "fr": "Nechirvan Barzani",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "محمد الحلبوسي"
+  ],
+  "en": "Mohamed al-Halbousi",
+  "fr": "Mohamed al-Halbousi",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "فؤاد حسين"
+  ],
+  "en": "Fuad Hussein",
+  "fr": "Fuad Hussein",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "عهد 54"
+  ],
+  "en": "Ahd 54",
+  "fr": "Ahd 54",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الجبهة الوطنية الجزائرية"
+  ],
+  "en": "Algerian National Front",
+  "fr": "Algerian National Front",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الحزب الجزائري للديمقراطية والاشتراكية"
+  ],
+  "en": "Algerian Party for Democracy and Socialism",
+  "fr": "Algerian Party for Democracy and Socialism",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الحركة الشعبية الجزائرية"
+  ],
+  "en": "Algerian Popular Movement",
+  "fr": "Algerian Popular Movement",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "التجمع الجزائري"
+  ],
+  "en": "Algerian Rally",
+  "fr": "Algerian Rally",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حزب البعث العربي الاشتراكي في الجزائر"
+  ],
+  "en": "Arab Socialist Ba'ath Party of Algeria",
+  "fr": "Arab Socialist Ba'ath Party of Algeria",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الحركة الديمقراطية والاجتماعية"
+  ],
+  "en": "Democratic and Social Movement",
+  "fr": "Democratic and Social Movement",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حزب الكرامة"
+  ],
+  "en": "Dignity Party",
+  "fr": "Dignity Party",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حركة الإنفتاح"
+  ],
+  "en": "El-Infitah Movement",
+  "fr": "El-Infitah Movement",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حزب السبيل"
+  ],
+  "en": "Essabil",
+  "fr": "Essabil",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "جبهة المستقبل"
+  ],
+  "en": "Future Front",
+  "fr": "Future Front",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حركة النهضة الإسلامية"
+  ],
+  "en": "Islamic Renaissance Movement",
+  "fr": "Islamic Renaissance Movement",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حزب جيل جديد"
+  ],
+  "en": "Jil Jadid",
+  "fr": "Jil Jadid",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "جبهة العدالة والتنمية"
+  ],
+  "en": "Justice and Development Front",
+  "fr": "Justice and Development Front",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الحركة من أجل الديمقراطية في الجزائر"
+  ],
+  "en": "Movement for Democracy in Algeria",
+  "fr": "Movement for Democracy in Algeria",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حركة الشباب والديمقراطية"
+  ],
+  "en": "Movement for Youth and Democracy",
+  "fr": "Movement for Youth and Democracy",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حركة الوفاق الوطني"
+  ],
+  "en": "Movement of National Understanding",
+  "fr": "Movement of National Understanding",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حركة البناء الوطني"
+  ],
+  "en": "National Construction Movement",
+  "fr": "National Construction Movement",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الجبهة الوطنية الديمقراطية"
+  ],
+  "en": "National Democratic Front",
+  "fr": "National Democratic Front",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الجبهة الوطنية للأحرار من أجل التفاهم"
+  ],
+  "en": "National Front of Independents for Understanding",
+  "fr": "National Front of Independents for Understanding",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الحركة الوطنية للطبيعة والتنمية"
+  ],
+  "en": "National Movement for Nature and Development",
+  "fr": "National Movement for Nature and Development",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الحركة الوطنية للأمل"
+  ],
+  "en": "National Movement of Hope",
+  "fr": "National Movement of Hope",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الحزب الوطني للتضامن والتنمية"
+  ],
+  "en": "National Party for Solidarity and Development",
+  "fr": "National Party for Solidarity and Development",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "التحالف الوطني الجمهوري"
+  ],
+  "en": "National Republican Alliance",
+  "fr": "National Republican Alliance",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حزب الفجر الجديد"
+  ],
+  "en": "New Dawn",
+  "fr": "New Dawn",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حزب التجديد الجزائري"
+  ],
+  "en": "Party of Algerian Renewal",
+  "fr": "Party of Algerian Renewal",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الحزب الجمهوري التقدمي"
+  ],
+  "en": "Progressive Republican Party",
+  "fr": "Progressive Republican Party",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "التجمع الوطني الجمهوري"
+  ],
+  "en": "Republican Patriotic Rally",
+  "fr": "Republican Patriotic Rally",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حزب العمال الاشتراكي"
+  ],
+  "en": "Socialist Workers Party",
+  "fr": "Socialist Workers Party",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "صوت الشعب"
+  ],
+  "en": "Voice of the People",
+  "fr": "Voice of the People",
+  "type": "party",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "رئيس الجزائر"
+  ],
+  "en": "President of Algeria",
+  "fr": "President of Algeria",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "فرحات عباس"
+  ],
+  "en": "Ferhat Abbas",
+  "fr": "Ferhat Abbas",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أحمد بن بلة"
+  ],
+  "en": "Ahmed Ben Bella",
+  "fr": "Ahmed Ben Bella",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الشاذلي بن جديد"
+  ],
+  "en": "Chadli Bendjedid",
+  "fr": "Chadli Bendjedid",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عبد المالك بن حبيلس"
+  ],
+  "en": "Abdelmalek Benhabyles",
+  "fr": "Abdelmalek Benhabyles",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بن يوسف بن خدة"
+  ],
+  "en": "Benyoucef Benkhedda",
+  "fr": "Benyoucef Benkhedda",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عبد القادر بن صالح"
+  ],
+  "en": "Abdelkader Bensalah",
+  "fr": "Abdelkader Bensalah",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "محمد بوضياف"
+  ],
+  "en": "Mohamed Boudiaf",
+  "fr": "Mohamed Boudiaf",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "هواري بومدين"
+  ],
+  "en": "Houari Boumédiène",
+  "fr": "Houari Boumédiène",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عبد العزيز بوتفليقة"
+  ],
+  "en": "Abdelaziz Bouteflika",
+  "fr": "Abdelaziz Bouteflika",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عبد الرحمن فارس"
+  ],
+  "en": "Abderrahmane Farès",
+  "fr": "Abderrahmane Farès",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "علي كافي"
+  ],
+  "en": "Ali Kafi",
+  "fr": "Ali Kafi",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "اليمين زروال"
+  ],
+  "en": "Liamine Zéroual",
+  "fr": "Liamine Zéroual",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عبد الوهاب نوري"
+  ],
+  "en": "Abdelwahab Nouri",
+  "fr": "Abdelwahab Nouri",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "محمد شريف بلميهوب"
+  ],
+  "en": "Mohamed Cherif Belmihoub",
+  "fr": "Mohamed Cherif Belmihoub",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "دليلة بوجمعة"
+  ],
+  "en": "Dalila Boudjemaa",
+  "fr": "Dalila Boudjemaa",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عبد الحفيظ بوصوف"
+  ],
+  "en": "Abdelhafid Boussouf",
+  "fr": "Abdelhafid Boussouf",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "آل سيد الشيخ حمزة"
+  ],
+  "en": "Hamza Al Sid Cheikh",
+  "fr": "Hamza Al Sid Cheikh",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "سعد دحلب"
+  ],
+  "en": "Saad Dahlab",
+  "fr": "Saad Dahlab",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "نسيم ضيافات"
+  ],
+  "en": "Nassim Diafat",
+  "fr": "Nassim Diafat",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "عبد المالك قنايزية"
+  ],
+  "en": "Abdelmalek Guenaizia",
+  "fr": "Abdelmalek Guenaizia",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "رضا حمياني"
+  ],
+  "en": "Redha Hamiani",
+  "fr": "Redha Hamiani",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حبيب شوقي حمراوي"
+  ],
+  "en": "Habib Chawki Hamraoui",
+  "fr": "Habib Chawki Hamraoui",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "محمد عبد الحفيظ هني"
+  ],
+  "en": "Mohamed Abdelhafid Henni",
+  "fr": "Mohamed Abdelhafid Henni",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "محمد خيضر"
+  ],
+  "en": "Mohamed Khider",
+  "fr": "Mohamed Khider",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "أحمد مهساس"
+  ],
+  "en": "Ahmed Mahsas",
+  "fr": "Ahmed Mahsas",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "بشير مصيطفى"
+  ],
+  "en": "Bachir Messaitfa",
+  "fr": "Bachir Messaitfa",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "العيد ربيقة"
+  ],
+  "en": "Laid Rebiga",
+  "fr": "Laid Rebiga",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "يوسف سحيري"
+  ],
+  "en": "Bachir Youcef Sehairi",
+  "fr": "Bachir Youcef Sehairi",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "الطيب زيتوني"
+  ],
+  "en": "Tayeb Zitouni",
+  "fr": "Tayeb Zitouni",
+  "type": "person",
+  "country": "DZ"
+ },
+ {
+  "ar": [
+   "حزب البديل الحضاري"
+  ],
+  "en": "Al-Badil al-Hadari Party",
+  "fr": "Al-Badil al-Hadari Party",
+  "type": "party",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "حزب القوات المواطنة"
+  ],
+  "en": "Citizens' Forces",
+  "fr": "Citizens' Forces",
+  "type": "party",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "حزب الشورى والاستقلال"
+  ],
+  "en": "Democratic Independence Party",
+  "fr": "Democratic Independence Party",
+  "type": "party",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "الاتحاد الديمقراطي"
+  ],
+  "en": "Democratic Union",
+  "fr": "Democratic Union",
+  "type": "party",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "حزب الأمل"
+  ],
+  "en": "Hope Party",
+  "fr": "Hope Party",
+  "type": "party",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "حزب البيئة المغربي"
+  ],
+  "en": "Izigzawen",
+  "fr": "Izigzawen",
+  "type": "party",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "الكتلة الديمقراطية"
+  ],
+  "en": "Koutla",
+  "fr": "Koutla",
+  "type": "party",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "الاتحاد المغربي للديمقراطية"
+  ],
+  "en": "Moroccan Union for Democracy",
+  "fr": "Moroccan Union for Democracy",
+  "type": "party",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "الحزب الوطني الديمقراطي"
+  ],
+  "en": "National Democratic Party",
+  "fr": "National Democratic Party",
+  "type": "party",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "حزب النهضة والفضيلة"
+  ],
+  "en": "Party of Renaissance and Virtue",
+  "fr": "Party of Renaissance and Virtue",
+  "type": "party",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "حزب الإصلاح والتنمية"
+  ],
+  "en": "Reform and Development Party",
+  "fr": "Reform and Development Party",
+  "type": "party",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "حزب الوسط الاجتماعي"
+  ],
+  "en": "Social Centre Party",
+  "fr": "Social Centre Party",
+  "type": "party",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "محمد عبو"
+  ],
+  "en": "Mohamed Abbou",
+  "fr": "Mohamed Abbou",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "محمد عامر"
+  ],
+  "en": "Mohammed Ameur",
+  "fr": "Mohammed Ameur",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "يوسف العمراني"
+  ],
+  "en": "Youssef Amrani",
+  "fr": "Youssef Amrani",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "عبد الله أزماني"
+  ],
+  "en": "Abdellah Azmani",
+  "fr": "Abdellah Azmani",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "أنيس بيرو"
+  ],
+  "en": "Anis Birou",
+  "fr": "Anis Birou",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "محمد نجيب بوليف"
+  ],
+  "en": "Mohamed Najib Boulif",
+  "fr": "Mohamed Najib Boulif",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "نزهة الشقروني"
+  ],
+  "en": "Nezha Chekrouni",
+  "fr": "Nezha Chekrouni",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "إدريس الضحاك"
+  ],
+  "en": "Driss Dahak",
+  "fr": "Driss Dahak",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "الشرقي الضريس"
+  ],
+  "en": "Charki Draiss",
+  "fr": "Charki Draiss",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "محمد الكحص"
+  ],
+  "en": "Mohamed Gahs",
+  "fr": "Mohamed Gahs",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "الطيب غافس"
+  ],
+  "en": "Taieb Ghafes",
+  "fr": "Taieb Ghafes",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "عبد العظيم الكروج"
+  ],
+  "en": "Abdeladim El Guerrouj",
+  "fr": "Abdeladim El Guerrouj",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "محمد حجوي"
+  ],
+  "en": "Mohamed Hajoui",
+  "fr": "Mohamed Hajoui",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "محمد سعد حصار"
+  ],
+  "en": "Saad Hassar",
+  "fr": "Saad Hassar",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "فؤاد عالي الهمة"
+  ],
+  "en": "Fouad Ali El Himma",
+  "fr": "Fouad Ali El Himma",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "محسن الجزولي"
+  ],
+  "en": "Mohcine Jazouli",
+  "fr": "Mohcine Jazouli",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "محمد الخليفة"
+  ],
+  "en": "Mhamed El Khalifa",
+  "fr": "Mhamed El Khalifa",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "لطيفة العابدة"
+  ],
+  "en": "Latifa Labida",
+  "fr": "Latifa Labida",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "أحمد لخريف"
+  ],
+  "en": "Ahmed Lakhrif",
+  "fr": "Ahmed Lakhrif",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "عبد اللطيف لوديي"
+  ],
+  "en": "Abdellatif Loudiyi",
+  "fr": "Abdellatif Loudiyi",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "عبد اللطيف معزوز"
+  ],
+  "en": "Abdellatif Maazouz",
+  "fr": "Abdellatif Maazouz",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "مصطفى المنصوري"
+  ],
+  "en": "Mustapha Mansouri",
+  "fr": "Mustapha Mansouri",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "غيثة مزور"
+  ],
+  "en": "Ghita Mezzour",
+  "fr": "Ghita Mezzour",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "عبد الصمد قيوح"
+  ],
+  "en": "Abdessamad Qaiouh",
+  "fr": "Abdessamad Qaiouh",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "عبد الصادق ربيع"
+  ],
+  "en": "Abdessadek Rabiaa",
+  "fr": "Abdessadek Rabiaa",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "موسى السعدي"
+  ],
+  "en": "Moussa Saadi",
+  "fr": "Moussa Saadi",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "عبد الكبير زهود"
+  ],
+  "en": "Abdelkebir Zahoud",
+  "fr": "Abdelkebir Zahoud",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "بوبكر بن بوزيد السلاوي"
+  ],
+  "en": "Abu Bakr Ibn Abi Zaid as-Slawi",
+  "fr": "Abu Bakr Ibn Abi Zaid as-Slawi",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "محمد علي العظمي"
+  ],
+  "en": "Mohamed Ali El Admi",
+  "fr": "Mohamed Ali El Admi",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "أحمد بن موسى"
+  ],
+  "en": "Ba Ahmed",
+  "fr": "Ba Ahmed",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "فاضل بن يعيش"
+  ],
+  "en": "Fadel Benyaich",
+  "fr": "Fadel Benyaich",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "محمد شوكي"
+  ],
+  "en": "Mohamed Chaouki",
+  "fr": "Mohamed Chaouki",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "محمد الحاج الدلائي"
+  ],
+  "en": "Mohammed al-Hajj ibn Mohammed al-Dila'i",
+  "fr": "Mohammed al-Hajj ibn Mohammed al-Dila'i",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "أبو شعيب الدكالي"
+  ],
+  "en": "Abu Shu'ayb ad-Dukkali",
+  "fr": "Abu Shu'ayb ad-Dukkali",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "ابن أبي محلي"
+  ],
+  "en": "Ahmed ibn Abi Mahalli",
+  "fr": "Ahmed ibn Abi Mahalli",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "جمال العسري"
+  ],
+  "en": "Jamal El Asri",
+  "fr": "Jamal El Asri",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "أبو الفيض الكتاني"
+  ],
+  "en": "Muhammad al-Kattani",
+  "fr": "Muhammad al-Kattani",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "خناتة بنت بكار"
+  ],
+  "en": "Khanatha bint Bakkar",
+  "fr": "Khanatha bint Bakkar",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "محمد السادس بن الحسن"
+  ],
+  "en": "Mohammed VI of Morocco",
+  "fr": "Mohammed VI of Morocco",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "زليخة نصري"
+  ],
+  "en": "Zoulikha Nasri",
+  "fr": "Zoulikha Nasri",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "محمد بن أحمد العياشي"
+  ],
+  "en": "Sidi al-Ayachi",
+  "fr": "Sidi al-Ayachi",
+  "type": "person",
+  "country": "MA"
+ },
+ {
+  "ar": [
+   "حراك 25 جويلية"
+  ],
+  "en": "25th of July Movement",
+  "fr": "25th of July Movement",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "حزب الأمل"
+  ],
+  "en": "Al Amal",
+  "fr": "Al Amal",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "تيار المحبة"
+  ],
+  "en": "Current of Love",
+  "fr": "Current of Love",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "التكتل الديمقراطي من أجل العمل والحريات"
+  ],
+  "en": "Democratic Forum for Labour and Liberties",
+  "fr": "Democratic Forum for Labour and Liberties",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "ائتلاف الكرامة"
+  ],
+  "en": "Dignity Coalition",
+  "fr": "Dignity Coalition",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "حركة النهضة"
+  ],
+  "en": "Ennahda",
+  "fr": "Ennahda",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "حزب الرحمة"
+  ],
+  "en": "Errahma",
+  "fr": "Errahma",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "حزب صوت الفلاحين"
+  ],
+  "en": "Farmers' Voice Party",
+  "fr": "Farmers' Voice Party",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "حزب الخضر للتقدم"
+  ],
+  "en": "Green Party for Progress",
+  "fr": "Green Party for Progress",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "حزب تونس الخضراء"
+  ],
+  "en": "Green Tunisia Party",
+  "fr": "Green Tunisia Party",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "حزب العدل والتنمية"
+  ],
+  "en": "Justice and Development Party",
+  "fr": "Justice and Development Party",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "مشروع تونس"
+  ],
+  "en": "Machrouu Tounes",
+  "fr": "Machrouu Tounes",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "حراك تونس الإرادة"
+  ],
+  "en": "Movement Party",
+  "fr": "Movement Party",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "حزب جبهة الإصلاح"
+  ],
+  "en": "Reform Front Party",
+  "fr": "Reform Front Party",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "الاتحاد الشعبي الجمهوري"
+  ],
+  "en": "Republican People's Union",
+  "fr": "Republican People's Union",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "حزب البديل التونسي"
+  ],
+  "en": "Tunisian Alternative",
+  "fr": "Tunisian Alternative",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "حزب القراصنة التونسي"
+  ],
+  "en": "Tunisian Pirate Party",
+  "fr": "Tunisian Pirate Party",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "صوت شعب تونس"
+  ],
+  "en": "Voice of the People of Tunisia",
+  "fr": "Voice of the People of Tunisia",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "حركة وفاء"
+  ],
+  "en": "Wafa Movement",
+  "fr": "Wafa Movement",
+  "type": "party",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "رئيس الجمهورية التونسية"
+  ],
+  "en": "President of Tunisia",
+  "fr": "President of Tunisia",
+  "type": "person",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "الحبيب بورقيبة"
+  ],
+  "en": "Habib Bourguiba",
+  "fr": "Habib Bourguiba",
+  "type": "person",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "قصر قرطاج"
+  ],
+  "en": "Carthage Palace",
+  "fr": "Carthage Palace",
+  "type": "person",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "سيدة تونس الأولى"
+  ],
+  "en": "First Lady of Tunisia",
+  "fr": "First Lady of Tunisia",
+  "type": "person",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "الأمن الرئاسي التونسي"
+  ],
+  "en": "Tunisian Presidential Security",
+  "fr": "Tunisian Presidential Security",
+  "type": "person",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "سليم عمامو"
+  ],
+  "en": "Slim Amamou",
+  "fr": "Slim Amamou",
+  "type": "person",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "عبيد البريكي"
+  ],
+  "en": "Abid Briki",
+  "fr": "Abid Briki",
+  "type": "person",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "غازي الشواشي"
+  ],
+  "en": "Ghazi Chaouachi",
+  "fr": "Ghazi Chaouachi",
+  "type": "person",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "سمير ديلو"
+  ],
+  "en": "Samir Dilou",
+  "fr": "Samir Dilou",
+  "type": "person",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "سليم الجزيري"
+  ],
+  "en": "Slim Dziri",
+  "fr": "Slim Dziri",
+  "type": "person",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "الطيب الحضري"
+  ],
+  "en": "Taieb Hadhri",
+  "fr": "Taieb Hadhri",
+  "type": "person",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "توفيق الجلاصي"
+  ],
+  "en": "Tawfik Jelassi",
+  "fr": "Tawfik Jelassi",
+  "type": "person",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "عبد الرزاق الكيلاني"
+  ],
+  "en": "Abderrazak Kilani",
+  "fr": "Abderrazak Kilani",
+  "type": "person",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "سعاد اليعقوبي"
+  ],
+  "en": "Souad Lyagoubi",
+  "fr": "Souad Lyagoubi",
+  "type": "person",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "عبد الوهاب معطر"
+  ],
+  "en": "Abdelwaheb Maatar",
+  "fr": "Abdelwaheb Maatar",
+  "type": "person",
+  "country": "TN"
+ },
+ {
+  "ar": [
+   "حزب العودة"
+  ],
+  "en": "Al-Awda",
+  "fr": "Al-Awda",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "حزب الحدباء"
+  ],
+  "en": "Al-Hadba",
+  "fr": "Al-Hadba",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "حزب العمال الثوري العربي"
+  ],
+  "en": "Arab Revolutionary Workers Party",
+  "fr": "Arab Revolutionary Workers Party",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "عصائب أهل الحق"
+  ],
+  "en": "Asa'ib Ahl al-Haq",
+  "fr": "Asa'ib Ahl al-Haq",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "حركة عطاء"
+  ],
+  "en": "Ataa Movement",
+  "fr": "Ataa Movement",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "تحالف عزم"
+  ],
+  "en": "Azem Alliance",
+  "fr": "Azem Alliance",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "التجمع المدني للإصلاح"
+  ],
+  "en": "Civil Society for Reform",
+  "fr": "Civil Society for Reform",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "حركة امتداد"
+  ],
+  "en": "Emtidad Movement",
+  "fr": "Emtidad Movement",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "حركة إرادة"
+  ],
+  "en": "Eradaa Movement",
+  "fr": "Eradaa Movement",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "تحالف الصحوة والاستقلال الوطني العراقي"
+  ],
+  "en": "Iraq Awakening and Independents National Alliance",
+  "fr": "Iraq Awakening and Independents National Alliance",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الحركة الملكية الدستورية العراقية"
+  ],
+  "en": "Iraqi Constitutional Monarchy",
+  "fr": "Iraqi Constitutional Monarchy",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الحزب الدستوري العراقي"
+  ],
+  "en": "Iraqi Constitutional Party",
+  "fr": "Iraqi Constitutional Party",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "حركة الوفاق الوطني العراقي"
+  ],
+  "en": "Iraqi National Accord",
+  "fr": "Iraqi National Accord",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الجمعية الجمهورية العراقية"
+  ],
+  "en": "Iraqi Republican Assembly",
+  "fr": "Iraqi Republican Assembly",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الاتحاد الإسلامي لتركمان العراق"
+  ],
+  "en": "Iraqi Turkmen Islamic Union",
+  "fr": "Iraqi Turkmen Islamic Union",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "إشراقة كانون"
+  ],
+  "en": "Ishraqat Kanoon",
+  "fr": "Ishraqat Kanoon",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "حزب الدعوة الإسلامية"
+  ],
+  "en": "Islamic Dawa Party",
+  "fr": "Islamic Dawa Party",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الإخوان المسلمون في العراق"
+  ],
+  "en": "Muslim Brotherhood in Iraq",
+  "fr": "Muslim Brotherhood in Iraq",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الحزب الوطني الديمقراطي"
+  ],
+  "en": "National Democratic Party",
+  "fr": "National Democratic Party",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الجبهة الوطنية لإنقاذ العراق"
+  ],
+  "en": "National Front for the Salvation of Iraq",
+  "fr": "National Front for the Salvation of Iraq",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "حزب الشعب للإصلاح"
+  ],
+  "en": "People's Party",
+  "fr": "People's Party",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "حزب تقدم"
+  ],
+  "en": "Progress Party",
+  "fr": "Progress Party",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "تحالف قبائل العراق"
+  ],
+  "en": "Tribes of Iraq Coalition",
+  "fr": "Tribes of Iraq Coalition",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "ائتلاف النصر"
+  ],
+  "en": "Victory Alliance",
+  "fr": "Victory Alliance",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "الكتلة الوطنية البيضاء"
+  ],
+  "en": "White Iraqiya Bloc",
+  "fr": "White Iraqiya Bloc",
+  "type": "party",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "نزار آميدي"
+  ],
+  "en": "Nizar Amidi",
+  "fr": "Nizar Amidi",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "رئيس العراق"
+  ],
+  "en": "President of Iraq",
+  "fr": "President of Iraq",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "مجلس السيادة"
+  ],
+  "en": "Sovereignty Council of Iraq",
+  "fr": "Sovereignty Council of Iraq",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "عبد الرحمن عارف"
+  ],
+  "en": "Abdul Rahman Arif",
+  "fr": "Abdul Rahman Arif",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "عبد السلام عارف"
+  ],
+  "en": "Abdul Salam Arif",
+  "fr": "Abdul Salam Arif",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "أحمد حسن البكر"
+  ],
+  "en": "Ahmed Hassan al-Bakr",
+  "fr": "Ahmed Hassan al-Bakr",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "عبد الرحمن البزاز"
+  ],
+  "en": "Abdul-Rahman al-Bazzaz",
+  "fr": "Abdul-Rahman al-Bazzaz",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "بول بريمر"
+  ],
+  "en": "Paul Bremer",
+  "fr": "Paul Bremer",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "صدام حسين"
+  ],
+  "en": "Saddam Hussein",
+  "fr": "Saddam Hussein",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "فؤاد معصوم"
+  ],
+  "en": "Fuad Masum",
+  "fr": "Fuad Masum",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "محمد نجيب الربيعي"
+  ],
+  "en": "Muhammad Najib ar-Ruba'i",
+  "fr": "Muhammad Najib ar-Ruba'i",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "برهم صالح"
+  ],
+  "en": "Barham Salih",
+  "fr": "Barham Salih",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "جلال طالباني"
+  ],
+  "en": "Jalal Talabani",
+  "fr": "Jalal Talabani",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "غازي مشعل عجيل الياور"
+  ],
+  "en": "Ghazi Mashal Ajil al-Yawer",
+  "fr": "Ghazi Mashal Ajil al-Yawer",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "وائل عبد اللطيف"
+  ],
+  "en": "Wael Abdul Latif",
+  "fr": "Wael Abdul Latif",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "هاشم حسن رشيد عقراوي"
+  ],
+  "en": "Hashim Aqrawi",
+  "fr": "Hashim Aqrawi",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "وزارة الزراعة"
+  ],
+  "en": "Ministry of Agriculture",
+  "fr": "Ministry of Agriculture",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "وزارة النقل"
+  ],
+  "en": "Ministry of Transport",
+  "fr": "Ministry of Transport",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "صالح صائب الجبوري"
+  ],
+  "en": "Saleh Saeb al-Jubouri",
+  "fr": "Saleh Saeb al-Jubouri",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "رافع دحام التكريتي"
+  ],
+  "en": "Rafi Daham al-Tikriti",
+  "fr": "Rafi Daham al-Tikriti",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "توفيق وهبي"
+  ],
+  "en": "Taufiq Wahby",
+  "fr": "Taufiq Wahby",
+  "type": "person",
+  "country": "IQ"
+ },
+ {
+  "ar": [
+   "حاكم الزاملي"
+  ],
+  "en": "Hakim al-Zamili",
+  "fr": "Hakim al-Zamili",
+  "type": "person",
+  "country": "IQ"
+ }
+]

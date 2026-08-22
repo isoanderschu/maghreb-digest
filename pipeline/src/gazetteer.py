@@ -40,6 +40,16 @@ _STOPWORDS = {
     "المرسى",  # the port/marina (also several coastal towns)
     "الحرة",   # the free (f.) - collides oddly
     "سوق",     # market (also Souk-* places)
+    # COUNTRY/CAPITAL HOMONYMS. In Arabic the country and its capital share a
+    # name, and GeoNames only carries the city, so the hint actively misleads:
+    # measured on a real day, "12 دولة بينها الجزائر" ("12 countries including
+    # ALGERIA") was being told to render it "Algiers", 10 times over. The model
+    # knows both readings perfectly well on its own, so the hint is pure risk.
+    "الجزائر",  # Algeria / Algiers
+    "تونس",     # Tunisia / Tunis
+    "المغرب",   # Morocco / the Maghreb
+    "العراق",   # Iraq
+    "رباط",     # bare: "bond/tie"; the city is الرباط
 }
 
 _entries: list[dict] | None = None

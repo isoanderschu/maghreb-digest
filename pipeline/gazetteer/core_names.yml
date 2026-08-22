@@ -1,0 +1,84 @@
+# The entities that actually appear in these countries' headlines: the major
+# parties and the people currently holding or contesting national office.
+#
+# Only the ENGLISH name is written here, chosen editorially. The Arabic spelling
+# is resolved from Wikipedia by build_people.py, so no name is transcribed from
+# memory - the same no-hallucination rule the rest of the gazetteer follows.
+# `aliases_ar` carries headline short forms that Wikipedia does not have as
+# article titles (papers write "الأحرار", never "التجمع الوطني للأحرار").
+
+MA:
+  parties:
+    - {en: "National Rally of Independents", aliases_ar: ["الأحرار", "التجمع الوطني للأحرار"]}
+    - {en: "Istiqlal Party", aliases_ar: ["الاستقلال", "حزب الاستقلال"]}
+    - {en: "Justice and Development Party (Morocco)", aliases_ar: ["العدالة والتنمية", "البيجيدي"]}
+    - {en: "Authenticity and Modernity Party", aliases_ar: ["الأصالة والمعاصرة", "البام"]}
+    - {en: "Socialist Union of Popular Forces", aliases_ar: ["الاتحاد الاشتراكي"]}
+    - {en: "Popular Movement (Morocco)", aliases_ar: ["الحركة الشعبية"]}
+    - {en: "Party of Progress and Socialism", aliases_ar: ["التقدم والاشتراكية"]}
+  people:
+    - {en: "Mohammed VI"}
+    - {en: "Moulay Hassan, Crown Prince of Morocco"}
+    - {en: "Aziz Akhannouch"}
+    - {en: "Fouzi Lekjaa", aliases_ar: ["لقجع"]}
+    - {en: "Nizar Baraka"}
+    - {en: "Abdellatif Ouahbi"}
+    - {en: "Fatima Ezzahra El Mansouri"}
+    - {en: "Nasser Bourita"}
+    - {en: "Abdelouafi Laftit"}
+    - {en: "Nadia Fettah Alaoui"}
+    - {en: "Abdellatif Hammouchi"}
+    - {en: "Abdelilah Benkirane"}
+    - {en: "Saadeddine Othmani"}
+    - {en: "Driss Lachgar"}
+    - {en: "Mohamed Aujjar", aliases_ar: ["أوجار"]}
+    - {en: "Chakib Benmoussa"}
+    - {en: "Younes Sekkouri"}
+
+DZ:
+  parties:
+    - {en: "National Liberation Front (Algeria)", aliases_ar: ["جبهة التحرير الوطني", "الأفلان"]}
+    - {en: "Democratic National Rally", aliases_ar: ["التجمع الوطني الديمقراطي", "الأرندي"]}
+    - {en: "Movement of Society for Peace", aliases_ar: ["حركة مجتمع السلم", "حمس"]}
+    - {en: "Socialist Forces Front", aliases_ar: ["جبهة القوى الاشتراكية"]}
+    - {en: "Rally for Culture and Democracy", aliases_ar: ["التجمع من أجل الثقافة والديمقراطية"]}
+    - {en: "Workers' Party (Algeria)", aliases_ar: ["حزب العمال"]}
+  people:
+    - {en: "Abdelmadjid Tebboune"}
+    - {en: "Said Chengriha"}
+    - {en: "Ahmed Attaf"}
+    - {en: "Nadir Larbaoui"}
+    - {en: "Louisa Hanoune"}
+    - {en: "Abdelaziz Rahabi"}
+    - {en: "Abdelmadjid Chikhi"}
+
+TN:
+  parties:
+    - {en: "Ennahda Movement", aliases_ar: ["حركة النهضة", "النهضة"]}
+    - {en: "Free Destourian Party", aliases_ar: ["الحزب الدستوري الحر"]}
+    - {en: "People's Movement (Tunisia)", aliases_ar: ["حركة الشعب"]}
+    - {en: "Heart of Tunisia", aliases_ar: ["قلب تونس"]}
+    - {en: "Democratic Current (Tunisia)", aliases_ar: ["التيار الديمقراطي"]}
+  people:
+    - {en: "Kais Saied"}
+    - {en: "Rached Ghannouchi"}
+    - {en: "Abir Moussi"}
+    - {en: "Ahmed Hachani"}
+    - {en: "Nabil Ammar"}
+
+IQ:
+  parties:
+    - {en: "Sadrist Movement", aliases_ar: ["التيار الصدري"]}
+    - {en: "State of Law Coalition", aliases_ar: ["ائتلاف دولة القانون", "دولة القانون"]}
+    - {en: "Kurdistan Democratic Party", aliases_ar: ["الحزب الديمقراطي الكردستاني"]}
+    - {en: "Patriotic Union of Kurdistan", aliases_ar: ["الاتحاد الوطني الكردستاني"]}
+    - {en: "Fatah Alliance", aliases_ar: ["تحالف الفتح"]}
+  people:
+    - {en: "Mohammed Shia' Al Sudani"}
+    - {en: "Abdul Latif Rashid"}
+    - {en: "Muqtada al-Sadr"}
+    - {en: "Nouri al-Maliki"}
+    - {en: "Masoud Barzani"}
+    - {en: "Nechirvan Barzani"}
+    - {en: "Mohamed al-Halbousi"}
+    - {en: "Fuad Hussein"}

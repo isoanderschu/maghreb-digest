@@ -27,6 +27,17 @@ the ordinary word rather than the name (جامعة = "university", not the town)
   `alternateNamesV2` table giving language-tagged (ar/en/fr) names. Admin
   divisions of every level, plus administrative seats and towns above 40k. This
   is human-curated authoritative data: ولاية تلمسان → Tlemcen is a lookup.
+- **People and parties: Wikipedia** (`build_people.py` -> `people.json`). An
+  article's Arabic title is the Arabic Wikipedia's own name for that party or
+  person, so the mapping is a lookup, not a transcription. Two layers: every
+  page in the relevant national categories, plus a CURATED core
+  (`core_names.yml`) of the parties and officeholders that actually appear in
+  headlines. The core list contains only ENGLISH names - chosen editorially -
+  and their Arabic spelling is resolved from Wikipedia, with `aliases_ar` for
+  the headline short forms Wikipedia has no article for (papers write
+  "الأحرار", never "التجمع الوطني للأحرار"). This exists because a real day's
+  audit found أوجار's party "الأحرار" (the RNI) rendered as "Istiqlal" - a
+  different party - and the budget minister لقجع as "Loujouq".
 - **Government terms: curated** (`gov_terms.yml`). There is no single dump of
   "how this ministry is rendered in English", so these are hand-written and kept
   to standard, verifiable renderings — MSA vocabulary any dictionary agrees on,
@@ -46,6 +57,11 @@ so every headline that could have used a name is relabelled on the next run.
 
 ## Known limits
 
+- **Country/capital homonyms are excluded.** In Arabic a country and its
+  capital share a name (الجزائر, تونس) and GeoNames carries only the city, so
+  the hint actively misled - measured, "12 countries including ALGERIA" was
+  being told to write "Algiers", ten times in one day. Those are stoplisted;
+  the model reads them correctly unaided.
 - **Precision vs recall on common-word names.** A bare toponym that is also an
   everyday word (جامعة, الوادي) is excluded via `_STOPWORDS` in
   `gazetteer.py` rather than risk a false hint; grow that set as collisions
