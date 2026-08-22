@@ -24,6 +24,7 @@ from __future__ import annotations
 import math
 import re
 from datetime import datetime, timezone
+from pathlib import Path
 
 import networkx as nx
 import numpy as np
@@ -160,6 +161,47 @@ def _time_factor(a: datetime, b: datetime) -> float:
     return math.exp(-(dt**2) / (2 * SIGMA_HOURS**2))
 
 
+# Latin-script spellings of one place that outlets genuinely split over. Applied
+# ONLY to the text similarity runs on - never to what the reader is shown.
+#
+# Measured 2026-08-22: French Moroccan titles wrote "Sebta" 9 times and "Ceuta" 8
+# for the same city, so TF-IDF scored same-event pairs at 0.000 and the week's
+# biggest running story fragmented into a dozen single-outlet stories. Ceuta and
+# Melilla are Spanish territory, so the MA/EH GeoNames dumps do not carry them.
+_VARIANTS: dict[str, str] | None = None
+
+
+def _variant_map() -> dict[str, str]:
+    global _VARIANTS
+    if _VARIANTS is None:
+        _VARIANTS = {}
+        try:
+            import yaml
+
+            path = (
+                Path(__file__).parent.parent / "gazetteer" / "place_variants.yml"
+            )
+            cfg = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+            for canon, forms in (cfg.get("canonical") or {}).items():
+                for f in forms:
+                    _VARIANTS[f.lower()] = canon
+        except Exception:  # noqa: BLE001 - normalisation is an optimisation
+            _VARIANTS = {}
+    return _VARIANTS
+
+
+def _normalise_places(text: str) -> str:
+    """Fold known spelling variants to one key, longest phrase first."""
+    variants = _variant_map()
+    if not variants or not text:
+        return text
+    out = text.lower()
+    for form in sorted(variants, key=len, reverse=True):
+        if form in out:
+            out = out.replace(form, variants[form])
+    return out
+
+
 def _vectorise(texts: list[str], lang: str):
     """Word-level TF-IDF. For Arabic we also fold in character n-grams, which
     absorb the clitic-heavy morphology that word tokens alone miss."""
@@ -182,8 +224,11 @@ def _vectorise(texts: list[str], lang: str):
 
 
 def _similarity_matrix(items: list[dict], lang: str) -> np.ndarray | None:
-    titles = [it.get("title") or "" for it in items]
-    bodies = [(it.get("body") or it.get("summary") or "") for it in items]
+    titles = [_normalise_places(it.get("title") or "") for it in items]
+    bodies = [
+        _normalise_places(it.get("body") or it.get("summary") or "")
+        for it in items
+    ]
 
     m_title = _vectorise(titles, lang)
     m_body = _vectorise(bodies, lang)
@@ -323,8 +368,18 @@ def merge_by_english(
     labels: list[dict],
     threshold: float = 0.42,
     adjudicate_fn=None,
-    adjudicate_floor: float = 0.10,
-    adjudicate_cap: int = 100,
+    # Measured 2026-08-22 on all three countries: 103-128 pairs already sat above
+    # the 0.10 floor, against a cap of 100 - so the CAP was binding and genuine
+    # merge candidates were discarded before the judge ever saw them. Real
+    # same-event pairs also land far below 0.10 when two newsrooms share only the
+    # place name ("Ceuta: 12 bodies of the mass crossing buried" and "Deceased
+    # migrants in Ceuta: first burials begin" score 0.032), which is exactly the
+    # semantic call TF-IDF cannot make and the judge can. Both are loosened: the
+    # extra pairs cost ~80 tokens each, so 300 pairs is a fraction of a cent a day
+    # on the current model, and the judge is instructed to answer false when
+    # unsure, so the failure direction is a missed merge rather than a false one.
+    adjudicate_floor: float = 0.06,
+    adjudicate_cap: int = 300,
 ) -> tuple[list[list[dict]], list[dict], int]:
     """Merge same-event clusters across languages using their English labels.
 

@@ -1,0 +1,36 @@
+# Latin-script spellings of one place that this beat's outlets genuinely split
+# over, used ONLY to normalise text before similarity is computed - never to
+# change what the reader is shown.
+#
+# Why this file exists: measured on 2026-08-22, French-language Moroccan titles
+# wrote "Sebta" 9 times and "Ceuta" 8 times for the same city, so TF-IDF scored
+# same-event pairs at 0.000 and the biggest running story of the week fragmented
+# across a dozen single-outlet stories. Ceuta and Melilla are Spanish territory,
+# so GeoNames' MA/EH dumps do not carry them at all.
+#
+# The canonical form on the right is a MATCHING key, not an editorial position.
+canonical:
+  ceuta: [sebta, sabta, septa, ceuta]
+  melilla: [melilia, melilla, mliliya]
+  laayoune: [laayoune, "laâyoune", laayun, "el aaiun", "el aaiún", aaiun]
+  dakhla: [dakhla, "ad dakhla", dajla]
+  tangier: [tanger, tangier, tangiers, tanja]
+  tetouan: [tetouan, "tétouan", tetuan]
+  larache: [larache, "el araich", "al araiesh", araich]
+  nador: [nador]
+  oujda: [oujda, oujdah]
+  casablanca: [casablanca, "dar el beida", "casa blanca"]
+  marrakech: [marrakech, marrakesh, marraquech]
+  fes: [fes, "fès", fez]
+  rabat: [rabat]
+  algiers: [alger, algiers, "el djazair"]
+  oran: [oran, wahran]
+  constantine: [constantine, qacentina]
+  tunis: [tunis]
+  sfax: [sfax, safaqis]
+  kairouan: [kairouan, qayrawan, "al qayrawan"]
+  bizerte: [bizerte, banzart]
+  # the disputed territory, written many ways and central to this beat
+  westernsahara: ["sahara occidental", "western sahara", "sahara marocain",
+                  "moroccan sahara", "الصحراء الغربية"]
+  polisario: [polisario, "front polisario", "polisario front"]

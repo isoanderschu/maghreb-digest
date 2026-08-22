@@ -222,8 +222,12 @@ For each story return:
 - headline_en: TRANSLATE the first title into natural English. Convey the same \
 meaning rather than the same words - fix what does not survive a literal \
 rendering, keep names and places. Render place and institution names in their \
-STANDARD Latin form (Larache, not Al-Araiesh; Tetouan, not Tittawin) so the \
-same place reads identically across stories. When a story carries a \
+STANDARD Latin form so the same place reads identically across stories - this is \
+load-bearing, because stories are matched to each other on these English \
+headlines, and one city spelled two ways splits one story in two. Always use: \
+Ceuta (never Sebta/Sabta), Melilla (never Melilia), Laayoune (never El Aaiun), \
+Dakhla, Tangier (never Tanger), Tetouan (never Tittawin), Larache (never \
+Al-Araiesh), Fes, Oujda, Algiers, Oran, Kairouan, Sfax, Western Sahara. When a story carries a \
 `known_names` map, it gives the canonical English for Arabic names in that \
 title - USE those spellings for any name that is actually referring to that \
 place or institution, and ignore an entry when the word is being used in its \
