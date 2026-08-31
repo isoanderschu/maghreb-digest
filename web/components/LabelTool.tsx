@@ -6,6 +6,10 @@ type Row = {
   id: string;
   country: string;
   date: string;
+  /** Where it sat on the page that day, when the set was built in `ranked`
+   *  mode. Shown, because "this was the lead story" and "this was 14th" are
+   *  different questions even about the same headline. */
+  rank?: number;
   headline: string;
   summary: string;
   topic: string | null;
@@ -17,9 +21,9 @@ type Row = {
  *  onto the beat levels the prompt already uses, but a labeller should be
  *  answering "would she want this" - not guessing at our taxonomy. */
 const CHOICES = [
-  { key: "1", value: "must_show", label: "Must show", hint: "she'd be annoyed to miss it" },
+  { key: "1", value: "must_show", label: "Must show", hint: "belongs near the top" },
   { key: "2", value: "useful", label: "Useful", hint: "worth her time, not urgent" },
-  { key: "3", value: "headlines_only", label: "Headlines only", hint: "keep it, don't feature it" },
+  { key: "3", value: "headlines_only", label: "Headlines only", hint: "should NOT be on this page" },
   { key: "4", value: "exclude", label: "Exclude", hint: "not her beat at all" },
 ] as const;
 
@@ -164,6 +168,10 @@ export default function LabelTool({
           {i + 1} / {rows.length} · <strong>{done} labelled</strong>
         </span>
         <span>
+          {row.rank ? (
+            <strong className="lab-rank">shown #{row.rank}</strong>
+          ) : null}
+          {row.rank ? " · " : ""}
           {row.country} · {row.date} · {row.outlets} outlet
           {row.outlets === 1 ? "" : "s"}
           {row.topic ? ` · ${row.topic}` : ""}

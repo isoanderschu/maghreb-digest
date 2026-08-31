@@ -35,6 +35,77 @@ WEB_DATA = ROOT.parent / "web" / "data"
 COUNTRIES = ("morocco", "algeria", "tunisia")
 
 
+# ---- Mirror of web/lib/data.ts rankedStories(). Kept in step by hand; if the
+# weights there change, change them here, because the whole point of the
+# `ranked` mode is to label what the reader ACTUALLY sees.
+BEAT_RANK = {"central": 3, "relevant": 2, "marginal": 1, "off_beat": 0}
+TOPIC_WEIGHT = {
+    "politics": 1.0, "conflict, war and peace": 0.9,
+    "economy, business and finance": 0.9, "labour": 0.85,
+    "crime, law and justice": 0.7, "education": 0.7, "society": 0.65,
+    "religion": 0.6, "environment": 0.55, "health": 0.5,
+    "disaster, accident and emergency incident": 0.5,
+    "science and technology": 0.45,
+    "arts, culture, entertainment and media": 0.45,
+    "human interest": 0.3, "lifestyle and leisure": 0.25,
+    "weather": 0.2, "sport": 0.2,
+}
+_STOP = set(
+    "the a an of in on at and or to for from with by is are was were after over "
+    "up down new says say said calls call amid its his her their".split()
+)
+
+
+def _terms(story: dict) -> set[str]:
+    import re as _re
+    text = (story.get("headline_en") or "").lower()
+    return {
+        w for w in _re.sub(r"[^a-z0-9\s]", " ", text).split()
+        if len(w) > 3 and w not in _STOP
+    }
+
+
+def ranked_top(digest: dict, limit: int = 14) -> list[dict]:
+    """What the site would put on the page for this country-day."""
+    import math
+
+    pool = [s for s in digest.get("stories", []) if not s.get("excluded")]
+    eligible = [
+        s for s in pool
+        if BEAT_RANK.get(s.get("beat_relevance"), 1) >= 2 or not s.get("beat_relevance")
+    ]
+    if len(eligible) < limit:
+        eligible = pool
+    def relevance(s: dict) -> float:
+        return (
+            0.40 * (BEAT_RANK.get(s.get("beat_relevance"), 1) / 3)
+            + 0.25 * TOPIC_WEIGHT.get(s.get("topic") or "", 0.55)
+            + 0.20 * (math.log2(1 + _outlets(s)) / math.log2(5))
+            + 0.15 * (s.get("salience") or 0)
+        )
+    scored = sorted(
+        ({"s": s, "r": relevance(s), "t": _terms(s)} for s in eligible),
+        key=lambda x: -x["r"],
+    )
+    picked: list[dict] = []
+    rest = list(scored)
+    while len(picked) < limit and rest:
+        best_i, best_v = 0, -1e9
+        for i, cand in enumerate(rest):
+            red = max(
+                (
+                    len(cand["t"] & p["t"]) / min(len(cand["t"]), len(p["t"]))
+                    if cand["t"] and p["t"] else 0.0
+                )
+                for p in picked
+            ) if picked else 0.0
+            v = 0.72 * cand["r"] - 0.28 * red
+            if v > best_v:
+                best_v, best_i = v, i
+        picked.append(rest.pop(best_i))
+    return [p["s"] for p in picked]
+
+
 def _today() -> str:
     import datetime
     return datetime.date.today().isoformat()
@@ -150,6 +221,60 @@ def collect() -> list[dict]:
     return rows
 
 
+def collect_ranked(days: int = 5) -> list[dict]:
+    """The stories the reader ACTUALLY saw, newest country-days first.
+
+    The adversarial sample answers "is the classifier calibrated". This answers
+    the question the reader is really asking - "is my page any good" - because it
+    labels complete country-days of the ranked output, which is what makes
+    precision@14 computable at all. It also puts the labeller in front of what
+    the system BELIEVES is relevant, rather than a mix in which most rows are
+    obviously fine and teach nothing.
+    """
+    seen: set[str] = set()
+    seen_urls: list[frozenset] = []
+    rows: list[dict] = []
+    per_country: dict[str, int] = {}
+    for country, digest in _snapshots():          # newest first
+        if per_country.get(country, 0) >= days:
+            continue
+        top = ranked_top(digest)
+        if not top:
+            continue
+        per_country[country] = per_country.get(country, 0) + 1
+        for pos, s in enumerate(top, 1):
+            head = (s.get("headline_en") or "").strip()
+            if not head:
+                continue
+            urls = frozenset(a.get("url") or "" for a in s["articles"])
+            sid = _stable_id(country, s)
+            if sid in seen or any(urls & u for u in seen_urls):
+                continue
+            seen.add(sid)
+            seen_urls.append(urls)
+            rows.append({
+                "id": sid,
+                "split": _split_of(sid),
+                "country": country,
+                "date": (digest.get("digest_date") or "")[:10],
+                "rank": pos,
+                "headline": head,
+                "summary": s.get("summary_en") or "",
+                "topic": s.get("topic"),
+                "outlets": _outlets(s),
+                "sources": [
+                    {"name": a.get("source_name"), "title": (a.get("title") or "")[:150]}
+                    for a in s["articles"][:4]
+                ],
+                "titles": [
+                    {"lang": a.get("lang"), "title": a.get("title")}
+                    for a in s["articles"][:2]
+                ],
+                "model_beat": s.get("beat_relevance"),
+            })
+    return rows
+
+
 def sample(rows: list[dict], n: int, seed: int = 20260831) -> list[dict]:
     rng = random.Random(seed)
     central = [r for r in rows if r["model_beat"] == "central"]
@@ -191,9 +316,18 @@ def sample(rows: list[dict], n: int, seed: int = 20260831) -> list[dict]:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=200)
+    ap.add_argument("--mode", default="adversarial",
+                    choices=["adversarial", "ranked"],
+                    help="adversarial: probe the classifier across the corpus. "
+                         "ranked: label complete country-days of what the reader "
+                         "actually saw, which is what precision@14 needs.")
+    ap.add_argument("--days", type=int, default=5,
+                    help="ranked mode: country-days per country")
     args = ap.parse_args()
-    rows = collect()
-    picked = sample(rows, args.n)
+    if args.mode == "ranked":
+        picked = collect_ranked(args.days)
+    else:
+        picked = sample(collect(), args.n)
     # Version the set. localStorage keys and exported labels carry this, so a
     # rebuilt sample can never silently inherit progress or judgements made
     # against a different set of stories.
@@ -204,7 +338,7 @@ if __name__ == "__main__":
     out = WEB_DATA / "labelset.json"
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n")
     from collections import Counter
-    print(f"{len(rows)} distinct stories -> sampled {len(picked)}  (version {version})")
+    print(f"mode={args.mode}: {len(picked)} stories  (version {version})")
     print("  by model verdict:", dict(Counter(r["model_beat"] for r in picked)))
     print("  by country:      ", dict(Counter(r["country"] for r in picked)))
     print("  by split:        ", dict(Counter(r["split"] for r in picked)))

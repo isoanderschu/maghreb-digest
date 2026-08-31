@@ -805,3 +805,4 @@ details.sweep[open] > summary::before { content: "▾ "; }
 .vote-btn:hover { border-color: var(--rule); }
 .vote-on { color: var(--paper); background: var(--accent); border-color: var(--accent); opacity: 1; }
 .vote-down { color: var(--paper); background: var(--ink-3); border-color: var(--ink-3); opacity: 1; }
+.lab-rank { color: var(--accent); }
