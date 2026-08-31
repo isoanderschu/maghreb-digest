@@ -119,12 +119,23 @@ export function getDigest(country: string): Digest | null {
   return digest;
 }
 
+/** Countries with a built digest.
+ *
+ *  Cross-checked against COUNTRIES rather than trusting the directory listing.
+ *  This drives generateStaticParams, so ANY .json dropped into web/data became a
+ *  route: adding labelset.json made Next try to prerender /labelset as a
+ *  country, which died on `digest.source_health.map` and failed the deploy. A
+ *  data directory is not a route table, and one stray file should not be able to
+ *  break the build.
+ */
 export function availableCountries(): string[] {
   if (!fs.existsSync(DATA_DIR)) return [];
+  const known = new Set(COUNTRIES.map((c) => c.slug));
   return fs
     .readdirSync(DATA_DIR)
     .filter((f) => f.endsWith(".json"))
-    .map((f) => f.replace(/\.json$/, ""));
+    .map((f) => f.replace(/\.json$/, ""))
+    .filter((slug) => known.has(slug));
 }
 
 export function outletCount(story: Story): number {
