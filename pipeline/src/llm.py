@@ -118,10 +118,21 @@ def available() -> bool:
     return any(os.getenv(PROVIDERS[n]["key_env"]) for n in chain())
 
 
-def describe() -> str:
+def describe(keys: bool = True) -> str:
+    """The resolved provider chain.
+
+    `keys=False` omits the "(NO KEY)" markers, giving a string that depends only
+    on configuration and not on which machine is running. That matters because
+    describe() feeds the label-cache key and the published provenance block: with
+    the markers included, identical code produced a different prompt hash locally
+    (no ANTHROPIC_API_KEY) than in CI (key present), which made a snapshot's
+    provenance impossible to compare against a checkout and led to a real
+    misdiagnosis - a digest was read as "built with an older prompt" when it had
+    in fact been built with the current one.
+    """
     parts = []
     for name in chain():
-        ok = "" if os.getenv(PROVIDERS[name]["key_env"]) else " (NO KEY)"
+        ok = "" if (not keys or os.getenv(PROVIDERS[name]["key_env"])) else " (NO KEY)"
         parts.append(f"{name}:{model_for(name)}{ok}")
     return " -> ".join(parts) or "none configured"
 

@@ -421,8 +421,8 @@ def _judgement_version(system: str, schema: dict) -> str:
     every cached label automatically.
     """
     material = json.dumps(
-        [system, BEAT_LEVELS, schema, llm.describe(), MAX_ARTICLES_PER_STORY,
-         MAX_CHARS_PER_ARTICLE, gazetteer.version()],
+        [system, BEAT_LEVELS, schema, llm.describe(keys=False),
+         MAX_ARTICLES_PER_STORY, MAX_CHARS_PER_ARTICLE, gazetteer.version()],
         sort_keys=True, ensure_ascii=False,
     )
     return hashlib.sha256(material.encode()).hexdigest()[:8]
