@@ -512,7 +512,7 @@ def _run_pass(
         for start in range(0, len(todo), batch_size)
     ]
 
-    def _fetch(start: int, idxs: list[int]):
+    def _ask(start: int, idxs: list[int]):
         payload = [payload_fn(i, clusters[i]) for i in idxs]
         return llm.complete_json(
             system=system,
@@ -521,6 +521,46 @@ def _run_pass(
             max_tokens=max_tokens,
             tag=f"{tag} batch {start}",
         )
+
+    def _returned(data) -> set[int]:
+        try:
+            return {r["id"] for r in data[results_key] if isinstance(r.get("id"), int)}
+        except (KeyError, TypeError):
+            return set()
+
+    def _fetch(start: int, idxs: list[int]):
+        """One batch, then a second pass for whatever the model left out.
+
+        A batch is a single JSON object holding N stories, and nothing checked
+        that N came back. The model silently returning a short list was
+        therefore published as "unlabelled" - measured on the 2026-08-28 run,
+        Tunisia shipped 79 of 232 stories (34%) with no relevance judgement at
+        all, Morocco 12 and Algeria 10. Unlabelled is not neutral: those stories
+        keep their original-language headline, never merge across languages, and
+        are never hidden, because is_excluded() only hides an explicit off_beat.
+
+        Missing ids are now re-asked once, in a smaller batch (long batches are
+        where truncation happens). What is still missing after that is reported
+        rather than passing silently.
+        """
+        data = _ask(start, idxs)
+        missing = [i for i in idxs if i not in _returned(data)] if data else list(idxs)
+        if not missing:
+            return data
+        print(f"    {tag} batch {start}: {len(missing)}/{len(idxs)} missing, re-asking")
+        rows = list((data or {}).get(results_key) or [])
+        for chunk_start in range(0, len(missing), 10):
+            chunk = missing[chunk_start : chunk_start + 10]
+            retry = _ask(start, chunk)
+            if retry:
+                rows.extend(
+                    r for r in (retry.get(results_key) or [])
+                    if isinstance(r.get("id"), int)
+                )
+        still = [i for i in idxs if i not in {r["id"] for r in rows}]
+        if still:
+            print(f"    {tag} batch {start}: {len(still)} still unlabelled after retry")
+        return {results_key: rows}
 
     # The network calls fan out; the result and cache writes stay on this thread,
     # so `results` and `cache` are only ever touched by one thread and need no
