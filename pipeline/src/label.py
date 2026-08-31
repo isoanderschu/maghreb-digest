@@ -210,6 +210,35 @@ charity donates hospital equipment)
   - preparatory or coordination meetings that announce no decision
   - seasonal logistics that run every year to plan
 
+=== SCALE AND CONSEQUENCE: WHEN A TRAGEDY IS HER BEAT ===
+A death or a disaster is neither automatically in nor automatically out. Two \
+things can lift one in, and if NEITHER is present it is marginal however \
+shocking the story is:
+
+  SCALE - it is a national event in its own right. Dozens dead, a mass-casualty \
+crash, a building or school collapsing, a fire or flood taking a town, an \
+epidemic. Not one victim, however awful.
+  CONSEQUENCE - it has become an ARGUMENT. Protests follow it, the police \
+response is questioned, an official resigns or is implicated, an inquiry or \
+resignation is demanded, a ministry has to answer for it, a law is proposed \
+because of it.
+
+Worked examples, which are the whole point of this section:
+  - "The savage murder of a five-year-old child in Blida" -> marginal. It is a \
+tragedy, not a national argument.
+  - "Protests in Blida after the child's murder, police fire tear gas" -> \
+central. The same event once the state has to answer for it.
+  - "One dead in a lorry crash on the Setif road" -> marginal.
+  - "Forty dead as a bus falls from a bridge; the transport minister is summoned" \
+-> central, on scale AND consequence.
+  - "Man arrested for inciting hatred against women" -> marginal. One arrest.
+  - "Hotels inspected, 55,000 beds seized" -> marginal. Routine enforcement, \
+nobody is arguing.
+
+THE TEST: is anyone in this story arguing with the state, or is the state having \
+to answer? If yes, it is her beat. If it is only a sad or dramatic event, it is \
+marginal.
+
 === AN ABSTRACT COLUMN IS NOT A STORY ===
 Opinion and analysis are welcome - argument is the beat - but only when the \
 piece is ABOUT something identifiable. If the title names no concrete event, \
