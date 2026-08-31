@@ -154,10 +154,16 @@ function beatRank(s: Story): number {
  *  opens the page for, and on a thin day they were leading it. */
 const TOPIC_WEIGHT: Record<string, number> = {
   politics: 1.0,
-  "crime, law and justice": 0.9, // rights cases, prosecutions, the courts
-  "economy, business and finance": 0.85,
+  // Stability and the economy are the reader's next two priorities after
+  // politics. Crime sits BELOW them despite containing her best stories
+  // (press-freedom cases, deaths in custody): those already arrive as
+  // `central` on the beat level, whereas the crime topic as a whole is what
+  // floods the page with seizures, thefts and single arrests - six of
+  // Algeria's top fourteen on 2026-08-22.
+  "conflict, war and peace": 0.9,
+  "economy, business and finance": 0.9,
   labour: 0.85,
-  "conflict, war and peace": 0.8,
+  "crime, law and justice": 0.7,
   education: 0.7,
   society: 0.65,
   religion: 0.6,
