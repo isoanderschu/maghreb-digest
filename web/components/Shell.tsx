@@ -61,6 +61,12 @@ export default function Shell({
         })}
         <a
           className="nav-feedback"
+          href="/label"
+          aria-current={current === "label" ? "page" : undefined}
+        >
+          Label
+        </a>
+        <a
           href="/feedback"
           aria-current={current === "feedback" ? "page" : undefined}
         >
