@@ -238,7 +238,27 @@ function overlap(a: Set<string>, b: Set<string>): number {
  *     legitimately distinct, so they are pushed down rather than removed.
  */
 export function rankedStories(digest: Digest, limit = 10): Story[] {
-  const pool = digest.stories.filter((s) => !s.excluded);
+  // EDITORIAL GATE. Only `central` and `relevant` are eligible for the overview.
+  //
+  // Previously anything not `off_beat` could appear, so `marginal` - which is
+  // where routine bulletins, ceremonies, ordinary crime and accidents land -
+  // competed for the front page and won it on a quiet day if enough outlets had
+  // copied the same police or traffic bulletin. Nothing is lost: marginal
+  // stories keep their place in All headlines, grouped by topic.
+  //
+  // An unlabelled story is admitted rather than hidden, because we have no
+  // judgement on it and silently dropping it would be the one failure this
+  // project refuses - but that path should now be rare, since a partial batch
+  // is re-asked (see label._run_pass).
+  const eligible = digest.stories.filter(
+    (s) => !s.excluded && (beatRank(s) >= 2 || !s.beat_relevance),
+  );
+  // A thin day must still fill the page: fall back to the wider pool only if
+  // the gate leaves too little to look at.
+  const pool =
+    eligible.length >= limit
+      ? eligible
+      : digest.stories.filter((s) => !s.excluded);
 
   const relevance = (s: Story) =>
     0.40 * (beatRank(s) / 3) +

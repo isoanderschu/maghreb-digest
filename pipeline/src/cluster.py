@@ -380,7 +380,7 @@ def merge_by_english(
     # unsure, so the failure direction is a missed merge rather than a false one.
     adjudicate_floor: float = 0.06,
     adjudicate_cap: int = 300,
-) -> tuple[list[list[dict]], list[dict], int]:
+) -> tuple[list[list[dict]], list[dict], int, list[int]]:
     """Merge same-event clusters across languages using their English labels.
 
     Arabic and French clusters of one event never merge in Stage 1, because
@@ -408,7 +408,7 @@ def merge_by_english(
         if lab.get("labelled") and (lab.get("headline_en") or "").strip()
     ]
     if len(labelled) < 2:
-        return clusters, labels, 0
+        return clusters, labels, 0, []
 
     texts = [
         f"{labels[i]['headline_en']} {labels[i].get('summary_en', '')}"
@@ -417,7 +417,7 @@ def merge_by_english(
     try:
         matrix = TfidfVectorizer(sublinear_tf=True, min_df=1).fit_transform(texts)
     except ValueError:
-        return clusters, labels, 0
+        return clusters, labels, 0, []
     sim = cosine_similarity(matrix)
 
     parent = list(range(len(labelled)))
@@ -498,22 +498,41 @@ def merge_by_english(
                     merges += 1
 
     if not merges:
-        return clusters, labels, 0
+        return clusters, labels, 0, []
 
     groups: dict[int, list[int]] = {}
     for k in range(len(labelled)):
         groups.setdefault(find(k), []).append(k)
 
     out_clusters, out_labels, absorbed = [], [], set()
+    regrouped: list[int] = []
     for root, members in groups.items():
         idxs = [labelled[m] for m in members]
         absorbed.update(idxs)
         merged: list[dict] = []
         for i in idxs:
             merged.extend(clusters[i])
-        # Keep the label of the largest contributing cluster - it saw the most
-        # sources and is the best-evidenced summary.
-        best = max(idxs, key=lambda i: len(clusters[i]))
+        # Provisional label: the highest beat level among the contributors, then
+        # the largest contributor. Taking the largest cluster's label alone was
+        # actively wrong on the biggest stories - a 25-article Algerian wildfire
+        # crisis (12 dead, national mourning) was published as "Funeral of fire
+        # victims in Jijelli (video)", and Tunisia's national water crisis as
+        # "Ariana: a mineral water distributor placed in custody", because in
+        # each case the largest single precursor was a narrow sub-story.
+        #
+        # This is only a fallback. A cluster built from several precursors is
+        # reported in `regrouped` so the caller can re-triage it against its
+        # whole membership, which is the correct fix - see run.py.
+        rank = {"central": 3, "relevant": 2, "marginal": 1, "off_beat": 0}
+        best = max(
+            idxs,
+            key=lambda i: (
+                rank.get((labels[i] or {}).get("beat_relevance"), 0),
+                len(clusters[i]),
+            ),
+        )
+        if len(idxs) > 1:
+            regrouped.append(len(out_clusters))
         out_clusters.append(merged)
         out_labels.append(labels[best])
 
@@ -521,4 +540,4 @@ def merge_by_english(
         if i not in absorbed:
             out_clusters.append(cluster)
             out_labels.append(labels[i])
-    return out_clusters, out_labels, merges
+    return out_clusters, out_labels, merges, regrouped

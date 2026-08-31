@@ -233,11 +233,41 @@ def build(
     # Bridge Arabic and French clusters of the same event using the English
     # headlines just produced; borderline pairs get an LLM same-event verdict.
     # No-op without an API key.
-    clusters, labels, merges = merge_by_english(
+    clusters, labels, merges, regrouped = merge_by_english(
         clusters, labels, adjudicate_fn=adjudicate_pairs
     )
     if merges:
         print(f"       merged {merges} cross-language pair(s) via English labels")
+
+    # Re-judge every cluster that absorbed another. Until now a merged story
+    # inherited the label of its largest precursor, which is wrong precisely
+    # where it matters most: a 25-article Algerian wildfire crisis (12 dead,
+    # national mourning) was published as "Funeral of fire victims in Jijelli
+    # (video)", and Tunisia's national water crisis as "Ariana: a mineral water
+    # distributor placed in custody". The headline, the beat level and the topic
+    # all described a sub-story rather than the event the reader is looking at.
+    #
+    # Only merged clusters are re-asked - typically a few dozen - so this is a
+    # small pass, and it is the one place the model sees the whole story.
+    if regrouped:
+        redo = [clusters[i] for i in regrouped]
+        print(f"[5b/7] re-label {len(redo)} merged story/stories on full membership")
+        again = triage_clusters(redo, cache_path=None, country=country)
+        fixed = 0
+        for i, t in zip(regrouped, again):
+            if not t:
+                continue
+            before = (labels[i] or {}).get("headline_en")
+            labels[i] = {
+                "headline_en": t.get("headline_en") or before,
+                "summary_en": (labels[i] or {}).get("summary_en", ""),
+                "iptc_topic": t.get("iptc_topic") or (labels[i] or {}).get("iptc_topic"),
+                "beat_relevance": t.get("beat_relevance")
+                or (labels[i] or {}).get("beat_relevance"),
+                "labelled": True,
+            }
+            fixed += bool(before and labels[i]["headline_en"] != before)
+        print(f"       {fixed} merged story/stories got a new headline")
 
     # Within a merged story, a newsroom that published the same piece in both
     # languages contributes one copy: the French one, per the reader's
