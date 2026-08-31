@@ -25,7 +25,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import random
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -71,19 +70,30 @@ def report(pairs: list[tuple[str, str, dict]], title: str) -> None:
     print(f"  OVER-promoted      {over/n:6.1%}   ({over}) model says more important")
     print(f"  UNDER-promoted     {under/n:6.1%}   ({under}) model says less important")
 
-    # The product metric. Everything above is a proxy; this is the actual
-    # question: of the stories the model would put on the front page, how many
-    # did the human want there?
+    # GATE precision/recall - deliberately NOT called front-page precision.
+    #
+    # This measures the central+relevant gate, which is eligibility for the
+    # overview, not the fourteen stories actually shown: Morocco can have 120
+    # eligible stories and display 14 after topic weighting, corroboration and
+    # MMR. Calling it "front-page precision" overstated what it measures.
+    #
+    # It is also computed on an ADVERSARIAL sample - inclusion depends on the old
+    # model's own answer - so it is a regression signal, comparable between runs
+    # of this script, and NOT an estimate of live quality. Reporting it as the
+    # product metric would be wrong twice over.
     would_show = [(h, m, r) for h, m, r in pairs if m in ("central", "relevant")]
     if would_show:
         good = sum(1 for h, _, _ in would_show if h in ("central", "relevant"))
-        print(f"\n  FRONT-PAGE PRECISION  {good/len(would_show):6.1%}"
-              f"   ({good}/{len(would_show)} of what it would feature, you wanted)")
+        print(f"\n  GATE PRECISION  {good/len(would_show):6.1%}"
+              f"   ({good}/{len(would_show)} of what it lets through, you wanted)")
     wanted = [(h, m, r) for h, m, r in pairs if h in ("central", "relevant")]
     if wanted:
         found = sum(1 for _, m, _ in wanted if m in ("central", "relevant"))
-        print(f"  FRONT-PAGE RECALL     {found/len(wanted):6.1%}"
-              f"   ({found}/{len(wanted)} of what you wanted, it would feature)")
+        print(f"  GATE RECALL     {found/len(wanted):6.1%}"
+              f"   ({found}/{len(wanted)} of what you wanted, it lets through)")
+    print("  (gate = eligibility for the overview, not the 14 stories shown;"
+          "\n   sample is adversarial, so this compares runs - it does not"
+          " estimate live quality)")
 
     print("\n  confusion (rows = you, cols = model):")
     print("           " + "".join(f"{c[:8]:>10}" for c in ORDER))
@@ -109,34 +119,43 @@ def report(pairs: list[tuple[str, str, dict]], title: str) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("labels", help="JSON from the /label tool")
-    ap.add_argument("--split", action="store_true",
-                    help="hold out a test set; score only on it")
+    ap.add_argument("--on", default="val", choices=["dev", "val", "test", "all"],
+                    help="which partition to score. dev=choose anchors here; "
+                         "val=iterate here; test=lockbox, read ONCE at the end")
     ap.add_argument("--model", default=None, help="override DIGEST_LLM_MODEL")
     args = ap.parse_args()
     _load_dotenv()
     if args.model:
         os.environ["DIGEST_LLM_MODEL"] = args.model
 
-    labels = {r["id"]: r for r in json.loads(Path(args.labels).read_text())}
-    labelset = {
-        r["id"]: r
-        for r in json.loads((ROOT.parent / "web" / "data" / "labelset.json").read_text())
-    }
+    raw = json.loads(Path(args.labels).read_text())
+    # The tool exports an envelope; a bare list is still accepted.
+    exported = raw.get("labels", raw) if isinstance(raw, dict) else raw
+    exported_version = raw.get("label_set_version") if isinstance(raw, dict) else None
+    labels = {r["id"]: r for r in exported}
+
+    doc = json.loads((ROOT.parent / "web" / "data" / "labelset.json").read_text())
+    version, stories = doc["version"], doc["stories"]
+    if exported_version and exported_version != version:
+        sys.exit(
+            f"these labels were made against label set {exported_version}, but "
+            f"labelset.json is now {version}. Scoring them together would "
+            "compare judgements about different stories."
+        )
+    labelset = {r["id"]: r for r in stories}
     rows = [labelset[i] | labels[i] for i in labels if i in labelset]
     if not rows:
         sys.exit("no overlap between the labels and labelset.json")
 
-    if args.split:
-        rng = random.Random(20260831)
-        rng.shuffle(rows)
-        cut = len(rows) // 3
-        dev, rows = rows[:cut], rows[cut:]
-        print(f"held out {len(rows)} for scoring; {len(dev)} reserved as dev "
-              "(few-shot anchors must come from dev only)")
-        Path("dev_anchors.json").write_text(
-            json.dumps(dev, ensure_ascii=False, indent=1) + "\n"
-        )
-        print("  wrote dev_anchors.json")
+    # The partition is baked into the label set (hashed from the story id), so a
+    # story's role never moves - scoring after 150 labels and again after 200
+    # asks the same question of the same stories.
+    if args.on != "all":
+        rows = [r for r in rows if r.get("split") == args.on]
+        print(f"scoring the '{args.on}' partition: {len(rows)} labelled stories")
+        if args.on == "test":
+            print("  NOTE: test is a lockbox. Reading it more than once while "
+                  "developing turns it into a validation set.")
 
     import llm
 
@@ -160,9 +179,20 @@ def main() -> None:
 
     pairs: list[tuple[str, str, dict]] = []
     for country, group in by_country.items():
+        # Replay the payload production actually sends: up to two titles with
+        # their REAL languages. Rebuilding this as one title tagged "fr" meant
+        # Arabic stories were triaged as French and never received their
+        # gazetteer hints, so a score could move because the input changed
+        # rather than because the prompt did.
         clusters = [
-            [{"title": (g["sources"][0]["title"] if g["sources"] else g["headline"]),
-              "lang": "fr"}]
+            (
+                [
+                    {"title": t["title"], "lang": t.get("lang")}
+                    for t in g.get("titles", [])
+                    if t.get("title")
+                ]
+                or [{"title": g["headline"], "lang": None}]
+            )
             for g in group
         ]
         print(f"  triaging {len(group)} {country} stories...", flush=True)

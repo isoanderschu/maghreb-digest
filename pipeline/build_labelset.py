@@ -24,6 +24,7 @@ to get a rubber-stamped set that measures nothing.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import random
 import subprocess
@@ -32,6 +33,11 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 WEB_DATA = ROOT.parent / "web" / "data"
 COUNTRIES = ("morocco", "algeria", "tunisia")
+
+
+def _today() -> str:
+    import datetime
+    return datetime.date.today().isoformat()
 
 
 def _snapshots() -> list[tuple[str, dict]]:
@@ -59,20 +65,66 @@ def _outlets(story: dict) -> int:
     return len({a.get("newsroom") or a.get("source_name") for a in story["articles"]})
 
 
+def _stable_id(country: str, story: dict) -> str:
+    """Identity from CONTENT, not from the daily index.
+
+    The published `id` is `<cc>-<date>-<NNN>`, a per-run counter, so the same
+    string is reused every day for whatever story happens to land in that slot.
+    Keying labels on it silently applied one judgement to three unrelated
+    Tunisian stories (tu-20260822-047 was rain-season risk points, road-accident
+    statistics AND a seizure of inedible food), and the scorer's dict then
+    discarded two of the three.
+
+    A hash of the country plus the article URLs is stable across runs and
+    distinct per story, which is what a label key has to be.
+    """
+    urls = sorted((a.get("url") or "") for a in story.get("articles", []))
+    material = country + "|" + "|".join(urls)
+    return hashlib.sha256(material.encode()).hexdigest()[:16]
+
+
+def _split_of(stable_id: str) -> str:
+    """dev / val / test, decided by the id itself.
+
+    Assigned at BUILD time rather than at scoring time. A shuffle computed while
+    scoring depends on which labels happened to be submitted, so scoring after
+    150 labels and again after 200 could move a story between teaching and
+    testing - which quietly invalidates both. Hashing the id fixes a story's
+    role for the life of the set.
+
+      dev  (~30%) choose few-shot anchors here, and only here
+      val  (~35%) iterate against this while developing
+      test (~35%) a lockbox: read once, when choosing the final version
+    """
+    bucket = int(hashlib.sha256(f"split:{stable_id}".encode()).hexdigest(), 16) % 100
+    if bucket < 30:
+        return "dev"
+    return "val" if bucket < 65 else "test"
+
+
 def collect() -> list[dict]:
     seen: set[tuple] = set()
+    seen_urls: list[frozenset] = []
     rows: list[dict] = []
     for country, digest in _snapshots():
         for s in digest.get("stories", []):
             head = (s.get("headline_en") or "").strip()
             if not head:
                 continue
+            urls = frozenset(a.get("url") or "" for a in s["articles"])
             key = (country, head.lower())
-            if key in seen:
+            # Also drop a story that shares any article URL with one already
+            # taken: the same event across two snapshots is one item to judge,
+            # and letting both through could put one copy in dev and the other
+            # in test, which leaks the answer.
+            if key in seen or any(urls & u for u in seen_urls):
                 continue
             seen.add(key)
+            seen_urls.append(urls)
+            sid = _stable_id(country, s)
             rows.append({
-                "id": f"{country}:{s.get('id')}",
+                "id": sid,
+                "split": _split_of(sid),
                 "country": country,
                 "date": (digest.get("digest_date") or "")[:10],
                 "headline": head,
@@ -82,6 +134,15 @@ def collect() -> list[dict]:
                 "sources": [
                     {"name": a.get("source_name"), "title": (a.get("title") or "")[:150]}
                     for a in s["articles"][:4]
+                ],
+                # EXACTLY what production triage receives: the first two titles
+                # with their real languages. Scoring previously rebuilt this as a
+                # single title tagged "fr", so Arabic stories were triaged as
+                # French and never got their gazetteer hints - a score could then
+                # move because the INPUT changed, not the prompt.
+                "titles": [
+                    {"lang": a.get("lang"), "title": a.get("title")}
+                    for a in s["articles"][:2]
                 ],
                 # The model's own call. Kept for scoring, never shown while labelling.
                 "model_beat": s.get("beat_relevance"),
@@ -102,10 +163,25 @@ def sample(rows: list[dict], n: int, seed: int = 20260831) -> list[dict]:
     ]
     for bucket in (central, corroborated, tail):
         rng.shuffle(bucket)
+    # Stratify by COUNTRY inside each bucket. Taking the top slice of a shuffled
+    # bucket gave Algeria 42 of 200 rows and only 13 in dev - the country with
+    # the worst quality problem was the thinnest evidence in the set.
     want = [(central, 0.45), (corroborated, 0.35), (tail, 0.20)]
     picked: list[dict] = []
     for bucket, share in want:
-        picked.extend(bucket[: int(n * share)])
+        quota = int(n * share)
+        by_country: dict[str, list[dict]] = {}
+        for r in bucket:
+            by_country.setdefault(r["country"], []).append(r)
+        per = max(1, quota // max(len(by_country), 1))
+        taken: list[dict] = []
+        for rows_c in by_country.values():
+            taken.extend(rows_c[:per])
+        # Top up from whatever is left if a country could not fill its share.
+        if len(taken) < quota:
+            rest = [r for r in bucket if r not in taken]
+            taken.extend(rest[: quota - len(taken)])
+        picked.extend(taken[:quota])
     # Interleave countries and buckets so the labeller is not fed 90 Moroccan
     # `central` stories in a row, which invites pattern-answering.
     rng.shuffle(picked)
@@ -118,10 +194,21 @@ if __name__ == "__main__":
     args = ap.parse_args()
     rows = collect()
     picked = sample(rows, args.n)
+    # Version the set. localStorage keys and exported labels carry this, so a
+    # rebuilt sample can never silently inherit progress or judgements made
+    # against a different set of stories.
+    version = hashlib.sha256(
+        "|".join(sorted(r["id"] for r in picked)).encode()
+    ).hexdigest()[:12]
+    payload = {"version": version, "built": _today(), "stories": picked}
     out = WEB_DATA / "labelset.json"
-    out.write_text(json.dumps(picked, ensure_ascii=False, indent=1) + "\n")
+    out.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n")
     from collections import Counter
-    print(f"{len(rows)} distinct stories -> sampled {len(picked)}")
+    print(f"{len(rows)} distinct stories -> sampled {len(picked)}  (version {version})")
     print("  by model verdict:", dict(Counter(r["model_beat"] for r in picked)))
     print("  by country:      ", dict(Counter(r["country"] for r in picked)))
+    print("  by split:        ", dict(Counter(r["split"] for r in picked)))
+    for c in COUNTRIES:
+        sp = Counter(r["split"] for r in picked if r["country"] == c)
+        print(f"    {c:9s} dev={sp['dev']:3d} val={sp['val']:3d} test={sp['test']:3d}")
     print(f"  wrote {out.relative_to(ROOT.parent)}")

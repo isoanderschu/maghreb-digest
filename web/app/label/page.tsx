@@ -12,10 +12,18 @@ export default function LabelPage() {
   // agreement can be scored afterwards, but shipping it to the browser would put
   // it one devtools panel away from the person whose independent judgement is
   // the entire point of the exercise.
-  const raw = fs.existsSync(file)
-    ? (JSON.parse(fs.readFileSync(file, "utf8")) as Record<string, unknown>[])
-    : [];
-  const rows = raw.map(({ model_beat, ...visible }) => visible) as never[];
+  const set = fs.existsSync(file)
+    ? (JSON.parse(fs.readFileSync(file, "utf8")) as {
+        version: string;
+        stories: Record<string, unknown>[];
+      })
+    : { version: "none", stories: [] };
+  // model_beat AND split stay on the server: the verdict because seeing it
+  // turns judging into rubber-stamping, the split because knowing a story is
+  // "the test set" is its own subtle nudge.
+  const rows = set.stories.map(
+    ({ model_beat, split, ...visible }) => visible,
+  ) as never[];
 
   return (
     <Shell
@@ -32,7 +40,7 @@ export default function LabelPage() {
           machine&rsquo;s own verdict is hidden on purpose: seeing it first turns
           this into rubber-stamping.
         </p>
-        <LabelTool rows={rows} />
+        <LabelTool rows={rows} version={set.version} />
       </div>
     </Shell>
   );

@@ -11,7 +11,6 @@ type Row = {
   topic: string | null;
   outlets: number;
   sources: { name: string; title: string }[];
-  model_beat: string | null;
 };
 
 /** The four calls, in the reader's language rather than the pipeline's. They map
@@ -24,9 +23,21 @@ const CHOICES = [
   { key: "4", value: "exclude", label: "Exclude", hint: "not her beat at all" },
 ] as const;
 
-const STORE = "digest-labels-v1";
+/** Storage is keyed by LABEL-SET VERSION. A rebuilt sample is a different set of
+ *  stories, and a permanent key would let progress and judgements from an old
+ *  sample leak into a new one - silently, and in a way that only shows up as
+ *  strange scores much later. */
+const storeKey = (version: string) => `digest-labels:${version}`;
+const VOTES = "digest-votes-v1";
 
-export default function LabelTool({ rows }: { rows: Row[] }) {
+export default function LabelTool({
+  rows,
+  version,
+}: {
+  rows: Row[];
+  version: string;
+}) {
+  const STORE = storeKey(version);
   const [labels, setLabels] = useState<Record<string, string>>({});
   const [i, setI] = useState(0);
   const [sent, setSent] = useState<"idle" | "sending" | "ok" | "err">("idle");
@@ -44,7 +55,7 @@ export default function LabelTool({ rows }: { rows: Row[] }) {
     } catch {
       /* private window, cleared storage - start fresh */
     }
-  }, [rows]);
+  }, [rows, STORE]);
 
   const done = Object.keys(labels).length;
   const row = rows[i];
@@ -63,7 +74,7 @@ export default function LabelTool({ rows }: { rows: Row[] }) {
       });
       setI((k) => Math.min(k + 1, rows.length - 1));
     },
-    [row, rows.length],
+    [row, rows.length, STORE],
   );
 
   useEffect(() => {
@@ -91,21 +102,39 @@ export default function LabelTool({ rows }: { rows: Row[] }) {
         country: r.country,
         headline: r.headline,
         human: labels[r.id],
-        model_beat: r.model_beat,
       }));
+    // The live up/down votes ride along, so the reader's own judgement from
+    // ordinary reading reaches the loop instead of sitting in her browser.
+    let votes: unknown[] = [];
+    try {
+      votes = Object.entries(
+        JSON.parse(localStorage.getItem(VOTES) || "{}") as Record<string, never>,
+      ).map(([id, v]) => ({ id, ...(v as object) }));
+    } catch {
+      /* ignore */
+    }
+    const envelope = {
+      label_set_version: version,
+      exported_at: new Date().toISOString(),
+      choices: CHOICES.map((c) => ({ value: c.value, means: c.hint })),
+      labels: payload,
+      votes,
+    };
     try {
       const res = await fetch("/api/feedback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          note: `Story labels: ${payload.length} of ${rows.length}.\n\nJSON attached.`,
+          note:
+            `Story labels: ${payload.length} of ${rows.length} ` +
+            `(label set ${version}), plus ${votes.length} live vote(s).`,
           page: "/label",
           images: [
             {
-              filename: `labels-${new Date().toISOString().slice(0, 10)}.json`,
+              filename: `labels-${version}-${new Date().toISOString().slice(0, 10)}.json`,
               content: btoa(
                 String.fromCharCode(
-                  ...new TextEncoder().encode(JSON.stringify(payload, null, 1)),
+                  ...new TextEncoder().encode(JSON.stringify(envelope, null, 1)),
                 ),
               ),
             },
