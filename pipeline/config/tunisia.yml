@@ -122,6 +122,68 @@ sources:
     lang: ar
     alignment: independent
 
+  # ---- Added 2026-09-01 to break a state-dominated intake. Before this, TAP
+  #      (the state wire) and Nessma supplied 61% of all volume, and Nawaat -
+  #      the only critical outlet - returned 2 articles, so the critical share
+  #      was 1%. A brief about what a country ARGUES about cannot be six parts
+  #      government communique to one part everything else.
+  #
+  #      Chosen for editorial function. Tunisie Numerique was deliberately NOT
+  #      added despite a clean API: it is a high-volume aggregator and would
+  #      simply become the next TAP.
+
+  # Inkyfada. Investigative and openly critical - the function Nawaat was meant
+  # to serve and cannot at 2 items/48h. Publishes rarely (1 item in the tested
+  # window), which is the nature of investigative work, not a fault. Its
+  # taxonomy is unusable ("Non classe"), so no section filter: triage judges it.
+  - id: inkyfada
+    name: Inkyfada
+    method: wordpress_api
+    url: https://inkyfada.com
+    per_page: 50
+    lang: fr
+    alignment: critical
+
+  # Realites. Independent weekly with real politics/economy sections and decent
+  # volume (25 items/48h).
+  - id: realites
+    name: Réalités
+    method: rss
+    url: https://realites.com.tn/feed
+    lang: fr
+    alignment: independent
+    sections:
+      from_feed_category: true
+      exclude: [sport, sports, culture, people, "réalités online"]
+      protect: [politique, économie, economie, société, societe, actualités, monde]
+
+  # African Manager. Economy and public finance - dette publique, eau,
+  # entreprises - squarely the reader's second interest and thinly covered.
+  # Highest volume of the four (64 items/48h), so its foreign desks are excluded
+  # at intake rather than left to triage: Gate 1 would drop them anyway, so
+  # paying to fetch and label them is waste.
+  - id: africanmanager
+    name: African Manager
+    method: rss
+    url: https://africanmanager.com/feed
+    lang: fr
+    alignment: independent
+    sections:
+      from_feed_category: true
+      exclude: [sport, sports, culture, monde, afrique, maroc, algérie, algerie,
+                "presse locale"]
+      protect: ["actualités - tunisie : actualités en temps réel", "la une",
+                "dette publique", eau, entreprises, économie, economie]
+
+  # Leaders. Business and politics commentary; low volume (6 items/48h) and its
+  # feed carries no categories at all, so triage does the filtering.
+  - id: leaders
+    name: Leaders
+    method: rss
+    url: https://www.leaders.com.tn/rss
+    lang: fr
+    alignment: independent
+
   # El Hiwar El Tounsi: no route in at all. 404 on /feed, /rss, /sitemap.xml and
   # /sitemap_index.xml, nothing in robots.txt, and Google News returns ZERO for
   # elhiwarettounsi.com in both ar and fr and for two other domain spellings.
