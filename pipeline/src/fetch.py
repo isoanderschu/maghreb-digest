@@ -335,16 +335,41 @@ def fetch_wordpress_api(source, window_hours):
     """
     base = source["url"].rstrip("/")
     per_page = int(source.get("per_page", 50))
-    r = _get(
-        f"{base}/wp-json/wp/v2/posts?per_page={per_page}&_fields={_WP_FIELDS}"
-    )
-    if r is None:
-        return []
-    try:
-        posts = r.json()
-    except Exception:
-        return []
-    if not isinstance(posts, list):
+    # Pages are walked until the window is covered, not just the first one.
+    # Section filtering happens AFTER the fetch, so a single-page cap silently
+    # discards relevant older articles to make room for the sport and culture
+    # that are then thrown away - measured on Horizons, which publishes >100
+    # items inside 48h. `max_pages` bounds the walk so a very prolific outlet
+    # cannot run away with the request budget.
+    max_pages = max(1, int(source.get("max_pages", 1)))
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=window_hours)
+    posts: list = []
+    for page in range(1, max_pages + 1):
+        # `page` is omitted for the first request, so a single-page source sends
+        # exactly the URL it sent before this loop existed. Paging machinery
+        # should not change the request shape for sources that never page.
+        paging = f"&page={page}" if page > 1 else ""
+        url = (
+            f"{base}/wp-json/wp/v2/posts?per_page={per_page}"
+            f"{paging}&_fields={_WP_FIELDS}"
+        )
+        r = _get(url)
+        if r is None:
+            break
+        try:
+            batch = r.json()
+        except Exception:
+            break
+        if not isinstance(batch, list) or not batch:
+            break
+        posts.extend(batch)
+        # Stop as soon as a page ends older than the window: everything after it
+        # is older still, so further pages cannot contain anything we want.
+        oldest = (batch[-1].get("date_gmt") or "") + "+00:00"
+        parsed = _parse_dt(oldest)
+        if parsed and parsed < cutoff:
+            break
+    if not posts:
         return []
 
     cats = _wp_categories(base)
@@ -528,12 +553,28 @@ def _section_of(item: dict, spec: dict) -> str | None:
 # is tagged or filed under: a Spanish party opposing Morocco's World Cup bid
 # over Ceuta is tagged both `sport` and `politique`, and the political reading
 # is the one that matters.
+# Labels strong enough to KEEP an article whatever else it is tagged. Inclusion
+# is tested before exclusion (see _section_allowed), so everything here overrides
+# every per-source exclusion - which is the point: a World Cup 2030
+# expropriations story tagged `sport` AND `politique` must survive a sport filter.
+#
+# That power is why this set holds SUBJECTS only. It previously also contained
+# the broad filing labels `regions`/`régions`/`جهات` (where a story happened, not
+# what it is about) and `faits-divers`/`حوادث` (the crime-miscellany column).
+# Those protected nothing worth protecting and defeated real filters: a Horizons
+# item tagged `sports divers` plus `regions` was immune to the sport exclusion
+# before it was ever tested, and `faits-divers` made the police-blotter column -
+# precisely the material the reader does not want - unfilterable at intake.
+#
+# A story carrying only a filing label is still kept; it simply is no longer
+# IMMUNE. That is the difference between "nothing says drop this" and "something
+# says never drop this".
 DEFAULT_PROTECT = {
     "politique", "politics", "économie", "economie", "économie & entreprise",
     "economy", "société", "societe", "society", "justice", "juridique",
-    "regions", "régions", "faits-divers", "environnement", "sante", "santé",
+    "environnement", "sante", "santé",
     "education", "éducation", "emploi", "social", "medias", "médias",
-    "سياسة", "اقتصاد", "مجتمع", "قضاء", "جهات", "حوادث", "بيئة", "صحة", "تعليم",
+    "سياسة", "اقتصاد", "مجتمع", "قضاء", "بيئة", "صحة", "تعليم",
 }
 
 
