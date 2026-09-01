@@ -26,10 +26,20 @@ sources:
   #      so this is geo/datacenter IP filtering, not a header problem). Left
   #      configured deliberately: it costs one request, the zero-item diagnostic
   #      now names the cause in the log, and it resumes by itself if the block
-  #      lifts. Recovering it otherwise needs a proxy in an allowed range.
+  #      lifts.
+  #
+  #      2026-08-31: it never once lifted - every CI run to date fetched 0, so
+  #      Algeria's best independent daily has never appeared in a published
+  #      digest. Google News carries it (36 items tested), so it now falls back
+  #      there: title-only records instead of nothing, the same trade Morocco
+  #      already makes for L'Economiste and SNRT. A proxy would still be better.
   - id: elwatan
     name: El Watan
     method: wordpress_api
+    fallback_method: gnews
+    query: site:elwatan.dz
+    hl: fr
+    gl: DZ
     url: https://elwatan.dz
     per_page: 50
     lang: fr
@@ -109,9 +119,17 @@ sources:
   #      hosting placeholder, which is why it looked shut down, but the same
   #      masthead publishes at lequotidien-oran.dz - 100 items in the feed, 55
   #      inside 48h, with ~4,800 characters of full article content.
+  #
+  #      2026-08-31: blocked from CI the same way - 49 items to a residential IP,
+  #      HTTP 403 to a runner. Google News covers it only partially (6 items
+  #      tested), so the fallback restores presence, not full coverage.
   - id: oran
     name: Le Quotidien d'Oran
     method: rss
+    fallback_method: gnews
+    query: site:lequotidien-oran.dz
+    hl: fr
+    gl: DZ
     url: https://lequotidien-oran.dz/feed
     lang: fr
     alignment: independent
@@ -119,6 +137,87 @@ sources:
       from_feed_category: true
       exclude: [sport, sports, culture]
       protect: [analyse, actualite, actualité, economie, économie, politique, societe, société]
+
+  # ---- Added 2026-08-31 to break a two-newsroom monopoly. Before this, Echorouk
+  #      and El Khabar supplied 88% of everything fetched, and every active
+  #      outlet was labelled `independent` - so Algeria had no state voice and no
+  #      critical one. These three were chosen for EDITORIAL FUNCTION rather than
+  #      volume; adding more high-output generalists (Ennahar, Ech Chaab) would
+  #      only recreate the Echorouk problem.
+
+  # Algérie Eco. The economy desk the reader's brief asks for and the corpus
+  # lacked: energy, banking, industry, agriculture. Clean WordPress API with a
+  # real taxonomy. ~14 items/48h - small, and deliberately so.
+  - id: algerieeco
+    name: Algérie Eco
+    method: wordpress_api
+    url: https://algerie-eco.com
+    per_page: 50
+    lang: fr
+    alignment: independent
+    sections:
+      from_feed_category: true
+      exclude: [sport, sports, culture, "tourisme et voyages", auto]
+      protect: [national, énergie, energie, "banques-finances", industrie,
+                agriculture, "entreprises-management", actualité, actualite,
+                "économie numérique"]
+
+  # Horizons, public daily. Added for the OFFICIAL agenda, which was missing
+  # entirely: APS has no machine-readable dates and ENTV has no archive, so
+  # nothing carried the state's own account of events. A political scientist
+  # needs to see what the government says, not only what its critics say.
+  # Bilingual on one API, so the Arabic categories are filtered too. High volume
+  # (>100/48h), hence the tight section list.
+  - id: horizons
+    name: Horizons
+    method: wordpress_api
+    url: https://www.horizons.dz
+    per_page: 100
+    # Bilingual on a single API. `lang` is only a default here - the pipeline
+    # takes an article's real language from its title's script, so the Arabic
+    # items are handled correctly regardless of this value.
+    lang: fr
+    alignment: state
+    sections:
+      from_feed_category: true
+      # Section names come from the site's own taxonomy and are matched EXACTLY,
+      # so every variant has to be spelled out - "sports divers" is a distinct
+      # category from "sports" and slipped 8 football items through on the first
+      # attempt. The list covers the French, Arabic and English editions, which
+      # share one API.
+      exclude: [football, sport, sports, "sports divers", "can 2023",
+                "mondial 2026", "world cup 2026", "jo 2024", culture, "sila 2025",
+                "archives pdf", pdf, "pdf archives", "horizons été",
+                "horizons été 2026", "ramadhan 2026", "ramadhan 2025",
+                "ramadhan 2024", "rétrospective 2025", "rétrospective 2024",
+                régions, regions, region, محليات, رياضة, "كرة قدم", ثقافة,
+                "اولمبياد 2024", "كأس العالم 2026", "كــان 2023", الارشيف,
+                "رمضان 2025", "رمضان 2026", "صالون الكتاب 2025",
+                "vidéothéque horizons"]
+      # NOT protected: `manchettes`, `a la une`, `headlines`, `topics`. Those are
+      # LAYOUT buckets - "this was on the front page" - not subjects, and because
+      # inclusion is tested before exclusion, protecting one makes every
+      # front-page item immune to every exclusion, sport included.
+      protect: [nation, économie, economie, société, societe, monde, santé,
+                "législatives 2026", "l'info en bref", dossiers,
+                الوطن, اقتصاد, المجتمع, العالم, صحة, "تشريعيات 2026"]
+
+  # Le Matin d'Algérie. The only critical outlet in the file. Radio M closed and
+  # nothing replaced it, so every Algerian source here reads as neutral or
+  # pro-government - which for a digest about what a country ARGUES about is a
+  # structural hole, not a gap in coverage. Diaspora-published and openly
+  # oppositional; the `alignment` label is honest about that rather than
+  # pretending to neutrality.
+  - id: lematin
+    name: Le Matin d'Algérie
+    method: rss
+    url: https://www.lematindalgerie.com/feed
+    lang: fr
+    alignment: critical
+    sections:
+      from_feed_category: true
+      exclude: [sport, cultures, culture, "mémoire visuelle", communiqués]
+      protect: [politique, idées, idees, monde, chronique, "à la une", "a la une"]
 
   # ---------------------------------------------------------------------------
   # Inactive. Each of these is on the brief; none has a working machine-readable
