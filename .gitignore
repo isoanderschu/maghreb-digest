@@ -14,3 +14,6 @@ pipeline/cache/
 web/tsconfig.tsbuildinfo
 pipeline/gazetteer/cache/
 pipeline/gazetteer/locations.json
+
+# Agent-to-agent discussion threads (Claude <-> Codex); local scratch, not history.
+.agent-bridge/threads/
