@@ -1,5 +1,4 @@
 import Collapse from "@/components/Collapse";
-import StoryVote from "@/components/StoryVote";
 import SourceMark from "@/components/SourceMark";
 import Thumb from "@/components/Thumb";
 import VoiceRow from "@/components/VoiceRow";
@@ -106,11 +105,6 @@ export default function StoryBlock({
       </div>
 
       {story.summary_en && <p className="summary">{story.summary_en}</p>}
-
-      {/* Ongoing calibration from ordinary reading. The bulk /label page
-          bootstraps the set; this keeps it growing without a labelling session,
-          and it is the only place the ACTUAL reader's judgement can enter. */}
-      <StoryVote id={story.id} headline={story.headline_en} />
 
       <div className="story-body">
         <Thumb
