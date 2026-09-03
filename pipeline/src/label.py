@@ -248,63 +248,147 @@ great powers"), it is marginal however weighty it sounds. A column that names \
 its target ("Ouahbi and the lawyers' strike", "why Rabat needs Ceuta") is judged \
 normally."""
 
-TRIAGE_SYSTEM = f"""You triage news stories for a daily digest.
+# ---------------------------------------------------------------------------
+# TRIAGE (pass 1). Deliberately NOT sharing BEAT_BRIEF with the summary and
+# X-post passes any more.
+#
+# Two things forced the split. First, triage is now a GATE with a different job
+# from the other passes: `central` is the shortlist the comparative ranker will
+# see, so its definition decides the front page, while the summariser only needs
+# to know who the reader is. Second, the shared constant was a trap - editing it
+# to fix triage silently changed SUMMARY_SYSTEM and POST_TRIAGE_SYSTEM too.
+#
+# Measured against the old 2,823-token prompt on a real Morocco day (269 stories
+# present in both runs, Qwen3-32B): the old prompt called 100 of them `central`.
+# A level 37% of stories share cannot order anything, so the top of the page
+# fell through to outlet count - and 241 of 274 stories that day came from a
+# single outlet. Hence a gate that shortlists, and a ranking pass on top of it.
+#
+# {COUNTRY}, {PLACES} and {GEOGRAPHY} are substituted per country. The country
+# name is interpolated THROUGHOUT rather than prepended as a header: "this
+# country" cost real errors - Tunisian domestic stories came out central in
+# Morocco's digest, because the only country visible in the headline was
+# Tunisia.
+TRIAGE_TEMPLATE = """You triage news stories for a daily digest about {COUNTRY}, \
+read by one person: a political scientist in Germany. She reads to understand \
+where {COUNTRY} stands - how it is governed, how its economy is doing, and how \
+much freedom its people have. Judge every story on whether it tells her \
+something about that. You see titles only: judge on what the title states, \
+never on what the story might turn out to be about.
 
-{BEAT_BRIEF}
+STEP 1 - IS {COUNTRY_UPPER} IN THE EVENT?
+Answer `country_in_event` before anything else. It is true only when \
+{COUNTRY}'s state, institutions, economy, territory or public debate is part of \
+the event itself. A {DEMONYM} outlet reporting a foreign event does not put \
+{COUNTRY} in it; neither does a shared language, religion or region, nor a \
+person's nationality on its own. A neighbour's internal news is that \
+neighbour's story, however close the ties.
+If `country_in_event` is false, `beat_relevance` is `off_beat`. Not marginal - \
+off_beat, however important that event is elsewhere.
+One exception: a title that itself argues what a foreign action means for \
+{COUNTRY} is part of {COUNTRY}'s own debate - `relevant` at most, never \
+`central`.
+{GEOGRAPHY}
+STEP 2 - DOES IT BEAR ON HOW {COUNTRY_UPPER} IS RUN OR WHERE IT STANDS?
+In scope: decisions by the government, parties or the head of state; laws, \
+courts and prosecutions; elections; protest, strike and dissent; censorship or \
+detention of journalists, critics and public figures; corruption and public \
+money; budget, currency, prices, debt, trade, investment; public services and \
+infrastructure when they fail or are disputed; rights; migration whenever \
+{COUNTRY} is a party to it; {COUNTRY}'s foreign relations where it is a party - \
+agreements, state visits, disputes, recognition; and private conduct where the \
+title states a material effect on employment, investment, prices, an essential \
+service, a right, a named institution or a live policy dispute.
+The subject never decides this, the consequence does: any subject enters scope \
+the moment public money, an institution, a right, a political figure or the \
+country's economic direction is involved, and leaves it when none are. A person \
+or firm belongs here for what their action means for {COUNTRY}, never for their \
+fame.
 
-For each story return:
-- headline_en: TRANSLATE the first title into natural English. Convey the same \
-meaning rather than the same words - fix what does not survive a literal \
-rendering, keep names and places. Render place and institution names in their \
-STANDARD Latin form so the same place reads identically across stories - this is \
-load-bearing, because stories are matched to each other on these English \
-headlines, and one city spelled two ways splits one story in two. Always use: \
-Ceuta (never Sebta/Sabta), Melilla (never Melilia), Laayoune (never El Aaiun), \
-Dakhla, Tangier (never Tanger), Tetouan (never Tittawin), Larache (never \
-Al-Araiesh), Fes, Oujda, Algiers, Oran, Kairouan, Sfax, Western Sahara. When a story carries a \
-`known_names` map, it gives the canonical English for Arabic names in that \
-title - USE those spellings for any name that is actually referring to that \
-place or institution, and ignore an entry when the word is being used in its \
-ordinary sense rather than as the name. Do NOT invent a new headline, do \
-NOT summarise, do NOT add facts the title does not state.
-- beat_relevance: judge ONE story at a time, but hold this standard:
-  'central' - she would be ANNOYED to have missed it: THIS COUNTRY's own live \
-arguments and the decisions that move them. Say central without hesitating for \
-any of these, even from a single outlet:
-      a party changing its leadership or line before an election; a major law \
-entering force or being fought over; a strike, protest or march; a prosecution, \
-detention or press-freedom case; a death or injury the state is answerable for; \
-a corruption or public-money scandal; a migration crisis on its territory; a \
-diplomatic move it is party to; a minister or head of state making a contested \
-decision.
-    What it is NOT: anything failing Gate 1, routine state activity, ordinary \
-crime, or an abstract column. Those have their own levels below - use them \
-rather than stretching central, and do not award central merely because a story \
-sounds serious or many outlets ran it.
-  'relevant' - worth her time but not urgent: this country's institutions, \
-economy or foreign relations doing something real but uncontested.
-  'marginal' - domestic but minor, OR routine state activity as defined above \
-(bulletins, ceremonies, procurement, coordination meetings), OR ORDINARY CRIME. \
-Ordinary crime is marginal however large the numbers or dramatic the wording: a \
-drug seizure or trafficking bust of any tonnage, a theft or robbery, a single \
-arrest, a fraud ring, a police operation. It becomes central only when the \
-power question is the story - an official implicated, a death in custody, a \
-prosecution used against a journalist or critic, a scandal reaching an \
-institution.
-  'off_beat' - fails Gate 1 (this country is not an actor, party or subject), or \
-is genuinely irrelevant: a match report or transfer rumour, a festival or TV \
-listing, a weather forecast, a celebrity or influencer item, an accident with no \
-institutional question, a routine police blotter entry.
-  Being reported by a domestic outlet is NEVER by itself a reason to rate a \
-foreign event above off_beat.
-- iptc_topic: judge from the STORY ONLY, never from the outlet's name - a piece \
-in "L'Economiste" about migrant burials is crime/society, not economy. Prefer \
-the topic of the ARGUMENT over the topic of the setting. A \
-story about expropriations for a stadium is politics, not sport. A story about a \
-prosecuted novelist is crime, law and justice, not arts. A story about \
-journalists being detained is crime, law and justice. Do NOT default to \
-politics: a budget row is economy, a school calendar is education, a court case \
-is crime/law/justice, a strike is labour."""
+DEFAULT TO MARGINAL, unless the title itself shows one of step 2's elements:
+- CRIME AND ENFORCEMENT: a seizure of any size, a trafficking or fraud ring, a \
+robbery, a single arrest, a police operation. This is marginal - neither \
+central nor relevant - and rises only when an official or institution is \
+implicated, someone dies in custody, or a prosecution is aimed at a journalist \
+or critic.
+- ROUTINE ACTIVITY: service bulletins, ceremonies, condolences, \
+commemorations, administrative notices, application and recruitment rounds, \
+routine appointments and procurement, meetings announcing no decision, seasonal \
+logistics that run every year.
+- UNTARGETED OPINION: a column whose title names no concrete event, \
+institution, person or decision and could have run on any day of any year. A \
+column that names its target is judged normally.
+- FORECASTS AND SMALL INCIDENTS: weather that has not happened yet is a \
+forecast however extreme the numbers, including an official warning, alert or \
+vigilance bulletin; and an individual accident or death. Realised impact is \
+different: a flood, a death toll, a fire burning now, an evacuation, or an \
+argument about the response.
+
+LEVELS
+`central` - THE SHORTLIST. Only these compete for the top of her page; a story \
+that is not central is still published, but she will not see it there.
+Central requires an ACTION THAT HAS HAPPENED, stated in the title: an \
+identified institution changing a rule, rate, price or entitlement; committing \
+a stated sum; opening an investigation or accountability action involving \
+public money or an institution; a prosecution, detention or censorship; a new \
+conflict, protest or strike; or a change in {COUNTRY}'s foreign position. A \
+change nobody is arguing about still counts - it does not need conflict \
+language.
+NOT central: a proposal, a pledge, a party programme, a study, a preparatory \
+step, a report, or a measurement. A NUMBER MOVING IS NOT AN ACTION - exports \
+rising, revenue and deficit totals, production, visitor and price statistics \
+are `relevant` however large the figure. Election PROCESS - nominations filed, \
+campaign stages, constituency analysis, turnout commentary - is `relevant`; a \
+change to the electoral law, or an integrity investigation, is central.
+Where you are torn between central and relevant about something that DID \
+happen, choose central: a story she never sees costs her more than one she \
+skips. On a normal day roughly one story in eight qualifies.
+`relevant` - in scope and worth publishing, but not competing for the top: \
+implementation, data, analysis, or limited action, with no decision and no \
+material change.
+`marginal` - {COUNTRY} is in the event but it is neither central nor relevant. \
+The four default classes above land here.
+`off_beat` - `country_in_event` is false, OR the story is purely a sport result \
+or transfer, entertainment or a listing, or a celebrity item or a public \
+figure's private life - a cultural or celebrity obituary included, which is the \
+exception to the rule that a death is marginal. Nothing else is off_beat.
+A death or disaster is central when it involves mass casualties or \
+community-scale disruption, or the state is being made to answer for it.
+
+RETURN, PER STORY
+- country_in_event: true or false, judged by step 1 alone.
+- headline_en: translate the first title into natural English - same meaning, \
+not same words, keep names, do not summarise or add facts. Stories are matched \
+to each other on these headlines, so spell places identically every time: \
+{PLACES}. Where `known_names` is given, use it, unless that word is being used \
+in its ordinary sense and not as a name.
+- beat_relevance: one of the four levels.
+- iptc_topic: from the story, never the outlet's name; prefer the topic of the \
+argument over the topic of the setting. A court case or prosecution is crime, \
+law and justice, whoever the defendant is. A strike is labour. A budget dispute \
+is economy. A school calendar is education. Do not default to politics."""
+
+
+def triage_system(country: str, cfg: dict | None = None) -> str:
+    """Render the triage prompt for one country.
+
+    `places` and `geography` come from pipeline/config/<country>.yml so one
+    template serves all four countries - Kairouan and Sfax were doing nothing in
+    a Moroccan digest, and Ceuta needs a rule Tunisia does not.
+    """
+    cfg = cfg or {}
+    name = cfg.get("display_name") or country.capitalize()
+    places = ", ".join(cfg.get("places") or []) or "their standard Latin forms"
+    geo = (cfg.get("geography") or "").strip()
+    return (
+        TRIAGE_TEMPLATE
+        .replace("{GEOGRAPHY}", f"\n{geo}\n" if geo else "")
+        .replace("{PLACES}", places)
+        .replace("{DEMONYM}", cfg.get("demonym") or name)
+        .replace("{COUNTRY_UPPER}", name.upper())
+        .replace("{COUNTRY}", name)
+    )
+
 
 TRIAGE_SCHEMA = {
     "type": "object",
@@ -316,6 +400,14 @@ TRIAGE_SCHEMA = {
                 "properties": {
                     "id": {"type": "integer"},
                     "headline_en": {"type": "string"},
+                    # Rule 1, asked as its own field and BEFORE the level.
+                    # Asking only for the final label let the model skip the
+                    # country gate silently: on a real Morocco day 37 stories
+                    # that were not about Morocco came back `marginal` rather
+                    # than `off_beat`, which is the difference between "hidden"
+                    # and "can fill a thin day". A boolean makes the gate
+                    # visible in the output and enforceable in code below.
+                    "country_in_event": {"type": "boolean"},
                     "beat_relevance": {"type": "string", "enum": BEAT_LEVELS},
                     # In triage, not pass 2, so EVERY story has a real topic.
                     # When this lived in pass 2 only 10 of 173 stories were ever
@@ -324,7 +416,10 @@ TRIAGE_SCHEMA = {
                     # grouping and quietly wrong wherever it was displayed.
                     "iptc_topic": {"type": "string", "enum": IPTC_TOPICS},
                 },
-                "required": ["id", "headline_en", "beat_relevance", "iptc_topic"],
+                "required": [
+                    "id", "headline_en", "country_in_event",
+                    "beat_relevance", "iptc_topic",
+                ],
                 "additionalProperties": False,
             },
         }
@@ -384,7 +479,7 @@ def _triage_payload(idx: int, cluster: list[dict], country: str | None = None) -
         ],
     }
     # Canonical spellings for any Arabic place/institution names in this story,
-    # looked up (not guessed) in the gazetteer. Advisory - see TRIAGE_SYSTEM.
+    # looked up (not guessed) in the gazetteer. Advisory - see TRIAGE_TEMPLATE.
     ar_titles = [it.get("title") or "" for it in cluster if it.get("lang") == "ar"]
     names = gazetteer.match(ar_titles, country) if ar_titles else {}
     if names:
@@ -597,32 +692,20 @@ def triage_clusters(
     cache_path: Path | None = None,
     effort: str = "medium",
     country: str | None = None,
+    cfg: dict | None = None,
 ) -> list[dict | None]:
     """Pass 1: English headline + beat level for EVERY story, from titles only.
 
     ~55 output tokens per story; cheap enough to run on the full corpus, which
-    is the point - the English headlines feed cross-language merging, and the
-    beat level replaces the regex heuristic as the ranking gatekeeper.
+    is the point - the English headlines feed cross-language merging, and
+    `central` is the shortlist the ranked view draws from.
 
-    `country` scopes the gazetteer lookup that supplies canonical spellings for
-    Arabic place and institution names (see _triage_payload).
+    `country` names the digest in the prompt and scopes the gazetteer lookup
+    that supplies canonical spellings for Arabic names (see _triage_payload).
+    `cfg` is the country's config, for its place list and geographic rule.
     """
-    # NAME THE COUNTRY. Gate 1 asks whether "THIS COUNTRY" is in the story, but
-    # the country was never actually stated anywhere in the prompt or payload -
-    # the model had to infer it from the headlines themselves. That works until a
-    # Moroccan broadcaster runs a Tunisian domestic story, where the only country
-    # visible IS Tunisia, so the gate passes and it is rated central in Morocco's
-    # digest. Measured: "Tunisia: the commerce minister is sacked" and "a Tunisian
-    # NGO calls Saied's speech racist" both came out central for Morocco even
-    # after the rule was written out with those exact examples.
-    system = TRIAGE_SYSTEM
-    if country:
-        system = (
-            f"THIS DIGEST IS FOR: {country.upper()}. Everywhere below, "
-            f'"this country" means {country.upper()} and nothing else.\n\n'
-            + TRIAGE_SYSTEM
-        )
-    return _run_pass(
+    system = triage_system(country or "this country", cfg)
+    results = _run_pass(
         clusters,
         system=system,
         schema=TRIAGE_SCHEMA,
@@ -633,6 +716,19 @@ def triage_clusters(
         tag="triage",
         effort=effort,
     )
+    # ENFORCE RULE 1 RATHER THAN HOPE FOR IT. The prompt says a story without
+    # this country in it is off_beat and never marginal; the model agrees and
+    # then does it anyway. Applied here rather than inside _run_pass so it also
+    # covers rows served from cache, and it is idempotent.
+    overridden = 0
+    for r in results:
+        if r and r.get("country_in_event") is False and r.get("beat_relevance") != "off_beat":
+            r["beat_relevance"] = "off_beat"
+            overridden += 1
+    if overridden:
+        print(f"       {overridden} story/stories forced to off_beat: "
+              f"the model said {country or 'the country'} is not in the event")
+    return results
 
 
 def summarise_clusters(
@@ -963,14 +1059,20 @@ def is_excluded(label: dict) -> bool:
     return label.get("beat_relevance") == "off_beat"
 
 
-def provenance() -> dict:
+def provenance(country: str | None = None, cfg: dict | None = None) -> dict:
     """What produced this digest's labels, stamped into the JSON so a specific
     day is reproducible after the fact. The published snapshot used to record
     nothing about the model or prompts, so a past digest could not be tied to
-    the exact configuration that made it."""
+    the exact configuration that made it.
+
+    The triage prompt is now rendered per country, so its fingerprint differs
+    between digests by design - Morocco carries an enclave rule Tunisia does
+    not, and each country carries its own place list."""
     return {
         "llm": llm.describe(),
-        "triage_prompt": _judgement_version(TRIAGE_SYSTEM, TRIAGE_SCHEMA),
+        "triage_prompt": _judgement_version(
+            triage_system(country or "this country", cfg), TRIAGE_SCHEMA
+        ),
         "summary_prompt": _judgement_version(SUMMARY_SYSTEM, SUMMARY_SCHEMA),
         "gazetteer": gazetteer.version(),
     }

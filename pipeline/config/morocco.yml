@@ -3,6 +3,39 @@ country_code: MA
 display_name: Morocco
 languages: [ar, fr, en]
 
+# Canonical Latin spellings injected into the triage prompt. NOT editorial: the
+# cross-language merge matches Arabic and French versions of one story on their
+# English headlines, so "Tanger" in one and "Tangier" in another splits a story
+# in two. Only this country's own places plus the ones that recur in its
+# argument - Kairouan and Sfax were dead weight in a Moroccan digest.
+# Adjective form, so the prompt reads "a Moroccan outlet" not "a Morocco outlet".
+demonym: Moroccan
+
+places:
+  - Rabat
+  - Casablanca
+  - Tangier
+  - Fes
+  - Oujda
+  - Tetouan
+  - Larache
+  - Laayoune
+  - Dakhla
+  - Ceuta
+  - Melilla
+  - Western Sahara
+  - Algiers
+
+# The enclaves need a rule the country gate cannot derive from a title. Blanket
+# "Ceuta implies Morocco" was tried and rejected: it turns local Spanish assaults
+# and traffic accidents into Moroccan news by geography alone.
+geography: >-
+  GEOGRAPHIC CASES: Western Sahara passes step 1, because it bears on Morocco's
+  territory and foreign position. Ceuta and Melilla pass only when the title
+  states migration or border control, sovereignty, Morocco-Spain relations, or
+  another Moroccan state or public-policy involvement; ordinary local news there
+  is Spanish news and country_in_event is false.
+
 # Relevance is handled at INTAKE wherever the outlet exposes structure, not by
 # filtering text afterwards. Measured on a real day, keyword filters misfire
 # badly in these languages: حفل means both "party" and "ceremony", so the King's

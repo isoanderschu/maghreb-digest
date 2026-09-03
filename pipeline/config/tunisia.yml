@@ -3,6 +3,23 @@ country_code: TN
 display_name: Tunisia
 languages: [fr, ar]
 
+# See the note in morocco.yml: these feed the cross-language merge, not editorial
+# judgement.
+# Adjective form, so the prompt reads "a Tunisian outlet" not "a Tunisia outlet".
+demonym: Tunisian
+
+places:
+  - Tunis
+  - Sfax
+  - Sousse
+  - Kairouan
+  - Bizerte
+  - Gabes
+  - Djerba
+  - Medenine
+  - Algiers
+  - Tripoli
+
 # Probed live 2026-08-19 from a residential IP. As everywhere in this repo, the
 # comment on each source says what was tried and why it is routed the way it is.
 #

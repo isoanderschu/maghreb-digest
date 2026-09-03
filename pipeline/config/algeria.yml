@@ -3,6 +3,25 @@ country_code: DZ
 display_name: Algeria
 languages: [ar, fr, en]
 
+# See the note in morocco.yml: these feed the cross-language merge, not editorial
+# judgement.
+# Adjective form, so the prompt reads "a Algerian outlet" not "a Algeria outlet".
+demonym: Algerian
+
+places:
+  - Algiers
+  - Oran
+  - Constantine
+  - Annaba
+  - Blida
+  - Setif
+  - Tebessa
+  - Tlemcen
+  - Bejaia
+  - Tizi Ouzou
+  - Rabat
+  - Western Sahara
+
 # Same design as morocco.yml: relevance is handled at INTAKE wherever the outlet
 # exposes structure, never by filtering text afterwards.
 #

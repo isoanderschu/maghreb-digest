@@ -213,6 +213,7 @@ def build(
         cache_path=ROOT / "cache" / f"triage-{country}.json",
         effort=effort,
         country=country,
+        cfg=cfg,
     )
     labels = [
         {
@@ -252,7 +253,7 @@ def build(
     if regrouped:
         redo = [clusters[i] for i in regrouped]
         print(f"[5b/7] re-label {len(redo)} merged story/stories on full membership")
-        again = triage_clusters(redo, cache_path=None, country=country)
+        again = triage_clusters(redo, cache_path=None, country=country, cfg=cfg)
         fixed = 0
         for i, t in zip(regrouped, again):
             if not t:
@@ -442,7 +443,7 @@ def build(
         "window_hours": window,
         # What produced these labels, so a given day is reproducible: model
         # chain, prompt versions, gazetteer version.
-        "provenance": provenance(),
+        "provenance": provenance(country, cfg),
         "stats": {
             "articles": len(items),
             "stories": len(stories),
