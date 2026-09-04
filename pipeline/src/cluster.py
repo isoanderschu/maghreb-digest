@@ -380,6 +380,7 @@ def merge_by_english(
     # unsure, so the failure direction is a missed merge rather than a false one.
     adjudicate_floor: float = 0.06,
     adjudicate_cap: int = 300,
+    auto_merge: bool = False,
 ) -> tuple[list[list[dict]], list[dict], int, list[int]]:
     """Merge same-event clusters across languages using their English labels.
 
@@ -435,31 +436,33 @@ def merge_by_english(
             score = sim[a, b]
             if score < adjudicate_floor:
                 continue
-            ca, cb = clusters[labelled[a]], clusters[labelled[b]]
-            cross_lang = not (
-                {i.get("lang") for i in ca} & {i.get("lang") for i in cb}
-            )
-            if score >= threshold and cross_lang and not _en_entities_conflict(
-                texts[a], texts[b]
-            ):
-                # Auto-merge stays cross-language only. A same-language pair
-                # this similar in ENGLISH but unmerged by Stage 1's sharper
-                # original-language features is suspicious, not obvious - two
-                # different "Interior Ministry investigates X" stories read
-                # nearly alike once translated. Those go to the judge instead.
-                #
-                # And a pair whose English names DIFFERENT places is not
-                # auto-merged even at high score - the same templated-headline
-                # trap as Stage 1 ("Earthquake magnitude X strikes Peru" vs
-                # "...strikes the Kuril Islands"). It is not dropped, it goes to
-                # the adjudicator, which sees the original titles and settles it:
-                # a false conflict costs one judge call, never a lost merge.
-                ra, rb = find(a), find(b)
-                if ra != rb:
-                    parent[max(ra, rb)] = min(ra, rb)
-                    merges += 1
-            else:
-                borderline.append((a, b, float(score)))
+            if auto_merge and score >= threshold:
+                ca, cb = clusters[labelled[a]], clusters[labelled[b]]
+                cross_lang = not (
+                    {i.get("lang") for i in ca} & {i.get("lang") for i in cb}
+                )
+                if cross_lang and not _en_entities_conflict(texts[a], texts[b]):
+                    ra, rb = find(a), find(b)
+                    if ra != rb:
+                        parent[max(ra, rb)] = min(ra, rb)
+                        merges += 1
+                    continue
+            # NO AUTO-MERGE BAND IN PRODUCTION. Every candidate is judged.
+            #
+            # There used to be one: a cross-language pair scoring >= 0.42 with no
+            # entity conflict merged without any semantic check. It was not what
+            # broke - the measured failure came through the judge, not around it -
+            # but the band cannot be defended either. TF-IDF over short English
+            # headlines is exactly the signal this corpus is documented to fool
+            # (x_attach.py: a FALSE pair scored 0.161 against a TRUE pair's 0.145),
+            # and "Interior Ministry investigates X" against "Interior Ministry
+            # investigates Y" is a high-scoring pair of different events. A judged
+            # pair costs ~120 tokens; at this volume that is a fraction of a cent.
+            #
+            # `auto_merge=True` restores it for the offline model-comparison
+            # tools, which call this with adjudicate_fn=None and would otherwise
+            # measure zero merges (compare_models.py, eval_models.py).
+            borderline.append((a, b, float(score)))
 
     # Real same-event pairs routinely land below any safe TF-IDF threshold,
     # because two newsrooms phrase one event differently ("Colombia recognises
@@ -481,21 +484,92 @@ def merge_by_english(
         borderline = borderline[:adjudicate_cap]
 
         def evidence(k: int) -> dict:
-            lead = clusters[labelled[k]][0]
+            """What the judge gets to compare.
+
+            One title per side was not enough to separate two stories that share
+            a city and a medium. It now sees up to two original titles and a
+            snippet of the lead article's text, which is where the concrete
+            facts live - the sentence length, the figure, the named institution
+            the gate below requires.
+            """
+            members = clusters[labelled[k]][:2]
+            lead = members[0]
+            body = (lead.get("body") or lead.get("summary") or "").strip()
             return {
                 "en": labels[labelled[k]]["headline_en"],
-                "orig": (lead.get("title") or "")[:140],
+                "orig": [(m.get("title") or "")[:140] for m in members],
+                "text": body[:280],
             }
 
         verdicts = adjudicate_fn(
             [(evidence(a), evidence(b)) for a, b, _ in borderline]
         )
-        for (a, b, _), same in zip(borderline, verdicts):
-            if same:
-                ra, rb = find(a), find(b)
-                if ra != rb:
-                    parent[max(ra, rb)] = min(ra, rb)
-                    merges += 1
+        affirmed = {
+            (a, b) for (a, b, _), same in zip(borderline, verdicts) if same
+        }
+        for a, b in affirmed:
+            ra, rb = find(a), find(b)
+            if ra != rb:
+                parent[max(ra, rb)] = min(ra, rb)
+                merges += 1
+
+        # REVALIDATE ANYTHING BIGGER THAN A PAIR.
+        #
+        # Merging is union-find, so affirming A-B and B-C puts A and C in one
+        # story without anyone ever comparing them. That is how one wrong
+        # verdict becomes contagious: an e-commerce story judged the same event
+        # as a Tangier sentencing dragged a second, genuinely related article in
+        # behind it. So every component of three or more precursors has its
+        # unjudged pairs judged too, and a member that contradicts the rest is
+        # pushed back out. Few components reach this size, so the extra calls
+        # are a rounding error.
+        comps: dict[int, list[int]] = {}
+        for k in range(len(labelled)):
+            comps.setdefault(find(k), []).append(k)
+
+        implied = [
+            (x, y)
+            for members in comps.values() if len(members) >= 3
+            for i, x in enumerate(sorted(members))
+            for y in sorted(members)[i + 1:]
+            if (x, y) not in affirmed
+        ]
+        if implied:
+            extra = adjudicate_fn([(evidence(x), evidence(y)) for x, y in implied])
+            denied = {pair for pair, same in zip(implied, extra) if not same}
+            if denied:
+                offenders: dict[int, int] = {}
+                for x, y in denied:
+                    offenders[x] = offenders.get(x, 0) + 1
+                    offenders[y] = offenders.get(y, 0) + 1
+                # Rebuild from affirmed edges only, minus the members that
+                # contradict their own component the most.
+                evicted = set()
+                for members in comps.values():
+                    if len(members) < 3:
+                        continue
+                    bad = sorted(
+                        (m for m in members if offenders.get(m)),
+                        key=lambda m: (-offenders[m], m),
+                    )
+                    while bad and any(
+                        (x, y) in denied
+                        for x in members if x not in evicted
+                        for y in members if y > x and y not in evicted
+                    ):
+                        evicted.add(bad.pop(0))
+                if evicted:
+                    parent[:] = list(range(len(labelled)))
+                    merges = 0
+                    for a, b in affirmed:
+                        if a in evicted or b in evicted:
+                            continue
+                        ra, rb = find(a), find(b)
+                        if ra != rb:
+                            parent[max(ra, rb)] = min(ra, rb)
+                            merges += 1
+                    print(f"       merge revalidation split off {len(evicted)} "
+                          f"precursor(s) that contradicted their own group")
 
     if not merges:
         return clusters, labels, 0, []

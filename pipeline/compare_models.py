@@ -84,7 +84,7 @@ def score(clusters: list[list[dict]], labels: list[dict], truth: list[set[int]])
 
     # No adjudicate_fn: this isolates what the TRANSLATION achieves. Adding the
     # LLM judge would measure the judge as well and blur the thing being tested.
-    merged, _, count, _ = merge_by_english(clusters, list(labels), adjudicate_fn=None)
+    merged, _, count, _ = merge_by_english(clusters, list(labels), adjudicate_fn=None, auto_merge=True)
 
     # Which original indices ended up together. Cluster identity is lost in the
     # merge, so recover it by matching on the item objects themselves.

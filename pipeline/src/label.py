@@ -24,6 +24,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -327,19 +328,43 @@ argument about the response.
 LEVELS
 `central` - THE SHORTLIST. Only these compete for the top of her page; a story \
 that is not central is still published, but she will not see it there.
-Central requires an ACTION THAT HAS HAPPENED, stated in the title: an \
-identified institution changing a rule, rate, price or entitlement; committing \
-a stated sum; opening an investigation or accountability action involving \
-public money or an institution; a prosecution, detention or censorship; a new \
-conflict, protest or strike; or a change in {COUNTRY}'s foreign position. A \
-change nobody is arguing about still counts - it does not need conflict \
-language.
-NOT central: a proposal, a pledge, a party programme, a study, a preparatory \
-step, a report, or a measurement. A NUMBER MOVING IS NOT AN ACTION - exports \
-rising, revenue and deficit totals, production, visitor and price statistics \
-are `relevant` however large the figure. Election PROCESS - nominations filed, \
-campaign stages, constituency analysis, turnout commentary - is `relevant`; a \
-change to the electoral law, or an integrity investigation, is central.
+Central requires an ACTION THAT HAS HAPPENED, stated in the title, AND a \
+material consequence for how the country is governed, its economy, civil or \
+political rights, institutional accountability, or a public service many people \
+use. Both halves are needed.
+Qualifying actions: an identified institution changing a rule or an \
+entitlement; committing a stated sum; opening an investigation or \
+accountability action over public money or an institution; a prosecution, \
+detention or act of censorship; a new conflict, protest or strike; a change in \
+{COUNTRY}'s foreign position. A change nobody is arguing about still counts - \
+it does not need conflict language.
+THE FOLLOWING OVERRIDE THE LIST ABOVE. If a story matches one of these, it is \
+NOT central even though it also looks like a qualifying action - a sum named \
+inside a pledge is not a sum committed, and a rule named inside a manifesto is \
+not a rule changed. Ask who is doing it: an institution with the power to act, \
+or someone asking to be given that power?
+NOT central, however the title is phrased:
+- PRICES. A price moving is never central, whatever the commodity - fuel, gas, \
+water, bread, chicken, electricity - and whoever moved it. Prices are \
+`relevant`.
+- A NUMBER MOVING IS NOT AN ACTION. Exports rising, revenue and deficit totals, \
+production, visitor and trade statistics are `relevant` however large.
+- A PROPOSAL OR A PLEDGE: a party programme, an electoral manifesto, a \
+commitment, a plan, a study, a preparatory step, or a report of any kind - \
+including one carrying a budget figure, however large. A party promising to \
+spend is campaigning; a ministry releasing the money is acting.
+- ELECTION PROCESS: nominations filed, candidacy counts, campaign stages, \
+constituency previews, turnout commentary. A change to the electoral law, or an \
+integrity investigation, IS central.
+- A LAW MERELY BEING PASSED. Enactment alone is not enough; novelty ("for the \
+first time") is not enough. A law is central only when the title shows the \
+consequence above - a narrow law regulating a small domain is `relevant`.
+- WHO SOMEBODY IS. Holding office, or being a public figure, confers nothing. A \
+profile, an insinuation or an allegation with no concrete accountability action \
+in the title is `relevant` at most.
+- A WARNING OR A CRITICISM. An alarm raised by campaigners, an NGO, a union or \
+an expert stays `relevant` until an official body acts on it, or the title \
+states a failure that is national in scale.
 Where you are torn between central and relevant about something that DID \
 happen, choose central: a story she never sees costs her more than one she \
 skips. On a normal day roughly one story in eight qualifies.
@@ -858,22 +883,40 @@ def triage_posts(
     return results
 
 
-ADJUDICATE_SYSTEM = """You match news stories. Each pair gives two headlines \
-published in the same country within the same two days, each as an English \
-translation plus the original Arabic or French title.
+ADJUDICATE_BATCH = 15
 
-Decide whether the two report the SAME EVENT: the same concrete happening, with \
-the same actors, the same action and the same occasion. The same broad theme is \
-NOT enough - two different protests are two events, two different statements \
-about migration are two events.
+ADJUDICATE_SYSTEM = """You match news stories. Each pair gives two stories \
+published in the same country within the same two days. Each side carries an \
+English headline, up to two original Arabic or French titles, and a short \
+snippet of the article text.
+
+Decide whether the two report the SAME CONCRETE EVENT - the same actors doing \
+the same thing on the same occasion. The same theme is not enough, and neither \
+is the same setting: two protests are two events, two statements about \
+migration are two events, two stories set in the same city are two events.
+
+Work by comparison, and report what you compared:
+- shared_facts: the SPECIFIC things both sides state - a named person or \
+institution, a specific decision, a sentence and its length, a figure, a date, \
+a named law or case. List at most four.
+  A shared PLACE is not a fact for this purpose, and neither is a shared medium \
+or channel ("social media", "television", "the press"), a shared topic, or a \
+shared country. Those are settings, not events: leave them out even when both \
+sides mention them.
+- conflict: the single clearest thing the two sides state that CANNOT both be \
+true of one event - a different object ("an ammunition sale" against "posts \
+about Ceuta"), a different stage ("arrested" against "sentenced"), a different \
+occasion, a different actor. Empty string if there is none.
+- same_event: your verdict.
 
 Use the original titles to resolve names: Arabic and Latin renderings of one \
 place or person often differ (Al-Araiesh and Larache are the same city, Sebta \
-and Ceuta the same enclave), so do not treat a transliteration difference as a \
-different location.
+and Ceuta the same enclave), so a transliteration difference is not a different \
+location.
 
-When genuinely unsure, say false: a wrong merge invents a connection between \
-unrelated events, which is worse for a researcher than showing a story twice."""
+When genuinely unsure, say false. A wrong merge invents a connection between \
+unrelated events and inflates how many newsrooms are seen to have covered one \
+story, which is worse for a researcher than showing a story twice."""
 
 ADJUDICATE_SCHEMA = {
     "type": "object",
@@ -884,9 +927,14 @@ ADJUDICATE_SCHEMA = {
                 "type": "object",
                 "properties": {
                     "id": {"type": "integer"},
+                    "shared_facts": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                    },
+                    "conflict": {"type": "string"},
                     "same_event": {"type": "boolean"},
                 },
-                "required": ["id", "same_event"],
+                "required": ["id", "shared_facts", "conflict", "same_event"],
                 "additionalProperties": False,
             },
         }
@@ -894,6 +942,45 @@ ADJUDICATE_SCHEMA = {
     "required": ["pairs"],
     "additionalProperties": False,
 }
+
+# Settings a model reaches for when two stories have nothing concrete in common.
+# The prompt already says to leave these out of shared_facts; this is the belt to
+# that pair of braces, because the failure they caused was expensive.
+_GENERIC_FACT = re.compile(
+    r"^\W*(the\s+)?("
+    r"social media|social networks?|media|press|television|tv|internet|online"
+    r"|morocco|moroccan|algeria|algerian|tunisia|tunisian|iraq|iraqi"
+    r"|the same (city|country|region|topic|theme)"
+    r"|migration|politics|economy|crime|justice|sport"
+    r")\W*$",
+    re.I,
+)
+
+
+def _merge_evidence_ok(row: dict) -> bool:
+    """The gate a `true` verdict has to clear before it becomes a merge.
+
+    A judge that answers yes/no gets to be wrong in one word. Measured failure:
+    "A man in Tangier sentenced to one year in prison for his posts about Ceuta"
+    was merged with "E-commerce... using social media platforms to promote
+    dangerous products" - the bodies share the city of Tangier and the medium,
+    and nothing else. That pair scored 0.209 on English TF-IDF, well above the
+    0.06 floor, so it reached the judge and the judge said yes.
+
+    So a merge now needs stated evidence: two concrete facts both sides carry,
+    and no contradiction. Settings - a city, a country, a medium, a topic - are
+    filtered out before counting, because they are exactly what a wrong merge
+    has in common.
+    """
+    if not row.get("same_event"):
+        return False
+    if (row.get("conflict") or "").strip():
+        return False
+    facts = [
+        f.strip() for f in (row.get("shared_facts") or [])
+        if f and f.strip() and not _GENERIC_FACT.match(f.strip())
+    ]
+    return len(facts) >= 2
 
 
 def adjudicate_pairs(pairs: list[tuple[dict, dict]]) -> list[bool]:
@@ -911,6 +998,10 @@ def adjudicate_pairs(pairs: list[tuple[dict, dict]]) -> list[bool]:
     city as "Larache" and "Al-Araiesh", and headline-only judging read those as
     different places.
 
+    A `true` verdict is not enough on its own: it has to clear
+    _merge_evidence_ok, which requires two concrete shared facts and no stated
+    contradiction. See that function for the merge this was written to stop.
+
     Returns False on any failure - a missed merge shows a story twice, which is
     the recoverable direction.
     """
@@ -918,8 +1009,14 @@ def adjudicate_pairs(pairs: list[tuple[dict, dict]]) -> list[bool]:
     client = _client()
     if client is None or not pairs:
         return verdicts
-    for start in range(0, len(pairs), 30):
-        chunk = pairs[start : start + 30]
+    # 15, not 30, and a bigger ceiling. The structured verdict is several times
+    # the size of the old bare boolean - shared_facts, conflict and same_event
+    # per pair - and at 30 pairs against max_tokens=1500 the JSON was truncated
+    # mid-string on three batches of a real run. A truncated batch fails safe to
+    # "no merge", so the damage was silent: it read as the new gate being strict
+    # when it was really the response being cut off.
+    for start in range(0, len(pairs), ADJUDICATE_BATCH):
+        chunk = pairs[start : start + ADJUDICATE_BATCH]
         payload = [
             {"id": start + k, "a": a, "b": b} for k, (a, b) in enumerate(chunk)
         ]
@@ -927,13 +1024,13 @@ def adjudicate_pairs(pairs: list[tuple[dict, dict]]) -> list[bool]:
             system=ADJUDICATE_SYSTEM,
             payload=payload,
             schema=ADJUDICATE_SCHEMA,
-            max_tokens=1500,
+            max_tokens=4000,
             tag=f"adjudicate batch {start}",
         )
         try:
             for row in (data or {})["pairs"]:
                 if 0 <= row["id"] < len(pairs):
-                    verdicts[row["id"]] = bool(row["same_event"])
+                    verdicts[row["id"]] = _merge_evidence_ok(row)
         except (KeyError, TypeError):
             pass
     return verdicts
