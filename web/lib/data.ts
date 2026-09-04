@@ -90,8 +90,29 @@ export type Digest = {
   junk_dropped?: Record<string, number>;
   source_health: { id: string; name: string; count: number }[];
   stories: Story[];
+  /** The running order, decided in the pipeline. One entry per running story:
+   *  its lead first, then the other members of the same continuing story.
+   *  Optional because digests published before the overview pass have none. */
+  overview_order?: OverviewEntry[];
   /** Relevant posts that comment on nothing in today's news. */
   voices?: Post[];
+};
+
+export type OverviewEntry = {
+  /** Name of the running story ("Ceuta migration crisis"), empty for a one-off. */
+  label: string;
+  lead_id: string;
+  member_ids: string[];
+  /** The ranker's own one-clause reason, for debugging the order. */
+  why: string;
+};
+
+/** One entry, resolved to stories. */
+export type OverviewItem = {
+  label: string;
+  lead: Story;
+  related: Story[];
+  why: string;
 };
 
 export const COUNTRIES = [
@@ -248,6 +269,44 @@ function overlap(a: Set<string>, b: Set<string>): number {
  *     fourteen slots with near-identical headlines. Sub-stories of one event are
  *     legitimately distinct, so they are pushed down rather than removed.
  */
+/** The published running order, resolved to stories.
+ *
+ *  This layer no longer ranks. It used to: rankedStories() re-scored everything
+ *  with its own weights and threw the pipeline's order away, which meant the
+ *  saturated beat tier carried 0.40 here while the whole pipeline computation
+ *  carried 0.15. The order is now decided once, in the pipeline, where the
+ *  comparative ranker and the running-story grouping live.
+ *
+ *  Falls back to rankedStories() for digests published before overview_order
+ *  existed, so old snapshots in git history still render.
+ */
+export function overview(digest: Digest, limit = 10): OverviewItem[] {
+  const byId = new Map(digest.stories.map((s) => [s.id, s]));
+  const entries = digest.overview_order ?? [];
+  const items: OverviewItem[] = [];
+  for (const e of entries) {
+    const lead = byId.get(e.lead_id);
+    if (!lead || lead.excluded) continue;
+    items.push({
+      label: e.label,
+      lead,
+      related: e.member_ids
+        .filter((id) => id !== e.lead_id)
+        .map((id) => byId.get(id))
+        .filter((s): s is Story => !!s && !s.excluded),
+      why: e.why,
+    });
+    if (items.length >= limit) break;
+  }
+  if (items.length) return items;
+  return rankedStories(digest, limit).map((lead) => ({
+    label: "",
+    lead,
+    related: [],
+    why: "",
+  }));
+}
+
 export function rankedStories(digest: Digest, limit = 10): Story[] {
   // EDITORIAL GATE. Only `central` and `relevant` are eligible for the overview.
   //

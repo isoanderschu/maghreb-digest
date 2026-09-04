@@ -47,6 +47,8 @@ from label import (  # noqa: E402
 from quality import partition  # noqa: E402
 from score import diversify, pick_lead, score_cluster  # noqa: E402
 
+import overview  # noqa: E402
+
 import llm  # noqa: E402
 import x_attach  # noqa: E402
 import x_fetch  # noqa: E402
@@ -434,6 +436,64 @@ def build(
     ]
     stories = [stories[i] for i in diversify(stories, texts)]
 
+    # ---- Overview: the running order the page renders.
+    #
+    # The pool is `central` - the shortlist the triage gate produces. Unlabelled
+    # stories are admitted because "unknown" is not a negative judgement, and if
+    # that leaves too little to fill the page we widen to `relevant`. This is the
+    # fail-open behaviour web/lib/data.ts used to implement on its own; it moves
+    # here so the JSON carries one authoritative order instead of the web layer
+    # re-ranking a bag of stories with different weights.
+    OVERVIEW_SLOTS = 14
+    pool = [s for s in stories if not s["excluded"]
+            and (s["beat_relevance"] == "central" or not s["labelled"])]
+    if len(pool) < OVERVIEW_SLOTS:
+        pool += [s for s in stories if not s["excluded"]
+                 and s["beat_relevance"] == "relevant" and s not in pool]
+    order: list[dict] = []
+    if pool:
+        by_id = {s["id"]: s for s in pool}
+        slot = {s["id"]: k for k, s in enumerate(pool)}
+        cards = [
+            {"id": slot[s["id"]], "en": s["headline_en"],
+             "titles": [a["title"] for a in s["articles"][:2] if a.get("title")]}
+            for s in pool
+        ]
+        groups = overview.group_threads(cards)
+        print(f"[6b/7] overview: {len(pool)} shortlisted -> {len(groups)} running "
+              f"story/stories")
+        entries = [
+            {"id": g_i,
+             "label": g["label"],
+             "members": [
+                 {"en": pool[m]["headline_en"],
+                  "outlets": len({a["source_name"] for a in pool[m]["articles"]}),
+                  "day_n": pool[m]["day_n"]}
+                 for m in g["ids"]
+             ]}
+            for g_i, g in enumerate(groups)
+        ]
+        ranked = overview.rank_groups(entries, limit=OVERVIEW_SLOTS)
+        if not ranked:
+            # The deterministic scorer is the fallback, never the web layer.
+            print("       overview: ranking unavailable, falling back to salience")
+            ranked = [{"id": g_i, "lead_id": g["ids"][0], "why": ""}
+                      for g_i, g in sorted(
+                          enumerate(groups),
+                          key=lambda t: -max(pool[m]["salience"] for m in t[1]["ids"]),
+                      )[:OVERVIEW_SLOTS]]
+        for row in ranked:
+            g = groups[row["id"]]
+            members = [pool[m]["id"] for m in g["ids"]]
+            lead = row.get("lead_id")
+            lead_id = pool[lead]["id"] if isinstance(lead, int) and lead in g["ids"] else members[0]
+            order.append({
+                "label": g["label"],
+                "lead_id": lead_id,
+                "member_ids": [lead_id] + [m for m in members if m != lead_id],
+                "why": row.get("why", ""),
+            })
+
     return {
         "country": country,
         "display_name": cfg["display_name"],
@@ -444,6 +504,10 @@ def build(
         # What produced these labels, so a given day is reproducible: model
         # chain, prompt versions, gazetteer version.
         "provenance": provenance(country, cfg),
+        # The running order, as entries rather than stories: one entry per
+        # running story, its lead first. The web layer renders a prefix of this
+        # and does not rank.
+        "overview_order": order,
         "stats": {
             "articles": len(items),
             "stories": len(stories),

@@ -4,7 +4,7 @@ import {
   COUNTRIES,
   availableCountries,
   getDigest,
-  rankedStories,
+  overview,
 } from "@/lib/data";
 
 export default function TopPage() {
@@ -22,7 +22,7 @@ export default function TopPage() {
   const sections = COUNTRIES.filter((c) => available.includes(c.slug)).map(
     (c) => {
       const digest = getDigest(c.slug)!;
-      return { country: c, digest, stories: rankedStories(digest, 2) };
+      return { country: c, digest, stories: overview(digest, 2).map((it) => it.lead) };
     },
   );
 

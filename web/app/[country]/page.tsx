@@ -8,7 +8,7 @@ import {
   availableCountries,
   getDigest,
   groupedHeadlines,
-  rankedStories,
+  overview,
 } from "@/lib/data";
 
 export function generateStaticParams() {
@@ -25,8 +25,10 @@ export default async function CountryPage({
   if (!digest) notFound();
 
   const available = availableCountries();
-  const ranked = rankedStories(digest, 14);
-  const rankedIds = new Set(ranked.map((s) => s.id));
+  const items = overview(digest, 14);
+  const rankedIds = new Set(
+    items.flatMap((it) => [it.lead.id, ...it.related.map((r) => r.id)]),
+  );
 
   // Everything ingested today, grouped by topic — the completeness backstop
   // that makes aggressive ranking safe. One row per story, not per article.
@@ -60,16 +62,34 @@ export default async function CountryPage({
             <span className="note">most relevant first, and varied</span>
           </div>
 
-          {ranked.length === 0 ? (
+          {items.length === 0 ? (
             <p className="empty">No stories passed the filters for this window.</p>
           ) : (
-            ranked.map((story, i) => (
-              <StoryBlock
-                key={story.id}
-                story={story}
-                digestDate={digest.digest_date}
-                featured={i === 0}
-              />
+            items.map((item, i) => (
+              <div key={item.lead.id} className="thread">
+                <StoryBlock
+                  story={item.lead}
+                  digestDate={digest.digest_date}
+                  featured={i === 0}
+                />
+                {/* One running story, not N entries. Twenty separate Ceuta
+                    stories took a quarter of the shortlist on a real day. */}
+                {item.related.length > 0 && (
+                  <details className="thread-more">
+                    <summary>
+                      {item.label || "Also in this story"} — {item.related.length}{" "}
+                      more
+                    </summary>
+                    <ul>
+                      {item.related.map((r) => (
+                        <li key={r.id}>
+                          <a href={r.articles[0]?.url}>{r.headline_en}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+              </div>
             ))
           )}
         </section>

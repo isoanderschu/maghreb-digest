@@ -365,6 +365,21 @@ in the title is `relevant` at most.
 - A WARNING OR A CRITICISM. An alarm raised by campaigners, an NGO, a union or \
 an expert stays `relevant` until an official body acts on it, or the title \
 states a failure that is national in scale.
+- SOMETHING LOCAL. An event confined to one town, commune, province, school, \
+clinic or company is at most `relevant`, and usually `marginal`, however \
+serious it is there. A constituency race, a local service failure, a provincial \
+inspection, one institution's launch or reorganisation: these are local. Ask \
+whether it changes anything for the country, or is only news in that place.
+- CRIME, ALWAYS. An arrest, a bribe, a fraud, a trafficking case, an assault, a \
+police operation, an impersonation: `marginal`, whatever the detail and however \
+shocking. Crime becomes central ONLY when the accused is a nationally known \
+figure, a national institution is implicated, or the scale is national. A minor \
+official taking a small bribe is not a corruption scandal.
+- AN ACCIDENT OR A DEATH, including one abroad involving {DEMONYM} citizens, \
+unless the state is being made to answer for it or the casualties are many.
+- SOMEBODY SAYING SOMETHING. A quote, an interview line, a complaint or a \
+position stated by a politician is not an action. It is central only when the \
+title states what was decided or done as a result.
 Where you are torn between central and relevant about something that DID \
 happen, choose central: a story she never sees costs her more than one she \
 skips. On a normal day roughly one story in eight qualifies.

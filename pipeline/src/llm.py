@@ -211,13 +211,14 @@ def _pacer(name: str) -> _Pacer:
 
 
 def _anthropic_call(
-    name: str, system: str, payload: list, schema: dict, max_tokens: int
+    name: str, system: str, payload: list, schema: dict, max_tokens: int,
+    model: str | None = None,
 ) -> dict:
     import anthropic
 
     client = anthropic.Anthropic()
     response = client.messages.create(
-        model=model_for(name),
+        model=model or model_for(name),
         max_tokens=max_tokens,
         system=system,
         output_config={"format": {"type": "json_schema", "schema": schema}},
@@ -228,7 +229,8 @@ def _anthropic_call(
 
 
 def _openai_call(
-    name: str, system: str, payload: list, schema: dict, max_tokens: int
+    name: str, system: str, payload: list, schema: dict, max_tokens: int,
+    model: str | None = None,
 ) -> dict:
     """OpenAI-compatible chat completion with schema-enforced JSON.
 
@@ -239,7 +241,7 @@ def _openai_call(
     """
     spec = PROVIDERS[name]
     body = {
-        "model": model_for(name),
+        "model": model or model_for(name),
         "max_tokens": max_tokens,
         "messages": [
             {"role": "system", "content": system},
@@ -331,8 +333,16 @@ def complete_json(
     max_tokens: int,
     tag: str = "llm",
     attempts: int = 3,
+    prefer: list[str] | None = None,
+    model: str | None = None,
 ) -> dict | None:
     """One schema-enforced call. None on total failure - callers degrade.
+
+    `prefer` puts specific providers at the front of the chain for THIS call, and
+    `model` overrides the model id on whichever provider answers. Both exist for
+    the overview ranking pass: it is one small call per country per day that
+    decides the whole front page, so it is worth a stronger model than the bulk
+    triage that labels 300 stories - and the fallback chain still protects it.
 
     Walks the provider chain: a provider without a key, out of quota, or erroring
     hands off to the next. That is what makes a free tier safe to depend on -
@@ -340,6 +350,9 @@ def complete_json(
     rather than publishing a digest with no English headlines.
     """
     names = [n for n in chain() if os.getenv(PROVIDERS[n]["key_env"])]
+    if prefer:
+        head = [n for n in prefer if n in PROVIDERS and os.getenv(PROVIDERS[n]["key_env"])]
+        names = head + [n for n in names if n not in head]
     if not names:
         return None
 
@@ -362,9 +375,14 @@ def complete_json(
         for i in range(attempts):
             try:
                 _pacer(name).take(prompt_tokens + max_tokens)
+                use = model if (model and prefer and name in prefer) else None
                 if spec["kind"] == "anthropic":
-                    return _anthropic_call(name, system, payload, schema, max_tokens)
-                return _openai_call(name, system, payload, schema, max_tokens)
+                    return _anthropic_call(
+                        name, system, payload, schema, max_tokens, model=use
+                    )
+                return _openai_call(
+                    name, system, payload, schema, max_tokens, model=use
+                )
             except requests.HTTPError as exc:
                 code = exc.response.status_code if exc.response is not None else 0
                 if code == 429 and i < attempts - 1:
