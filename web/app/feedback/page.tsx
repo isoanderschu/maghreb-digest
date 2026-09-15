@@ -8,15 +8,14 @@ export default function FeedbackPage() {
   return (
     <Shell
       title="Feedback"
-      meta="Tell us what to fix or improve"
+      meta="Tell Tonio what to improve or add"
       current="feedback"
       available={availableCountries()}
     >
       <div className="fb-page">
         <p className="fb-lede">
           Give feedback here on any issues or things that should be improved.
-          You can include screenshots and text. Notes go straight to the
-          maintainer.
+          You can include screenshots and text. Notes go straight to Tonio.
         </p>
 
         {/* Whether the deployment can actually send mail is known here, on the

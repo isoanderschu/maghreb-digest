@@ -27,7 +27,6 @@ export default function TopPage() {
   );
 
   const built = sections.length;
-  const total = COUNTRIES.length;
 
   return (
     <Shell
@@ -71,16 +70,6 @@ export default function TopPage() {
           )}
         </section>
       ))}
-
-      {built > 0 && built < total && (
-        <p className="empty">
-          {COUNTRIES.filter((c) => !available.includes(c.slug))
-            .map((c) => c.name)
-            .join(", ")}{" "}
-          not built yet — Morocco is the pilot country. The pipeline is
-          per-country by design, so adding the others is a config file each.
-        </p>
-      )}
     </Shell>
   );
 }

@@ -9,9 +9,8 @@ const MAX_BYTES = 6_000_000; // per image, before base64
 
 /** The feedback composer.
  *
- *  A plain textarea with two lightweight formatting helpers (bullet list, bold)
- *  that wrap the selection, plus screenshot support by paste OR file pick. On
- *  submit it POSTs to /api/feedback, which emails the maintainer. If email is
+ *  A plain textarea plus screenshot support by paste OR file pick. On submit it
+ *  POSTs to /api/feedback, which emails Tonio. If email is
  *  not configured on the deployment the form falls back to a prefilled mailto,
  *  so a reader is never left with no way to send. */
 export default function FeedbackForm({
@@ -29,28 +28,6 @@ export default function FeedbackForm({
   >("idle");
   const [error, setError] = useState("");
   const taRef = useRef<HTMLTextAreaElement>(null);
-
-  function wrapSelection(before: string, after: string, linePrefix?: string) {
-    const ta = taRef.current;
-    if (!ta) return;
-    const { selectionStart: s, selectionEnd: e, value } = ta;
-    const sel = value.slice(s, e);
-    let insert: string;
-    if (linePrefix) {
-      insert = (sel || "item")
-        .split("\n")
-        .map((l) => (l.trim() ? `${linePrefix}${l}` : l))
-        .join("\n");
-    } else {
-      insert = `${before}${sel || "text"}${after}`;
-    }
-    const next = value.slice(0, s) + insert + value.slice(e);
-    setNote(next);
-    requestAnimationFrame(() => {
-      ta.focus();
-      ta.setSelectionRange(s, s + insert.length);
-    });
-  }
 
   function addFiles(files: FileList | File[]) {
     const list = Array.from(files).filter((f) => f.type.startsWith("image/"));
@@ -149,29 +126,6 @@ export default function FeedbackForm({
 
   return (
     <div className="fb">
-      <div className="fb-tools">
-        <button
-          type="button"
-          className="fb-tool"
-          onClick={() => wrapSelection("", "", "- ")}
-          title="Bullet list"
-        >
-          • List
-        </button>
-        <button
-          type="button"
-          className="fb-tool"
-          onClick={() => wrapSelection("**", "**")}
-          title="Bold"
-        >
-          <strong>B</strong>old
-        </button>
-        <span className="fb-hint">
-          Start a line with <code>-</code> for a bullet; wrap text in{" "}
-          <code>**</code> for bold.
-        </span>
-      </div>
-
       <textarea
         ref={taRef}
         className="fb-text"
@@ -231,8 +185,8 @@ export default function FeedbackForm({
       {!emailReady && (
         <p className="fb-hint">
           This opens a pre-filled mail in your own email app. Screenshots stay
-          in the box above — attach them in your mail client, or ask the
-          maintainer to switch on direct sending.
+          in the box above — attach them in your mail client, or ask Tonio to
+          switch on direct sending.
         </p>
       )}
 
