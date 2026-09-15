@@ -376,13 +376,13 @@ def complete_json(
             try:
                 _pacer(name).take(prompt_tokens + max_tokens)
                 use = model if (model and prefer and name in prefer) else None
-                if spec["kind"] == "anthropic":
-                    return _anthropic_call(
-                        name, system, payload, schema, max_tokens, model=use
-                    )
-                return _openai_call(
-                    name, system, payload, schema, max_tokens, model=use
-                )
+                call = _anthropic_call if spec["kind"] == "anthropic" else _openai_call
+                result = call(name, system, payload, schema, max_tokens, model=use)
+                if prefer:
+                    # A preferred call that quietly lands on a fallback provider
+                    # looks identical in the output, so say who answered.
+                    print(f"    {tag}: answered by {name}:{use or model_for(name)}")
+                return result
             except requests.HTTPError as exc:
                 code = exc.response.status_code if exc.response is not None else 0
                 if code == 429 and i < attempts - 1:

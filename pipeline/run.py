@@ -466,7 +466,11 @@ def build(
             {"id": g_i,
              "label": g["label"],
              "members": [
-                 {"en": pool[m]["headline_en"],
+                 # `id` is what `lead_id` refers to. Without it the model was
+                 # asked to name a member it had no handle for, and the code
+                 # silently fell back to the first member.
+                 {"id": m,
+                  "en": pool[m]["headline_en"],
                   "outlets": len({a["source_name"] for a in pool[m]["articles"]}),
                   "day_n": pool[m]["day_n"]}
                  for m in g["ids"]

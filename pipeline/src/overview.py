@@ -100,7 +100,7 @@ by what it says, not by the count alone.
 Return the entries you would put on the page, best first, at most 20. For each, \
 give the id, and for the top few a `why` of at most 12 words saying what earns \
 the position. Where an entry has several members, name the one member you would \
-show as `lead_id`."""
+show as `lead_id`, using that member's own `id`."""
 
 RANK_SCHEMA = {
     "type": "object",
@@ -161,7 +161,8 @@ def group_threads(cards: list[dict]) -> list[dict]:
 def rank_groups(entries: list[dict], limit: int = 20) -> list[dict]:
     """Order the running stories. Empty list on failure - the caller falls back.
 
-    `entries` are {"id": int, "members": [{"en":..., "outlets": int, "day_n": int}]}.
+    `entries` are {"id": int, "members": [{"id": int, "en":..., "outlets": int,
+    "day_n": int}]}; a row's `lead_id` names one member id.
     """
     if not entries:
         return []
