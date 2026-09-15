@@ -26,7 +26,13 @@ export default function Shell({
       <header className="masthead">
         <div className="masthead-top">
           <h1>{title}</h1>
-          {date && <div className="masthead-date">{date}</div>}
+          {date && (
+            <div className="masthead-date">
+              {/* European dd/mm/yyyy from the pipeline's ISO yyyy-mm-dd. A
+                  string reshuffle, so no timezone can shift the day. */}
+              {date.replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3/$2/$1")}
+            </div>
+          )}
         </div>
         {stats && stats.length > 0 ? (
           <div className="masthead-stats">
