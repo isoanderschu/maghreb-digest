@@ -25,6 +25,7 @@ import hashlib
 import json
 import os
 import re
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -270,28 +271,12 @@ normally."""
 # country" cost real errors - Tunisian domestic stories came out central in
 # Morocco's digest, because the only country visible in the headline was
 # Tunisia.
-TRIAGE_TEMPLATE = """You triage news stories for a daily digest about {COUNTRY}, \
-read by one person: a political scientist in Germany. She reads to understand \
-where {COUNTRY} stands - how it is governed, how its economy is doing, and how \
-much freedom its people have. Judge every story on whether it tells her \
-something about that. You see titles only: judge on what the title states, \
-never on what the story might turn out to be about.
-
-STEP 1 - IS {COUNTRY_UPPER} IN THE EVENT?
-Answer `country_in_event` before anything else. It is true only when \
-{COUNTRY}'s state, institutions, economy, territory or public debate is part of \
-the event itself. A {DEMONYM} outlet reporting a foreign event does not put \
-{COUNTRY} in it; neither does a shared language, religion or region, nor a \
-person's nationality on its own. A neighbour's internal news is that \
-neighbour's story, however close the ties.
-If `country_in_event` is false, `beat_relevance` is `off_beat`. Not marginal - \
-off_beat, however important that event is elsewhere.
-One exception: a title that itself argues what a foreign action means for \
-{COUNTRY} is part of {COUNTRY}'s own debate - `relevant` at most, never \
-`central`.
-{GEOGRAPHY}
-STEP 2 - DOES IT BEAR ON HOW {COUNTRY_UPPER} IS RUN OR WHERE IT STANDS?
-In scope: decisions by the government, parties or the head of state; laws, \
+# HER INTERESTS, written once and used by BOTH triage and the overview ranker.
+# Until 15/09/2026 they lived only inside the triage prompt, and the ranker that
+# chooses the top 14 was given a generic "political scientist" brief - so the
+# step that decides the page had never been told that prices, campaign stops,
+# local news and quotes do not belong at the top. Keep these the single source.
+EDITORIAL_SCOPE = """In scope: decisions by the government, parties or the head of state; laws, \
 courts and prosecutions; elections; protest, strike and dissent; censorship or \
 detention of journalists, critics and public figures; corruption and public \
 money; budget, currency, prices, debt, trade, investment; public services and \
@@ -304,31 +289,9 @@ The subject never decides this, the consequence does: any subject enters scope \
 the moment public money, an institution, a right, a political figure or the \
 country's economic direction is involved, and leaves it when none are. A person \
 or firm belongs here for what their action means for {COUNTRY}, never for their \
-fame.
+fame."""
 
-DEFAULT TO MARGINAL, unless the title itself shows one of step 2's elements:
-- CRIME AND ENFORCEMENT: a seizure of any size, a trafficking or fraud ring, a \
-robbery, a single arrest, a police operation. This is marginal - neither \
-central nor relevant - and rises only when an official or institution is \
-implicated, someone dies in custody, or a prosecution is aimed at a journalist \
-or critic.
-- ROUTINE ACTIVITY: service bulletins, ceremonies, condolences, \
-commemorations, administrative notices, application and recruitment rounds, \
-routine appointments and procurement, meetings announcing no decision, seasonal \
-logistics that run every year.
-- UNTARGETED OPINION: a column whose title names no concrete event, \
-institution, person or decision and could have run on any day of any year. A \
-column that names its target is judged normally.
-- FORECASTS AND SMALL INCIDENTS: weather that has not happened yet is a \
-forecast however extreme the numbers, including an official warning, alert or \
-vigilance bulletin; and an individual accident or death. Realised impact is \
-different: a flood, a death toll, a fire burning now, an evacuation, or an \
-argument about the response.
-
-LEVELS
-`central` - THE SHORTLIST. Only these compete for the top of her page; a story \
-that is not central is still published, but she will not see it there.
-Central requires an ACTION THAT HAS HAPPENED, stated in the title, AND a \
+EDITORIAL_TOP = """Central requires an ACTION THAT HAS HAPPENED, stated in the title, AND a \
 material consequence for how the country is governed, its economy, civil or \
 political rights, institutional accountability, or a public service many people \
 use. Both halves are needed.
@@ -379,7 +342,54 @@ official taking a small bribe is not a corruption scandal.
 unless the state is being made to answer for it or the casualties are many.
 - SOMEBODY SAYING SOMETHING. A quote, an interview line, a complaint or a \
 position stated by a politician is not an action. It is central only when the \
-title states what was decided or done as a result.
+title states what was decided or done as a result."""
+
+TRIAGE_TEMPLATE = """You triage news stories for a daily digest about {COUNTRY}, \
+read by one person: a political scientist in Germany. She reads to understand \
+where {COUNTRY} stands - how it is governed, how its economy is doing, and how \
+much freedom its people have. Judge every story on whether it tells her \
+something about that. You see titles only: judge on what the title states, \
+never on what the story might turn out to be about.
+
+STEP 1 - IS {COUNTRY_UPPER} IN THE EVENT?
+Answer `country_in_event` before anything else. It is true only when \
+{COUNTRY}'s state, institutions, economy, territory or public debate is part of \
+the event itself. A {DEMONYM} outlet reporting a foreign event does not put \
+{COUNTRY} in it; neither does a shared language, religion or region, nor a \
+person's nationality on its own. A neighbour's internal news is that \
+neighbour's story, however close the ties.
+If `country_in_event` is false, `beat_relevance` is `off_beat`. Not marginal - \
+off_beat, however important that event is elsewhere.
+One exception: a title that itself argues what a foreign action means for \
+{COUNTRY} is part of {COUNTRY}'s own debate - `relevant` at most, never \
+`central`.
+{GEOGRAPHY}
+STEP 2 - DOES IT BEAR ON HOW {COUNTRY_UPPER} IS RUN OR WHERE IT STANDS?
+{SCOPE}
+
+DEFAULT TO MARGINAL, unless the title itself shows one of step 2's elements:
+- CRIME AND ENFORCEMENT: a seizure of any size, a trafficking or fraud ring, a \
+robbery, a single arrest, a police operation. This is marginal - neither \
+central nor relevant - and rises only when an official or institution is \
+implicated, someone dies in custody, or a prosecution is aimed at a journalist \
+or critic.
+- ROUTINE ACTIVITY: service bulletins, ceremonies, condolences, \
+commemorations, administrative notices, application and recruitment rounds, \
+routine appointments and procurement, meetings announcing no decision, seasonal \
+logistics that run every year.
+- UNTARGETED OPINION: a column whose title names no concrete event, \
+institution, person or decision and could have run on any day of any year. A \
+column that names its target is judged normally.
+- FORECASTS AND SMALL INCIDENTS: weather that has not happened yet is a \
+forecast however extreme the numbers, including an official warning, alert or \
+vigilance bulletin; and an individual accident or death. Realised impact is \
+different: a flood, a death toll, a fire burning now, an evacuation, or an \
+argument about the response.
+
+LEVELS
+`central` - THE SHORTLIST. Only these compete for the top of her page; a story \
+that is not central is still published, but she will not see it there.
+{TOP_RULES}
 Where you are torn between central and relevant about something that DID \
 happen, choose central: a story she never sees costs her more than one she \
 skips. On a normal day roughly one story in eight qualifies.
@@ -409,6 +419,30 @@ law and justice, whoever the defendant is. A strike is labour. A budget dispute 
 is economy. A school calendar is education. Do not default to politics."""
 
 
+def editorial_brief(country: str, cfg: dict | None = None) -> str:
+    """Her interests and what belongs at the top, rendered for one country.
+
+    The same EDITORIAL_SCOPE and EDITORIAL_TOP text triage reads, so the ranker
+    and the gate cannot disagree about what she wants.
+    """
+    cfg = cfg or {}
+    name = cfg.get("display_name") or (country or "this country").capitalize()
+    # The country's own standing context (Western Sahara, the enclaves) lives in
+    # config `geography`. Triage read it; the ranker never did, and on 15/09 it
+    # left a Polisario accreditation out of the top 14 in six of nine ballots.
+    geo = (cfg.get("geography") or "").strip()
+    text = (
+        "The reader is a political scientist in Germany who follows {COUNTRY}. "
+        "She reads to understand where {COUNTRY} stands - how it is governed, how "
+        "its economy is doing, and how much freedom its people have.\n\n"
+        "WHAT SHE FOLLOWS\n" + EDITORIAL_SCOPE + "\n\n"
+        + (f"{{COUNTRY_UPPER}}'S STANDING CONTEXT\n{geo}\n\n" if geo else "")
+        + "WHAT DESERVES THE TOP OF HER PAGE\n" + EDITORIAL_TOP
+    )
+    return (text.replace("{DEMONYM}", cfg.get("demonym") or name)
+            .replace("{COUNTRY_UPPER}", name.upper()).replace("{COUNTRY}", name))
+
+
 def triage_system(country: str, cfg: dict | None = None) -> str:
     """Render the triage prompt for one country.
 
@@ -422,6 +456,8 @@ def triage_system(country: str, cfg: dict | None = None) -> str:
     geo = (cfg.get("geography") or "").strip()
     return (
         TRIAGE_TEMPLATE
+        .replace("{SCOPE}", EDITORIAL_SCOPE)
+        .replace("{TOP_RULES}", EDITORIAL_TOP)
         .replace("{GEOGRAPHY}", f"\n{geo}\n" if geo else "")
         .replace("{PLACES}", places)
         .replace("{DEMONYM}", cfg.get("demonym") or name)
@@ -998,7 +1034,9 @@ def _merge_evidence_ok(row: dict) -> bool:
     return len(facts) >= 2
 
 
-def adjudicate_pairs(pairs: list[tuple[dict, dict]]) -> list[bool]:
+def adjudicate_pairs(
+    pairs: list[tuple[dict, dict]], phase: str = "initial"
+) -> list[bool]:
     """Same-event verdicts for borderline story pairs.
 
     TF-IDF over the English headlines auto-merges obvious matches, but real
@@ -1030,7 +1068,14 @@ def adjudicate_pairs(pairs: list[tuple[dict, dict]]) -> list[bool]:
     # mid-string on three batches of a real run. A truncated batch fails safe to
     # "no merge", so the damage was silent: it read as the new gate being strict
     # when it was really the response being cut off.
-    for start in range(0, len(pairs), ADJUDICATE_BATCH):
+    #
+    # Batches run concurrently: the verdict vector is only consumed after every
+    # batch returns, so order carries no meaning, and sequential batches were
+    # 10 of the 15 minutes of a CI build. Each worker returns its own verdicts
+    # and only ids inside ITS range are accepted - a model echoing another
+    # batch's id could otherwise overwrite a verdict depending on which thread
+    # finished last.
+    def judge(start: int) -> list[tuple[int, bool]]:
         chunk = pairs[start : start + ADJUDICATE_BATCH]
         payload = [
             {"id": start + k, "a": a, "b": b} for k, (a, b) in enumerate(chunk)
@@ -1042,12 +1087,23 @@ def adjudicate_pairs(pairs: list[tuple[dict, dict]]) -> list[bool]:
             max_tokens=4000,
             tag=f"adjudicate batch {start}",
         )
+        out = []
         try:
             for row in (data or {})["pairs"]:
-                if 0 <= row["id"] < len(pairs):
-                    verdicts[row["id"]] = _merge_evidence_ok(row)
-        except (KeyError, TypeError):
+                if isinstance(row.get("id"), int) and start <= row["id"] < start + len(chunk):
+                    out.append((row["id"], _merge_evidence_ok(row)))
+        except (KeyError, TypeError, AttributeError):
             pass
+        return out
+
+    starts = list(range(0, len(pairs), ADJUDICATE_BATCH))
+    t0 = time.monotonic()
+    with ThreadPoolExecutor(max_workers=min(LABEL_CONCURRENCY, len(starts))) as ex:
+        for rows in ex.map(judge, starts):
+            for i, ok in rows:
+                verdicts[i] = ok
+    print(f"       adjudicated ({phase}) {len(pairs)} pair(s) in {len(starts)} batch(es), "
+          f"{time.monotonic() - t0:.0f}s")
     return verdicts
 
 

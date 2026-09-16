@@ -79,6 +79,13 @@ DEFAULT_CHAIN = "anthropic"
 TIMEOUT = 180  # DeepInfra cold starts have exceeded 120s
 
 
+# Which provider:model actually answered each tag, last time it was called. The
+# chain falls through silently, so a run that asked for Haiku and was served by
+# the next provider looks identical in the output - and an evaluation of "Haiku
+# vs Qwen" would then compare Qwen with Qwen.
+LAST_ANSWER: dict[str, str] = {}
+
+
 def chain() -> list[str]:
     """Providers to try, in order. Unknown names are dropped with a warning."""
     # `or DEFAULT_CHAIN`, not getenv's default argument. An unset GitHub Actions
@@ -354,6 +361,10 @@ def complete_json(
         head = [n for n in prefer if n in PROVIDERS and os.getenv(PROVIDERS[n]["key_env"])]
         names = head + [n for n in names if n not in head]
     if not names:
+        # Loud, because every caller degrades politely on None: a local run
+        # with DIGEST_LLM unset resolved to a keyless Anthropic-only chain and
+        # produced a whole overview from fallbacks without one error line.
+        print(f"    {tag}: no provider with a key in chain {chain()}; skipped")
         return None
 
     prompt_tokens = estimate_tokens(system) + estimate_tokens(
@@ -378,6 +389,7 @@ def complete_json(
                 use = model if (model and prefer and name in prefer) else None
                 call = _anthropic_call if spec["kind"] == "anthropic" else _openai_call
                 result = call(name, system, payload, schema, max_tokens, model=use)
+                LAST_ANSWER[tag] = f"{name}:{use or model_for(name)}"
                 if prefer:
                     # A preferred call that quietly lands on a fallback provider
                     # looks identical in the output, so say who answered.

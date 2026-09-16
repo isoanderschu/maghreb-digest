@@ -535,7 +535,9 @@ def merge_by_english(
             if (x, y) not in affirmed
         ]
         if implied:
-            extra = adjudicate_fn([(evidence(x), evidence(y)) for x, y in implied])
+            extra = adjudicate_fn(
+                [(evidence(x), evidence(y)) for x, y in implied], phase="revalidation"
+            )
             denied = {pair for pair, same in zip(implied, extra) if not same}
             if denied:
                 offenders: dict[int, int] = {}
