@@ -799,18 +799,3 @@ details.sweep[open] > summary::before { content: "▾ "; }
 /* A running story: the lead, with its other instalments folded underneath.
    Twenty separate Ceuta entries took a quarter of the shortlist on a real day;
    they are one story to the reader, so they are one block on the page. */
-.thread-more {
-  margin: -0.4rem 0 1.4rem 0;
-  font-size: 0.86rem;
-}
-.thread-more summary {
-  cursor: pointer;
-  color: var(--muted);
-}
-.thread-more ul {
-  margin: 0.5rem 0 0 0;
-  padding-left: 1.1rem;
-}
-.thread-more li {
-  margin: 0.25rem 0;
-}

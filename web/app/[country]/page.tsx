@@ -65,31 +65,15 @@ export default async function CountryPage({
           {items.length === 0 ? (
             <p className="empty">No stories passed the filters for this window.</p>
           ) : (
+            // One story per entry, never a folded "N more" group: folding put
+            // sixteen election stories under one campaign stop and hid them.
             items.map((item, i) => (
-              <div key={item.lead.id} className="thread">
-                <StoryBlock
-                  story={item.lead}
-                  digestDate={digest.digest_date}
-                  featured={i === 0}
-                />
-                {/* One running story, not N entries. Twenty separate Ceuta
-                    stories took a quarter of the shortlist on a real day. */}
-                {item.related.length > 0 && (
-                  <details className="thread-more">
-                    <summary>
-                      {item.label || "Also in this story"} — {item.related.length}{" "}
-                      more
-                    </summary>
-                    <ul>
-                      {item.related.map((r) => (
-                        <li key={r.id}>
-                          <a href={r.articles[0]?.url}>{r.headline_en}</a>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                )}
-              </div>
+              <StoryBlock
+                key={item.lead.id}
+                story={item.lead}
+                digestDate={digest.digest_date}
+                featured={i === 0}
+              />
             ))
           )}
         </section>
