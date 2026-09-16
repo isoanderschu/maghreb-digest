@@ -87,7 +87,11 @@ cmd_send() {
   } > "$prompt"
 
   echo "bridge: sending thread '$topic' to Codex (turn $num)…" >&2
-  "$CODEX" exec \
+  # BRIDGE_SEARCH=1 gives Codex live web search for research topics.
+  local search=()
+  [ "${BRIDGE_SEARCH:-0}" = "1" ] && search=(--search)
+  # ${arr[@]+...} because macOS bash 3.2 treats an empty array as unbound under set -u.
+  "$CODEX" ${search[@]+"${search[@]}"} exec \
     --cd "$REPO_ROOT" \
     --sandbox read-only \
     --output-last-message "$out" \
