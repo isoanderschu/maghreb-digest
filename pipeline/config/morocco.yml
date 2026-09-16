@@ -36,6 +36,19 @@ geography: >-
   another Moroccan state or public-policy involvement; ordinary local news there
   is Spanish news and country_in_event is false.
 
+# Front-page coverage caps (pipeline/src/overview.py). Not grouping: every story
+# still stands alone and competes on its own merit. One subject that dominates
+# the news for months must not fill the top 14 - Ceuta did, for most of summer
+# 2026. `max` applies to the 14 shown. `candidates` may reach the ranker, so the
+# ranker - not outlet attention - picks which two. Matched on literal terms in
+# the English headline and the lead article's own title. Deliberately ALL Ceuta
+# coverage, not only the migration crisis.
+overview_caps:
+  - name: Ceuta
+    max: 2
+    candidates: 8
+    terms: [Ceuta, Sebta, سبتة]
+
 # Relevance is handled at INTAKE wherever the outlet exposes structure, not by
 # filtering text afterwards. Measured on a real day, keyword filters misfire
 # badly in these languages: حفل means both "party" and "ceremony", so the King's
