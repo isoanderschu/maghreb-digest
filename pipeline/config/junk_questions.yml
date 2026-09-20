@@ -59,19 +59,28 @@ questions:
   - id: personal_post
     status: report
     ask: >-
-      Is this a personal post, classified advertisement, dating notice, or
-      discussion-forum message rather than journalism?
+      Is this user-generated content rather than journalism - something a
+      reader posted rather than something a newsroom reported?
 
+  # Category-first, but a death is not automatically junk - a minister's or a
+  # security chief's death is news. The rescue carries that.
   - id: obituary
     status: report
-    ask: >-
-      Is this a death notice, condolence message, or personal family
-      announcement?
+    ask: "Is this a death announcement, a condolence message, or a tribute?"
+    unless: >-
+      Did the person hold public office, or does the death itself raise a
+      question of policy, accountability or succession?
 
+  # Category-first with a rescue, because the boundary with the economy is
+  # thin: "fuel prices will not affect vegetable prices" is a cost-of-living
+  # story wearing consumer-advice clothes, and it was wrongly caught once.
   - id: lifestyle
     status: report
     ask: >-
-      Is this a recipe, beauty, fashion, wellness, or consumer-advice piece?
+      Is this a lifestyle, wellness, or consumer-advice piece?
+    unless: >-
+      Is it about prices, the cost of living, public health policy, or a
+      decision by a Moroccan institution?
 
   - id: video_only
     status: report
@@ -109,13 +118,23 @@ questions:
   # earns its place elsewhere, but here it had to be overridden explicitly.
   - id: sport
     status: report
-    ask: >-
-      Is this sports coverage - a match, competition, tournament, team,
-      athlete, coach, manager, club, federation, or sports official?
+    # BARE TERM. Same measurement as weather: the bare form recalls 98% of true
+    # sport against the enumeration's 32%, and costs 2 false positives in 90 -
+    # both of them institutional ("the Mohammed VI Foundation for Champion
+    # Athletes board approves...", "SNRT strengthens broadcasting rights
+    # protection"). That is exactly what the rescue below is for, and it is why
+    # sport can afford the bare term while technology cannot.
+    ask: "Is this about sport?"
+    # The rescue also has to name politics, for the same reason the celebrity
+    # rescue does. Fouzi Lekjaa runs the football federation AND holds the
+    # budget portfolio, so "À Ouarzazate, Lekjaa fixe les priorités du PAM à
+    # l'horizon 2031" - a party-political story - was dropped as sport the
+    # moment the ask became the bare term. A football figure doing politics is
+    # politics.
     unless: >-
       Does the story explicitly state that Moroccan public money, a Moroccan
-      ministry or institution, or hosting rights or stadium construction in
-      Morocco are involved?
+      ministry or institution, a political party, an election, or hosting
+      rights or stadium construction in Morocco are involved?
 
   - id: celebrity
     status: report
@@ -209,6 +228,13 @@ questions:
   # domestic election stories at risk, so this asks directly instead. Measured
   # over 13 days, SNRT's technology section produced 0 central stories in 51
   # articles, which is the strongest evidence any section gave us.
+  # DELIBERATELY NOT THE BARE TERM, and this is the counterexample that proves
+  # the rule. "Is this about technology?" recalls 96% but flags 9 of 90
+  # politics/economy/society articles, including the national police denying an
+  # intrusion into their systems (bare 0.91, this wording 0.29). Unlike sport,
+  # a large share of technology stories in Morocco ARE the story: digital
+  # policy, telecoms regulation, a state database. The category word is too
+  # generous when the category is not wholly unwanted.
   - id: technology
     status: report
     ask: >-
