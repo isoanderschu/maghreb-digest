@@ -40,9 +40,15 @@ questions:
 
   # ---- Single questions. No plausible rescue exists for these; a weather
   #      forecast is not secretly a policy story.
+  # Third enumeration leak in this file. "forecast, temperature report, storm
+  # warning" missed rainfall that had already fallen: "rainfall measurements
+  # recorded in 24 hours" scored 0.18, "Moroccan regions under weather
+  # fluctuations" 0.46. Ask the category.
   - id: weather
     status: report
-    ask: "Is this a weather forecast, temperature report, or storm warning?"
+    ask: >-
+      Is this about the weather - a forecast, current conditions, rainfall or
+      temperature measurements, a cold or heat wave, or a storm warning?
 
   - id: listing
     status: report
@@ -113,9 +119,14 @@ questions:
 
   - id: celebrity
     status: report
+    # Broadened after two near-misses at 0.56-0.58, both one step under the
+    # line: a Casablanca dance performance and a new TV drama opening the
+    # season. Concerts, exhibitions, performances and programme launches are
+    # the same category as festivals and awards.
     ask: >-
-      Is this about an entertainer, artist, celebrity or influencer - their
-      work, their private life, an awards show, or a festival?
+      Is this about entertainment or the arts - an entertainer, artist,
+      celebrity or influencer, a concert, exhibition, performance, festival,
+      awards show, or the launch of a film, series or programme?
     # The rescue names candidates and party figures explicitly. Without them
     # it failed twice on the same shape: an actress standing for the PJD, and
     # a PAM candidate touring Hay Hassani with the party programme, both read
@@ -145,9 +156,14 @@ questions:
     ask: >-
       Is this a crime, a police matter, or a court case involving private
       individuals rather than public figures?
+    # "Does this involve a public official" rescued everything, because every
+    # criminal case involves prosecutors and police. It has to be about WHO IS
+    # ACCUSED, not who is prosecuting: an arrest in Sala scored 0.87 with the
+    # rescue at 0.73 because one of the three detained was a RETIRED policeman.
     unless: >-
-      Does this involve a public official, a political figure, a journalist,
-      corruption, a protest, or a change in the law?
+      Is the person accused a serving public official, a politician, or a
+      journalist, or is this about corruption, a protest, or a change in the
+      law?
     state: title+description
 
   - id: promotion
@@ -238,8 +254,9 @@ questions:
   - id: feature
     status: report
     ask: >-
-      Is this a general feature or explainer about a trend, a phenomenon, or a
-      challenge, with no specific event, decision or actor?
+      Is this a general feature, explainer, or assessment of a sector's
+      potential, challenges or prospects, with no specific event, decision or
+      actor?
     # "by a named MOROCCAN institution", because EU eco-design rules are a
     # specific measure by a named institution and rescued a textile explainer
     # at 0.71. A foreign regulation explained for a Moroccan audience is still
@@ -249,6 +266,22 @@ questions:
     unless: >-
       Does it report a specific decision, measure, figure, or action by a named
       Moroccan institution?
+    state: title+description
+
+  # Administrative notices. "The diplomas are ready at Ibn Zohr University"
+  # scored under 0.25 on every existing question, because it is not a format
+  # any of them describe - it is an institution telling the public that a
+  # routine procedure has reached a routine stage. The rescue keeps a notice
+  # that is actually a policy change rather than an operational one.
+  - id: notice
+    status: report
+    ask: >-
+      Is this a routine administrative or service announcement - a deadline, an
+      opening time, a procedure, a document being ready, or an office
+      reopening?
+    unless: >-
+      Does it announce a change of rule, a new entitlement, a price, or a
+      decision that affects people beyond those using that one service?
     state: title+description
 
   # Foreign filler. Kept deliberately narrow: the rescue must be generous,
