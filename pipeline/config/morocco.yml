@@ -238,10 +238,37 @@ sources:
     gl: MA
     lang: ar
     alignment: state
+    # Exclusions chosen from a full census, not from a sample: every distinct
+    # SNRT article URL in 13 days of published digests (600+) was re-fetched
+    # and its articleSection joined to the relevance triage gave it. The
+    # denominator that matters is "of everything filed here, how much was ever
+    # central", and the site labels in BOTH languages, so each name needs both.
+    #
+    #   section              central  relevant  waste   n
+    #   تكنولوجيا/Technologie      0         4   67-83%  51   <- excluded
+    #   فن وثقافة/Art & Culture    0         4   70-81%  51   <- excluded
+    #   رياضة/Sport                0        20   63-69% 160   <- excluded
+    #   الأنشطة الملكية/royales    0         3   77-91%  24   <- Tonio's call
+    #   عالم/Monde                 2         3   68-82%  86   <- KEPT
+    #   إفريقيا/Africa             2         2      44%  10   <- KEPT
+    #   سياسة/Politique           23        27    5- 6%  53
+    #   اقتصاد/Economie           13        24    7-23%  45
+    #   مجتمع/Société             23        36   33-41% 115
+    #
+    # عالم and إفريقيا stay in despite 68-82% waste, and this is the whole
+    # argument for reading the denominator: they are where a Morocco story
+    # about the outside world gets filed. The four central ones they carried
+    # are the EU raising support for Morocco after Ceuta, Spain dismantling a
+    # smuggling network, Morocco at the African Union, and Sijilmassi's
+    # appointment as AU special envoy to the G20 - exactly the coverage this
+    # digest exists for. Dropping that section to save 80 filler articles a
+    # fortnight would be the Colombia mistake in a new costume.
     sections:
       from_jsonld: true
       exclude: [رياضة, sport, sports, "فن و ثقافة", "فن وثقافة", ثقافة, فن,
-                culture, "ذكاء اصطناعي", منوعات, مشاهير, موضة, صحة وجمال]
+                culture, "art & culture", "art et culture",
+                تكنولوجيا, technologie, technology, "ذكاء اصطناعي",
+                منوعات, مشاهير, موضة, "صحة وجمال", "صحة و جمال"]
 
   # Medi1 is an Angular SPA with an empty RSS and a "sitemap-news.xml" that
   # serves the app shell HTML. Google News is the only structured route in, and
