@@ -87,15 +87,29 @@ questions:
   # 0.64-0.87. "A national team is playing" is not a reason to run a story in
   # a political digest; public money, hosting rights and a scandal are. The
   # rescue now names only those.
+  #
+  # Round three added two more things, both from Tonio's reading. "Ancelotti
+  # responds to tax evasion accusations" scored 0.53 - just under - because the
+  # ask listed players and clubs but not coaches; managers and officials are
+  # named now. And "Super League: judiciary opens the door" scored 0.85 with
+  # the rescue at 0.71, because a European court ruling IS a governance
+  # decision about sport. The rescue is therefore anchored to MOROCCO: foreign
+  # sports governance is still foreign sport.
+  #
+  # And the rescue must demand that Morocco be STATED. Anchoring it to Morocco
+  # alone was not enough: the context line tells the model it is reading a
+  # Moroccan paper, so "Super League: the judiciary opens the door" scored 0.83
+  # on the rescue - it assumed the judiciary was Morocco's. The context line
+  # earns its place elsewhere, but here it had to be overridden explicitly.
   - id: sport
     status: report
     ask: >-
       Is this sports coverage - a match, competition, tournament, team,
-      athlete, club, or federation?
+      athlete, coach, manager, club, federation, or sports official?
     unless: >-
-      Does this involve hosting rights for a major tournament, stadium
-      construction or financing, public money, a government or ministry
-      decision, or a corruption, doping or governance investigation?
+      Does the story explicitly state that Moroccan public money, a Moroccan
+      ministry or institution, or hosting rights or stadium construction in
+      Morocco are involved?
 
   - id: celebrity
     status: report
@@ -125,9 +139,12 @@ questions:
 
   - id: crime
     status: report
+    # Enumerating "theft, assault, drug arrest" left homicide out, and a double
+    # murder referral scored 0.46 - under the line - for exactly that reason.
+    # Same leak as the sport ask had. Ask the category, not a list.
     ask: >-
-      Is this an ordinary criminal case - a theft, an assault, a drug arrest -
-      involving private individuals?
+      Is this a crime, a police matter, or a court case involving private
+      individuals rather than public figures?
     unless: >-
       Does this involve a public official, a political figure, a journalist,
       corruption, a protest, or a change in the law?
@@ -169,6 +186,69 @@ questions:
       Is the person speaking a government official, a minister, a party leader,
       a court, or a regulator, or does the story report a decision, a
       resignation, a protest, or a strike?
+    state: title+description
+
+  # Technology. The `foreign` question nearly catches these - Gemini scored
+  # 0.42 against a 0.60 threshold - but loosening `foreign` is what put
+  # domestic election stories at risk, so this asks directly instead. Measured
+  # over 13 days, SNRT's technology section produced 0 central stories in 51
+  # articles, which is the strongest evidence any section gave us.
+  - id: technology
+    status: report
+    ask: >-
+      Is this about a technology product, an AI model, software, an internet or
+      telecoms company, a gadget, or spaceflight?
+    unless: >-
+      Does this involve Moroccan digital policy, a Moroccan regulator, public
+      infrastructure in Morocco, or a Moroccan company or ministry?
+    state: title+description
+
+  # Research and discovery pieces. Genuine journalism, not her beat: an
+  # archaeological dig, a medical study, an academic finding. The rescue keeps
+  # it when the state is actually doing something - funding it, legislating on
+  # it, or responding to it.
+  #
+  # TRIED AND REVERTED: widening the ask to "a report, survey or ranking
+  # published by an institution or think tank" to catch a World Bank piece on
+  # "untapped potential". It caught that, and also caught "Anticorruption: four
+  # parties respond to Transparency Maroc" at 0.73 with the rescue at 0.39 -
+  # one point under the line - plus a coalition auditing party programmes and a
+  # barometer polling parties on family policy. Civil society measuring
+  # politicians during an election is the opposite of junk here.
+  #
+  # The cost of reverting is one surviving World Bank explainer. The cost of
+  # keeping it was anti-corruption coverage. Kept narrow. Note also that Tonio
+  # marked "Prosperity Index 2026: Morocco 76th globally" a MUST-SEE in August,
+  # so any future attempt at this needs to clear that case first.
+  - id: research
+    status: report
+    ask: >-
+      Is this about a scientific study, a medical or research finding, an
+      archaeological or historical discovery, or an academic paper?
+    unless: >-
+      Does it give Morocco a specific position, score or figure, or involve a
+      Moroccan government decision, public funding, or an official response?
+    state: title+description
+
+  # General-interest features about a phenomenon rather than a report of
+  # something that happened - "cyberbullying follows pupils home", "the
+  # challenge of the digital passport". The shape is an ordinary news article,
+  # so no format question sees it; what marks it is that there is no event and
+  # no actor.
+  - id: feature
+    status: report
+    ask: >-
+      Is this a general feature or explainer about a trend, a phenomenon, or a
+      challenge, with no specific event, decision or actor?
+    # "by a named MOROCCAN institution", because EU eco-design rules are a
+    # specific measure by a named institution and rescued a textile explainer
+    # at 0.71. A foreign regulation explained for a Moroccan audience is still
+    # an explainer. A story that reports an actual foreign decision - a vote on
+    # Ceuta, a recognition of the Sahara - does not trip the ask in the first
+    # place, because it has an event in it.
+    unless: >-
+      Does it report a specific decision, measure, figure, or action by a named
+      Moroccan institution?
     state: title+description
 
   # Foreign filler. Kept deliberately narrow: the rescue must be generous,
