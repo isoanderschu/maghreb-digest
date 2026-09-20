@@ -1,0 +1,197 @@
+"""The junk gate: Jev, asked a bank of narrow questions, at stage 5.
+
+Where it sits: after enrichment, before clustering. That is Tonio's choice and
+it is the first point where an article has a title, a description and a
+publisher section all at once.
+
+What it is NOT: a replacement for triage. Triage runs on clusters and produces
+the English headline the whole merge stage depends on; this runs on articles and
+only ever removes them. Measured 2026-09-20, the two cost about the same - Qwen
+triage ~$0.0045/day for 201 clusters in 7 batches of 30, Jev ~$0.0049/day for
+219 articles at ~527 tokens each. Cost is not the argument for this and should
+not be used as one.
+
+The safety properties, all of them deliberate:
+
+- Every question carries its own `status`. `report` records a would-be decision
+  and removes nothing. Only a question that has earned it individually gets
+  `exclude`. A question is never promoted because a sibling scored well - that
+  is exactly how the old format screen came to delete 5 of 16 must-sees.
+- Hard cases are two questions, not one adjective. `drop = ask AND NOT unless`,
+  evaluated in Python. When a drop is wrong, the record says which half
+  misfired.
+- Absence of evidence keeps the article. A failed call, a missing probability,
+  an empty title: all keep.
+- Every decision is recorded with the probabilities that produced it, so a
+  drop list can be judged by a human without re-running anything.
+"""
+from __future__ import annotations
+
+import json
+import os
+import threading
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+import yaml
+
+ENDPOINT = "https://ai-gateway.vercel.sh/v1/evaluate"
+MODEL = os.getenv("DIGEST_JUNK_MODEL", "typesafe-ai/jev")
+# The free gateway tier rate-limits per model and 429s hard: at 8 workers a
+# 301-story run lost 128 requests outright. Two workers with exponential
+# backoff completed the same run with zero errors. Purchased credits move the
+# team to the paid tier, which removes AI Gateway's limits.
+WORKERS = int(os.getenv("DIGEST_JUNK_WORKERS", "2"))
+MAX_DESC = 320
+
+_lock = threading.Lock()
+_stats = {"calls": 0, "errors": 0, "throttles": 0, "tokens": 0, "seconds": 0.0}
+
+
+def _key() -> str | None:
+    key = os.getenv("AI_GATEWAY_API_KEY")
+    if key:
+        return key
+    env = Path(__file__).resolve().parent.parent.parent / ".env"
+    if env.exists():
+        for line in env.read_text().splitlines():
+            if line.startswith("AI_GATEWAY_API_KEY="):
+                return line.split("=", 1)[1].strip()
+    return None
+
+
+def load_bank(path: Path | None = None) -> dict:
+    path = path or Path(__file__).resolve().parent.parent / "config" / "junk_questions.yml"
+    bank = yaml.safe_load(path.read_text())
+    d = bank.get("defaults") or {}
+    for q in bank["questions"]:
+        q.setdefault("threshold", d.get("threshold", 0.60))
+        q.setdefault("rescue_threshold", d.get("rescue_threshold", 0.40))
+        q.setdefault("state", d.get("state", "title"))
+        q.setdefault("status", "report")
+    return bank
+
+
+def _questions_payload(bank: dict, state_kind: str) -> dict:
+    """Jev answers every question in one call against one state. Questions are
+    grouped by which state they want, so an article costs at most two calls -
+    one on the title alone, one on title-plus-description - rather than one per
+    question."""
+    out = {}
+    for q in bank["questions"]:
+        if q["state"] != state_kind:
+            continue
+        out[q["id"]] = {"type": "boolean", "instructions": q["ask"].strip()}
+        if q.get("unless"):
+            out[q["id"] + "__unless"] = {
+                "type": "boolean",
+                "instructions": q["unless"].strip(),
+            }
+    return out
+
+
+def _evaluate(state: str, questions: dict, key: str, tries: int = 6) -> dict | None:
+    body = json.dumps({"model": MODEL, "state": state, "questions": questions}).encode()
+    delay = 2.0
+    started = time.time()
+    try:
+        for attempt in range(tries):
+            try:
+                req = urllib.request.Request(
+                    ENDPOINT, data=body,
+                    headers={"Authorization": f"Bearer {key}",
+                             "Content-Type": "application/json"},
+                )
+                with urllib.request.urlopen(req, timeout=90) as r:
+                    data = json.loads(r.read())
+                with _lock:
+                    _stats["calls"] += 1
+                    _stats["tokens"] += data.get("usage", {}).get("inputTokens", 0)
+                return {k: v.get("probability") for k, v in data["answers"].items()}
+            except urllib.error.HTTPError as exc:
+                if attempt == tries - 1:
+                    break
+                if exc.code == 429:
+                    with _lock:
+                        _stats["throttles"] += 1
+                    time.sleep(delay)
+                    delay = min(delay * 2, 30)
+                else:
+                    time.sleep(2)
+            except Exception:
+                if attempt == tries - 1:
+                    break
+                time.sleep(2)
+        with _lock:
+            _stats["errors"] += 1
+        return None
+    finally:
+        with _lock:
+            _stats["seconds"] += time.time() - started
+
+
+def _state_for(item: dict, kind: str) -> str:
+    title = (item.get("title") or "").strip()
+    if kind == "title":
+        return title
+    desc = (item.get("summary") or item.get("body") or "").strip()[:MAX_DESC]
+    # A description that merely repeats the headline adds nothing and costs
+    # tokens; several of these outlets emit exactly that.
+    if desc and desc[:60].lower() == title[:60].lower():
+        desc = ""
+    section = (item.get("section") or "").strip()
+    parts = [title]
+    if desc:
+        parts.append(desc)
+    if section:
+        parts.append(f"(publisher section: {section})")
+    return "\n".join(parts)
+
+
+def judge(item: dict, bank: dict, key: str) -> dict:
+    """Every question's verdict for one article. Never raises."""
+    probs: dict = {}
+    for kind in ("title", "title+description"):
+        questions = _questions_payload(bank, kind)
+        if not questions:
+            continue
+        state = _state_for(item, kind)
+        if not state.strip():
+            continue
+        got = _evaluate(state, questions, key)
+        if got:
+            probs.update(got)
+
+    fired, would_drop, dropped = [], [], []
+    for q in bank["questions"]:
+        p = probs.get(q["id"])
+        if p is None:
+            continue                      # no evidence: never a reason to drop
+        if p < q["threshold"]:
+            continue
+        rescue = probs.get(q["id"] + "__unless")
+        if q.get("unless"):
+            if rescue is None or rescue >= q["rescue_threshold"]:
+                continue                  # rescued, or nothing to rescue with
+        fired.append(q["id"])
+        (dropped if q["status"] == "exclude" else would_drop).append(q["id"])
+    return {
+        "probs": probs,
+        "fired": fired,          # matched, whatever the status
+        "would_drop": would_drop,  # matched, but the question is report-only
+        "drop": dropped,         # matched, and the question is allowed to act
+    }
+
+
+def stats() -> str:
+    s = _stats
+    if not s["calls"] and not s["errors"]:
+        return "junk gate: not used"
+    n = s["calls"] + s["errors"]
+    return (
+        f"junk gate: {s['calls']}/{n} calls ok, {s['errors']} failed, "
+        f"{s['throttles']} throttles, {s['tokens']} tokens "
+        f"(${s['tokens'] / 1e6 * 0.042:.4f}), {s['seconds'] / max(n, 1):.1f}s avg"
+    )

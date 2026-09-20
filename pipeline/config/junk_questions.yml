@@ -1,0 +1,148 @@
+# The junk question bank, asked of Jev at stage 5 - after enrichment, before
+# clustering. Edit this file to change the questions; nothing else needs to
+# change.
+#
+# TWO RULES THAT MAKE THIS SAFE, both learned from failures in this repo:
+#
+# 1. STATUS IS PER QUESTION. A question starts at `report`, which records what
+#    it would have done and removes nothing. It moves to `exclude` only on its
+#    own evidence, never because a sibling question earned it. The old format
+#    screen let one category's accuracy license the whole set and it deleted 5
+#    of Tonio's 16 must-sees.
+#
+# 2. HARD CASES ARE SPLIT IN TWO, never packed into one adjective. "Is this a
+#    ROUTINE match report" puts the entire editorial judgement on one word the
+#    model has to weigh. Instead ask the plain question, then ask separately
+#    for the thing that rescues it, and combine them in Python where the logic
+#    is inspectable and testable:
+#
+#        drop  <=>  p(ask) >= threshold  AND  p(unless) < rescue_threshold
+#
+#    When a drop is wrong we can see WHICH half misfired. With one question we
+#    would only see a wrong number.
+#
+# Absence of evidence never drops: a failed call, an empty title or a missing
+# probability keeps the article.
+
+defaults:
+  threshold: 0.60        # how sure the model must be that this IS the pattern
+  rescue_threshold: 0.40 # a rescue this weak no longer saves the article
+  state: title           # title | title+description
+
+questions:
+
+  # ---- Single questions. No plausible rescue exists for these; a weather
+  #      forecast is not secretly a policy story.
+  - id: weather
+    status: report
+    ask: "Is this a weather forecast, temperature report, or storm warning?"
+
+  - id: listing
+    status: report
+    ask: >-
+      Is this a listing rather than a report - prayer times, a horoscope, a TV
+      or radio schedule, a sports fixture calendar, or an events diary?
+
+  - id: personal_post
+    status: report
+    ask: >-
+      Is this a personal post, classified advertisement, dating notice, or
+      discussion-forum message rather than journalism?
+
+  - id: obituary
+    status: report
+    ask: >-
+      Is this a death notice, condolence message, or personal family
+      announcement?
+
+  - id: lifestyle
+    status: report
+    ask: >-
+      Is this a recipe, beauty, fashion, wellness, or consumer-advice piece?
+
+  - id: video_only
+    status: report
+    ask: >-
+      Is this only a photo gallery or a video clip, with no written reporting?
+
+  # ---- Pairs. `ask` is the junk pattern; `unless` is the thing that makes an
+  #      instance of that pattern worth keeping. Both are plain questions.
+
+  - id: sport
+    status: report
+    ask: "Is this a match result, fixture, score, or player transfer?"
+    unless: >-
+      Does this involve the World Cup, the Africa Cup of Nations, hosting
+      rights, stadium construction, a national team, a sports federation, or
+      public money for sport?
+
+  - id: celebrity
+    status: report
+    ask: >-
+      Is this about an entertainer, artist, celebrity or influencer - their
+      work, their private life, an awards show, or a festival?
+    # The rescue names candidates and party figures explicitly. Without them
+    # it failed twice on the same shape: an actress standing for the PJD, and
+    # a PAM candidate touring Hay Hassani with the party programme, both read
+    # as celebrity at 0.56-0.67 with the rescue at 0.15-0.26. A campaigning
+    # politician is a public figure doing politics, not a celebrity.
+    unless: >-
+      Does this involve the King, the royal family, a minister, a government
+      official, an election candidate, a political party, or a court case?
+
+  # Gravity is the rescue, exactly as Tonio put it: a crash is filler until it
+  # kills people or implicates someone with a duty to prevent it.
+  - id: accident
+    status: report
+    ask: >-
+      Is this a road accident, fire, drowning, building collapse, or similar
+      mishap?
+    unless: >-
+      Did it kill or injure many people, or does it raise a question of
+      official responsibility, negligence, or public safety policy?
+    state: title+description
+
+  - id: crime
+    status: report
+    ask: >-
+      Is this an ordinary criminal case - a theft, an assault, a drug arrest -
+      involving private individuals?
+    unless: >-
+      Does this involve a public official, a political figure, a journalist,
+      corruption, a protest, or a change in the law?
+    state: title+description
+
+  - id: promotion
+    status: report
+    ask: >-
+      Is this promoting a company's own product, service, launch, award, or
+      partnership?
+    unless: >-
+      Is a public institution, a regulator, public money, or a change of
+      ownership of a major company involved?
+    state: title+description
+
+  # Religion is a live policy area here - the Habous ministry runs the mosques -
+  # so the devotional content is junk and the governance of it is not.
+  - id: devotional
+    status: report
+    ask: >-
+      Is this religious instruction, a sermon, or devotional content?
+    unless: >-
+      Does this involve the state, a ministry, public funding, or a dispute
+      over religious freedom?
+
+  # Foreign filler. Kept deliberately narrow: the rescue must be generous,
+  # because this is the question with the most to lose - a foreign government
+  # recognising Moroccan sovereignty over the Sahara is the single most
+  # important thing that can happen in this digest.
+  - id: foreign
+    status: report
+    ask: >-
+      Is this about events in another country, with no Moroccan institution,
+      citizen, territory or interest involved?
+    unless: >-
+      Does this touch Morocco, Moroccans abroad, Western Sahara, Ceuta or
+      Melilla, migration to Europe, or a foreign government's position on any
+      of these?
+    state: title+description
