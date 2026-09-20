@@ -14,6 +14,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import feedparser
+
+import browser
 import requests
 
 UA = (
@@ -256,12 +258,30 @@ def _parse_xml(content: bytes):
         return None
 
 
+def _get_bytes(source: dict, url: str) -> bytes | None:
+    """Feed/sitemap body, with a browser retry for sources that need one.
+
+    Measured from a GitHub runner on 2026-09-20: snrtnews.com/sitemap-news.xml
+    and yabiladi.com/rss both answer 403 to `requests` and 200 to Chromium from
+    the same IP - they fingerprint the client, not the address. Sources carrying
+    `browser: true` therefore get a second attempt through browser.py, which
+    returns None when Chromium is unavailable, so a machine without it behaves
+    exactly as before and falls through to `fallback_method`.
+    """
+    r = _get(url)
+    if r is not None and not browser._is_challenge(r.text[:4000]):
+        return r.content
+    if source.get("browser"):
+        return browser.fetch_bytes(url)
+    return r.content if r is not None else None
+
+
 @adapter("rss")
 def fetch_rss(source, window_hours):
-    r = _get(source["url"])
-    if r is None:
+    raw = _get_bytes(source, source["url"])
+    if raw is None:
         return []
-    feed = feedparser.parse(r.content)
+    feed = feedparser.parse(raw)
     out = []
     for e in feed.entries:
         published = _parse_dt(
@@ -408,10 +428,10 @@ def fetch_sitemap_news(source, window_hours):
     to lastmod and leave the title empty, which enrichment fills from og:title
     exactly as it does for sitemap_index sources.
     """
-    r = _get(source["url"])
-    if r is None:
+    raw = _get_bytes(source, source["url"])
+    if raw is None:
         return []
-    root = _parse_xml(r.content)
+    root = _parse_xml(raw)
     if root is None:
         return []
     img_ns = "{http://www.google.com/schemas/sitemap-image/1.1}"
@@ -776,5 +796,12 @@ def fetch_source(source: dict, window_hours: int) -> list[dict]:
         it["enrich_mode"] = source.get(
             "enrich", "resolve_only" if it.get("via_gnews") else "full"
         )
+        # Carried per ITEM, not read from config at enrichment time, for the
+        # same reason enrich_mode is. Note this stays TRUE for Google News
+        # items: the reason `resolve_only` exists is that a tier-C publisher's
+        # page cannot be fetched at all, and for a browser source that is no
+        # longer true. SNRT is discovered through Google News because its feeds
+        # are hard-blocked, and then read directly once the link resolves.
+        it["browser"] = bool(source.get("browser"))
         out.append(it)
     return out

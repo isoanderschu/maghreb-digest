@@ -127,9 +127,15 @@ sources:
   # threads ("Foyer famille", "Tout plaquer pour aller au Maroc"), prayer times
   # for Dublin and Verdun, "Programme TV Maroc", a member profile and forum
   # photos. Re-verify with the same comparison before widening it again.
+  # A browser DOES reach yabiladi.com/rss (403 to requests, 200 to Chromium),
+  # but that changes nothing: the feed is broken at the publisher and returns
+  # 3 items against the 32 Google News finds. Verified twice, a month apart.
+  # Browser enrichment is on, so its article pages now yield body text and
+  # images instead of a bare Google News headline.
   - id: yabiladi
     name: Yabiladi
     method: gnews
+    browser: true
     query: site:yabiladi.com/articles
     hl: fr
     gl: MA
@@ -196,16 +202,46 @@ sources:
   # (their server, not ours). So: keep the correct primary route, and let
   # `fallback_method` carry the source on Google News until they fix it - the
   # same arrangement L'Économiste has for its Cloudflare challenge.
+  # SNRT via its own news sitemap again, through a headless browser.
+  #
+  # Measured from a GitHub runner 2026-09-20: every snrtnews.com route - the
+  # sitemap, the RSS, an article page, even the homepage - answers 403 with a
+  # Cloudflare interstitial to `requests`, and 200 to Chromium from the SAME
+  # IP. It fingerprints the client, not the address. My laptop is refused too,
+  # so this was never the datacenter-IP problem L'Economiste has.
+  #
+  # Why it is worth a browser: SNRT was our worst source by a distance - 304
+  # articles per six days, 61% of its stories marginal or off_beat, 11 page
+  # slots - precisely because nothing could filter it. Its URLs are
+  # /[lang]/article/<id> with no section segment (checked against all 682 SNRT
+  # URLs in 13 days of published digests) and Google News exposes no sections.
+  # The article pages, however, carry a JSON-LD articleSection: سياسة, رياضة,
+  # مجتمع, اقتصاد, فن وثقافة. enrich.py reads it, run.py applies this spec
+  # after enrichment - it cannot be known at fetch time.
+  #
+  # gnews stays as the fallback, so a Cloudflare change degrades this source to
+  # exactly what it was this morning rather than to nothing.
+  #
+  # Discovery stays on Google News, and that is not laziness: through a browser
+  # context that has ALREADY cleared the challenge (homepage 200), both
+  # snrtnews.com/sitemap-news.xml and /rss.xml still answer 403, while
+  # /robots.txt and article pages answer 200. Their feed endpoints are walled
+  # harder than their articles. So we discover through Google News and read the
+  # article page directly once the link resolves - which is also where the
+  # section lives.
   - id: snrt
     name: SNRT News
-    method: sitemap_news
-    url: https://snrtnews.com/sitemap-news.xml
-    fallback_method: gnews
+    method: gnews
+    browser: true
     query: site:snrtnews.com
     hl: ar
     gl: MA
     lang: ar
     alignment: state
+    sections:
+      from_jsonld: true
+      exclude: [رياضة, sport, sports, "فن و ثقافة", "فن وثقافة", ثقافة, فن,
+                culture, "ذكاء اصطناعي", منوعات, مشاهير, موضة, صحة وجمال]
 
   # Medi1 is an Angular SPA with an empty RSS and a "sitemap-news.xml" that
   # serves the app shell HTML. Google News is the only structured route in, and

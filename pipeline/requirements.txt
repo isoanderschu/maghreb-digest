@@ -11,3 +11,9 @@ certifi>=2024.2
 cryptography>=41.0
 # trafilatura intentionally removed: it wedged the pipeline in
 # main_extractor._extract, holding the GIL. See enrich.enrich_item.
+# Headless Chromium, for the two publishers that 403 every scripted client
+# but answer a real browser engine from the same IP (SNRT, Yabiladi). See
+# pipeline/src/browser.py for the measurements. Optional at runtime: browser.py
+# reports itself unavailable and every caller falls back, so a checkout without
+# `playwright install chromium` behaves exactly as it did before.
+playwright>=1.47

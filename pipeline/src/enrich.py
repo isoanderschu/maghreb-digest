@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import json
 import re
+
+import browser
 import sys
 import time
 from collections import defaultdict
@@ -213,7 +215,14 @@ def resolve_gnews_url(gnews_url: str) -> str | None:
             st["enabled"] = False
 
 
-def _fetch_html(url: str) -> str | None:
+def _is_challenge(html: str) -> bool:
+    """A Cloudflare interstitial, not the page. Checked before the browser
+    fallback so a 200 carrying a stub does not count as success - several of
+    these hosts answer 200 with "Un instant..." rather than 403."""
+    return browser._is_challenge(html[:4000])
+
+
+def _fetch_html(url: str, use_browser: bool = False) -> str | None:
     """Fetch a page with a TOTAL byte and time bound. None on any failure.
 
     Tries `requests` first, then falls back to `urllib` on failure. This is not
@@ -226,9 +235,21 @@ def _fetch_html(url: str) -> str | None:
     The fallback recovers those without a heavier scraping dependency.
     """
     html = _fetch_requests(url)
-    if html is not None:
+    if html is not None and not _is_challenge(html):
         return html
-    return _fetch_urllib(url)
+    alt = _fetch_urllib(url)
+    if alt is not None and not _is_challenge(alt):
+        return alt
+    # Both plain clients were refused or handed back an interstitial. A source
+    # marked `browser: true` gets one more try with a real engine, which is the
+    # only thing SNRT and Yabiladi accept. Everything else keeps the old
+    # behaviour exactly, including returning a challenge page rather than None
+    # - some callers only want og:image and a stub is no worse than nothing.
+    if use_browser:
+        rendered = browser.fetch(url)
+        if rendered is not None:
+            return rendered
+    return html if html is not None else alt
 
 
 def _fetch_requests(url: str) -> str | None:
@@ -299,16 +320,37 @@ def enrich_item(item: dict) -> dict:
             item["url"] = url = resolved
             item["resolved"] = True
 
-    # Measured: fetching a Cloudflare-blocked host costs ~40s per article and
-    # returns nothing. Skipping it took the Morocco run from >15min to ~1min.
-    if item.get("enrich_mode") == "resolve_only":
+    # A browser source is the exception to resolve_only. That mode exists
+    # because a tier-C publisher's page cannot be fetched at all, so trying is
+    # 40 slow seconds for nothing - but SNRT's pages DO answer Chromium, and
+    # they are the only place its section is written down. Discovery still goes
+    # through Google News (its sitemap and RSS are 403 even through a cleared
+    # browser context; only article pages and robots.txt answer), so this is
+    # the one path to that metadata. Guarded on the link having actually
+    # resolved: fetching a news.google.com redirect gains nothing.
+    if item.get("browser") and browser.available() and "news.google." not in url:
+        pass
+    elif item.get("enrich_mode") == "resolve_only":
         item.setdefault("body", item.get("summary", ""))
         return item
 
-    html = _fetch_html(url)
+    html = _fetch_html(url, use_browser=bool(item.get("browser")))
     if html is None:
         return item
     ld = _jsonld(html)
+
+    # The section, where the page carries one. SNRT publishes every article at
+    # /[lang]/article/<id> with no section in the URL and no section in any feed
+    # we can reach, so its JSON-LD articleSection is the ONLY structural handle
+    # that source gives us - and it is a good one (سياسة / رياضة / مجتمع /
+    # اقتصاد / فن وثقافة). run.py applies the source's own include/exclude spec
+    # to this after enrichment, because it cannot be known at fetch time.
+    if not item.get("section"):
+        sec = ld.get("articleSection") or _meta(html, "article:section")
+        if isinstance(sec, list):
+            sec = sec[0] if sec else None
+        if isinstance(sec, str) and sec.strip():
+            item["section"] = sec.strip()[:60]
 
     if not item.get("title"):
         item["title"] = (
