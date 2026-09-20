@@ -14,6 +14,7 @@ import faulthandler
 import json
 import os
 import sys
+import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -33,6 +34,7 @@ from cluster import (  # noqa: E402
 )
 from enrich import enrich_all  # noqa: E402
 import browser  # noqa: E402
+import junkgate  # noqa: E402
 import fetch as fetch_mod  # noqa: E402
 from fetch import fetch_source  # noqa: E402
 from label import MODEL as LABEL_MODEL  # noqa: E402
@@ -225,6 +227,47 @@ def build(
             )
         items = kept_late
     print(f"       {browser.status()}")
+
+    # ---- The junk gate. Jev, asked a bank of narrow questions, one article at
+    # a time. See pipeline/config/junk_questions.yml for the bank and
+    # pipeline/src/junkgate.py for why it is shaped the way it is.
+    #
+    # DIGEST_JUNK_MODE: off | report | drop. `report` is the default and runs
+    # every question while removing nothing, which is the only way to learn
+    # what a question does to a real day before trusting it. Even in `drop`,
+    # a question removes articles only once its own `status` in the bank has
+    # been set to `exclude` - the mode is a second switch on top of that, not
+    # a replacement for it.
+    #
+    # It never breaks the digest: a missing key, a failed call or an empty
+    # title all keep the article.
+    junk_mode = (os.getenv("DIGEST_JUNK_MODE") or "report").strip().lower()
+    if junk_mode != "off" and items:
+        key = junkgate._key()
+        if not key:
+            print("       junk gate: skipped (no AI_GATEWAY_API_KEY)")
+        else:
+            bank = junkgate.load_bank()
+            t_junk = time.time()
+            def _judge(it: dict) -> None:
+                it["junk"] = junkgate.judge(it, bank, key)
+            with ThreadPoolExecutor(junkgate.WORKERS) as pool:
+                list(pool.map(_judge, items))
+            fired = Counter(q for it in items for q in it["junk"]["fired"])
+            would = sum(1 for it in items if it["junk"]["fired"])
+            print(f"       {junkgate.stats()} in {time.time() - t_junk:.0f}s")
+            if fired:
+                detail = ", ".join(f"{q} {n}" for q, n in fired.most_common())
+                print(f"       junk gate: {would} of {len(items)} matched ({detail})")
+            if junk_mode == "drop":
+                before = len(items)
+                removed = [it for it in items if it["junk"]["drop"]]
+                items = [it for it in items if not it["junk"]["drop"]]
+                for it in removed:
+                    junk.setdefault("jev:" + it["junk"]["drop"][0], []).append(it)
+                junk_total += len(removed)
+                print(f"       junk gate: REMOVED {before - len(items)} "
+                      f"(questions at status=exclude only)")
 
     # Second pass at the junk filter, now that sitemap sources have their
     # og:title.

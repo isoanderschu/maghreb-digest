@@ -100,6 +100,12 @@ jobs:
 
       - name: Build digest
         env:
+          # The junk gate (pipeline/src/junkgate.py). `report` runs every
+          # question and removes nothing, which is how a question earns the
+          # right to remove anything. Switch to `drop` only once individual
+          # questions in junk_questions.yml carry status: exclude.
+          DIGEST_JUNK_MODE: ${{ vars.DIGEST_JUNK_MODE || 'report' }}
+          AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           # X commentary layer. Absent, the digest still publishes: run.py logs
           # "x: skipped" and every story simply has no posts attached.
