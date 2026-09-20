@@ -180,7 +180,21 @@ def build(
         for it in items:
             it.setdefault("body", it.get("summary", ""))
 
-    # Second pass, now that sitemap sources have their og:title.
+    # Second pass at the URL gate. Google News items arrive as
+    # news.google.com/rss/articles/CBMi... redirects, so the pass above matched
+    # nothing on them - the publisher's own path, which is the only thing these
+    # patterns can read, did not exist yet. Enrichment has now replaced the URL
+    # with the resolved one, so the same patterns finally see something.
+    # Measured on 2026-09-20: gate 0 dropped 3 of 366 articles, while 13
+    # Yabiladi forum, album, profile and prayer-time pages went through to the
+    # published digest with their category sitting in plain sight in the URL.
+    items, dropped_late = gate_0(items, cfg.get("exclude_url_patterns", []))
+    if dropped_late:
+        dropped.extend(dropped_late)
+        print(f"       post-enrich URL gate: dropped {len(dropped_late)}")
+
+    # Second pass at the junk filter, now that sitemap sources have their
+    # og:title.
     items, junk2 = partition(items)
     for reason, rows in junk2.items():
         junk.setdefault(reason, []).extend(rows)

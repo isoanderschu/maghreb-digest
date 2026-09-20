@@ -119,10 +119,18 @@ sources:
   # Yabiladi's own RSS broke at source in Aug 2026: /rss returns exactly one
   # item and /feed returns zero, while the site publishes normally. Verified
   # live, not our parser. Google News is the fallback until their feed heals.
+  # The query is path-narrowed to /articles because Yabiladi is a portal, not
+  # only a newsroom: it also hosts a discussion forum, member profiles, photo
+  # albums, prayer timetables and TV listings, all indexed by Google News under
+  # the same domain. Measured 2026-09-20, `site:yabiladi.com` returned 49 items
+  # and `site:yabiladi.com/articles` 32; all 17 it drops are junk - forum
+  # threads ("Foyer famille", "Tout plaquer pour aller au Maroc"), prayer times
+  # for Dublin and Verdun, "Programme TV Maroc", a member profile and forum
+  # photos. Re-verify with the same comparison before widening it again.
   - id: yabiladi
     name: Yabiladi
     method: gnews
-    query: site:yabiladi.com
+    query: site:yabiladi.com/articles
     hl: fr
     gl: MA
     lang: fr
@@ -204,6 +212,11 @@ sources:
   # what it carries is ~90% foreign video segments (Senegal, Ebola, Dubai...).
   # Kept because it costs almost nothing and occasionally carries a domestic
   # item; triage marks the foreign copy off_beat. A real fix needs Playwright.
+  # OFF 2026-09-20 at Tonio's instruction: no video in the digest. Measured that
+  # day, Medi1 supplied 35 of 366 articles and 21 of 21 video segments in the
+  # published Morocco digest - every video item came from here. The config note
+  # below was always true; we were keeping a ~90% foreign-video source for the
+  # occasional domestic item and paying for it in junk.
   - id: medi1
     name: Medi1 TV
     method: gnews
@@ -212,6 +225,7 @@ sources:
     gl: MA
     lang: fr
     alignment: state
+    active: false
 
   # MAP returns ~1 usable item/day: Cloudflare-blocked and barely indexed by
   # Google News. Off until there is a working route to it.
@@ -240,6 +254,18 @@ exclude_url_patterns:
   - lifestyle
   - videos
   - sport.le360.ma
+  # Yabiladi portal sections. These reach us through Google News, so they were
+  # invisible until the URL gate started running a second time after
+  # enrichment - see pipeline/run.py. Kept alongside the path-narrowed query
+  # above: the query is Google's best effort, this is the backstop.
+  - forum
+  - albums
+  - profil
+  - prieres
+  # Medi1's video path. Inert while that source is off; costs nothing and no
+  # other Moroccan outlet files under this segment (checked across all three
+  # published digests).
+  - reportage
 
 # ---- X / Twitter. Commentary attached to stories, never stories of its own.
 #
