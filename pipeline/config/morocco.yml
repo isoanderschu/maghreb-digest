@@ -262,6 +262,12 @@ exclude_url_patterns:
   - albums
   - profil
   - prieres
+  # SNRT's two non-article paths. Everything else it publishes is
+  # /[lang]/article/<id> with no section segment at all - checked across all
+  # 682 SNRT URLs in 13 days of published digests - so these are the only
+  # structural handle that source gives us.
+  - horaire-priere
+  - agenda
   # Medi1's video path. Inert while that source is off; costs nothing and no
   # other Moroccan outlet files under this segment (checked across all three
   # published digests).
