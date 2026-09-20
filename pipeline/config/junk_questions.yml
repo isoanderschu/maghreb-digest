@@ -24,6 +24,13 @@
 # Absence of evidence never drops: a failed call, an empty title or a missing
 # probability keeps the article.
 
+# Prepended to every state. Without it the model has no idea these headlines
+# come from a Moroccan newsroom writing for Moroccan readers, so "Législatives:
+# la prolifération des tracts électoraux" reads as an election in an unnamed
+# country and scored 0.75 on the foreign question. A Moroccan paper covering
+# Morocco almost never writes the word "Morocco".
+context: "A headline from a Moroccan news outlet, written for readers in Morocco."
+
 defaults:
   threshold: 0.60        # how sure the model must be that this IS the pattern
   rescue_threshold: 0.40 # a rescue this weak no longer saves the article
@@ -68,13 +75,27 @@ questions:
   # ---- Pairs. `ask` is the junk pattern; `unless` is the thing that makes an
   #      instance of that pattern worth keeping. Both are plain questions.
 
+  # Both halves were wrong in the first version, in opposite directions.
+  #
+  # The ask enumerated four things - result, fixture, score, transfer - so
+  # anything sporting that was none of them scored near zero: a Belgian-league
+  # player hospitalised with a head injury got 0.15, Zidane naming his France
+  # squad got 0.08. Enumerations leak. The ask is now the broad category.
+  #
+  # The rescue said "a national team", and Morocco's Davis Cup team is a
+  # national team, so four consecutive tennis reports were rescued at
+  # 0.64-0.87. "A national team is playing" is not a reason to run a story in
+  # a political digest; public money, hosting rights and a scandal are. The
+  # rescue now names only those.
   - id: sport
     status: report
-    ask: "Is this a match result, fixture, score, or player transfer?"
+    ask: >-
+      Is this sports coverage - a match, competition, tournament, team,
+      athlete, club, or federation?
     unless: >-
-      Does this involve the World Cup, the Africa Cup of Nations, hosting
-      rights, stadium construction, a national team, a sports federation, or
-      public money for sport?
+      Does this involve hosting rights for a major tournament, stadium
+      construction or financing, public money, a government or ministry
+      decision, or a corruption, doping or governance investigation?
 
   - id: celebrity
     status: report
@@ -131,6 +152,24 @@ questions:
     unless: >-
       Does this involve the state, a ministry, public funding, or a dispute
       over religious freedom?
+
+  # Reaction pieces. Tonio has flagged this shape repeatedly - "professionals
+  # complain", "an academic says", "citizens appreciate the new clock" - and it
+  # is not caught by any format question, because the format is a normal news
+  # article. What makes it filler is that nothing happened: someone was asked
+  # what they thought. The rescue keeps it when the person reacting is the one
+  # with the power to act.
+  - id: reaction
+    status: report
+    ask: >-
+      Is this mainly people's opinions, reactions or comments - a vox pop, an
+      expert's view, an interest group's complaint - rather than a report of
+      something that happened?
+    unless: >-
+      Is the person speaking a government official, a minister, a party leader,
+      a court, or a regulator, or does the story report a decision, a
+      resignation, a protest, or a strike?
+    state: title+description
 
   # Foreign filler. Kept deliberately narrow: the rescue must be generous,
   # because this is the question with the most to lose - a foreign government

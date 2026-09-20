@@ -39,11 +39,12 @@ import yaml
 
 ENDPOINT = "https://ai-gateway.vercel.sh/v1/evaluate"
 MODEL = os.getenv("DIGEST_JUNK_MODEL", "typesafe-ai/jev")
-# The free gateway tier rate-limits per model and 429s hard: at 8 workers a
-# 301-story run lost 128 requests outright. Two workers with exponential
-# backoff completed the same run with zero errors. Purchased credits move the
-# team to the paid tier, which removes AI Gateway's limits.
-WORKERS = int(os.getenv("DIGEST_JUNK_WORKERS", "2"))
+# Measured 2026-09-20, before and after buying gateway credits. On the FREE
+# tier a 478-call run took 1109s with 355 throttles (4.6s/call); on the paid
+# tier the same volume runs in ~24s at 8 workers with zero 429s (0.05s/call
+# effective). The free tier rate-limits per model; the paid tier does not.
+# 12 workers produced a 504 from the provider, so 8 is the tested ceiling.
+WORKERS = int(os.getenv("DIGEST_JUNK_WORKERS", "8"))
 MAX_DESC = 320
 
 _lock = threading.Lock()
@@ -132,10 +133,13 @@ def _evaluate(state: str, questions: dict, key: str, tries: int = 6) -> dict | N
             _stats["seconds"] += time.time() - started
 
 
-def _state_for(item: dict, kind: str) -> str:
+def _state_for(item: dict, kind: str, context: str = "") -> str:
     title = (item.get("title") or "").strip()
+    if not title:
+        return ""
+    head = f"{context}\n" if context else ""
     if kind == "title":
-        return title
+        return head + title
     desc = (item.get("summary") or item.get("body") or "").strip()[:MAX_DESC]
     # A description that merely repeats the headline adds nothing and costs
     # tokens; several of these outlets emit exactly that.
@@ -147,7 +151,7 @@ def _state_for(item: dict, kind: str) -> str:
         parts.append(desc)
     if section:
         parts.append(f"(publisher section: {section})")
-    return "\n".join(parts)
+    return head + "\n".join(parts)
 
 
 def judge(item: dict, bank: dict, key: str) -> dict:
@@ -157,7 +161,7 @@ def judge(item: dict, bank: dict, key: str) -> dict:
         questions = _questions_payload(bank, kind)
         if not questions:
             continue
-        state = _state_for(item, kind)
+        state = _state_for(item, kind, bank.get("context", ""))
         if not state.strip():
             continue
         got = _evaluate(state, questions, key)
