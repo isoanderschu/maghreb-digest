@@ -236,6 +236,16 @@ def _similarity_matrix(items: list[dict], lang: str) -> np.ndarray | None:
         return None
 
     sim = W_TITLE * cosine_similarity(m_title)
+    if m_body is None:
+        # No member of this language group has any body text - every pair here
+        # is title-only. Without this branch the scores keep the W_TITLE factor
+        # and nothing ever divides it out, so an identical pair of titles tops
+        # out at 0.65 instead of 1.0 and the whole group sits below every
+        # threshold in this file. The `m_body is not None` path below already
+        # renormalises; this is the same correction for the case where the body
+        # matrix could not be built at all. Reachable whenever a language is
+        # served entirely by Google News sources, which carry no body.
+        return sim / W_TITLE
     if m_body is not None:
         # Items with no body contribute nothing here; the title vector carries
         # the decision, which is the whole point of separate sub-vectors.
@@ -481,6 +491,23 @@ def merge_by_english(
     # العرائش in the original settles it.
     if adjudicate_fn and borderline:
         borderline.sort(key=lambda t: -t[2])
+        # Report the cut. The cap has been binding on every observed run (300 of
+        # 300 on 2026-09-20, both builds) and nothing said so, which made it
+        # impossible to know whether candidates were being discarded or had
+        # simply run out. The score at the cut is what tells you whether the
+        # discarded tail is plausible same-event material or noise.
+        if len(borderline) > adjudicate_cap:
+            print(
+                f"       merge candidates: {len(borderline)} over floor "
+                f"{adjudicate_floor}, capped at {adjudicate_cap}; "
+                f"cut at score {borderline[adjudicate_cap - 1][2]:.3f}, "
+                f"lowest discarded {borderline[-1][2]:.3f}"
+            )
+        else:
+            print(
+                f"       merge candidates: {len(borderline)} over floor "
+                f"{adjudicate_floor}, cap {adjudicate_cap} not binding"
+            )
         borderline = borderline[:adjudicate_cap]
 
         def evidence(k: int) -> dict:
@@ -493,7 +520,19 @@ def merge_by_english(
             the gate below requires.
             """
             members = clusters[labelled[k]][:2]
-            lead = members[0]
+            # The excerpt comes from whichever member actually has text, not
+            # from members[0]. 93 of 225 published Morocco articles on
+            # 2026-09-20 reached us through Google News, which carries a title
+            # and nothing else; when such an article happened to lead a cluster
+            # the judge was handed an empty excerpt even though a sibling
+            # article had the body. Same-event calls turn on the concrete facts
+            # in that text, so sending none of it when some exists is a pure
+            # loss. Titles still come from the first two members, unchanged.
+            all_members = clusters[labelled[k]]
+            lead = max(
+                all_members,
+                key=lambda m: len((m.get("body") or m.get("summary") or "").strip()),
+            )
             body = (lead.get("body") or lead.get("summary") or "").strip()
             return {
                 "en": labels[labelled[k]]["headline_en"],
