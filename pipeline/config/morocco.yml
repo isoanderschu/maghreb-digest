@@ -58,6 +58,10 @@ overview_caps:
 #
 # `alignment` is retained but unused in v1 - see README "Editorial line".
 
+# The Jev junk gate (pipeline/src/junkgate.py, bank in junk_questions.yml).
+# Morocco only: the bank is worded for Moroccan outlets.
+junk_gate: true
+
 sources:
   # ---- Hespress: per-section feeds (10-12 items EACH, vs 10 for the mixed
   #      feed) - so this both drops sport and roughly triples relevant volume.

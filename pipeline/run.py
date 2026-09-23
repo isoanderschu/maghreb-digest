@@ -242,7 +242,14 @@ def build(
     # It never breaks the digest: a missing key, a failed call or an empty
     # title all keep the article.
     junk_mode = (os.getenv("DIGEST_JUNK_MODE") or "report").strip().lower()
-    if junk_mode != "off" and items:
+    # Opt-in per country via `junk_gate: true` in its config. The question bank
+    # is written for Morocco - its context line says "a Moroccan news outlet"
+    # and its rescues name Moroccan institutions - and running it everywhere
+    # produced nonsense: on 2026-09-23 `foreign` flagged 79 of 246 Algerian and
+    # 134 of 323 Tunisian articles, because their domestic news reads as
+    # foreign from a Moroccan frame. It also tripled concurrent load on the
+    # gateway and brought the 429s back.
+    if junk_mode != "off" and cfg.get("junk_gate") and items:
         key = junkgate._key()
         if not key:
             print("       junk gate: skipped (no AI_GATEWAY_API_KEY)")
