@@ -23,6 +23,13 @@
 #
 # Absence of evidence never drops: a failed call, an empty title or a missing
 # probability keeps the article.
+#
+# PRODUCTION since 2026-09-23, at Tonio's call after three days of report-mode
+# runs in CI (21/09 84 of 210 flagged, 22/09 110/315, 23/09 120/387) and six
+# rounds of him reading survivor and drop lists. Every question is `exclude`.
+# To take one question out of service, set it back to `report`; to stop the
+# whole gate without a code change, set the repo variable DIGEST_JUNK_MODE to
+# `report` or `off`.
 
 # Prepended to every state. Without it the model has no idea these headlines
 # come from a Moroccan newsroom writing for Moroccan readers, so "Législatives:
@@ -45,19 +52,28 @@ questions:
   # recorded in 24 hours" scored 0.18, "Moroccan regions under weather
   # fluctuations" 0.46. Ask the category.
   - id: weather
-    status: report
-    ask: >-
-      Is this about the weather - a forecast, current conditions, rainfall or
-      temperature measurements, a cold or heat wave, or a storm warning?
+    status: exclude
+    # Bare term (sport recall 98% bare vs 32% enumerated in the phrasing test),
+    # WITH a rescue: drought, water and reservoirs are among the most
+    # consequential policy questions in Morocco. This rescue was described in
+    # commit 33a527f but its replace silently missed; applied for real before
+    # the gate went to production.
+    ask: "Is this about the weather?"
+    # Concrete consequences only. "water resources" rescued plain rainfall
+    # reports at 0.45-0.57, because rain is water. Dam levels, shortages and
+    # rationing are policy; millimetres of rain are not.
+    unless: >-
+      Does this report dam or reservoir levels, a drought, water shortages or
+      rationing, crop losses, or damage that requires a government response?
 
   - id: listing
-    status: report
+    status: exclude
     ask: >-
       Is this a listing rather than a report - prayer times, a horoscope, a TV
       or radio schedule, a sports fixture calendar, or an events diary?
 
   - id: personal_post
-    status: report
+    status: exclude
     ask: >-
       Is this user-generated content rather than journalism - something a
       reader posted rather than something a newsroom reported?
@@ -65,7 +81,7 @@ questions:
   # Category-first, but a death is not automatically junk - a minister's or a
   # security chief's death is news. The rescue carries that.
   - id: obituary
-    status: report
+    status: exclude
     ask: "Is this a death announcement, a condolence message, or a tribute?"
     unless: >-
       Did the person hold public office, or does the death itself raise a
@@ -75,7 +91,7 @@ questions:
   # thin: "fuel prices will not affect vegetable prices" is a cost-of-living
   # story wearing consumer-advice clothes, and it was wrongly caught once.
   - id: lifestyle
-    status: report
+    status: exclude
     ask: >-
       Is this a lifestyle, wellness, or consumer-advice piece?
     unless: >-
@@ -83,7 +99,7 @@ questions:
       decision by a Moroccan institution?
 
   - id: video_only
-    status: report
+    status: exclude
     ask: >-
       Is this only a photo gallery or a video clip, with no written reporting?
 
@@ -117,7 +133,7 @@ questions:
   # on the rescue - it assumed the judiciary was Morocco's. The context line
   # earns its place elsewhere, but here it had to be overridden explicitly.
   - id: sport
-    status: report
+    status: exclude
     # BARE TERM. Same measurement as weather: the bare form recalls 98% of true
     # sport against the enumeration's 32%, and costs 2 false positives in 90 -
     # both of them institutional ("the Mohammed VI Foundation for Champion
@@ -137,7 +153,7 @@ questions:
       rights or stadium construction in Morocco are involved?
 
   - id: celebrity
-    status: report
+    status: exclude
     # Broadened after two near-misses at 0.56-0.58, both one step under the
     # line: a Casablanca dance performance and a new TV drama opening the
     # season. Concerts, exhibitions, performances and programme launches are
@@ -158,7 +174,7 @@ questions:
   # Gravity is the rescue, exactly as Tonio put it: a crash is filler until it
   # kills people or implicates someone with a duty to prevent it.
   - id: accident
-    status: report
+    status: exclude
     ask: >-
       Is this a road accident, fire, drowning, building collapse, or similar
       mishap?
@@ -168,7 +184,7 @@ questions:
     state: title+description
 
   - id: crime
-    status: report
+    status: exclude
     # Enumerating "theft, assault, drug arrest" left homicide out, and a double
     # murder referral scored 0.46 - under the line - for exactly that reason.
     # Same leak as the sport ask had. Ask the category, not a list.
@@ -179,14 +195,18 @@ questions:
     # criminal case involves prosecutors and police. It has to be about WHO IS
     # ACCUSED, not who is prosecuting: an arrest in Sala scored 0.87 with the
     # rescue at 0.73 because one of the three detained was a RETIRED policeman.
+    # Election and political violence added before this question was allowed
+    # to remove anything: "Violent elections in Morocco: minors injured during
+    # a political altercation in Khénifra" was caught as crime on 23/09.
     unless: >-
       Is the person accused a serving public official, a politician, or a
-      journalist, or is this about corruption, a protest, or a change in the
+      journalist, or is this about corruption, a protest, election-related or
+      political violence, a clash between party supporters, or a change in the
       law?
     state: title+description
 
   - id: promotion
-    status: report
+    status: exclude
     ask: >-
       Is this promoting a company's own product, service, launch, award, or
       partnership?
@@ -198,7 +218,7 @@ questions:
   # Religion is a live policy area here - the Habous ministry runs the mosques -
   # so the devotional content is junk and the governance of it is not.
   - id: devotional
-    status: report
+    status: exclude
     ask: >-
       Is this religious instruction, a sermon, or devotional content?
     unless: >-
@@ -212,7 +232,7 @@ questions:
   # what they thought. The rescue keeps it when the person reacting is the one
   # with the power to act.
   - id: reaction
-    status: report
+    status: exclude
     ask: >-
       Is this mainly people's opinions, reactions or comments - a vox pop, an
       expert's view, an interest group's complaint - rather than a report of
@@ -236,7 +256,7 @@ questions:
   # policy, telecoms regulation, a state database. The category word is too
   # generous when the category is not wholly unwanted.
   - id: technology
-    status: report
+    status: exclude
     ask: >-
       Is this about a technology product, an AI model, software, an internet or
       telecoms company, a gadget, or spaceflight?
@@ -263,7 +283,7 @@ questions:
   # marked "Prosperity Index 2026: Morocco 76th globally" a MUST-SEE in August,
   # so any future attempt at this needs to clear that case first.
   - id: research
-    status: report
+    status: exclude
     ask: >-
       Is this about a scientific study, a medical or research finding, an
       archaeological or historical discovery, or an academic paper?
@@ -278,7 +298,7 @@ questions:
   # so no format question sees it; what marks it is that there is no event and
   # no actor.
   - id: feature
-    status: report
+    status: exclude
     ask: >-
       Is this a general feature, explainer, or assessment of a sector's
       potential, challenges or prospects, with no specific event, decision or
@@ -300,7 +320,7 @@ questions:
   # routine procedure has reached a routine stage. The rescue keeps a notice
   # that is actually a policy change rather than an operational one.
   - id: notice
-    status: report
+    status: exclude
     ask: >-
       Is this a routine administrative or service announcement - a deadline, an
       opening time, a procedure, a document being ready, or an office
@@ -315,7 +335,7 @@ questions:
   # recognising Moroccan sovereignty over the Sahara is the single most
   # important thing that can happen in this digest.
   - id: foreign
-    status: report
+    status: exclude
     ask: >-
       Is this about events in another country, with no Moroccan institution,
       citizen, territory or interest involved?
