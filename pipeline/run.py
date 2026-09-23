@@ -80,7 +80,13 @@ def _load_dotenv() -> None:
 
 # Well inside the workflow's 30-minute job ceiling, so we die with a usable
 # stack dump rather than being cancelled with none.
-WATCHDOG_SECONDS = 900.0
+# 25 minutes: still under the workflow's 30-minute ceiling, so the stack dump
+# fires before GitHub kills the job silently. It was 15. On 2026-09-23 the
+# first production run of the junk gate (+~2 min) on an election-day intake
+# (465 articles) hit a DeepInfra hang in merge revalidation; one hung call
+# costs up to TIMEOUT=180s per attempt before falling through to Haiku, and
+# the watchdog killed the run with those calls still inside that budget.
+WATCHDOG_SECONDS = 1500.0
 
 
 def gate_0(items: list[dict], patterns: list[str]) -> tuple[list[dict], list[dict]]:
