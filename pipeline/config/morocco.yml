@@ -62,6 +62,11 @@ overview_caps:
 # Morocco only: the bank is worded for Moroccan outlets.
 junk_gate: true
 
+# Jev cross-language merging, REPORT mode (pipeline/src/jevmerge.py): logs
+# what the embeddings + one-call-per-story Jev design would merge beside
+# today's TF-IDF + Qwen merge. Merges nothing.
+jev_merge: report
+
 sources:
   # ---- Hespress: per-section feeds (10-12 items EACH, vs 10 for the mixed
   #      feed) - so this both drops sport and roughly triples relevant volume.
