@@ -408,323 +408,38 @@ def cluster_age_days(cluster: list[dict], now: datetime | None = None) -> int:
     return max(1, (now - min(dates)).days + 1)
 
 
-def merge_by_english(
-    clusters: list[list[dict]],
-    labels: list[dict],
-    threshold: float = 0.42,
-    adjudicate_fn=None,
-    # Measured 2026-08-22 on all three countries: 103-128 pairs already sat above
-    # the 0.10 floor, against a cap of 100 - so the CAP was binding and genuine
-    # merge candidates were discarded before the judge ever saw them. Real
-    # same-event pairs also land far below 0.10 when two newsrooms share only the
-    # place name ("Ceuta: 12 bodies of the mass crossing buried" and "Deceased
-    # migrants in Ceuta: first burials begin" score 0.032), which is exactly the
-    # semantic call TF-IDF cannot make and the judge can. Both are loosened: the
-    # extra pairs cost ~80 tokens each, so 300 pairs is a fraction of a cent a day
-    # on the current model, and the judge is instructed to answer false when
-    # unsure, so the failure direction is a missed merge rather than a false one.
-    adjudicate_floor: float = 0.06,
-    adjudicate_cap: int = 300,
-    auto_merge: bool = False,
-    trace: dict | None = None,
-) -> tuple[list[list[dict]], list[dict], int, list[int]]:
-    """Merge same-event clusters across languages using their English labels.
-
-    Arabic and French clusters of one event never merge in Stage 1, because
-    sparse features share no vocabulary across scripts. That is the largest
-    remaining quality gap: on a real Morocco day every one of 41 Arabic stories
-    and 127 French ones sat in a single-language cluster, so the Trump message,
-    the Ceuta death toll and the tourism figures each appeared twice and had
-    their attention mass split in half.
-
-    Offline bridging was tried and rejected. Latin script inside Arabic titles
-    (3/43, all branding), shared numerals (1 match, a false positive), and
-    consonant-skeleton transliteration were all measured; the skeleton method
-    reached only ~25% precision, merging a Trump telegram with an unrelated
-    Gaza story. A wrong merge invents a connection between unrelated events,
-    which is worse for a researcher than showing a story twice.
-
-    So the bridge is the English headline the labeller already writes. It costs
-    nothing extra, it is real translation rather than a phonetic guess, and it
-    runs in one language so ordinary TF-IDF applies. Stories without a label
-    are left alone rather than guessed at.
-    """
-    labelled = [
+def mergeable(clusters: list[list[dict]], labels: list[dict]) -> list[int]:
+    """Clusters that may take part in cross-language merging: labelled, with an
+    English headline, and not a live blog (Tonio's rule of 2026-09-24: a live
+    blog covering many developments is always standalone)."""
+    return [
         i
         for i, lab in enumerate(labels)
         if lab.get("labelled") and (lab.get("headline_en") or "").strip()
         and not any(is_live_blog(it) for it in clusters[i])
     ]
-    if len(labelled) < 2:
+
+
+def apply_groups(
+    clusters: list[list[dict]],
+    labels: list[dict],
+    groups: list[list[int]],
+) -> tuple[list[list[dict]], list[dict], int, list[int]]:
+    """Merge each group of cluster indices into one story.
+
+    Returns (clusters, labels, merges, regrouped): `merges` counts precursors
+    absorbed, `regrouped` indexes the output clusters built from several
+    precursors, so the caller re-triages them on their whole membership.
+    """
+    groups = [sorted(set(g)) for g in groups if len(set(g)) > 1]
+    if not groups:
         return clusters, labels, 0, []
-
-    texts = [
-        f"{labels[i]['headline_en']} {labels[i].get('summary_en', '')}"
-        for i in labelled
-    ]
-    try:
-        matrix = TfidfVectorizer(sublinear_tf=True, min_df=1).fit_transform(texts)
-    except ValueError:
-        return clusters, labels, 0, []
-    sim = cosine_similarity(matrix)
-
-    parent = list(range(len(labelled)))
-
-    def find(x: int) -> int:
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-
-    merges = 0
-    borderline: list[tuple[int, int, float]] = []
-    for a in range(len(labelled)):
-        for b in range(a + 1, len(labelled)):
-            score = sim[a, b]
-            if score < adjudicate_floor:
-                continue
-            if auto_merge and score >= threshold:
-                ca, cb = clusters[labelled[a]], clusters[labelled[b]]
-                cross_lang = not (
-                    {i.get("lang") for i in ca} & {i.get("lang") for i in cb}
-                )
-                if cross_lang and not _en_entities_conflict(texts[a], texts[b]):
-                    ra, rb = find(a), find(b)
-                    if ra != rb:
-                        parent[max(ra, rb)] = min(ra, rb)
-                        merges += 1
-                    continue
-            # NO AUTO-MERGE BAND IN PRODUCTION. Every candidate is judged.
-            #
-            # There used to be one: a cross-language pair scoring >= 0.42 with no
-            # entity conflict merged without any semantic check. It was not what
-            # broke - the measured failure came through the judge, not around it -
-            # but the band cannot be defended either. TF-IDF over short English
-            # headlines is exactly the signal this corpus is documented to fool
-            # (x_attach.py: a FALSE pair scored 0.161 against a TRUE pair's 0.145),
-            # and "Interior Ministry investigates X" against "Interior Ministry
-            # investigates Y" is a high-scoring pair of different events. A judged
-            # pair costs ~120 tokens; at this volume that is a fraction of a cent.
-            #
-            # `auto_merge=True` restores it for the offline model-comparison
-            # tools, which call this with adjudicate_fn=None and would otherwise
-            # measure zero merges (compare_models.py, eval_models.py).
-            borderline.append((a, b, float(score)))
-
-    # Real same-event pairs routinely land below any safe TF-IDF threshold,
-    # because two newsrooms phrase one event differently ("Colombia recognises
-    # Moroccan sovereignty" vs "Colombia joins supporters of Moroccan Sahara
-    # amid blow to Algeria and Polisario" scored 0.24). Those borderline pairs
-    # go to the LLM for a same-event verdict - the adjudication role the TDT
-    # literature reserves for it. Highest-similarity first, capped so a freak
-    # day cannot run up a bill.
-    #
-    # Same-language pairs are deliberately IN this band (a real 3-outlet story
-    # - a Larache woman prosecuted over Ceuta rumours - sat split because its
-    # Le360/Yabiladi pair was French/French and the old cross-language-only
-    # rule never showed it to the judge). And each side carries its original
-    # title alongside the English one: the judge could not know that "Larache"
-    # and "Al-Araiesh" are one city from English transliterations alone, but
-    # العرائش in the original settles it.
-    if adjudicate_fn and borderline:
-        borderline.sort(key=lambda t: -t[2])
-        # Report the cut. The cap has been binding on every observed run (300 of
-        # 300 on 2026-09-20, both builds) and nothing said so, which made it
-        # impossible to know whether candidates were being discarded or had
-        # simply run out. The score at the cut is what tells you whether the
-        # discarded tail is plausible same-event material or noise.
-        if len(borderline) > adjudicate_cap:
-            print(
-                f"       merge candidates: {len(borderline)} over floor "
-                f"{adjudicate_floor}, capped at {adjudicate_cap}; "
-                f"cut at score {borderline[adjudicate_cap - 1][2]:.3f}, "
-                f"lowest discarded {borderline[-1][2]:.3f}"
-            )
-        else:
-            print(
-                f"       merge candidates: {len(borderline)} over floor "
-                f"{adjudicate_floor}, cap {adjudicate_cap} not binding"
-            )
-        # The merge trace: every pair over the floor - not just the capped
-        # 300 - with the evidence each side carries. Written for the Jev
-        # merge experiment (score every candidate, sort, choose a threshold),
-        # and for debugging merges from real traffic rather than published
-        # output, which has already lost the precursor structure.
-        if trace is not None:
-            def _story(k: int) -> dict:
-                members = clusters[labelled[k]]
-                lead = max(members, key=lambda m: len((m.get("body") or m.get("summary") or "").strip()))
-                return {
-                    "k": k,
-                    "en": labels[labelled[k]].get("headline_en", ""),
-                    "orig": [(m.get("title") or "")[:160] for m in members[:3]],
-                    "langs": sorted({m.get("lang") or "?" for m in members}),
-                    "sources": sorted({m.get("source_name") or "?" for m in members}),
-                    "text": (lead.get("body") or lead.get("summary") or "").strip()[:280],
-                    "n_articles": len(members),
-                }
-            trace["floor"] = adjudicate_floor
-            trace["cap"] = adjudicate_cap
-            trace["stories"] = [_story(k) for k in range(len(labelled))]
-            trace["pairs"] = [
-                {"a": a, "b": b, "tfidf": round(float(sc), 4), "rank": r + 1,
-                 "judged": r < adjudicate_cap, "initial": "not_judged"}
-                for r, (a, b, sc) in enumerate(borderline)
-            ]
-        borderline = borderline[:adjudicate_cap]
-
-        def evidence(k: int) -> dict:
-            """What the judge gets to compare.
-
-            One title per side was not enough to separate two stories that share
-            a city and a medium. It now sees up to two original titles and a
-            snippet of the lead article's text, which is where the concrete
-            facts live - the sentence length, the figure, the named institution
-            the gate below requires.
-            """
-            members = clusters[labelled[k]][:2]
-            # The excerpt comes from whichever member actually has text, not
-            # from members[0]. 93 of 225 published Morocco articles on
-            # 2026-09-20 reached us through Google News, which carries a title
-            # and nothing else; when such an article happened to lead a cluster
-            # the judge was handed an empty excerpt even though a sibling
-            # article had the body. Same-event calls turn on the concrete facts
-            # in that text, so sending none of it when some exists is a pure
-            # loss. Titles still come from the first two members, unchanged.
-            all_members = clusters[labelled[k]]
-            lead = max(
-                all_members,
-                key=lambda m: len((m.get("body") or m.get("summary") or "").strip()),
-            )
-            body = (lead.get("body") or lead.get("summary") or "").strip()
-            return {
-                "en": labels[labelled[k]]["headline_en"],
-                "orig": [(m.get("title") or "")[:140] for m in members],
-                "text": body[:280],
-            }
-
-        verdicts = adjudicate_fn(
-            [(evidence(a), evidence(b)) for a, b, _ in borderline]
-        )
-        # Every initial verdict is kept, not just the yeses. True merges, False
-        # is real evidence of two different events, None means nobody knows.
-        judged = {(a, b): v for (a, b, _), v in zip(borderline, verdicts)}
-        affirmed = {pair for pair, v in judged.items() if v is True}
-        _word = {True: "same", False: "different", None: "no_verdict"}
-        if trace is not None:
-            for row in trace["pairs"]:
-                if row["judged"]:
-                    row["initial"] = _word[judged.get((row["a"], row["b"]))]
-        for a, b in affirmed:
-            ra, rb = find(a), find(b)
-            if ra != rb:
-                parent[max(ra, rb)] = min(ra, rb)
-                merges += 1
-
-        # REVALIDATE ANYTHING BIGGER THAN A PAIR.
-        #
-        # Merging is union-find, so affirming A-B and B-C puts A and C in one
-        # story without anyone ever comparing them. That is how one wrong
-        # verdict becomes contagious: an e-commerce story judged the same event
-        # as a Tangier sentencing dragged a second, genuinely related article in
-        # behind it. So every component of three or more precursors has its
-        # unjudged pairs judged too, and a member that contradicts the rest is
-        # pushed back out. Few components reach this size, so the extra calls
-        # are a rounding error.
-        comps: dict[int, list[int]] = {}
-        for k in range(len(labelled)):
-            comps.setdefault(find(k), []).append(k)
-
-        # Two bugs fixed here on 2026-09-23, both found by Codex and both
-        # verified in the code.
-        #
-        # 1. Revalidation used to re-ask every pair that was not AFFIRMED -
-        #    including pairs the initial pass had already judged "different".
-        #    Same evidence, same judge, same question, asked twice. Those
-        #    verdicts are now reused, and only pairs with no usable verdict yet
-        #    (never compared, or a failed call) are asked.
-        #
-        # 2. Revalidation used to treat every non-yes as a contradiction and
-        #    evict members on it, so a failed or missing call - a provider hang,
-        #    a truncated batch - split correct stories apart with no evidence.
-        #    Only an explicit "different events" or a stated conflict counts as
-        #    denied now. Unknown keeps the member where union-find put it.
-        in_group = [
-            (x, y)
-            for members in comps.values() if len(members) >= 3
-            for i, x in enumerate(sorted(members))
-            for y in sorted(members)[i + 1:]
-            if (x, y) not in affirmed
-        ]
-        reused = {pair for pair in in_group if judged.get(pair) is False}
-        implied = [pair for pair in in_group if judged.get(pair) is None]
-        extra = (
-            adjudicate_fn(
-                [(evidence(x), evidence(y)) for x, y in implied], phase="revalidation"
-            )
-            if implied else []
-        )
-        denied = reused | {pair for pair, v in zip(implied, extra) if v is False}
-        if trace is not None:
-            trace["revalidation"] = (
-                [{"a": x, "b": y, "verdict": "different", "reused": True} for x, y in reused]
-                + [{"a": x, "b": y, "verdict": _word[v], "reused": False}
-                   for (x, y), v in zip(implied, extra)]
-            )
-        unknown = sum(v is None for v in extra)
-        if in_group:
-            print(f"       revalidation: {len(in_group)} in-group pair(s) - "
-                  f"{len(reused)} already judged different (reused), "
-                  f"{len(implied)} asked; {len(denied)} denied, "
-                  f"{unknown} unknown (kept, not evicted)")
-        if in_group:
-            if denied:
-                offenders: dict[int, int] = {}
-                for x, y in denied:
-                    offenders[x] = offenders.get(x, 0) + 1
-                    offenders[y] = offenders.get(y, 0) + 1
-                # Rebuild from affirmed edges only, minus the members that
-                # contradict their own component the most.
-                evicted = set()
-                for members in comps.values():
-                    if len(members) < 3:
-                        continue
-                    bad = sorted(
-                        (m for m in members if offenders.get(m)),
-                        key=lambda m: (-offenders[m], m),
-                    )
-                    while bad and any(
-                        (x, y) in denied
-                        for x in members if x not in evicted
-                        for y in members if y > x and y not in evicted
-                    ):
-                        evicted.add(bad.pop(0))
-                if trace is not None:
-                    trace["evicted"] = sorted(evicted)
-                if evicted:
-                    parent[:] = list(range(len(labelled)))
-                    merges = 0
-                    for a, b in affirmed:
-                        if a in evicted or b in evicted:
-                            continue
-                        ra, rb = find(a), find(b)
-                        if ra != rb:
-                            parent[max(ra, rb)] = min(ra, rb)
-                            merges += 1
-                    print(f"       merge revalidation split off {len(evicted)} "
-                          f"precursor(s) that contradicted their own group")
-
-    if not merges:
-        return clusters, labels, 0, []
-
-    groups: dict[int, list[int]] = {}
-    for k in range(len(labelled)):
-        groups.setdefault(find(k), []).append(k)
+    merges = sum(len(g) - 1 for g in groups)
+    groups = {g[0]: g for g in groups}
 
     out_clusters, out_labels, absorbed = [], [], set()
     regrouped: list[int] = []
-    for root, members in groups.items():
-        idxs = [labelled[m] for m in members]
+    for idxs in groups.values():
         absorbed.update(idxs)
         merged: list[dict] = []
         for i in idxs:
@@ -758,3 +473,53 @@ def merge_by_english(
             out_clusters.append(cluster)
             out_labels.append(labels[i])
     return out_clusters, out_labels, merges, regrouped
+
+
+def merge_by_english(
+    clusters: list[list[dict]],
+    labels: list[dict],
+    threshold: float = 0.42,
+) -> tuple[list[list[dict]], list[dict], int, list[int]]:
+    """OFFLINE ONLY: TF-IDF auto-merge over the English headlines.
+
+    Production merging is jevmerge.py (embeddings + packed Jev). This survives
+    for compare_models.py and eval_models.py, which measure what translation
+    alone achieves: a cross-language pair scoring >= `threshold` with no entity
+    conflict merges, nothing else does. The LLM same-event judge that used to
+    sit here (Qwen, TF-IDF candidates capped at 300, batches of 15, plus group
+    revalidation) was removed on 2026-09-24: on the 24/09 run the pairs only it
+    merged were 32 right, 20 wrong, 17 unclear, and it took ~500 s a run.
+    """
+    labelled = mergeable(clusters, labels)
+    if len(labelled) < 2:
+        return clusters, labels, 0, []
+    texts = [
+        f"{labels[i]['headline_en']} {labels[i].get('summary_en', '')}"
+        for i in labelled
+    ]
+    try:
+        matrix = TfidfVectorizer(sublinear_tf=True, min_df=1).fit_transform(texts)
+    except ValueError:
+        return clusters, labels, 0, []
+    sim = cosine_similarity(matrix)
+    parent = list(range(len(labelled)))
+
+    def find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for a in range(len(labelled)):
+        for b in range(a + 1, len(labelled)):
+            if sim[a, b] < threshold:
+                continue
+            ca, cb = clusters[labelled[a]], clusters[labelled[b]]
+            if {i.get("lang") for i in ca} & {i.get("lang") for i in cb}:
+                continue
+            if not _en_entities_conflict(texts[a], texts[b]):
+                parent[find(a)] = find(b)
+    comps: dict[int, list[int]] = {}
+    for k in range(len(labelled)):
+        comps.setdefault(find(k), []).append(labelled[k])
+    return apply_groups(clusters, labels, list(comps.values()))

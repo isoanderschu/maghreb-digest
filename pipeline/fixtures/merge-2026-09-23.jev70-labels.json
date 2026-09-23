@@ -1,0 +1,477 @@
+[
+{
+"a": 36,
+"b": 57,
+"label": "same"
+},
+{
+"a": 65,
+"b": 91,
+"label": "borderline"
+},
+{
+"a": 66,
+"b": 98,
+"label": "borderline"
+},
+{
+"a": 16,
+"b": 112,
+"label": "different"
+},
+{
+"a": 20,
+"b": 91,
+"label": "borderline"
+},
+{
+"a": 36,
+"b": 180,
+"label": "same"
+},
+{
+"a": 226,
+"b": 230,
+"label": "same"
+},
+{
+"a": 57,
+"b": 108,
+"label": "same"
+},
+{
+"a": 91,
+"b": 189,
+"label": "borderline"
+},
+{
+"a": 136,
+"b": 158,
+"label": "different"
+},
+{
+"a": 8,
+"b": 196,
+"label": "same"
+},
+{
+"a": 9,
+"b": 116,
+"label": "borderline"
+},
+{
+"a": 34,
+"b": 162,
+"label": "same"
+},
+{
+"a": 169,
+"b": 237,
+"label": "same"
+},
+{
+"a": 97,
+"b": 177,
+"label": "same"
+},
+{
+"a": 11,
+"b": 103,
+"label": "same"
+},
+{
+"a": 31,
+"b": 160,
+"label": "different"
+},
+{
+"a": 200,
+"b": 235,
+"label": "different"
+},
+{
+"a": 24,
+"b": 62,
+"label": "same"
+},
+{
+"a": 169,
+"b": 230,
+"label": "same"
+},
+{
+"a": 44,
+"b": 200,
+"label": "borderline"
+},
+{
+"a": 34,
+"b": 145,
+"label": "same"
+},
+{
+"a": 11,
+"b": 65,
+"label": "same"
+},
+{
+"a": 31,
+"b": 131,
+"label": "different"
+},
+{
+"a": 105,
+"b": 196,
+"label": "same"
+},
+{
+"a": 113,
+"b": 116,
+"label": "different"
+},
+{
+"a": 91,
+"b": 214,
+"label": "borderline"
+},
+{
+"a": 0,
+"b": 221,
+"label": "borderline"
+},
+{
+"a": 178,
+"b": 189,
+"label": "same"
+},
+{
+"a": 24,
+"b": 26,
+"label": "same"
+},
+{
+"a": 33,
+"b": 160,
+"label": "borderline"
+},
+{
+"a": 137,
+"b": 203,
+"label": "different"
+},
+{
+"a": 31,
+"b": 93,
+"label": "different"
+},
+{
+"a": 230,
+"b": 237,
+"label": "same"
+},
+{
+"a": 33,
+"b": 152,
+"label": "different"
+},
+{
+"a": 178,
+"b": 242,
+"label": "borderline"
+},
+{
+"a": 8,
+"b": 156,
+"label": "same"
+},
+{
+"a": 26,
+"b": 108,
+"label": "same"
+},
+{
+"a": 9,
+"b": 62,
+"label": "borderline"
+},
+{
+"a": 0,
+"b": 67,
+"label": "same"
+},
+{
+"a": 98,
+"b": 152,
+"label": "different"
+},
+{
+"a": 31,
+"b": 33,
+"label": "different"
+},
+{
+"a": 21,
+"b": 105,
+"label": "same"
+},
+{
+"a": 0,
+"b": 91,
+"label": "borderline"
+},
+{
+"a": 114,
+"b": 138,
+"label": "same"
+},
+{
+"a": 189,
+"b": 221,
+"label": "borderline"
+},
+{
+"a": 47,
+"b": 177,
+"label": "borderline"
+},
+{
+"a": 9,
+"b": 222,
+"label": "borderline"
+},
+{
+"a": 0,
+"b": 10,
+"label": "same"
+},
+{
+"a": 113,
+"b": 114,
+"label": "different"
+},
+{
+"a": 62,
+"b": 222,
+"label": "same"
+},
+{
+"a": 21,
+"b": 139,
+"label": "same"
+},
+{
+"a": 91,
+"b": 176,
+"label": "borderline"
+},
+{
+"a": 206,
+"b": 208,
+"label": "borderline"
+},
+{
+"a": 94,
+"b": 178,
+"label": "borderline"
+},
+{
+"a": 154,
+"b": 158,
+"label": "same"
+},
+{
+"a": 68,
+"b": 158,
+"label": "different"
+},
+{
+"a": 21,
+"b": 156,
+"label": "same"
+},
+{
+"a": 57,
+"b": 222,
+"label": "same"
+},
+{
+"a": 54,
+"b": 57,
+"label": "same"
+},
+{
+"a": 108,
+"b": 138,
+"label": "same"
+},
+{
+"a": 160,
+"b": 189,
+"label": "same"
+},
+{
+"a": 98,
+"b": 190,
+"label": "borderline"
+},
+{
+"a": 33,
+"b": 176,
+"label": "borderline"
+},
+{
+"a": 9,
+"b": 54,
+"label": "borderline"
+},
+{
+"a": 57,
+"b": 116,
+"label": "same"
+},
+{
+"a": 8,
+"b": 105,
+"label": "same"
+},
+{
+"a": 186,
+"b": 209,
+"label": "borderline"
+},
+{
+"a": 10,
+"b": 178,
+"label": "same"
+},
+{
+"a": 9,
+"b": 36,
+"label": "borderline"
+},
+{
+"a": 5,
+"b": 166,
+"label": "same"
+},
+{
+"a": 31,
+"b": 97,
+"label": "different"
+},
+{
+"a": 152,
+"b": 160,
+"label": "different"
+},
+{
+"a": 12,
+"b": 171,
+"label": "borderline"
+},
+{
+"a": 62,
+"b": 114,
+"label": "same"
+},
+{
+"a": 75,
+"b": 125,
+"label": "different"
+},
+{
+"a": 15,
+"b": 118,
+"label": "borderline"
+},
+{
+"a": 56,
+"b": 103,
+"label": "same"
+},
+{
+"a": 0,
+"b": 214,
+"label": "borderline"
+},
+{
+"a": 0,
+"b": 242,
+"label": "borderline"
+},
+{
+"a": 113,
+"b": 180,
+"label": "different"
+},
+{
+"a": 36,
+"b": 104,
+"label": "same"
+},
+{
+"a": 9,
+"b": 104,
+"label": "borderline"
+},
+{
+"a": 152,
+"b": 190,
+"label": "different"
+},
+{
+"a": 91,
+"b": 242,
+"label": "borderline"
+},
+{
+"a": 93,
+"b": 98,
+"label": "borderline"
+},
+{
+"a": 36,
+"b": 116,
+"label": "same"
+},
+{
+"a": 0,
+"b": 189,
+"label": "same"
+},
+{
+"a": 189,
+"b": 214,
+"label": "borderline"
+},
+{
+"a": 16,
+"b": 214,
+"label": "borderline"
+},
+{
+"a": 10,
+"b": 242,
+"label": "borderline"
+},
+{
+"a": 31,
+"b": 66,
+"label": "different"
+},
+{
+"a": 54,
+"b": 108,
+"label": "same"
+},
+{
+"a": 156,
+"b": 196,
+"label": "same"
+},
+{
+"a": 91,
+"b": 221,
+"label": "borderline"
+}
+]

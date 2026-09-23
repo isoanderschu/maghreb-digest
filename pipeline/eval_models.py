@@ -330,7 +330,7 @@ def proposed_pairs(clusters: list[list[dict]], labels: list[dict]) -> set[frozen
     """Cross-language pairs this model's translations put in one group."""
     from cluster import merge_by_english  # noqa: PLC0415
 
-    merged, _, _, _ = merge_by_english(clusters, list(labels), adjudicate_fn=None, auto_merge=True)
+    merged, _, _, _ = merge_by_english(clusters, list(labels))
     index_of = {id(item): i for i, c in enumerate(clusters) for item in c}
     pairs: set[frozenset] = set()
     for group in merged:

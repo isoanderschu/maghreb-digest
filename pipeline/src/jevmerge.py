@@ -1,29 +1,34 @@
-"""Cross-language merging by Jev, in REPORT mode: what it would merge, logged
-next to what today's TF-IDF + Qwen merge actually does. Changes nothing.
+"""Cross-language story merging: embeddings shortlist, Jev decides.
 
-The design, measured on the 23/09 fixture (pipeline/eval_mergegate_*.py and
-Codex turns 054-058):
+This is the only merge step. The TF-IDF + Qwen judge it replaced was removed
+on 2026-09-24 (on the 24/09 run the pairs only Qwen merged were 32 right, 20
+wrong, 17 unclear; only-Jev pairs 26 right, 0 wrong, 8 unclear; Qwen took
+~500 s against Jev's ~20 s).
 
 1. Embed each story's English headline once (BAAI/bge-m3 via DeepInfra, about
    0.005 cents a day). Comparing every pair afterwards is free arithmetic.
 2. Shortlist each story's K=10 nearest neighbours. Embeddings alone rank badly
-   (86/107 real merges in their top 300, against TF-IDF's 80) because on a busy
-   day everything on one topic sits close together - so they only shortlist.
+   (on a busy day everything on one topic sits close together), so they only
+   shortlist.
 3. ONE Jev call per story: the rule text, MAIN, and the ten candidates, with
-   ten independent yes/no questions. Jev bills input tokens and answers many
-   questions against one shared state, so this is ~12x cheaper than one call
-   per pair ($0.0077 vs $0.092 a day) at almost the same accuracy (AUC 0.91 vs
-   0.93 with identical wording).
+   ten independent yes/no questions. Jev bills input tokens only, so this is
+   ~12x cheaper than one call per pair (~$0.008 a day) at almost the same
+   accuracy (AUC 0.91 vs 0.93 with identical wording).
 4. Score each pair from both sides and keep the higher (a true duplicate in
    slot 1 averages 0.87, in slots 7-10 0.62-0.72 - a measured position effect,
    partly offset by the second direction).
-5. Would-merge at >= 0.90. At 0.90 the fixture produced 22 merged stories with
-   turnout and the Tangier ballot case kept apart, as Tonio ruled; at 0.80 they
-   grow to 18- and 14-story groups, at 0.70 a single 32-story blob.
+5. Merge at >= 0.85, union-find over those edges. Chosen from
+   eval_mergegate_threshold.py on two fully labelled days (every pair >= 0.70):
+   0.85 keeps 96-100% of edges correct and joins 125/164 and 100/146 known
+   merges, against 85 and 78 at 0.90. Its only wrong joins pull the vote
+   preview / polls-closing pieces into the election-day turnout story. At 0.80
+   bad joins jump (17 on election day) and at 0.75 turnout becomes a 24-28
+   story blob.
 
-The rule text is Tonio's five rulings of 2026-09-24. Live blogs are excluded
-before this ever runs (cluster.is_live_blog), so the fifth rule is enforced in
-code rather than asked of the model.
+The rule text is Tonio's five rulings of 2026-09-24. Live blogs never reach
+this step (cluster.mergeable), so the fifth rule is enforced in code rather
+than asked of the model. If either API is down nothing merges: a missed merge
+shows a story twice, a wrong one invents a connection.
 """
 from __future__ import annotations
 
@@ -37,12 +42,12 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 
 import junkgate
-from cluster import is_live_blog
+from cluster import mergeable
 
 EMBED_MODEL = os.getenv("DIGEST_JEV_MERGE_EMBED", "BAAI/bge-m3")
 EMBED_URL = "https://api.deepinfra.com/v1/openai/embeddings"
 K = int(os.getenv("DIGEST_JEV_MERGE_K", "10"))
-THRESHOLD = float(os.getenv("DIGEST_JEV_MERGE_THRESHOLD", "0.90"))
+THRESHOLD = float(os.getenv("DIGEST_JEV_MERGE_THRESHOLD", "0.85"))
 
 RULES = (
     "Two headlines are the SAME STORY when they report one identifiable incident, case, "
@@ -79,18 +84,13 @@ def _embed(texts: list[str]) -> np.ndarray | None:
 
 
 def propose(clusters: list[list[dict]], labels: list[dict]) -> dict | None:
-    """Would-merge proposal over the same stories merge_by_english sees.
+    """Which stories to merge. Returns None if either API is unavailable.
 
-    Indices are positions in the `labelled` list, exactly as in
-    merge_by_english and its trace, so the two can be compared pair by pair.
-    Returns None if either API is unavailable - report mode must never break
-    the digest.
+    Pair indices are positions in the `mergeable` list (the trace's index
+    space); `cluster_groups` gives the same groups as indices into `clusters`,
+    ready for cluster.apply_groups.
     """
-    labelled = [
-        i for i, lab in enumerate(labels)
-        if lab.get("labelled") and (lab.get("headline_en") or "").strip()
-        and not any(is_live_blog(it) for it in clusters[i])
-    ]
+    labelled = mergeable(clusters, labels)
     if len(labelled) < 2:
         return None
     key = junkgate._key()
@@ -160,6 +160,7 @@ def propose(clusters: list[list[dict]], labels: list[dict]) -> dict | None:
         "pairs": {f"{a},{b}": v for (a, b), v in pair.items()},
         "edges": [list(e) for e in edges],
         "groups": groups,
+        "cluster_groups": [[labelled[a] for a in g] for g in groups],
         "stats": {
             "stories": n,
             "calls": calls,
@@ -170,16 +171,3 @@ def propose(clusters: list[list[dict]], labels: list[dict]) -> dict | None:
         },
     }
 
-
-def compare(report: dict, trace: dict | None) -> dict:
-    """Pair-level comparison with what today's merge affirmed (initial 'same')."""
-    jev = {tuple(e) for e in report["edges"]}
-    today = set()
-    if trace and trace.get("pairs"):
-        today = {(min(p["a"], p["b"]), max(p["a"], p["b"]))
-                 for p in trace["pairs"] if p.get("initial") == "same"}
-    return {
-        "both": sorted(jev & today),
-        "only_jev": sorted(jev - today),
-        "only_today": sorted(today - jev),
-    }

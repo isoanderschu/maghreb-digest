@@ -29,8 +29,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from cluster import (  # noqa: E402
     cluster_age_days,
     cluster_items,
+    apply_groups,
     link_crosslingual,
-    merge_by_english,
 )
 from enrich import enrich_all  # noqa: E402
 import browser  # noqa: E402
@@ -40,7 +40,6 @@ import fetch as fetch_mod  # noqa: E402
 from fetch import fetch_source  # noqa: E402
 from label import MODEL as LABEL_MODEL  # noqa: E402
 from label import (  # noqa: E402
-    adjudicate_pairs,
     beat_weight,
     choose_post_story,
     is_excluded,
@@ -349,54 +348,39 @@ def build(
     n_triaged = sum(1 for t in triaged if t)
     print(f"       triaged {n_triaged} of {len(clusters)} stories")
 
-    # Bridge Arabic and French clusters of the same event using the English
-    # headlines just produced; borderline pairs get an LLM same-event verdict.
-    # No-op without an API key.
-    # DIGEST_MERGE_TRACE=<path>: write every merge candidate, its evidence and
-    # every verdict to a JSON file. No behaviour change and no extra calls -
-    # it records what the merge stage already computes. CI uploads it as a
-    # separate artifact that is never published.
+    # Merge Arabic and French precursors of one story using the English
+    # headlines just produced: bge-m3 embeddings shortlist 10 neighbours per
+    # story, one packed Jev call per story judges them, pairs >= 0.85 merge
+    # (pipeline/src/jevmerge.py). Qwen no longer judges merges. If either API
+    # is unavailable nothing merges and the digest still builds.
+    # DIGEST_MERGE_TRACE=<path>: write every Jev score, neighbour list and
+    # group to a JSON file (CI uploads it as an artifact, never published).
     trace_path = os.getenv("DIGEST_MERGE_TRACE")
-    merge_trace: dict | None = (
-        {"country": country, "generated_at": datetime.now(timezone.utc).isoformat()}
-        if trace_path else None
-    )
-    # Jev merge proposal, REPORT MODE (pipeline/src/jevmerge.py): what the
-    # embeddings + packed-Jev design would merge, computed on exactly the
-    # stories merge_by_english is about to see and logged beside its result.
-    # Opt-in per country (`jev_merge: report`); DIGEST_JEV_MERGE=off disables.
-    # It merges nothing and can never break the digest.
-    jev_report = None
-    if cfg.get("jev_merge") == "report" and (os.getenv("DIGEST_JEV_MERGE") or "report") != "off":
-        try:
-            jev_report = jevmerge.propose(clusters, labels)
-        except Exception as exc:  # noqa: BLE001 - report mode must never break a build
-            print(f"       jev merge (report): ERROR {type(exc).__name__}: {exc}")
-        if jev_report:
-            st_ = jev_report["stats"]
-            sizes = [len(g) for g in jev_report["groups"]]
-            print(f"       jev merge (report): {st_['stories']} stories, {st_['calls']} calls, "
-                  f"{st_['failed']} failed, ${st_['cost_usd']}, {st_['seconds']}s -> would merge "
-                  f"{len(jev_report['edges'])} pair(s) into {len(sizes)} stories "
-                  f"(largest {sizes[:5]})")
-
-    clusters, labels, merges, regrouped = merge_by_english(
-        clusters, labels, adjudicate_fn=adjudicate_pairs, trace=merge_trace
-    )
-    if jev_report:
-        cmp_ = jevmerge.compare(jev_report, merge_trace)
-        jev_report["comparison"] = cmp_
-        print(f"       jev merge (report) vs today: both {len(cmp_['both'])}, "
-              f"only Jev {len(cmp_['only_jev'])}, only today {len(cmp_['only_today'])}")
-        if merge_trace is not None:
-            merge_trace["jev"] = jev_report
-    if merge_trace is not None and merge_trace.get("pairs"):
-        Path(trace_path).parent.mkdir(parents=True, exist_ok=True)
-        Path(trace_path).write_text(json.dumps(merge_trace, ensure_ascii=False))
-        print(f"       merge trace: {len(merge_trace['pairs'])} candidate pair(s) "
-              f"-> {trace_path}")
+    jev = None
+    try:
+        jev = jevmerge.propose(clusters, labels)
+    except Exception as exc:  # noqa: BLE001 - a failed merge must not break a build
+        print(f"       jev merge: ERROR {type(exc).__name__}: {exc}")
+    merges, regrouped = 0, []
+    if jev:
+        st_ = jev["stats"]
+        sizes = [len(g) for g in jev["groups"]]
+        print(f"       jev merge: {st_['stories']} stories, {st_['calls']} calls, "
+              f"{st_['failed']} failed, ${st_['cost_usd']}, {st_['seconds']}s -> "
+              f"{len(jev['edges'])} pair(s) >= {jev['threshold']} into {len(sizes)} "
+              f"stories (largest {sizes[:5]})")
+        clusters, labels, merges, regrouped = apply_groups(
+            clusters, labels, jev["cluster_groups"])
+        if trace_path:
+            Path(trace_path).parent.mkdir(parents=True, exist_ok=True)
+            Path(trace_path).write_text(json.dumps(
+                {"country": country, "generated_at": datetime.now(timezone.utc).isoformat(),
+                 "jev": jev}, ensure_ascii=False))
+            print(f"       merge trace -> {trace_path}")
+    else:
+        print("       jev merge: unavailable, nothing merged")
     if merges:
-        print(f"       merged {merges} cross-language pair(s) via English labels")
+        print(f"       merged {merges} precursor(s) into other stories")
 
     # Re-judge every cluster that absorbed another. Until now a merged story
     # inherited the label of its largest precursor, which is wrong precisely
