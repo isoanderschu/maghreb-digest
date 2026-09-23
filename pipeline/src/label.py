@@ -1034,9 +1034,24 @@ def _merge_evidence_ok(row: dict) -> bool:
     return len(facts) >= 2
 
 
+def _merge_outcome(row: dict) -> bool | None:
+    """Three outcomes, not two - see adjudicate_pairs.
+
+    True   same event, and the evidence gate is cleared.
+    False  the judge said these are DIFFERENT events, or stated a conflict.
+    None   no usable verdict: the judge said "same" but could not name two
+           concrete shared facts. Unproven is not the same as contradicted.
+    """
+    if _merge_evidence_ok(row):
+        return True
+    if not row.get("same_event") or (row.get("conflict") or "").strip():
+        return False
+    return None
+
+
 def adjudicate_pairs(
     pairs: list[tuple[dict, dict]], phase: str = "initial"
-) -> list[bool]:
+) -> list[bool | None]:
     """Same-event verdicts for borderline story pairs.
 
     TF-IDF over the English headlines auto-merges obvious matches, but real
@@ -1055,10 +1070,19 @@ def adjudicate_pairs(
     _merge_evidence_ok, which requires two concrete shared facts and no stated
     contradiction. See that function for the merge this was written to stop.
 
-    Returns False on any failure - a missed merge shows a story twice, which is
-    the recoverable direction.
+    Returns one of THREE outcomes per pair: True (same event, evidence gate
+    cleared), False (the judge said different events, or stated a conflict),
+    None (no usable verdict - a failed or missing call, a truncated batch, or a
+    "same" without two concrete shared facts).
+
+    It used to return a bare False for all of the last three, and that was
+    fine for merging - a missed merge shows a story twice, the recoverable
+    direction - but revalidation read every False as "these two contradict
+    each other" and evicted members on it. So a provider hang, which happened
+    on 2026-09-23, could split correct stories apart with no evidence at all.
+    Callers that only merge treat None like False; revalidation must not.
     """
-    verdicts = [False] * len(pairs)
+    verdicts: list[bool | None] = [None] * len(pairs)
     client = _client()
     if client is None or not pairs:
         return verdicts
@@ -1075,7 +1099,7 @@ def adjudicate_pairs(
     # and only ids inside ITS range are accepted - a model echoing another
     # batch's id could otherwise overwrite a verdict depending on which thread
     # finished last.
-    def judge(start: int) -> list[tuple[int, bool]]:
+    def judge(start: int) -> list[tuple[int, bool | None]]:
         chunk = pairs[start : start + ADJUDICATE_BATCH]
         payload = [
             {"id": start + k, "a": a, "b": b} for k, (a, b) in enumerate(chunk)
@@ -1091,7 +1115,7 @@ def adjudicate_pairs(
         try:
             for row in (data or {})["pairs"]:
                 if isinstance(row.get("id"), int) and start <= row["id"] < start + len(chunk):
-                    out.append((row["id"], _merge_evidence_ok(row)))
+                    out.append((row["id"], _merge_outcome(row)))
         except (KeyError, TypeError, AttributeError):
             pass
         return out
@@ -1102,8 +1126,11 @@ def adjudicate_pairs(
         for rows in ex.map(judge, starts):
             for i, ok in rows:
                 verdicts[i] = ok
+    same = sum(v is True for v in verdicts)
+    diff = sum(v is False for v in verdicts)
     print(f"       adjudicated ({phase}) {len(pairs)} pair(s) in {len(starts)} batch(es), "
-          f"{time.monotonic() - t0:.0f}s")
+          f"{time.monotonic() - t0:.0f}s: {same} same, {diff} different, "
+          f"{len(pairs) - same - diff} no usable verdict")
     return verdicts
 
 

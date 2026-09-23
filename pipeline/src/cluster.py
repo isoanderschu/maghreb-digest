@@ -543,9 +543,10 @@ def merge_by_english(
         verdicts = adjudicate_fn(
             [(evidence(a), evidence(b)) for a, b, _ in borderline]
         )
-        affirmed = {
-            (a, b) for (a, b, _), same in zip(borderline, verdicts) if same
-        }
+        # Every initial verdict is kept, not just the yeses. True merges, False
+        # is real evidence of two different events, None means nobody knows.
+        judged = {(a, b): v for (a, b, _), v in zip(borderline, verdicts)}
+        affirmed = {pair for pair, v in judged.items() if v is True}
         for a, b in affirmed:
             ra, rb = find(a), find(b)
             if ra != rb:
@@ -566,18 +567,43 @@ def merge_by_english(
         for k in range(len(labelled)):
             comps.setdefault(find(k), []).append(k)
 
-        implied = [
+        # Two bugs fixed here on 2026-09-23, both found by Codex and both
+        # verified in the code.
+        #
+        # 1. Revalidation used to re-ask every pair that was not AFFIRMED -
+        #    including pairs the initial pass had already judged "different".
+        #    Same evidence, same judge, same question, asked twice. Those
+        #    verdicts are now reused, and only pairs with no usable verdict yet
+        #    (never compared, or a failed call) are asked.
+        #
+        # 2. Revalidation used to treat every non-yes as a contradiction and
+        #    evict members on it, so a failed or missing call - a provider hang,
+        #    a truncated batch - split correct stories apart with no evidence.
+        #    Only an explicit "different events" or a stated conflict counts as
+        #    denied now. Unknown keeps the member where union-find put it.
+        in_group = [
             (x, y)
             for members in comps.values() if len(members) >= 3
             for i, x in enumerate(sorted(members))
             for y in sorted(members)[i + 1:]
             if (x, y) not in affirmed
         ]
-        if implied:
-            extra = adjudicate_fn(
+        reused = {pair for pair in in_group if judged.get(pair) is False}
+        implied = [pair for pair in in_group if judged.get(pair) is None]
+        extra = (
+            adjudicate_fn(
                 [(evidence(x), evidence(y)) for x, y in implied], phase="revalidation"
             )
-            denied = {pair for pair, same in zip(implied, extra) if not same}
+            if implied else []
+        )
+        denied = reused | {pair for pair, v in zip(implied, extra) if v is False}
+        unknown = sum(v is None for v in extra)
+        if in_group:
+            print(f"       revalidation: {len(in_group)} in-group pair(s) - "
+                  f"{len(reused)} already judged different (reused), "
+                  f"{len(implied)} asked; {len(denied)} denied, "
+                  f"{unknown} unknown (kept, not evicted)")
+        if in_group:
             if denied:
                 offenders: dict[int, int] = {}
                 for x, y in denied:
