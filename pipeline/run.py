@@ -351,9 +351,23 @@ def build(
     # Bridge Arabic and French clusters of the same event using the English
     # headlines just produced; borderline pairs get an LLM same-event verdict.
     # No-op without an API key.
-    clusters, labels, merges, regrouped = merge_by_english(
-        clusters, labels, adjudicate_fn=adjudicate_pairs
+    # DIGEST_MERGE_TRACE=<path>: write every merge candidate, its evidence and
+    # every verdict to a JSON file. No behaviour change and no extra calls -
+    # it records what the merge stage already computes. CI uploads it as a
+    # separate artifact that is never published.
+    trace_path = os.getenv("DIGEST_MERGE_TRACE")
+    merge_trace: dict | None = (
+        {"country": country, "generated_at": datetime.now(timezone.utc).isoformat()}
+        if trace_path else None
     )
+    clusters, labels, merges, regrouped = merge_by_english(
+        clusters, labels, adjudicate_fn=adjudicate_pairs, trace=merge_trace
+    )
+    if merge_trace is not None and merge_trace.get("pairs"):
+        Path(trace_path).parent.mkdir(parents=True, exist_ok=True)
+        Path(trace_path).write_text(json.dumps(merge_trace, ensure_ascii=False))
+        print(f"       merge trace: {len(merge_trace['pairs'])} candidate pair(s) "
+              f"-> {trace_path}")
     if merges:
         print(f"       merged {merges} cross-language pair(s) via English labels")
 

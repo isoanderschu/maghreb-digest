@@ -105,6 +105,9 @@ jobs:
           # repo variable DIGEST_JUNK_MODE to `report` (judge, remove nothing)
           # or `off`.
           DIGEST_JUNK_MODE: ${{ vars.DIGEST_JUNK_MODE || 'drop' }}
+          # Every merge candidate, its evidence and every verdict. Uploaded
+          # below as its own artifact; never copied into web/data.
+          DIGEST_MERGE_TRACE: pipeline/out/merge-trace-${{ matrix.country }}.json
           AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           # X commentary layer. Absent, the digest still publishes: run.py logs
@@ -130,6 +133,15 @@ jobs:
           name: digest-${{ matrix.country }}
           path: web/data/${{ matrix.country }}.json
 
+      - name: Upload merge trace
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: merge-trace-${{ matrix.country }}
+          path: pipeline/out/merge-trace-${{ matrix.country }}.json
+          if-no-files-found: ignore
+          retention-days: 30
+
   commit:
     needs: build
     runs-on: ubuntu-latest
@@ -140,6 +152,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: /tmp/digests
+          # digest-* only: the merge trace is a debugging artifact and must
+          # never be copied into web/data and published.
+          pattern: digest-*
           merge-multiple: true
 
       - name: Stage snapshots

@@ -391,6 +391,7 @@ def merge_by_english(
     adjudicate_floor: float = 0.06,
     adjudicate_cap: int = 300,
     auto_merge: bool = False,
+    trace: dict | None = None,
 ) -> tuple[list[list[dict]], list[dict], int, list[int]]:
     """Merge same-event clusters across languages using their English labels.
 
@@ -508,6 +509,32 @@ def merge_by_english(
                 f"       merge candidates: {len(borderline)} over floor "
                 f"{adjudicate_floor}, cap {adjudicate_cap} not binding"
             )
+        # The merge trace: every pair over the floor - not just the capped
+        # 300 - with the evidence each side carries. Written for the Jev
+        # merge experiment (score every candidate, sort, choose a threshold),
+        # and for debugging merges from real traffic rather than published
+        # output, which has already lost the precursor structure.
+        if trace is not None:
+            def _story(k: int) -> dict:
+                members = clusters[labelled[k]]
+                lead = max(members, key=lambda m: len((m.get("body") or m.get("summary") or "").strip()))
+                return {
+                    "k": k,
+                    "en": labels[labelled[k]].get("headline_en", ""),
+                    "orig": [(m.get("title") or "")[:160] for m in members[:3]],
+                    "langs": sorted({m.get("lang") or "?" for m in members}),
+                    "sources": sorted({m.get("source_name") or "?" for m in members}),
+                    "text": (lead.get("body") or lead.get("summary") or "").strip()[:280],
+                    "n_articles": len(members),
+                }
+            trace["floor"] = adjudicate_floor
+            trace["cap"] = adjudicate_cap
+            trace["stories"] = [_story(k) for k in range(len(labelled))]
+            trace["pairs"] = [
+                {"a": a, "b": b, "tfidf": round(float(sc), 4), "rank": r + 1,
+                 "judged": r < adjudicate_cap, "initial": "not_judged"}
+                for r, (a, b, sc) in enumerate(borderline)
+            ]
         borderline = borderline[:adjudicate_cap]
 
         def evidence(k: int) -> dict:
@@ -547,6 +574,11 @@ def merge_by_english(
         # is real evidence of two different events, None means nobody knows.
         judged = {(a, b): v for (a, b, _), v in zip(borderline, verdicts)}
         affirmed = {pair for pair, v in judged.items() if v is True}
+        _word = {True: "same", False: "different", None: "no_verdict"}
+        if trace is not None:
+            for row in trace["pairs"]:
+                if row["judged"]:
+                    row["initial"] = _word[judged.get((row["a"], row["b"]))]
         for a, b in affirmed:
             ra, rb = find(a), find(b)
             if ra != rb:
@@ -597,6 +629,12 @@ def merge_by_english(
             if implied else []
         )
         denied = reused | {pair for pair, v in zip(implied, extra) if v is False}
+        if trace is not None:
+            trace["revalidation"] = (
+                [{"a": x, "b": y, "verdict": "different", "reused": True} for x, y in reused]
+                + [{"a": x, "b": y, "verdict": _word[v], "reused": False}
+                   for (x, y), v in zip(implied, extra)]
+            )
         unknown = sum(v is None for v in extra)
         if in_group:
             print(f"       revalidation: {len(in_group)} in-group pair(s) - "
@@ -625,6 +663,8 @@ def merge_by_english(
                         for y in members if y > x and y not in evicted
                     ):
                         evicted.add(bad.pop(0))
+                if trace is not None:
+                    trace["evicted"] = sorted(evicted)
                 if evicted:
                     parent[:] = list(range(len(labelled)))
                     merges = 0
