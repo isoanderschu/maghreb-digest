@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import math
 import re
+from urllib.parse import urlparse
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -259,12 +260,46 @@ def _similarity_matrix(items: list[dict], lang: str) -> np.ndarray | None:
     return sim
 
 
+# Live blogs never merge - Tonio's rule, 2026-09-24. A live blog covers a whole
+# day at once (turnout, fraud, observers, results), so as a merge candidate it
+# is a bridge: union-find would chain every thread it mentions into one story,
+# which is exactly the "2026 Legislative Elections - 16 more" folding he
+# rejected in September. Measured on the 23/09 fixture: the one wrong
+# high-score Jev merge was two live blogs, and four more of the unchecked
+# >= 0.9 pairs were a live blog paired with a turnout figure or a poll closing.
+#
+# Matched narrowly, per Codex: a title that STARTS with the live marker, or a
+# URL with a /live/ segment. A broad substring misfires - SNRT's "خط مباشر"
+# is a "direct" flight route, Hespress's "التواصل المباشر" is "direct
+# communication", and TelQuel's "le live de Hicham Masrar" is an influencer's
+# stream. Unrecognised live blogs remain a detection gap, not a policy change.
+_LIVE_TITLE = re.compile(
+    r"^\s*(?:EN\s+DIRECT|LIVE)\s*[-.:|–—]"
+    r"|^\s*(?:بث|تغطية|متابعة)\s+مباشر",
+    re.IGNORECASE,
+)
+
+
+def is_live_blog(item: dict) -> bool:
+    title = item.get("title") or ""
+    if _LIVE_TITLE.search(title):
+        return True
+    path = urlparse(item.get("url") or "").path.lower()
+    segments = [s for s in path.split("/") if s]
+    return "live" in segments or any(s.startswith("en-direct") for s in segments)
+
+
 def cluster_items(items: list[dict]) -> list[list[dict]]:
     """Group items into events. Clusters within language; see module docstring."""
     clusters: list[list[dict]] = []
 
     by_lang: dict[str, list[dict]] = {}
     for it in items:
+        # A live blog is its own story, always: kept and readable, never a
+        # member of anything else.
+        if is_live_blog(it):
+            clusters.append([it])
+            continue
         by_lang.setdefault(it.get("lang", "fr"), []).append(it)
 
     for lang, group in by_lang.items():
@@ -418,6 +453,7 @@ def merge_by_english(
         i
         for i, lab in enumerate(labels)
         if lab.get("labelled") and (lab.get("headline_en") or "").strip()
+        and not any(is_live_blog(it) for it in clusters[i])
     ]
     if len(labelled) < 2:
         return clusters, labels, 0, []
