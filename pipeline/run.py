@@ -41,7 +41,6 @@ from fetch import fetch_source  # noqa: E402
 from label import MODEL as LABEL_MODEL  # noqa: E402
 from label import (  # noqa: E402
     beat_weight,
-    choose_post_story,
     is_excluded,
     provenance,
     summarise_clusters,
@@ -467,9 +466,10 @@ def build(
     # ---- X commentary. Posts are judged per item (unlike articles, where the
     # outlet is the filter) and then attached to the story they comment on.
     #
-    # Runs after summaries so attachment can match against the summary text as
-    # well as the headline, and it is entirely English-to-English: a Spanish
-    # post and a cluster of Arabic articles share no surface vocabulary.
+    # Attachment compares each post (English gloss + original text) with the
+    # stories' English headlines: embeddings shortlist, Jev decides
+    # (x_attach.py). Qwen writes the gloss and relevance; it no longer picks
+    # the story.
     print("[6/7] x commentary")
     attachments: dict[int, list[dict]] = {}
     residue: list[dict] = []
@@ -484,9 +484,18 @@ def build(
                 post["gloss_en"] = verdict.get("gloss_en")
                 post["beat_relevance"] = verdict.get("beat_relevance")
         if any(verdicts):
-            attachments, residue = x_attach.attach_posts(
-                posts, labels, adjudicate_fn=choose_post_story
-            )
+            # Which story each post comments on: embeddings shortlist, one
+            # Jev call per post (x_attach.py). No Jev -> nothing attaches.
+            try:
+                scored = x_attach.score_posts(posts, clusters, labels)
+            except Exception as exc:  # noqa: BLE001 - X must never break a build
+                print(f"       x-attach: ERROR {type(exc).__name__}: {exc}")
+                scored = None
+            if scored:
+                st_ = scored["stats"]
+                print(f"       x-attach: {st_['posts']} posts, {st_['calls']} Jev calls, "
+                      f"{st_['failed']} failed, ${st_['cost_usd']}, {st_['seconds']}s")
+            attachments, residue = x_attach.attach_posts(posts, labels, scored)
             n_attached = sum(len(v) for v in attachments.values())
             dropped_posts = sum(
                 1 for p in posts if p.get("beat_relevance") in x_attach.DROP_LEVELS
