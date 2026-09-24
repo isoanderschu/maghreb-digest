@@ -544,12 +544,14 @@ def _client():
     return llm.available() or None
 
 
-def _triage_payload(idx: int, cluster: list[dict], country: str | None = None) -> dict:
+def _triage_payload(
+    idx: int, cluster: list[dict], country: str | None = None, max_titles: int = 2
+) -> dict:
     payload = {
         "id": idx,
         "titles": [
             {"lang": it.get("lang"), "title": it.get("title")}
-            for it in cluster[:2]
+            for it in cluster[:max_titles]
         ],
     }
     # Canonical spellings for any Arabic place/institution names in this story,
@@ -767,6 +769,7 @@ def triage_clusters(
     effort: str = "medium",
     country: str | None = None,
     cfg: dict | None = None,
+    max_titles: int = 2,
 ) -> list[dict | None]:
     """Pass 1: English headline + beat level for EVERY story, from titles only.
 
@@ -777,13 +780,15 @@ def triage_clusters(
     `country` names the digest in the prompt and scopes the gazetteer lookup
     that supplies canonical spellings for Arabic names (see _triage_payload).
     `cfg` is the country's config, for its place list and geographic rule.
+    `max_titles` is how many of each story's titles the model sees: 2 for
+    ordinary stories, more for the re-headline of merged ones (run.py).
     """
     system = triage_system(country or "this country", cfg)
     results = _run_pass(
         clusters,
         system=system,
         schema=TRIAGE_SCHEMA,
-        payload_fn=lambda i, c: _triage_payload(i, c, country),
+        payload_fn=lambda i, c: _triage_payload(i, c, country, max_titles),
         batch_size=TRIAGE_BATCH,
         max_tokens=4000,
         cache_path=cache_path,

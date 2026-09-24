@@ -382,20 +382,32 @@ def build(
     if merges:
         print(f"       merged {merges} precursor(s) into other stories")
 
-    # Re-judge every cluster that absorbed another. Until now a merged story
-    # inherited the label of its largest precursor, which is wrong precisely
-    # where it matters most: a 25-article Algerian wildfire crisis (12 dead,
-    # national mourning) was published as "Funeral of fire victims in Jijelli
-    # (video)", and Tunisia's national water crisis as "Ariana: a mineral water
-    # distributor placed in custody". The headline, the beat level and the topic
-    # all described a sub-story rather than the event the reader is looking at.
+    # Re-headline every cluster that absorbed another. A merged story starts
+    # with the label of one of its parts, which is wrong precisely where it
+    # matters most: a 25-article Algerian wildfire crisis (12 dead, national
+    # mourning) was published as "Funeral of fire victims in Jijelli (video)".
     #
-    # Only merged clusters are re-asked - typically a few dozen - so this is a
-    # small pass, and it is the one place the model sees the whole story.
+    # Qwen rewrites the HEADLINE and topic only. Relevance stays the highest of
+    # the parts (set by apply_groups) and never goes down: on 24/09 the
+    # re-label judged the 10-part election-results story from two titles,
+    # called it "relevant", and the day's biggest story never reached the
+    # ranker. For the same reason Qwen now sees one title per outlet (up to
+    # 6), not the first two articles.
     if regrouped:
-        redo = [clusters[i] for i in regrouped]
-        print(f"[5b/7] re-label {len(redo)} merged story/stories on full membership")
-        again = triage_clusters(redo, cache_path=None, country=country, cfg=cfg)
+        def spread(cluster: list[dict], n: int = 6) -> list[dict]:
+            seen, picked = set(), []
+            for a in cluster:
+                src = a.get("source_name") or a.get("source")
+                if src not in seen:
+                    seen.add(src)
+                    picked.append(a)
+            picked += [a for a in cluster if a not in picked]
+            return picked[:n]
+
+        redo = [spread(clusters[i]) for i in regrouped]
+        print(f"[5b/7] re-headline {len(redo)} merged story/stories on full membership")
+        again = triage_clusters(redo, cache_path=None, country=country, cfg=cfg,
+                                max_titles=6)
         fixed = 0
         for i, t in zip(regrouped, again):
             if not t:
@@ -405,8 +417,7 @@ def build(
                 "headline_en": t.get("headline_en") or before,
                 "summary_en": (labels[i] or {}).get("summary_en", ""),
                 "iptc_topic": t.get("iptc_topic") or (labels[i] or {}).get("iptc_topic"),
-                "beat_relevance": t.get("beat_relevance")
-                or (labels[i] or {}).get("beat_relevance"),
+                "beat_relevance": (labels[i] or {}).get("beat_relevance"),
                 "labelled": True,
             }
             fixed += bool(before and labels[i]["headline_en"] != before)
