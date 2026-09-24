@@ -56,10 +56,10 @@ RATE_SLEEP = 1.2        # the API 429s readily; one call every ~1.2s is accepted
 NEAR_DUP = 0.55
 TRANSLATION_WINDOW_MIN = 45
 
-# Which copy of a multilingual repost to keep. The reader takes French over
-# Arabic (the same preference the newsroom dedup in run.py encodes), and both
-# over the Spanish/Catalan copies these accounts aim at foreign audiences.
-LANG_PREFERENCE = ["fr", "ar", "en"]
+# Which copy of a multilingual repost to keep: English, then French, then
+# Arabic (Tonio, 2026-09-24), and all three over the Spanish/Catalan copies
+# these accounts aim at foreign audiences.
+LANG_PREFERENCE = ["en", "fr", "ar"]
 
 
 class XConfigError(RuntimeError):
