@@ -59,6 +59,14 @@ NEAR_DUP = 0.55
 # the old timing-only rule merged were ALL different posts, scoring 0.36-0.71.
 TRANSLATION_WINDOW_MIN = 360
 TRANSLATION_SIM = 0.80
+# Arabic scores lower against Latin-script copies: Lmrabet's FR/AR 3-part
+# thread of 26/09 (posted 5 min apart) is a true translation at 0.73. A second,
+# narrower gate covers his habit - the same thread in several languages within
+# minutes - without lowering the general one: >= 0.65 when the two were posted
+# within 15 minutes AND have the same number of thread parts. Own posts that are
+# NOT translations scored at most 0.60 on 24/09 and 26/09 (replies excluded).
+TRANSLATION_BURST_MIN = 15
+TRANSLATION_BURST_SIM = 0.65
 
 # Which copy of a multilingual repost to keep: English, then French, then
 # Arabic (Tonio, 2026-09-24), and all three over the Spanish/Catalan copies
@@ -572,7 +580,9 @@ def collapse_duplicates(
                 if group[i]["lang"] == group[j]["lang"] or vecs is None:
                     continue
                 sim = float(vecs[index[id(group[i])]] @ vecs[index[id(group[j])]])
-                same = sim >= TRANSLATION_SIM
+                burst = (gap <= TRANSLATION_BURST_MIN
+                         and group[i].get("thread_parts", 1) == group[j].get("thread_parts", 1))
+                same = sim >= TRANSLATION_SIM or (burst and sim >= TRANSLATION_BURST_SIM)
                 if trace is not None:
                     trace.append({"a": group[i]["id"], "b": group[j]["id"],
                                   "langs": [group[i]["lang"], group[j]["lang"]],

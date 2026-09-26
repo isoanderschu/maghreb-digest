@@ -86,11 +86,11 @@ def _post_state(post: dict, heads: list[str], rules: str = ATTACH_RULES) -> str:
         "",
         f"POST by {post.get('source_name') or '@' + str(post.get('handle'))}: "
         f"{post.get('gloss_en') or ''}",
-        f"Original text: {(post.get('text') or '')[:500]}",
+        f"Original text: {(post.get('text') or '')[:2500]}",
     ]
     quoted = post.get("quoted") or {}
     if quoted.get("text"):
-        lines.append(f"Quoting @{quoted.get('handle')}: {quoted['text'][:280]}")
+        lines.append(f"Quoting @{quoted.get('handle')}: {quoted['text'][:1000]}")
     lines += [f"Story {c + 1}: {h}" for c, h in enumerate(heads)]
     return "\n".join(lines)
 
@@ -117,7 +117,7 @@ def score_posts(
     if not key:
         return None
     t0 = time.time()
-    E = jevmerge._embed([p["gloss_en"] + " " + (p.get("text") or "")[:500] for p in live]
+    E = jevmerge._embed([p["gloss_en"] + " " + (p.get("text") or "")[:1500] for p in live]
                         + [labels[i]["headline_en"] for i in stories])
     if E is None:
         return None

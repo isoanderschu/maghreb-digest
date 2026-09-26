@@ -54,6 +54,7 @@ export default async function CountryPage({
   const unattached = xPeople(residue.map((post) => ({ post, story: null })));
   const postCount =
     commented.reduce((n, s) => n + (s.posts ?? []).length, 0) + residue.length;
+  const hidden = Math.max(0, (digest.stats.x_posts ?? 0) - postCount);
   const since = new Date(
     Date.parse(digest.generated_at) - digest.window_hours * 3_600_000,
   ).toISOString();
@@ -103,8 +104,10 @@ export default async function CountryPage({
           </div>
 
           <p className="section-note">
-            Every post by the tracked accounts since {dayTimeLabel(since)}, except
-            their replies to other people. Newest first.
+            Relevant posts by the tracked accounts since {dayTimeLabel(since)},
+            newest first. Not shown: their replies to other people
+            {hidden > 0 && <>, and {hidden} {hidden === 1 ? "post" : "posts"} judged
+            off-topic (greetings, self-promotion, foreign matters)</>}.
           </p>
 
           {postCount === 0 && (
