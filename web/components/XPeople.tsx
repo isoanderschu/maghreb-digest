@@ -13,8 +13,9 @@ const PER_PERSON = 5;
 /** Posts grouped by person, for the X section.
  *
  *  Nothing is dropped - every relevant post is in the data, so she never has
- *  to go to X (Tonio, 2026-09-26). The name buttons FILTER to that person;
- *  "All" brings everyone back. With several people on screen each shows its
+ *  to go to X (Tonio, 2026-09-26). The name buttons FILTER: each click adds or
+ *  removes that person, so she can pick one, two or any number; "All" clears
+ *  the selection. With several people on screen each shows its
  *  latest five, with a button for the rest; with one person (only one posted,
  *  or she filtered to one) all of that person's posts show. People are ordered
  *  by their most recent post; within a person, newest first under dates. */
@@ -26,11 +27,17 @@ export default function XPeople({
   /** Show which story each post was attached to (X view only). */
   showStory: boolean;
 }) {
-  const [only, setOnly] = useState<string | null>(null);
+  const [picked, setPicked] = useState<Set<string>>(new Set());
   const [opened, setOpened] = useState<Set<string>>(new Set());
 
   if (people.length === 0) return null;
-  const visible = only ? people.filter((p) => p.handle === only) : people;
+  const visible = picked.size > 0 ? people.filter((p) => picked.has(p.handle)) : people;
+  const toggle = (handle: string) => {
+    const next = new Set(picked);
+    if (next.has(handle)) next.delete(handle);
+    else next.add(handle);
+    setPicked(next);
+  };
   const single = visible.length === 1;
   const total = people.reduce((n, p) => n + p.rows.length, 0);
 
@@ -40,9 +47,9 @@ export default function XPeople({
         <nav className="xnav" aria-label="Filter by person">
           <button
             type="button"
-            className={only === null ? "allbtn allbtn-on" : "allbtn"}
-            aria-pressed={only === null}
-            onClick={() => setOnly(null)}
+            className={picked.size === 0 ? "allbtn allbtn-on" : "allbtn"}
+            aria-pressed={picked.size === 0}
+            onClick={() => setPicked(new Set())}
           >
             All
             <span className="count-box">{total}</span>
@@ -51,9 +58,9 @@ export default function XPeople({
             <button
               type="button"
               key={person.handle}
-              className={only === person.handle ? "allbtn allbtn-on" : "allbtn"}
-              aria-pressed={only === person.handle}
-              onClick={() => setOnly(only === person.handle ? null : person.handle)}
+              className={picked.has(person.handle) ? "allbtn allbtn-on" : "allbtn"}
+              aria-pressed={picked.has(person.handle)}
+              onClick={() => toggle(person.handle)}
             >
               {person.name}
               <span className="count-box">{person.rows.length}</span>
