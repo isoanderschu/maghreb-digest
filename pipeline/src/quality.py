@@ -63,7 +63,7 @@ TV_LISTING = re.compile(r"^[A-Z0-9][A-Z0-9 '\-·:]{7,}$")
 
 # Section and pagination pages that Google News indexes alongside articles:
 # "Art-et-culture - Page 770", "إقتصاد - Page 700", "- SNRTnews".
-INDEX_PAGE = re.compile(r"(\bPage\s+\d+\b|^\s*[-–—]\s*\S+\s*$)")
+INDEX_PAGE = re.compile(r"(\bPage\s+\d+\b|^\s*[-–—]\s*\S+\s*$|^Archives (des?|du) )")
 
 # A real headline is a sentence. Bare section names ("مجتمع", "رياضة") arrive as
 # titles from search-derived feeds.

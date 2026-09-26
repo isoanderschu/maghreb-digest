@@ -22,16 +22,21 @@ places:
   - Rabat
   - Western Sahara
 
-# DRAFT 2026-09-26, pending Tonio's approval (bridge thread rollout-dz-tn).
+# Approved by Tonio 2026-09-26, with one correction: Western Sahara belongs
+# here only when Algeria itself is in the story. She reads the Morocco digest
+# too, so a third country recognising Moroccan sovereignty is Moroccan news.
 # Read by triage (step 1) and the overview ranker, like Morocco's.
 geography: >-
-  GEOGRAPHIC CASES: Western Sahara, the Polisario and relations with Morocco
-  pass step 1, because Algeria is a party (it backs the Polisario and hosts the
-  Tindouf camps). France passes only when the title states an Algerian state
-  actor, the memory and colonial-history dispute, visas and consular matters,
-  or the Algerian diaspora as a political question; ordinary French domestic
-  news is French news. The Sahel (Mali, Niger) and Libya pass only when
-  Algeria's army, border, mediation or diplomacy is stated.
+  GEOGRAPHIC CASES: Western Sahara passes step 1 only when Algeria itself is in
+  the event - an Algerian official, statement, vote or diplomatic move on it,
+  the Polisario acting from or with Algeria, the Tindouf camps, or a dispute
+  between Algeria and Morocco. Another country's decision on Western Sahara
+  with no Algerian reaction in the title is Moroccan news: country_in_event is
+  false. France passes only when the title states an Algerian state actor, the
+  memory and colonial-history dispute, visas and consular matters, or the
+  Algerian diaspora as a political question; ordinary French domestic news is
+  French news. The Sahel (Mali, Niger) and Libya pass only when Algeria's army,
+  border, mediation or diplomacy is stated.
 
 junk_gate: true
 
@@ -373,6 +378,15 @@ sources:
 # Gate 0 - structural pre-filter on the URL only, never on wording. Matched as
 # whole path SEGMENTS, so `sport` cannot fire inside `transport`.
 exclude_url_patterns:
+  # Google News also indexes tag, keyword, category and pagination pages
+  # (African Manager /page/13565/, /mots-cles/..., Business News /tag/...);
+  # 30 of them reached the junk gate on the 2026-09-26 Tunisia candidate.
+  - tag
+  - mots-cles
+  - categorie
+  - category
+  - page
+  - author
   - sport
   - sports
   - football

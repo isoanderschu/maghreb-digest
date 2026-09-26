@@ -359,9 +359,10 @@ countries:
                sport, celebrity, accident, crime, promotion, devotional,
                reaction, technology, research, feature, notice, foreign]
 
-  # Report-only until Tonio approves questions one by one on candidate
-  # evidence. Rescues name the country's own involvement plus its standing
-  # cases (config/<country>.yml `geography`), never a whole neighbour alone.
+  # All 18 approved 2026-09-26 at Tonio's call ("apply them, then judge what
+  # went wrong and build proper rescues"). Rescues name the country's own
+  # involvement plus its standing cases (config/<country>.yml `geography`),
+  # never a whole neighbour alone.
   algeria:
     values:
       COUNTRY: Algeria
@@ -370,9 +371,48 @@ countries:
       HEAD_OF_STATE: the President, the presidency
       STANDING_RESCUE: >-
         Does this involve Algeria, Algerians abroad, an Algerian institution,
-        official or company, Western Sahara or the Polisario, relations with
-        Morocco, or a foreign government acting toward Algeria?
-    approved: []
+        official or company, Algeria's own position or role on Western Sahara,
+        or a foreign government acting toward Algeria?
+    approved: [weather, listing, personal_post, obituary, lifestyle, video_only,
+               sport, celebrity, accident, crime, promotion, devotional,
+               reaction, technology, research, feature, notice, foreign]
+    # Rescues widened for DZ/TN, from the first builds (2026-09-26 gate
+    # traces): the Moroccan rescues assume that power sits with officials,
+    # parties and named institutions. Here the political argument also runs
+    # through trade unions, the press, detained defendants and national
+    # figures without a named institution. Each override states the principle,
+    # not the article that exposed it. Morocco's wording is untouched (frozen).
+    overrides:
+      obituary:
+        unless: >-
+          Was the person a public figure in politics, government, the press or
+          civil society, or does the death itself raise a question of policy,
+          accountability or succession?
+      celebrity:
+        unless: >-
+          Does this involve {HEAD_OF_STATE}, a minister, a government official, an
+          election candidate, a political party, a court case, censorship or
+          press freedom?
+      reaction:
+        unless: >-
+          Does it concern a national policy, public money, rights or the conduct
+          of the state, or is the person speaking an official, a party, a trade
+          union, a court, or someone detained or prosecuted?
+      feature:
+        unless: >-
+          Does it report a national figure, a measure or a policy, or something
+          the government, a public body or a named company is doing?
+      crime:
+        unless: >-
+          Is the person accused a serving or former public official, a
+          politician, a journalist, an activist, a lawyer, or a business figure in
+          a case of public interest, or is this about corruption, a protest,
+          election-related or political violence, or a change in the law?
+      weather:
+        unless: >-
+          Does this report dam or reservoir levels, a drought, water shortages or
+          rationing, crop losses, damage that requires a government response, or
+          a state measure or investment against climate risk?
 
   tunisia:
     values:
@@ -384,4 +424,43 @@ countries:
         Does this involve Tunisia, Tunisians abroad, a Tunisian institution,
         official or company, migration departing from Tunisia, the Libyan
         border, or a foreign government acting toward Tunisia?
-    approved: []
+    approved: [weather, listing, personal_post, obituary, lifestyle, video_only,
+               sport, celebrity, accident, crime, promotion, devotional,
+               reaction, technology, research, feature, notice, foreign]
+    # Rescues widened for DZ/TN, from the first builds (2026-09-26 gate
+    # traces): the Moroccan rescues assume that power sits with officials,
+    # parties and named institutions. Here the political argument also runs
+    # through trade unions, the press, detained defendants and national
+    # figures without a named institution. Each override states the principle,
+    # not the article that exposed it. Morocco's wording is untouched (frozen).
+    overrides:
+      obituary:
+        unless: >-
+          Was the person a public figure in politics, government, the press or
+          civil society, or does the death itself raise a question of policy,
+          accountability or succession?
+      celebrity:
+        unless: >-
+          Does this involve {HEAD_OF_STATE}, a minister, a government official, an
+          election candidate, a political party, a court case, censorship or
+          press freedom?
+      reaction:
+        unless: >-
+          Does it concern a national policy, public money, rights or the conduct
+          of the state, or is the person speaking an official, a party, a trade
+          union, a court, or someone detained or prosecuted?
+      feature:
+        unless: >-
+          Does it report a national figure, a measure or a policy, or something
+          the government, a public body or a named company is doing?
+      crime:
+        unless: >-
+          Is the person accused a serving or former public official, a
+          politician, a journalist, an activist, a lawyer, or a business figure in
+          a case of public interest, or is this about corruption, a protest,
+          election-related or political violence, or a change in the law?
+      weather:
+        unless: >-
+          Does this report dam or reservoir levels, a drought, water shortages or
+          rationing, crop losses, damage that requires a government response, or
+          a state measure or investment against climate risk?

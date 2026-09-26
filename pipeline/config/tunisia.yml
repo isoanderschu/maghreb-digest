@@ -20,7 +20,7 @@ places:
   - Algiers
   - Tripoli
 
-# DRAFT 2026-09-26, pending Tonio's approval (bridge thread rollout-dz-tn).
+# Approved by Tonio 2026-09-26 (bridge thread rollout-dz-tn).
 # Read by triage (step 1) and the overview ranker, like Morocco's.
 geography: >-
   GEOGRAPHIC CASES: Libya passes step 1 only when the title states the border
@@ -287,6 +287,15 @@ sources:
 # Gate 0 - structural pre-filter on the URL only, never on wording. Matched as
 # whole path SEGMENTS, so `sport` cannot fire inside `transport`.
 exclude_url_patterns:
+  # Google News also indexes tag, keyword, category and pagination pages
+  # (African Manager /page/13565/, /mots-cles/..., Business News /tag/...);
+  # 30 of them reached the junk gate on the 2026-09-26 Tunisia candidate.
+  - tag
+  - mots-cles
+  - categorie
+  - category
+  - page
+  - author
   - sport
   - sports
   - football
