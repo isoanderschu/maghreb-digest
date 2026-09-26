@@ -3,13 +3,15 @@ import HeadlineRow from "@/components/HeadlineRow";
 import Shell from "@/components/Shell";
 import StoryBlock from "@/components/StoryBlock";
 import ViewTabs from "@/components/ViewTabs";
-import VoiceRow from "@/components/VoiceRow";
+import XPeople from "@/components/XPeople";
 import {
   availableCountries,
   getDigest,
   groupedHeadlines,
   overview,
+  xPeople,
 } from "@/lib/data";
+import { dayTimeLabel } from "@/lib/format";
 
 export function generateStaticParams() {
   return availableCountries().map((country) => ({ country }));
@@ -37,11 +39,24 @@ export default async function CountryPage({
 
   const failed = digest.source_health.filter((s) => s.count === 0);
 
-  // For the X-only view: every post, under the story it comments on.
+  // X section. The X view lists EVERY post, attached ones included (with the
+  // story they comment on as context), grouped by person. The standard view
+  // already shows attached posts inside their stories, so its X section lists
+  // only the posts matching no story - grouped the same way.
   const commented = digest.stories.filter((s) => (s.posts ?? []).length > 0);
   const residue = digest.voices ?? [];
+  const everyone = xPeople([
+    ...commented.flatMap((s) =>
+      (s.posts ?? []).map((post) => ({ post, story: s.headline_en })),
+    ),
+    ...residue.map((post) => ({ post, story: null })),
+  ]);
+  const unattached = xPeople(residue.map((post) => ({ post, story: null })));
   const postCount =
     commented.reduce((n, s) => n + (s.posts ?? []).length, 0) + residue.length;
+  const since = new Date(
+    Date.parse(digest.generated_at) - digest.window_hours * 3_600_000,
+  ).toISOString();
 
   return (
     <Shell
@@ -87,33 +102,24 @@ export default async function CountryPage({
             </span>
           </div>
 
-          {/* Only in the X view: the posts that are already shown in place
-              inside their story block above, gathered in one list. */}
-          <div className="x-attached">
-            {commented.length === 0 && residue.length === 0 && (
-              <p className="empty">
-                No posts from the tracked accounts in this window.
-              </p>
-            )}
-            {commented.map((story) => (
-              <div className="xgroup" key={story.id}>
-                <div className="xgroup-story">{story.headline_en}</div>
-                {(story.posts ?? []).map((p) => (
-                  <VoiceRow key={p.id} post={p} />
-                ))}
-              </div>
-            ))}
+          <p className="section-note">
+            Every post by the tracked accounts since {dayTimeLabel(since)}, except
+            their replies to other people. Newest first.
+          </p>
+
+          {postCount === 0 && (
+            <p className="empty">No posts from the tracked accounts in this window.</p>
+          )}
+
+          <div className="x-all">
+            <XPeople people={everyone} anchor="xall" showStory />
           </div>
 
-          {residue.length > 0 && (
-            <>
+          {unattached.length > 0 && (
+            <div className="x-residue">
               <div className="xgroup-label">Matching no story today</div>
-              <div className="voices voices-loose">
-                {residue.map((p) => (
-                  <VoiceRow key={p.id} post={p} />
-                ))}
-              </div>
-            </>
+              <XPeople people={unattached} anchor="xrest" showStory={false} />
+            </div>
           )}
         </section>
 

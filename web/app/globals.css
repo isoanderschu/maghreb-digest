@@ -342,7 +342,8 @@ a:hover { text-decoration: underline; }
 }
 
 /* All three views are in the DOM; only the attribute changes. */
-.viewroot[data-view="standard"] .x-attached { display: none; }
+.viewroot[data-view="standard"] .x-all { display: none; }
+.viewroot[data-view="x"] .x-residue { display: none; }
 .viewroot[data-view="news"] .v-x { display: none; }
 .viewroot[data-view="news"] .voices { display: none; }
 .viewroot[data-view="x"] .v-news { display: none; }
@@ -486,6 +487,56 @@ a:hover { text-decoration: underline; }
 
 .voice-link { color: inherit; text-decoration: none; }
 .voice-link:hover { color: var(--link); }
+
+/* ---------- X section, grouped by person ---------- */
+.xnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 6px; }
+.xperson { margin-top: 18px; scroll-margin-top: 16px; }
+.xperson-head {
+  margin: 0 0 4px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 700;
+}
+.xperson-n {
+  margin-left: 8px;
+  font-family: var(--sans, inherit);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.xday {
+  margin: 10px 0 2px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+/* The story a post was attached to, in the X view. */
+.voice-context {
+  margin: 1px 0 2px;
+  font-size: 12px;
+  color: var(--accent);
+}
+.voice-body { margin-top: 4px; }
+.voice-part + .voice-part { margin-top: 6px; }
+.voice-part-n { color: var(--ink-3); font-size: 11px; font-weight: 600; }
+.voice-quoted {
+  margin-top: 6px;
+  padding: 4px 8px;
+  border-left: 2px solid var(--rule);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-3);
+  white-space: pre-wrap;
+}
+.voice-variant {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--rule);
+}
+.voice-copy-label { color: var(--ink-3); font-size: 11px; font-weight: 600; }
 
 .voice-notes {
   margin-top: 3px;

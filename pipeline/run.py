@@ -141,6 +141,10 @@ def build(
     # stage 6 - attachment matches an English gloss against an English story
     # headline, so it cannot run until the stories have been labelled.
     posts: list[dict] = []
+    # DIGEST_X_TRACE=<path>: every raw post, the replies dropped, every
+    # translation candidate with its similarity, each post's gloss and the Jev
+    # attach scores. For reviewing the X layer; uploaded by CI, never published.
+    x_trace: dict = {}
     if do_x and x_accounts:
         print(f"       ({len(x_accounts)} X accounts)")
         try:
@@ -149,7 +153,17 @@ def build(
                 window,
                 cache_path=ROOT / "cache" / f"x-posts-{country}.json",
             )
-            posts, x_stats = x_fetch.collapse_duplicates(posts)
+            x_trace["raw"] = [
+                {"id": p["id"], "handle": p["handle"], "lang": p["lang"],
+                 "is_reply": p.get("is_reply"), "reply_to": p.get("reply_to"),
+                 "text": p["text"]}
+                for p in posts
+            ]
+            posts, n_replies = x_fetch.drop_replies(posts)
+            print(f"       x: dropped {n_replies} replies to other people, "
+                  f"{len(posts)} own posts left")
+            posts, x_stats = x_fetch.collapse_duplicates(
+                posts, trace=x_trace.setdefault("translation_pairs", []))
             if x_stats:
                 print(
                     f"       x: {len(posts)} posts after collapsing "
@@ -479,6 +493,17 @@ def build(
                 print(f"       x-attach: {st_['posts']} posts, {st_['calls']} Jev calls, "
                       f"{st_['failed']} failed, ${st_['cost_usd']}, {st_['seconds']}s")
             attachments, residue = x_attach.attach_posts(posts, labels, scored)
+            if os.getenv("DIGEST_X_TRACE"):
+                x_trace["posts"] = [x_attach.render_post(p) for p in posts]
+                x_trace["attach_scores"] = {
+                    pid: [[labels[i].get("headline_en"), v] for i, v in rows]
+                    for pid, rows in ((scored or {}).get("scores") or {}).items()}
+                x_trace["attached"] = {labels[i].get("headline_en"): [p["id"] for p in rows]
+                                       for i, rows in attachments.items()}
+                Path(os.environ["DIGEST_X_TRACE"]).parent.mkdir(parents=True, exist_ok=True)
+                Path(os.environ["DIGEST_X_TRACE"]).write_text(
+                    json.dumps(x_trace, ensure_ascii=False, default=str))
+                print(f"       x trace -> {os.environ['DIGEST_X_TRACE']}")
             n_attached = sum(len(v) for v in attachments.values())
             dropped_posts = sum(
                 1 for p in posts if p.get("beat_relevance") in x_attach.DROP_LEVELS

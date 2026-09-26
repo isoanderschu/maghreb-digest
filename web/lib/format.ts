@@ -44,3 +44,27 @@ export function relativeTime(iso: string | null): string {
   const days = Math.round(hours / 24);
   return `${days}d ago`;
 }
+
+/** "Thu 25 Sep" in Maghreb local time, for the date headings in the X section.
+ *  Real dates rather than "today": a 48-hour window spans three dates. */
+export function dayLabel(iso: string | null): string {
+  if (!iso) return "Undated";
+  return new Date(iso).toLocaleDateString("en-GB", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    timeZone: "Africa/Casablanca",
+  });
+}
+
+/** "Thu 24 Sep, 10:47" in Maghreb local time. */
+export function dayTimeLabel(iso: string): string {
+  return new Date(iso).toLocaleString("en-GB", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Africa/Casablanca",
+  });
+}

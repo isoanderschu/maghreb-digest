@@ -108,6 +108,9 @@ jobs:
           # Every merge candidate, its evidence and every verdict. Uploaded
           # below as its own artifact; never copied into web/data.
           DIGEST_MERGE_TRACE: pipeline/out/merge-trace-${{ matrix.country }}.json
+          # X layer review file: raw posts, dropped replies, translation pairs,
+          # glosses, attach scores. Artifact only, never published.
+          DIGEST_X_TRACE: pipeline/out/x-trace-${{ matrix.country }}.json
           AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           # X commentary layer. Absent, the digest still publishes: run.py logs
@@ -139,6 +142,15 @@ jobs:
         with:
           name: merge-trace-${{ matrix.country }}
           path: pipeline/out/merge-trace-${{ matrix.country }}.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Upload X trace
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: x-trace-${{ matrix.country }}
+          path: pipeline/out/x-trace-${{ matrix.country }}.json
           if-no-files-found: ignore
           retention-days: 30
 

@@ -49,12 +49,16 @@ TIMEOUT = 30
 MAX_PAGES = 10          # 20 posts/page; 200 posts per account per run is ample
 RATE_SLEEP = 1.2        # the API 429s readily; one call every ~1.2s is accepted
 
-# Same-author duplicate collapsing. Both thresholds are deliberately aggressive:
-# these become a single commentary row on a story, so over-collapsing costs one
-# row of nuance while under-collapsing hands the reader fifteen copies of one
-# opinion. Measured on real data - see collapse_duplicates.
+# Same-author duplicate collapsing - see collapse_duplicates.
 NEAR_DUP = 0.55
-TRANSLATION_WINDOW_MIN = 45
+# Translations: same author, different language, within 6 hours, AND the two
+# texts embed as the same content (bge-m3, multilingual). Measured 2026-09-26
+# on the 24/09 posts: a real EN/ES translation scored 0.89 (posted 2.5 h
+# apart, so the old 45-minute window missed it); FR/ES/EN renderings of one
+# sentence 0.91-0.94, Arabic 0.78; the 53 same-author different-language pairs
+# the old timing-only rule merged were ALL different posts, scoring 0.36-0.71.
+TRANSLATION_WINDOW_MIN = 360
+TRANSLATION_SIM = 0.80
 
 # Which copy of a multilingual repost to keep: English, then French, then
 # Arabic (Tonio, 2026-09-24), and all three over the Spanish/Catalan copies
@@ -197,10 +201,11 @@ def _normalise(raw: dict, account: dict) -> dict | None:
         "conversation_id": str(raw.get("conversationId") or raw.get("id") or ""),
         "is_reply": bool(raw.get("isReply")),
         "reply_to": raw.get("inReplyToUsername"),
+        "reply_to_id": str(raw.get("inReplyToId") or "") or None,
         "quoted": (
             {
                 "handle": ((quoted.get("author") or {}).get("userName")),
-                "text": _clean(quoted.get("text"))[:280],
+                "text": _clean(quoted.get("text"))[:1500],
             }
             if quoted
             else None
@@ -382,14 +387,17 @@ def _pick(group: list[dict]) -> dict:
 
 
 def _merge_group(group: list[dict]) -> dict:
-    """Collapse a duplicate set into its best member, recording what it stood for."""
+    """Collapse a duplicate set into its best member, keeping every other copy's
+    text: the reader must be able to read each version without going to X."""
     if len(group) == 1:
         return group[0]
     keeper = dict(_pick(group))
     others = [p for p in group if p["id"] != keeper["id"]]
-    keeper["variants"] = [
-        {"id": p["id"], "lang": p.get("lang"), "url": p.get("url")} for p in others
-    ]
+    keeper["variants"] = list(keeper.get("variants") or []) + [
+        {"id": p["id"], "lang": p.get("lang"), "url": p.get("url"), "text": p["text"],
+         "published_at": p["published_at"].isoformat()}
+        for p in others
+    ] + [v for p in others for v in (p.get("variants") or [])]
     # Engagement is summed across copies: four language versions of one argument
     # reached the sum of their audiences, and ranking should see that.
     for field in ("likes", "reposts", "replies", "views"):
@@ -410,8 +418,55 @@ def _find(parent: dict[int, int], x: int) -> int:
     return x
 
 
-def collapse_duplicates(posts: list[dict]) -> tuple[list[dict], dict[str, int]]:
-    """Three passes, all local and free, run BEFORE anything is sent to an LLM.
+def _embed_texts(texts: list[str]):
+    try:
+        import jevmerge  # noqa: PLC0415 - bge-m3 via DeepInfra, shared with merging
+        return jevmerge._embed(texts) if texts else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def drop_replies(posts: list[dict]) -> tuple[list[dict], int]:
+    """Remove replies to other people; keep the author's own posts and threads.
+
+    Tonio, 2026-09-26: in her X feed a reply from Haddad to some Spanish
+    journalist does not appear unless she also follows that journalist; it lives
+    on his profile's Replies tab. She cannot follow those exchanges, so neither
+    does the digest. On 24/09 that was 46 of 91 raw posts, all Haddad's.
+
+    Kept: posts that are not replies (including quote posts), and replies to
+    HIMSELF that continue one of his own kept posts - a thread. Dropped: every
+    reply to someone else, and a self-reply continuing such a reply.
+
+    Decided post by post, not per conversation: Haddad posts a thread and then
+    answers commenters underneath it, so the conversation holds both. (Thread
+    collapsing used to fold those answers into the thread's text.)
+    """
+    ordered = sorted(posts, key=lambda p: p["published_at"])
+    own_roots = {p["id"] for p in ordered if not p.get("is_reply")}
+    kept_ids: set[str] = set()
+    kept = []
+    for p in ordered:
+        if not p.get("is_reply"):
+            ok = True
+        elif (p.get("reply_to") or "").lower() != p["handle"].lower():
+            ok = False
+        elif p.get("reply_to_id"):
+            ok = p["reply_to_id"] in kept_ids
+        else:
+            # Cached before reply_to_id was stored: a self-reply counts as a
+            # thread part when the conversation starts with his own post.
+            ok = p.get("conversation_id") in own_roots
+        if ok:
+            kept_ids.add(p["id"])
+            kept.append(p)
+    return kept, len(posts) - len(kept)
+
+
+def collapse_duplicates(
+    posts: list[dict], trace: list | None = None
+) -> tuple[list[dict], dict[str, int]]:
+    """Three passes, run BEFORE anything is sent to an LLM (pass 2 embeds).
 
     Measured on a real week of these twelve accounts, this is not a marginal
     tidy-up - it is the difference between a usable layer and an unreadable one:
@@ -421,12 +476,17 @@ def collapse_duplicates(posts: list[dict]) -> tuple[list[dict], dict[str, int]]:
       2. **Translations.** Lmrabet posts the same thread in Catalan, Spanish,
          Arabic and French within minutes. Different conversationIds, and Arabic
          shares no vocabulary with the Latin copies, so neither pass 1 nor pass 3
-         catches it. Same author + same few minutes + different language is the
-         signal that does.
+         catches it. Same author + different language + within 6 hours + the
+         texts embed as the same content (>= TRANSLATION_SIM). Timing alone was
+         the rule until 2026-09-26 and merged unrelated posts.
       3. **Near-duplicates.** Haddad posted four near-identical Spanish
          complaints about the same TV appearance inside eight minutes, each with
          its OWN conversationId - so thread collapsing alone would have shown all
          four. Character n-gram TF-IDF within an author catches these.
+
+    Every merged copy keeps its text (`parts` for threads, `variants` for
+    translations and near-duplicates). `trace`, if given, receives every
+    translation candidate pair with its similarity.
 
     Returns the surviving posts and a per-pass count of what each removed.
     """
@@ -448,15 +508,25 @@ def collapse_duplicates(posts: list[dict]) -> tuple[list[dict], dict[str, int]]:
             # move is what identifies it, and the rest is elaboration.
             head = dict(group[0])
             head["thread_parts"] = len(group)
-            head["text"] = " ".join(p["text"] for p in group)[:800]
+            head["text"] = " ".join(p["text"] for p in group)
             head["title"] = head["text"][:180]
+            head["parts"] = [
+                {"id": p["id"], "url": p.get("url"), "text": p["text"],
+                 "published_at": p["published_at"].isoformat()}
+                for p in group
+            ]
             for field in ("likes", "reposts", "replies", "views"):
                 head["engagement"][field] = sum(p["engagement"][field] for p in group)
             threaded.append(head)
         else:
             threaded.append(group[0])
 
-    # ---- 2. Translations: same author, minutes apart, different language.
+    # ---- 2. Translations: same author, different language, within hours, and
+    # the texts actually say the same thing (multilingual embeddings). Without
+    # an embedding key nothing merges here - a missed merge shows a post twice,
+    # a wrong one silently destroys a post.
+    vecs = _embed_texts([_prose(p["text"])[:1000] for p in threaded])
+    index = {id(p): k for k, p in enumerate(threaded)}
     by_author: dict[str, list[dict]] = {}
     for p in threaded:
         by_author.setdefault(p["handle"], []).append(p)
@@ -472,7 +542,17 @@ def collapse_duplicates(posts: list[dict]) -> tuple[list[dict], dict[str, int]]:
                 ).total_seconds() / 60.0
                 if gap > TRANSLATION_WINDOW_MIN:
                     break
-                if group[i]["lang"] != group[j]["lang"]:
+                if group[i]["lang"] == group[j]["lang"] or vecs is None:
+                    continue
+                sim = float(vecs[index[id(group[i])]] @ vecs[index[id(group[j])]])
+                same = sim >= TRANSLATION_SIM
+                if trace is not None:
+                    trace.append({"a": group[i]["id"], "b": group[j]["id"],
+                                  "langs": [group[i]["lang"], group[j]["lang"]],
+                                  "minutes": round(gap), "sim": round(sim, 3),
+                                  "merged": same,
+                                  "texts": [group[i]["text"][:300], group[j]["text"][:300]]})
+                if same:
                     _union(parent, i, j)
         buckets: dict[int, list[dict]] = {}
         for i, p in enumerate(group):

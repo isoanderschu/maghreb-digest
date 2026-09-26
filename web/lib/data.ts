@@ -28,6 +28,14 @@ export type Article = {
  *  have. `also_posted` is how many further posts that account made today which
  *  the per-author caps kept off the page — surfaced rather than hidden, because
  *  "this person said this once" and "…fifteen times" are different facts. */
+export type PostCopy = {
+  id: string;
+  url: string | null;
+  text: string;
+  lang?: string | null;
+  published_at?: string | null;
+};
+
 export type Post = {
   id: string;
   handle: string;
@@ -48,9 +56,13 @@ export type Post = {
   } | null;
   /** >1 when a numbered thread was collapsed into this row. */
   thread_parts: number;
-  /** Same argument reposted in other languages, collapsed into this row. */
-  variants: number;
-  also_posted: number;
+  /** Every part of that thread, each with its own text and link. */
+  parts?: PostCopy[];
+  /** Other-language (or near-identical) copies collapsed into this row, each
+   *  with its own text. A bare count in digests built before 2026-09-26. */
+  variants: PostCopy[] | number;
+  /** Pre-2026-09-26 digests only: posts hidden by the old caps. */
+  also_posted?: number;
   quoted: { handle: string | null; text: string } | null;
   reply_to: string | null;
   /** Local path to the account's avatar, resolved in getDigest. Null falls back
@@ -527,4 +539,35 @@ export function alignmentSpread(story: Story): number {
     return acc - p * Math.log2(p);
   }, 0);
   return h / Math.log2(Math.min(counts.size, 5));
+}
+
+
+/** One person's posts in the X section, newest first. */
+export type XPerson = {
+  handle: string;
+  name: string;
+  latest: string;
+  rows: { post: Post; story: string | null }[];
+};
+
+/** Group posts by person: the person with the most recent post first, and
+ *  each person's posts newest first. Every post appears exactly once. */
+export function xPeople(rows: { post: Post; story: string | null }[]): XPerson[] {
+  const time = (p: Post) => (p.published_at ? Date.parse(p.published_at) : 0);
+  const byHandle = new Map<string, XPerson>();
+  for (const row of rows) {
+    const h = row.post.handle;
+    const person =
+      byHandle.get(h) ??
+      byHandle
+        .set(h, { handle: h, name: row.post.author_name ?? h, latest: "", rows: [] })
+        .get(h)!;
+    person.rows.push(row);
+  }
+  const people = [...byHandle.values()];
+  for (const person of people) {
+    person.rows.sort((a, b) => time(b.post) - time(a.post));
+    person.latest = person.rows[0]?.post.published_at ?? "";
+  }
+  return people.sort((a, b) => Date.parse(b.latest || "0") - Date.parse(a.latest || "0"));
 }

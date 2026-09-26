@@ -5,9 +5,10 @@ import Avatar from "@/components/Avatar";
 import { ALIGNMENT_LABEL, relativeTime } from "@/lib/format";
 // Type-only, so it is erased at build and never pulls data.ts's node:fs into
 // this client bundle.
-import type { Post } from "@/lib/data";
+import type { Post, PostCopy } from "@/lib/data";
 
 const ARABIC = /[؀-ۿݐ-ݿ]/;
+const dirOf = (text: string) => (ARABIC.test(text) ? "rtl" : "ltr");
 
 /** One elite voice on a story.
  *
@@ -18,16 +19,38 @@ const ARABIC = /[؀-ۿݐ-ݿ]/;
  *  behind a click, so a screen of commentary stays skimmable and a reader opens
  *  only the ones she wants to quote.
  *
- *  The gloss links to the tweet; a separate toggle reveals the text. They must
- *  be separate controls because a button cannot nest inside an anchor, and the
- *  "+N more today" count is a third link (to the account). */
-export default function VoiceRow({ post }: { post: Post }) {
+ *  Opening a row shows everything we hold, so she never has to go to X: every
+ *  part of a thread, the full quoted post, and each other-language copy with
+ *  its own text.
+ *
+ *  `story` is the headline of the story the post was attached to, shown as
+ *  context in the X view (in the news view the post already sits under it). */
+export default function VoiceRow({
+  post,
+  story = null,
+}: {
+  post: Post;
+  story?: string | null;
+}) {
   const [open, setOpen] = useState(false);
-  const dir = ARABIC.test(post.text) ? "rtl" : "ltr";
+
+  const parts: PostCopy[] = post.parts ?? [];
+  const variants: PostCopy[] = Array.isArray(post.variants) ? post.variants : [];
+  const variantCount = Array.isArray(post.variants)
+    ? post.variants.length
+    : (post.variants ?? 0);
 
   const notes: string[] = [];
   if (post.thread_parts > 1) notes.push(`thread of ${post.thread_parts}`);
-  if (post.variants > 0) notes.push(`posted in ${post.variants + 1} languages`);
+  if (variantCount > 0) {
+    const langs = variants.map((v) => (v.lang ?? "").toUpperCase()).filter(Boolean);
+    notes.push(
+      langs.length > 0
+        ? `also posted in ${langs.join(", ")}`
+        : `posted in ${variantCount + 1} languages`,
+    );
+  }
+  if (post.quoted) notes.push(`quoting @${post.quoted.handle ?? "?"}`);
 
   const name = post.author_name ?? post.handle;
   // With no gloss (triage failed) there is nothing to lead with, so the text
@@ -59,6 +82,8 @@ export default function VoiceRow({ post }: { post: Post }) {
         )}
       </div>
 
+      {story && <div className="voice-context">On: {story}</div>}
+
       {hasGloss && (
         <button
           type="button"
@@ -72,32 +97,59 @@ export default function VoiceRow({ post }: { post: Post }) {
       )}
 
       {(open || !hasGloss) && (
-        <a
-          className="voice-text"
-          href={post.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          dir={dir}
-        >
-          {post.text}
-        </a>
-      )}
-
-      {(notes.length > 0 || post.also_posted > 0) && (
-        <div className="voice-notes">
-          {notes.join(" · ")}
-          {notes.length > 0 && post.also_posted > 0 && " · "}
-          {post.also_posted > 0 && (
+        <div className="voice-body">
+          {parts.length > 1 ? (
+            parts.map((part, i) => (
+              <a
+                key={part.id}
+                className="voice-text voice-part"
+                href={part.url ?? post.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                dir={dirOf(part.text)}
+              >
+                <span className="voice-part-n">{i + 1}/{parts.length}</span>{" "}
+                {part.text}
+              </a>
+            ))
+          ) : (
             <a
-              href={`https://x.com/${post.handle}`}
+              className="voice-text"
+              href={post.url}
               target="_blank"
               rel="noopener noreferrer"
+              dir={dirOf(post.text)}
             >
-              +{post.also_posted} more today
+              {post.text}
             </a>
           )}
+
+          {post.quoted && post.quoted.text && (
+            <div className="voice-quoted" dir={dirOf(post.quoted.text)}>
+              <span className="voice-copy-label">@{post.quoted.handle ?? "?"}:</span>{" "}
+              {post.quoted.text}
+            </div>
+          )}
+
+          {variants.map((v) => (
+            <a
+              key={v.id}
+              className="voice-text voice-variant"
+              href={v.url ?? post.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              dir={dirOf(v.text)}
+            >
+              <span className="voice-copy-label">
+                {(v.lang ?? "").toUpperCase() || "Other"} version:
+              </span>{" "}
+              {v.text}
+            </a>
+          ))}
         </div>
       )}
+
+      {notes.length > 0 && <div className="voice-notes">{notes.join(" · ")}</div>}
     </div>
   );
 }
