@@ -28,6 +28,7 @@ The safety properties, all of them deliberate:
 from __future__ import annotations
 
 import json
+import re
 import os
 import threading
 import time
@@ -63,15 +64,50 @@ def _key() -> str | None:
     return None
 
 
-def load_bank(path: Path | None = None) -> dict:
+def load_bank(country: str = "morocco", path: Path | None = None) -> dict:
+    """The question bank rendered for one country.
+
+    Country wording comes from `countries.<country>.values` (placeholders such
+    as {DEMONYM} in the shared questions); a question's status is `exclude`
+    only if the country lists it under `approved`, otherwise `report`. Raises
+    if the country has no entry or a placeholder stays unfilled - a bank that
+    silently kept Moroccan wording is exactly what this replaced.
+    """
     path = path or Path(__file__).resolve().parent.parent / "config" / "junk_questions.yml"
     bank = yaml.safe_load(path.read_text())
+    spec = (bank.pop("countries", None) or {}).get(country)
+    if spec is None:
+        raise KeyError(f"junk_questions.yml has no `countries.{country}` entry")
+    values = {k: " ".join(str(v).split()) for k, v in (spec.get("values") or {}).items()}
+    approved = set(spec.get("approved") or [])
+    overrides = spec.get("overrides") or {}
+
+    def render(text: str) -> str:
+        for k, v in values.items():
+            text = text.replace("{" + k + "}", v)
+        # "a Algerian" -> "an Algerian"; Moroccan wording is unaffected.
+        for v in values.values():
+            if v[:1].lower() in "aeiou":
+                text = re.sub(r"\b([Aa])(\s+)" + re.escape(v), r"\1n\2" + v, text)
+        left = re.findall(r"\{[A-Z_]+\}", text)
+        if left:
+            raise KeyError(f"junk bank for {country}: unfilled {left}")
+        return text
+
+    bank["context"] = render(bank.get("context", ""))
     d = bank.get("defaults") or {}
     for q in bank["questions"]:
+        q.update(overrides.get(q["id"], {}))
+        for field in ("ask", "unless"):
+            if q.get(field):
+                q[field] = render(q[field])
         q.setdefault("threshold", d.get("threshold", 0.60))
         q.setdefault("rescue_threshold", d.get("rescue_threshold", 0.40))
         q.setdefault("state", d.get("state", "title"))
-        q.setdefault("status", "report")
+        q["status"] = "exclude" if q["id"] in approved else "report"
+    unknown = approved - {q["id"] for q in bank["questions"]}
+    if unknown:
+        raise KeyError(f"junk bank for {country}: approved ids not in bank: {sorted(unknown)}")
     return bank
 
 

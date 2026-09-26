@@ -24,10 +24,20 @@
 # Absence of evidence never drops: a failed call, an empty title or a missing
 # probability keeps the article.
 #
-# PRODUCTION since 2026-09-23, at Tonio's call after three days of report-mode
-# runs in CI (21/09 84 of 210 flagged, 22/09 110/315, 23/09 120/387) and six
-# rounds of him reading survivor and drop lists. Every question is `exclude`.
-# To take one question out of service, set it back to `report`; to stop the
+# PER COUNTRY since 2026-09-26. The questions are shared; the wording that
+# names a country comes from `countries.<country>.values`, and a question only
+# removes articles in a country that lists it under `approved`. Everything
+# else is `report`: it records what it would have done and removes nothing.
+# A new question therefore starts in report mode everywhere, Morocco included.
+#
+# Morocco: PRODUCTION since 2026-09-23, at Tonio's call after three days of
+# report-mode runs in CI (21/09 84 of 210 flagged, 22/09 110/315, 23/09
+# 120/387) and six rounds of him reading survivor and drop lists. All 18
+# questions approved. Its rendered bank is frozen in
+# fixtures/junk-bank-morocco.frozen.json and checked by eval_junkgate.py
+# --check-frozen, so calibrated Moroccan wording cannot drift.
+#
+# To take one question out of service, remove it from `approved`; to stop the
 # whole gate without a code change, set the repo variable DIGEST_JUNK_MODE to
 # `report` or `off`.
 
@@ -36,7 +46,7 @@
 # la prolifération des tracts électoraux" reads as an election in an unnamed
 # country and scored 0.75 on the foreign question. A Moroccan paper covering
 # Morocco almost never writes the word "Morocco".
-context: "A headline from a Moroccan news outlet, written for readers in Morocco."
+context: "A headline from a {DEMONYM} news outlet, written for readers in {COUNTRY}."
 
 defaults:
   threshold: 0.60        # how sure the model must be that this IS the pattern
@@ -52,7 +62,6 @@ questions:
   # recorded in 24 hours" scored 0.18, "Moroccan regions under weather
   # fluctuations" 0.46. Ask the category.
   - id: weather
-    status: exclude
     # Bare term (sport recall 98% bare vs 32% enumerated in the phrasing test),
     # WITH a rescue: drought, water and reservoirs are among the most
     # consequential policy questions in Morocco. This rescue was described in
@@ -67,13 +76,11 @@ questions:
       rationing, crop losses, or damage that requires a government response?
 
   - id: listing
-    status: exclude
     ask: >-
       Is this a listing rather than a report - prayer times, a horoscope, a TV
       or radio schedule, a sports fixture calendar, or an events diary?
 
   - id: personal_post
-    status: exclude
     ask: >-
       Is this user-generated content rather than journalism - something a
       reader posted rather than something a newsroom reported?
@@ -81,7 +88,6 @@ questions:
   # Category-first, but a death is not automatically junk - a minister's or a
   # security chief's death is news. The rescue carries that.
   - id: obituary
-    status: exclude
     ask: "Is this a death announcement, a condolence message, or a tribute?"
     unless: >-
       Did the person hold public office, or does the death itself raise a
@@ -91,15 +97,13 @@ questions:
   # thin: "fuel prices will not affect vegetable prices" is a cost-of-living
   # story wearing consumer-advice clothes, and it was wrongly caught once.
   - id: lifestyle
-    status: exclude
     ask: >-
       Is this a lifestyle, wellness, or consumer-advice piece?
     unless: >-
       Is it about prices, the cost of living, public health policy, or a
-      decision by a Moroccan institution?
+      decision by a {DEMONYM} institution?
 
   - id: video_only
-    status: exclude
     ask: >-
       Is this only a photo gallery or a video clip, with no written reporting?
 
@@ -133,7 +137,6 @@ questions:
   # on the rescue - it assumed the judiciary was Morocco's. The context line
   # earns its place elsewhere, but here it had to be overridden explicitly.
   - id: sport
-    status: exclude
     # BARE TERM. Same measurement as weather: the bare form recalls 98% of true
     # sport against the enumeration's 32%, and costs 2 false positives in 90 -
     # both of them institutional ("the Mohammed VI Foundation for Champion
@@ -148,12 +151,11 @@ questions:
     # moment the ask became the bare term. A football figure doing politics is
     # politics.
     unless: >-
-      Does the story explicitly state that Moroccan public money, a Moroccan
+      Does the story explicitly state that {DEMONYM} public money, a {DEMONYM}
       ministry or institution, a political party, an election, or hosting
-      rights or stadium construction in Morocco are involved?
+      rights or stadium construction in {COUNTRY} are involved?
 
   - id: celebrity
-    status: exclude
     # Broadened after two near-misses at 0.56-0.58, both one step under the
     # line: a Casablanca dance performance and a new TV drama opening the
     # season. Concerts, exhibitions, performances and programme launches are
@@ -168,13 +170,12 @@ questions:
     # as celebrity at 0.56-0.67 with the rescue at 0.15-0.26. A campaigning
     # politician is a public figure doing politics, not a celebrity.
     unless: >-
-      Does this involve the King, the royal family, a minister, a government
+      Does this involve {HEAD_OF_STATE}, a minister, a government
       official, an election candidate, a political party, or a court case?
 
   # Gravity is the rescue, exactly as Tonio put it: a crash is filler until it
   # kills people or implicates someone with a duty to prevent it.
   - id: accident
-    status: exclude
     ask: >-
       Is this a road accident, fire, drowning, building collapse, or similar
       mishap?
@@ -184,7 +185,6 @@ questions:
     state: title+description
 
   - id: crime
-    status: exclude
     # Enumerating "theft, assault, drug arrest" left homicide out, and a double
     # murder referral scored 0.46 - under the line - for exactly that reason.
     # Same leak as the sport ask had. Ask the category, not a list.
@@ -206,7 +206,6 @@ questions:
     state: title+description
 
   - id: promotion
-    status: exclude
     ask: >-
       Is this promoting a company's own product, service, launch, award, or
       partnership?
@@ -218,7 +217,6 @@ questions:
   # Religion is a live policy area here - the Habous ministry runs the mosques -
   # so the devotional content is junk and the governance of it is not.
   - id: devotional
-    status: exclude
     ask: >-
       Is this religious instruction, a sermon, or devotional content?
     unless: >-
@@ -232,7 +230,6 @@ questions:
   # what they thought. The rescue keeps it when the person reacting is the one
   # with the power to act.
   - id: reaction
-    status: exclude
     ask: >-
       Is this mainly people's opinions, reactions or comments - a vox pop, an
       expert's view, an interest group's complaint - rather than a report of
@@ -256,13 +253,12 @@ questions:
   # policy, telecoms regulation, a state database. The category word is too
   # generous when the category is not wholly unwanted.
   - id: technology
-    status: exclude
     ask: >-
       Is this about a technology product, an AI model, software, an internet or
       telecoms company, a gadget, or spaceflight?
     unless: >-
-      Does this involve Moroccan digital policy, a Moroccan regulator, public
-      infrastructure in Morocco, or a Moroccan company or ministry?
+      Does this involve {DEMONYM} digital policy, a {DEMONYM} regulator, public
+      infrastructure in {COUNTRY}, or a {DEMONYM} company or ministry?
     state: title+description
 
   # Research and discovery pieces. Genuine journalism, not her beat: an
@@ -283,13 +279,12 @@ questions:
   # marked "Prosperity Index 2026: Morocco 76th globally" a MUST-SEE in August,
   # so any future attempt at this needs to clear that case first.
   - id: research
-    status: exclude
     ask: >-
       Is this about a scientific study, a medical or research finding, an
       archaeological or historical discovery, or an academic paper?
     unless: >-
-      Does it give Morocco a specific position, score or figure, or involve a
-      Moroccan government decision, public funding, or an official response?
+      Does it give {COUNTRY} a specific position, score or figure, or involve a
+      {DEMONYM} government decision, public funding, or an official response?
     state: title+description
 
   # General-interest features about a phenomenon rather than a report of
@@ -298,7 +293,6 @@ questions:
   # so no format question sees it; what marks it is that there is no event and
   # no actor.
   - id: feature
-    status: exclude
     ask: >-
       Is this a general feature, explainer, or assessment of a sector's
       potential, challenges or prospects, with no specific event, decision or
@@ -311,7 +305,7 @@ questions:
     # place, because it has an event in it.
     unless: >-
       Does it report a specific decision, measure, figure, or action by a named
-      Moroccan institution?
+      {DEMONYM} institution?
     state: title+description
 
   # Administrative notices. "The diplomas are ready at Ibn Zohr University"
@@ -320,7 +314,6 @@ questions:
   # routine procedure has reached a routine stage. The rescue keeps a notice
   # that is actually a policy change rather than an operational one.
   - id: notice
-    status: exclude
     ask: >-
       Is this a routine administrative or service announcement - a deadline, an
       opening time, a procedure, a document being ready, or an office
@@ -335,12 +328,60 @@ questions:
   # recognising Moroccan sovereignty over the Sahara is the single most
   # important thing that can happen in this digest.
   - id: foreign
-    status: exclude
     ask: >-
-      Is this about events in another country, with no Moroccan institution,
+      Is this about events in another country, with no {DEMONYM} institution,
       citizen, territory or interest involved?
     unless: >-
-      Does this touch Morocco, Moroccans abroad, Western Sahara, Ceuta or
-      Melilla, migration to Europe, or a foreign government's position on any
-      of these?
+      {STANDING_RESCUE}
     state: title+description
+
+# ---------------------------------------------------------------------------
+# Per-country wording and approvals. Placeholders in the questions above:
+# {COUNTRY} {DEMONYM} {DEMONYM_PLURAL} {HEAD_OF_STATE} {STANDING_RESCUE}.
+# `approved` lists the questions allowed to REMOVE articles in that country;
+# every other question is report-only there. `overrides` replaces fields of
+# one question for one country (threshold, rescue_threshold, ask, unless).
+countries:
+  morocco:
+    values:
+      COUNTRY: Morocco
+      DEMONYM: Moroccan
+      DEMONYM_PLURAL: Moroccans
+      HEAD_OF_STATE: the King, the royal family
+      # Legacy wording, kept verbatim because the calibration was done on it.
+      # It is broader on Ceuta/Melilla than config/morocco.yml `geography`;
+      # reconciling the two is a separate editorial call.
+      STANDING_RESCUE: >-
+        Does this touch Morocco, Moroccans abroad, Western Sahara, Ceuta or
+        Melilla, migration to Europe, or a foreign government's position on any
+        of these?
+    approved: [weather, listing, personal_post, obituary, lifestyle, video_only,
+               sport, celebrity, accident, crime, promotion, devotional,
+               reaction, technology, research, feature, notice, foreign]
+
+  # Report-only until Tonio approves questions one by one on candidate
+  # evidence. Rescues name the country's own involvement plus its standing
+  # cases (config/<country>.yml `geography`), never a whole neighbour alone.
+  algeria:
+    values:
+      COUNTRY: Algeria
+      DEMONYM: Algerian
+      DEMONYM_PLURAL: Algerians
+      HEAD_OF_STATE: the President, the presidency
+      STANDING_RESCUE: >-
+        Does this involve Algeria, Algerians abroad, an Algerian institution,
+        official or company, Western Sahara or the Polisario, relations with
+        Morocco, or a foreign government acting toward Algeria?
+    approved: []
+
+  tunisia:
+    values:
+      COUNTRY: Tunisia
+      DEMONYM: Tunisian
+      DEMONYM_PLURAL: Tunisians
+      HEAD_OF_STATE: the President, the presidency
+      STANDING_RESCUE: >-
+        Does this involve Tunisia, Tunisians abroad, a Tunisian institution,
+        official or company, migration departing from Tunisia, the Libyan
+        border, or a foreign government acting toward Tunisia?
+    approved: []

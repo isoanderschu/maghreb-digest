@@ -66,7 +66,7 @@ ATTACH_RULES = (
     "A post COMMENTS ON a story when it is about the same specific event, decision, "
     "figure or statement that the story reports - reacting to it, disputing it, "
     "correcting it or adding to it. Sharing only a topic (the election in general, "
-    "Western Sahara, relations with Spain, the media), a country, a person or an "
+    "a border dispute, relations with a neighbour, the media), a country, a person or an "
     "institution is NOT enough."
 )
 ATTACH_QUESTION = "Is the post about the same specific news as Story {k}?"

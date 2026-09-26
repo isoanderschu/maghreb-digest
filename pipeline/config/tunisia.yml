@@ -20,6 +20,18 @@ places:
   - Algiers
   - Tripoli
 
+# DRAFT 2026-09-26, pending Tonio's approval (bridge thread rollout-dz-tn).
+# Read by triage (step 1) and the overview ranker, like Morocco's.
+geography: >-
+  GEOGRAPHIC CASES: Libya passes step 1 only when the title states the border
+  (Ras Jedir), Tunisian workers, trade or companies, or Tunisian diplomacy;
+  ordinary Libyan domestic news is Libyan news. Migration to Italy and Europe
+  passes when Tunisian authorities, departures from the Tunisian coast or the
+  EU-Tunisia agreement are stated. Sub-Saharan migrants in Tunisia are a
+  Tunisian domestic story.
+
+junk_gate: true
+
 # Probed live 2026-08-19 from a residential IP. As everywhere in this repo, the
 # comment on each source says what was tried and why it is routed the way it is.
 #

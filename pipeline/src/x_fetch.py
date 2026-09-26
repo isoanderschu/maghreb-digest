@@ -165,6 +165,10 @@ _MENTION_RE = re.compile(r"[@#]\w+")
 # 30-mention headers with four words attached.
 MIN_PROSE_CHARS = 25
 
+# Version of the normalised post. 2 (2026-09-26): reply_to_id stored, quotes up
+# to 1500 characters instead of 280.
+SCHEMA = 2
+
 
 def _prose(text: str) -> str:
     """What is left once links and @mention/#hashtag headers are removed."""
@@ -216,6 +220,9 @@ def _normalise(raw: dict, account: dict) -> dict | None:
             "replies": int(raw.get("replyCount") or 0),
             "views": int(raw.get("viewCount") or 0),
         },
+        # Intake representation. Cached rows from an older one are re-bought
+        # (see _load_cached), so a change here reaches posts already held.
+        "schema": SCHEMA,
         # Filled in by collapse_duplicates.
         "thread_parts": 1,
         "variants": [],
@@ -240,6 +247,8 @@ def _load_cached(path: Path | None, accounts: list[dict]) -> list[dict]:
         account = by_handle.get((row.get("handle") or "").lower())
         if not account:
             continue  # account removed from the config
+        if row.get("schema", 1) < SCHEMA:
+            continue  # older intake representation: buy it again (~$0.01 once)
         try:
             row["published_at"] = datetime.fromisoformat(row["published_at"])
         except (KeyError, TypeError, ValueError):
@@ -418,6 +427,15 @@ def _find(parent: dict[int, int], x: int) -> int:
     return x
 
 
+def _order(p: dict) -> tuple:
+    """Chronological order. Timestamps have one-second resolution and a thread
+    is posted in a burst, so parts often share a second; X post ids are
+    time-ordered and break the tie. (Haddad's 14-part thread rendered
+    1,3,2,4,5,7,6,... on 26/09 because the sort was timestamp-only.)"""
+    pid = str(p.get("id") or "")
+    return (p["published_at"], int(pid) if pid.isdigit() else 0)
+
+
 def _embed_texts(texts: list[str]):
     try:
         import jevmerge  # noqa: PLC0415 - bge-m3 via DeepInfra, shared with merging
@@ -442,21 +460,30 @@ def drop_replies(posts: list[dict]) -> tuple[list[dict], int]:
     answers commenters underneath it, so the conversation holds both. (Thread
     collapsing used to fold those answers into the thread's text.)
     """
-    ordered = sorted(posts, key=lambda p: p["published_at"])
+    ordered = sorted(posts, key=_order)
     own_roots = {p["id"] for p in ordered if not p.get("is_reply")}
     kept_ids: set[str] = set()
     kept = []
     for p in ordered:
+        target = (p.get("reply_to") or "").lower()
         if not p.get("is_reply"):
             ok = True
-        elif (p.get("reply_to") or "").lower() != p["handle"].lower():
+        elif target and target != p["handle"].lower():
             ok = False
         elif p.get("reply_to_id"):
+            # Replying to himself, or the API left the username out (it does
+            # for some of Lmrabet's numbered thread parts): what decides is
+            # whether the parent is one of his own kept posts.
             ok = p["reply_to_id"] in kept_ids
-        else:
-            # Cached before reply_to_id was stored: a self-reply counts as a
-            # thread part when the conversation starts with his own post.
+        elif target:
+            # Self-reply without a parent id: a thread part when the
+            # conversation starts with his own post.
             ok = p.get("conversation_id") in own_roots
+        else:
+            # No target and no parent id. Addressing someone ("@DesdelAtlantico
+            # ...") is a reply to them; otherwise go by the conversation root.
+            ok = (not (p.get("text") or "").startswith("@")
+                  and p.get("conversation_id") in own_roots)
         if ok:
             kept_ids.add(p["id"])
             kept.append(p)
@@ -493,7 +520,7 @@ def collapse_duplicates(
     if not posts:
         return [], {}
 
-    posts = sorted(posts, key=lambda p: p["published_at"])
+    posts = sorted(posts, key=_order)
     stats = {"threads": 0, "translations": 0, "near_duplicates": 0}
 
     # ---- 1. Threads: same author, same conversation.
@@ -533,7 +560,7 @@ def collapse_duplicates(
 
     after_translation = []
     for group in by_author.values():
-        group.sort(key=lambda p: p["published_at"])
+        group.sort(key=_order)
         parent = {i: i for i in range(len(group))}
         for i in range(len(group)):
             for j in range(i + 1, len(group)):

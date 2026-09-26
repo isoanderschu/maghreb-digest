@@ -1,0 +1,169 @@
+{
+ "context": "A headline from a Moroccan news outlet, written for readers in Morocco.",
+ "defaults": {
+  "rescue_threshold": 0.4,
+  "state": "title",
+  "threshold": 0.6
+ },
+ "questions": [
+  {
+   "ask": "Is this about the weather?",
+   "id": "weather",
+   "rescue_threshold": 0.4,
+   "state": "title",
+   "status": "exclude",
+   "threshold": 0.6,
+   "unless": "Does this report dam or reservoir levels, a drought, water shortages or rationing, crop losses, or damage that requires a government response?"
+  },
+  {
+   "ask": "Is this a listing rather than a report - prayer times, a horoscope, a TV or radio schedule, a sports fixture calendar, or an events diary?",
+   "id": "listing",
+   "rescue_threshold": 0.4,
+   "state": "title",
+   "status": "exclude",
+   "threshold": 0.6
+  },
+  {
+   "ask": "Is this user-generated content rather than journalism - something a reader posted rather than something a newsroom reported?",
+   "id": "personal_post",
+   "rescue_threshold": 0.4,
+   "state": "title",
+   "status": "exclude",
+   "threshold": 0.6
+  },
+  {
+   "ask": "Is this a death announcement, a condolence message, or a tribute?",
+   "id": "obituary",
+   "rescue_threshold": 0.4,
+   "state": "title",
+   "status": "exclude",
+   "threshold": 0.6,
+   "unless": "Did the person hold public office, or does the death itself raise a question of policy, accountability or succession?"
+  },
+  {
+   "ask": "Is this a lifestyle, wellness, or consumer-advice piece?",
+   "id": "lifestyle",
+   "rescue_threshold": 0.4,
+   "state": "title",
+   "status": "exclude",
+   "threshold": 0.6,
+   "unless": "Is it about prices, the cost of living, public health policy, or a decision by a Moroccan institution?"
+  },
+  {
+   "ask": "Is this only a photo gallery or a video clip, with no written reporting?",
+   "id": "video_only",
+   "rescue_threshold": 0.4,
+   "state": "title",
+   "status": "exclude",
+   "threshold": 0.6
+  },
+  {
+   "ask": "Is this about sport?",
+   "id": "sport",
+   "rescue_threshold": 0.4,
+   "state": "title",
+   "status": "exclude",
+   "threshold": 0.6,
+   "unless": "Does the story explicitly state that Moroccan public money, a Moroccan ministry or institution, a political party, an election, or hosting rights or stadium construction in Morocco are involved?"
+  },
+  {
+   "ask": "Is this about entertainment or the arts - an entertainer, artist, celebrity or influencer, a concert, exhibition, performance, festival, awards show, or the launch of a film, series or programme?",
+   "id": "celebrity",
+   "rescue_threshold": 0.4,
+   "state": "title",
+   "status": "exclude",
+   "threshold": 0.6,
+   "unless": "Does this involve the King, the royal family, a minister, a government official, an election candidate, a political party, or a court case?"
+  },
+  {
+   "ask": "Is this a road accident, fire, drowning, building collapse, or similar mishap?",
+   "id": "accident",
+   "rescue_threshold": 0.4,
+   "state": "title+description",
+   "status": "exclude",
+   "threshold": 0.6,
+   "unless": "Did it kill or injure many people, or does it raise a question of official responsibility, negligence, or public safety policy?"
+  },
+  {
+   "ask": "Is this a crime, a police matter, or a court case involving private individuals rather than public figures?",
+   "id": "crime",
+   "rescue_threshold": 0.4,
+   "state": "title+description",
+   "status": "exclude",
+   "threshold": 0.6,
+   "unless": "Is the person accused a serving public official, a politician, or a journalist, or is this about corruption, a protest, election-related or political violence, a clash between party supporters, or a change in the law?"
+  },
+  {
+   "ask": "Is this promoting a company's own product, service, launch, award, or partnership?",
+   "id": "promotion",
+   "rescue_threshold": 0.4,
+   "state": "title+description",
+   "status": "exclude",
+   "threshold": 0.6,
+   "unless": "Is a public institution, a regulator, public money, or a change of ownership of a major company involved?"
+  },
+  {
+   "ask": "Is this religious instruction, a sermon, or devotional content?",
+   "id": "devotional",
+   "rescue_threshold": 0.4,
+   "state": "title",
+   "status": "exclude",
+   "threshold": 0.6,
+   "unless": "Does this involve the state, a ministry, public funding, or a dispute over religious freedom?"
+  },
+  {
+   "ask": "Is this mainly people's opinions, reactions or comments - a vox pop, an expert's view, an interest group's complaint - rather than a report of something that happened?",
+   "id": "reaction",
+   "rescue_threshold": 0.4,
+   "state": "title+description",
+   "status": "exclude",
+   "threshold": 0.6,
+   "unless": "Is the person speaking a government official, a minister, a party leader, a court, or a regulator, or does the story report a decision, a resignation, a protest, or a strike?"
+  },
+  {
+   "ask": "Is this about a technology product, an AI model, software, an internet or telecoms company, a gadget, or spaceflight?",
+   "id": "technology",
+   "rescue_threshold": 0.4,
+   "state": "title+description",
+   "status": "exclude",
+   "threshold": 0.6,
+   "unless": "Does this involve Moroccan digital policy, a Moroccan regulator, public infrastructure in Morocco, or a Moroccan company or ministry?"
+  },
+  {
+   "ask": "Is this about a scientific study, a medical or research finding, an archaeological or historical discovery, or an academic paper?",
+   "id": "research",
+   "rescue_threshold": 0.4,
+   "state": "title+description",
+   "status": "exclude",
+   "threshold": 0.6,
+   "unless": "Does it give Morocco a specific position, score or figure, or involve a Moroccan government decision, public funding, or an official response?"
+  },
+  {
+   "ask": "Is this a general feature, explainer, or assessment of a sector's potential, challenges or prospects, with no specific event, decision or actor?",
+   "id": "feature",
+   "rescue_threshold": 0.4,
+   "state": "title+description",
+   "status": "exclude",
+   "threshold": 0.6,
+   "unless": "Does it report a specific decision, measure, figure, or action by a named Moroccan institution?"
+  },
+  {
+   "ask": "Is this a routine administrative or service announcement - a deadline, an opening time, a procedure, a document being ready, or an office reopening?",
+   "id": "notice",
+   "rescue_threshold": 0.4,
+   "state": "title+description",
+   "status": "exclude",
+   "threshold": 0.6,
+   "unless": "Does it announce a change of rule, a new entitlement, a price, or a decision that affects people beyond those using that one service?"
+  },
+  {
+   "ask": "Is this about events in another country, with no Moroccan institution, citizen, territory or interest involved?",
+   "id": "foreign",
+   "rescue_threshold": 0.4,
+   "state": "title+description",
+   "status": "exclude",
+   "threshold": 0.6,
+   "unless": "Does this touch Morocco, Moroccans abroad, Western Sahara, Ceuta or Melilla, migration to Europe, or a foreign government's position on any of these?"
+  }
+ ]
+}

@@ -146,16 +146,17 @@ pass the gate - it is an actor there.
 
 ONE NARROW EXCEPTION - ANALYSIS of a neighbour or rival, and only analysis. A \
 domestic outlet arguing about what a neighbouring state's behaviour means FOR \
-THIS COUNTRY ("why Rabat needs Ceuta as leverage", in an Algerian paper) is part \
-of this country's own discourse -> at most 'relevant', NEVER 'central'.
+{COUNTRY} ("what the neighbour's new border policy means for us", in a {DEMONYM} \
+paper) is part of {COUNTRY}'s own discourse -> at most 'relevant', NEVER 'central'.
 
 That exception does NOT cover a neighbour's INTERNAL news reported straight. \
-"Tunisia: the commerce minister is sacked" or "a Tunisian NGO calls Saied's \
-speech racist", carried by a Moroccan broadcaster, are Tunisian domestic stories \
-in which Morocco is neither actor, party nor subject -> off_beat. The Maghreb \
-being one region is NOT a connection; ask only whether THIS country is in the \
-event. Likewise a foreign outlet's view of a third country ("An Austrian \
-magazine criticises the Makhzen", in an Algerian paper) -> off_beat.
+"Senegal: the commerce minister is sacked" or "a Senegalese NGO calls the \
+president's speech racist", carried by a {DEMONYM} broadcaster, are another \
+country's domestic stories in which {COUNTRY} is neither actor, party nor \
+subject -> off_beat. The same holds for every neighbour: the Maghreb being one \
+region is NOT a connection; ask only whether {COUNTRY} is in the event. \
+Likewise a foreign outlet's view of a third country ("An Austrian magazine \
+criticises Turkey's government", in a {DEMONYM} paper) -> off_beat.
 
 === GATE 2: IS THERE AN ARGUMENT? ===
 JUDGE BY FRAMING, NOT BY SUBJECT. No subject is out of scope in itself. What \
@@ -177,12 +178,12 @@ ordinary crime -> marginal.
 falling from a hotel" is an accident -> off_beat.
 
 Worked cases:
-- SPORT: a league match report or a transfer rumour is not her beat. World Cup \
-2030 construction contracts and expropriations, stadium budgets, federation \
+- SPORT: a league match report or a transfer rumour is not her beat. Tournament \
+construction contracts and expropriations, stadium budgets, federation \
 corruption, or violence and policing around a match ARE.
 - MIGRATION AND THIS COUNTRY'S OWN FOREIGN RELATIONS: in scope whenever Gate 1 \
-passes. Another state recognising Moroccan sovereignty, a bilateral agreement, \
-an export deal, a diplomatic row, its minister representing it abroad.
+passes. Another state changing its position toward {COUNTRY}, a bilateral \
+agreement, an export deal, a diplomatic row, its minister representing it abroad.
 - CULTURE: a festival line-up is not her beat. A banned film, a prosecuted \
 writer or musician, a censored exhibition, or a cultural institution in \
 financial collapse ARE.
@@ -245,8 +246,18 @@ piece is ABOUT something identifiable. If the title names no concrete event, \
 institution, person or decision, and could have run on any day of any year \
 ("Struggle for future wills", "Wastefulness versus threat ends the era of the \
 great powers"), it is marginal however weighty it sounds. A column that names \
-its target ("Ouahbi and the lawyers' strike", "why Rabat needs Ceuta") is judged \
-normally."""
+its target ("the justice minister and the lawyers' strike", "why the new port \
+matters") is judged normally."""
+
+
+def beat_brief(country: str | None, cfg: dict | None = None) -> str:
+    """BEAT_BRIEF rendered for one digest. Its examples used to be written from
+    Morocco ("another state recognising Moroccan sovereignty", "carried by a
+    Moroccan broadcaster") and went to every country's summary and X passes."""
+    cfg = cfg or {}
+    name = cfg.get("display_name") or (country or "this country").capitalize()
+    return (BEAT_BRIEF.replace("{DEMONYM}", cfg.get("demonym") or name)
+            .replace("{COUNTRY}", name))
 
 # ---------------------------------------------------------------------------
 # TRIAGE (pass 1). Deliberately NOT sharing BEAT_BRIEF with the summary and
@@ -502,7 +513,7 @@ TRIAGE_SCHEMA = {
     "additionalProperties": False,
 }
 
-SUMMARY_SYSTEM = f"""You summarise clustered news stories for a daily digest.
+SUMMARY_TEMPLATE = """You summarise clustered news stories for a daily digest.
 
 {BEAT_BRIEF}
 
@@ -656,8 +667,15 @@ def _run_pass(
     tag: str,
     effort: str = "medium",
     results_key: str = "stories",
+    content_keyed: bool = False,
 ) -> list[dict | None]:
-    """One schema-enforced batched pass; None per cluster on failure/no key."""
+    """One schema-enforced batched pass; None per cluster on failure/no key.
+
+    `content_keyed`: cache on the exact payload the model would see rather
+    than on URLs. Posts need this - their text changes when intake changes
+    (a thread gains its missing parts, a quote stops being cut at 280), and a
+    URL key would keep serving the gloss of the old, shorter text.
+    """
     results: list[dict | None] = [None] * len(clusters)
     client = _client()
     if client is None or not clusters:
@@ -665,7 +683,16 @@ def _run_pass(
 
     version = _judgement_version(system, schema)
     cache = _load_cache(cache_path) if cache_path else {}
-    prints = [_fingerprint(c, version) for c in clusters]
+    if content_keyed:
+        prints = [
+            f"{version}-" + hashlib.sha256(
+                json.dumps({**payload_fn(0, c), "id": 0}, sort_keys=True,
+                           ensure_ascii=False, default=str).encode()
+            ).hexdigest()[:16]
+            for c in clusters
+        ]
+    else:
+        prints = [_fingerprint(c, version) for c in clusters]
 
     todo = []
     for i, fp in enumerate(prints):
@@ -810,15 +837,25 @@ def triage_clusters(
     return results
 
 
+def summary_system(country: str | None, cfg: dict | None = None) -> str:
+    return SUMMARY_TEMPLATE.replace("{BEAT_BRIEF}", beat_brief(country, cfg))
+
+
+def post_triage_system(country: str | None, cfg: dict | None = None) -> str:
+    return POST_TRIAGE_TEMPLATE.replace("{BEAT_BRIEF}", beat_brief(country, cfg))
+
+
 def summarise_clusters(
     clusters: list[list[dict]],
     cache_path: Path | None = None,
     effort: str = "medium",
+    country: str | None = None,
+    cfg: dict | None = None,
 ) -> list[dict | None]:
     """Pass 2: English summary + IPTC topic, for ranked-view candidates only."""
     return _run_pass(
         clusters,
-        system=SUMMARY_SYSTEM,
+        system=summary_system(country, cfg),
         schema=SUMMARY_SCHEMA,
         payload_fn=_summary_payload,
         batch_size=SUMMARY_BATCH,
@@ -841,10 +878,13 @@ def summarise_clusters(
 # merge_by_english: it is what the post is ATTACHED to a story by. A post in
 # Spanish and a cluster of Arabic articles share no vocabulary, so matching has
 # to happen in English or not at all.
-MAX_CHARS_PER_POST = 420
+# The whole post, thread included. At 420 characters a 14-part thread was
+# glossed from its first part and Bennis's explicit endorsement of Bourita was
+# cut off (Codex review, 2026-09-26). ~26 posts a day, so this is cheap.
+MAX_CHARS_PER_POST = 4000
 POST_BATCH = 25
 
-POST_TRIAGE_SYSTEM = f"""You triage social-media posts by named public figures \
+POST_TRIAGE_TEMPLATE = """You triage social-media posts by named public figures \
 - journalists, politicians, academics, former ministers - for a daily digest.
 
 {BEAT_BRIEF}
@@ -855,10 +895,11 @@ defending or disclosing. Judge the post on the argument it makes.
 For each post return:
 - gloss_en: ONE short English sentence saying what this person is claiming or \
 arguing, naming the actors. Write it so it can stand alone next to a news \
-story: "Haddad accuses Antena 3 of platforming a Polisario figure who called \
-for Morocco's destruction", not "a post about Spanish television". Do NOT \
+story: "Benali accuses the interior minister of hiding the protest death toll", \
+not "a post about the protests". Do NOT \
 translate the whole post, do NOT editorialise, and do NOT assert the claim is \
 true - attribute it to the author. Max 160 characters.
+  Refer to the author by the name given in `author`. Keep the names of people, parties and places exactly as the post writes them. State only what this post itself says: no superlatives it does not state ("record", "first", "historic"), and never a meaning the words do not carry. For a thread, give the author's overall position, not just its opening line.
 - beat_relevance: 'central' - a disclosure, accusation or call to action about \
 this country's institutions, rights or public money that she would want to see. \
 'relevant' - a substantive argument about the country's politics, economy, \
@@ -894,7 +935,7 @@ def _post_payload(idx: int, wrapped: list[dict]) -> dict:
     post = wrapped[0]
     row = {
         "id": idx,
-        "author": f"@{post.get('handle')}",
+        "author": f"{post.get('source_name') or ''} (@{post.get('handle')})".strip(),
         "lang": post.get("lang"),
         "text": (post.get("text") or "")[:MAX_CHARS_PER_POST],
     }
@@ -903,7 +944,7 @@ def _post_payload(idx: int, wrapped: list[dict]) -> dict:
     if post.get("quoted"):
         row["quoting"] = {
             "author": f"@{post['quoted'].get('handle')}",
-            "text": (post["quoted"].get("text") or "")[:240],
+            "text": (post["quoted"].get("text") or "")[:1500],
         }
     if post.get("reply_to"):
         row["replying_to"] = f"@{post['reply_to']}"
@@ -914,17 +955,20 @@ def triage_posts(
     posts: list[dict],
     cache_path: Path | None = None,
     effort: str = "medium",
+    country: str | None = None,
+    cfg: dict | None = None,
 ) -> list[dict | None]:
     """English gloss + beat level per post.
 
     Each post is wrapped as a one-item cluster so it reuses the same batching,
     schema enforcement, caching and graceful degradation as the story passes.
-    The cache keys on the post URL, so a post already judged on a previous day
-    inside the rolling window is never paid for twice.
+    The cache keys on the post's content, so a post already judged on a
+    previous day is never paid for twice, but is judged again if its text
+    changed.
     """
     results = _run_pass(
         [[p] for p in posts],
-        system=POST_TRIAGE_SYSTEM,
+        system=post_triage_system(country, cfg),
         schema=POST_TRIAGE_SCHEMA,
         payload_fn=_post_payload,
         batch_size=POST_BATCH,
@@ -933,6 +977,7 @@ def triage_posts(
         tag="x-triage",
         effort=effort,
         results_key="posts",
+        content_keyed=True,
     )
     return results
 
@@ -971,6 +1016,6 @@ def provenance(country: str | None = None, cfg: dict | None = None) -> dict:
         "triage_prompt": _judgement_version(
             triage_system(country or "this country", cfg), TRIAGE_SCHEMA
         ),
-        "summary_prompt": _judgement_version(SUMMARY_SYSTEM, SUMMARY_SCHEMA),
+        "summary_prompt": _judgement_version(summary_system(country, cfg), SUMMARY_SCHEMA),
         "gazetteer": gazetteer.version(),
     }

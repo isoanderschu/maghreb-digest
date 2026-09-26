@@ -22,6 +22,19 @@ places:
   - Rabat
   - Western Sahara
 
+# DRAFT 2026-09-26, pending Tonio's approval (bridge thread rollout-dz-tn).
+# Read by triage (step 1) and the overview ranker, like Morocco's.
+geography: >-
+  GEOGRAPHIC CASES: Western Sahara, the Polisario and relations with Morocco
+  pass step 1, because Algeria is a party (it backs the Polisario and hosts the
+  Tindouf camps). France passes only when the title states an Algerian state
+  actor, the memory and colonial-history dispute, visas and consular matters,
+  or the Algerian diaspora as a political question; ordinary French domestic
+  news is French news. The Sahel (Mali, Niger) and Libya pass only when
+  Algeria's army, border, mediation or diplomacy is stated.
+
+junk_gate: true
+
 # Same design as morocco.yml: relevance is handled at INTAKE wherever the outlet
 # exposes structure, never by filtering text afterwards.
 #

@@ -56,16 +56,8 @@ def capture(country: str, window: int) -> list[dict]:
     print(f"   gate 0 -> {len(items)}")
     items = enrich_all(items, deadline_seconds=300)
     items, late = pipeline.gate_0(items, cfg.get("exclude_url_patterns", []))
-    late_specs = {
-        s["id"]: s["sections"] for s in sources
-        if (s.get("sections") or {}).get("from_jsonld")
-    }
-    items = [
-        it for it in items
-        if not late_specs.get(it.get("source_id"))
-        or fetch_mod._section_allowed(it, late_specs[it["source_id"]])
-    ]
-    items, _ = partition(items)
+    # The same post-enrich section gate production runs (run.py), not a subset.
+    items, _ = fetch_mod.late_section_gate(items, sources)
     print(f"   stage 5 -> {len(items)} articles")
     return items
 
@@ -76,12 +68,19 @@ def main() -> None:
     ap.add_argument("--window", type=int, default=48)
     ap.add_argument("--out", type=Path, default=Path("junk_drops.json"))
     ap.add_argument("--limit", type=int, default=0, help="first N articles only")
+    ap.add_argument("--check-frozen", action="store_true",
+                    help="only verify Morocco's rendered bank equals the frozen copy")
     args = ap.parse_args()
+
+    if args.check_frozen:
+        frozen = json.loads((ROOT / "fixtures" / "junk-bank-morocco.frozen.json").read_text())
+        now = json.loads(json.dumps(junkgate.load_bank("morocco"), sort_keys=True))
+        sys.exit(0 if now == frozen else "Morocco junk bank drifted from its frozen copy")
 
     key = junkgate._key()
     if not key:
         sys.exit("no AI_GATEWAY_API_KEY (env or repo-root .env)")
-    bank = junkgate.load_bank()
+    bank = junkgate.load_bank(args.country)
     print(f"bank: {len(bank['questions'])} questions, "
           f"{sum(1 for q in bank['questions'] if q.get('unless'))} of them paired")
 

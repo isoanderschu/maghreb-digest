@@ -221,7 +221,10 @@ def build(
     # /[lang]/article/<id>), and every Google News item, which was a
     # news.google.com redirect at fetch time and has only now resolved to the
     # publisher's URL and page (fetch.late_section_gate).
+    before_sec = items
     items, dropped_late_sec = fetch_mod.late_section_gate(items, sources)
+    kept_ids = {id(it) for it in items}
+    section_removed = [it for it in before_sec if id(it) not in kept_ids]
     if dropped_late_sec:
         detail = ", ".join(f"{k} {v}" for k, v in dropped_late_sec.most_common())
         print(
@@ -234,41 +237,50 @@ def build(
     # a time. See pipeline/config/junk_questions.yml for the bank and
     # pipeline/src/junkgate.py for why it is shaped the way it is.
     #
-    # DIGEST_JUNK_MODE: off | report | drop. `report` is the default and runs
-    # every question while removing nothing, which is the only way to learn
-    # what a question does to a real day before trusting it. Even in `drop`,
-    # a question removes articles only once its own `status` in the bank has
-    # been set to `exclude` - the mode is a second switch on top of that, not
-    # a replacement for it.
+    # Removal is decided PER QUESTION AND COUNTRY: a question removes articles
+    # only where junk_questions.yml lists it under `countries.<c>.approved`;
+    # everywhere else it is report-only (records, removes nothing). That is how
+    # Morocco keeps its 18 approved exclusions while Algeria and Tunisia start
+    # with none.
+    #
+    # DIGEST_JUNK_MODE is an emergency override only: `report` removes nothing
+    # anywhere, `off` makes no calls. Unset (or the old `drop`) = the approvals.
     #
     # It never breaks the digest: a missing key, a failed call or an empty
     # title all keep the article.
-    junk_mode = (os.getenv("DIGEST_JUNK_MODE") or "report").strip().lower()
-    # Opt-in per country via `junk_gate: true` in its config. The question bank
-    # is written for Morocco - its context line says "a Moroccan news outlet"
-    # and its rescues name Moroccan institutions - and running it everywhere
-    # produced nonsense: on 2026-09-23 `foreign` flagged 79 of 246 Algerian and
-    # 134 of 323 Tunisian articles, because their domestic news reads as
-    # foreign from a Moroccan frame. It also tripled concurrent load on the
-    # gateway and brought the 429s back.
+    junk_mode = (os.getenv("DIGEST_JUNK_MODE") or "approved").strip().lower()
+    # Opt-in per country via `junk_gate: true` in its config. Until 2026-09-26
+    # the bank was worded for Morocco only, and running it elsewhere produced
+    # nonsense: `foreign` flagged 79 of 246 Algerian and 134 of 323 Tunisian
+    # articles, because their domestic news read as foreign from a Moroccan
+    # frame. The bank is now rendered per country (junkgate.load_bank).
+    judged: list[dict] = []
     if junk_mode != "off" and cfg.get("junk_gate") and items:
         key = junkgate._key()
         if not key:
             print("       junk gate: skipped (no AI_GATEWAY_API_KEY)")
         else:
-            bank = junkgate.load_bank()
+            bank = junkgate.load_bank(country)
             t_junk = time.time()
             def _judge(it: dict) -> None:
                 it["junk"] = junkgate.judge(it, bank, key)
             with ThreadPoolExecutor(junkgate.WORKERS) as pool:
                 list(pool.map(_judge, items))
+            judged = list(items)
             fired = Counter(q for it in items for q in it["junk"]["fired"])
             would = sum(1 for it in items if it["junk"]["fired"])
             print(f"       {junkgate.stats()} in {time.time() - t_junk:.0f}s")
             if fired:
                 detail = ", ".join(f"{q} {n}" for q, n in fired.most_common())
                 print(f"       junk gate: {would} of {len(items)} matched ({detail})")
-            if junk_mode == "drop":
+            n_approved = sum(q["status"] == "exclude" for q in bank["questions"])
+            if junk_mode == "report":
+                print("       junk gate: DIGEST_JUNK_MODE=report, nothing removed")
+            elif not n_approved:
+                print(f"       junk gate: no question approved for {country}, "
+                      f"report only ({sum(1 for it in items if it['junk']['fired'])} "
+                      f"would be removed)")
+            else:
                 before = len(items)
                 removed = [it for it in items if it["junk"]["drop"]]
                 items = [it for it in items if not it["junk"]["drop"]]
@@ -276,7 +288,27 @@ def build(
                     junk.setdefault("jev:" + it["junk"]["drop"][0], []).append(it)
                 junk_total += len(removed)
                 print(f"       junk gate: REMOVED {before - len(items)} "
-                      f"(questions at status=exclude only)")
+                      f"({n_approved} approved question(s) for {country})")
+
+    # DIGEST_GATE_TRACE=<path>: the evidence behind both post-enrich gates,
+    # article by article - what the section gate removed, and every junk
+    # question's probabilities and verdict. Reviewing a new country's
+    # questions needs the flagged articles AND the survivors from the very
+    # build under review, not counts or a refetch. CI uploads it as an
+    # artifact; it is never published.
+    gate_path = os.getenv("DIGEST_GATE_TRACE")
+    if gate_path:
+        def _row(it: dict) -> dict:
+            return {k: it.get(k) for k in ("source_id", "title", "url", "section", "lang")} | {
+                "summary": (it.get("summary") or "")[:200]}
+        Path(gate_path).parent.mkdir(parents=True, exist_ok=True)
+        Path(gate_path).write_text(json.dumps({
+            "country": country,
+            "section_removed": [_row(it) for it in section_removed],
+            "junk": [_row(it) | {k: it["junk"].get(k) for k in ("probs", "fired", "would_drop", "drop")}
+                     for it in judged],
+        }, ensure_ascii=False))
+        print(f"       gate trace -> {gate_path}")
 
     # Second pass at the junk filter, now that sitemap sources have their
     # og:title.
@@ -454,6 +486,8 @@ def build(
         [clusters[i] for i in candidates],
         cache_path=ROOT / "cache" / f"summaries-{country}.json",
         effort=effort,
+        country=country,
+        cfg=cfg,
     )
     for slot, i in enumerate(candidates):
         if summaries[slot]:
@@ -475,6 +509,8 @@ def build(
             posts,
             cache_path=ROOT / "cache" / f"x-triage-{country}.json",
             effort=effort,
+            country=country,
+            cfg=cfg,
         )
         for post, verdict in zip(posts, verdicts):
             if verdict:

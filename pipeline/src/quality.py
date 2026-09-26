@@ -49,7 +49,9 @@ FORECAST_WINDOW = re.compile(
 # session verb - so a real story about the exchange (a listing, a suspension, a
 # scandal) is not swallowed with the routine.
 MARKET_BULLETIN = re.compile(
-    r"(bourse de casablanca|\bmasi\b|بورصة الدار البيضاء|مؤشر مازي)"
+    r"(bourse de casablanca|\bmasi\b|بورصة الدار البيضاء|مؤشر مازي"
+    r"|bourse de tunis|\bbvmt\b|tunindex|بورصة تونس|توننداكس"
+    r"|bourse d.alger|بورصة الجزائر)"
     r"(?=.*(d[ée]marre|finit|cl[ôo]ture|ouvre|termine|en hausse|en baisse"
     r"|dans le (vert|rouge)|يفتتح|يختتم|يغلق|ارتفاع|انخفاض))",
     re.I | re.S,

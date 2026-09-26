@@ -53,7 +53,7 @@ RULES = (
     "Two headlines are the SAME STORY when they report one identifiable incident, case, "
     "decision or process: the event itself, later updates of it (new figures, new times), "
     "regional and national versions of the same figure, direct reactions to it, and "
-    "analysis of it. Sharing only a topic (the election, the economy, Western Sahara), an "
+    "analysis of it. Sharing only a topic (the election, the economy, a border dispute), an "
     "institution or a place is NOT enough. A live blog covering many developments is never "
     "the same story as anything."
 )
