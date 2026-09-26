@@ -1,52 +1,81 @@
+"use client";
+
+import { useState } from "react";
 import VoiceRow from "@/components/VoiceRow";
+// Type-only, so data.ts's node:fs never reaches the client bundle.
 import type { XPerson } from "@/lib/data";
 import { dayLabel } from "@/lib/format";
 
+/** How many posts each person shows before "Show every post by …", when more
+ *  than one person is on screen. With a single person, everything shows. */
+const PER_PERSON = 5;
+
 /** Posts grouped by person, for the X section.
  *
- *  Every post is shown — no caps, no "+N more on X" (Tonio, 2026-09-26: she
- *  should never have to switch to X). Grouping by person, with a name list and
- *  counts on top, keeps the most prolific account from burying the quiet ones
- *  without hiding anything. People are ordered by their most recent post;
- *  within a person, newest first under real date headings. */
+ *  Nothing is dropped - every relevant post is in the data, so she never has
+ *  to go to X (Tonio, 2026-09-26). The name buttons FILTER to that person;
+ *  "All" brings everyone back. With several people on screen each shows its
+ *  latest five, with a button for the rest; with one person (only one posted,
+ *  or she filtered to one) all of that person's posts show. People are ordered
+ *  by their most recent post; within a person, newest first under dates. */
 export default function XPeople({
   people,
-  anchor,
   showStory,
 }: {
   people: XPerson[];
-  /** Prefix for in-page anchors, unique per rendering on the page. */
-  anchor: string;
   /** Show which story each post was attached to (X view only). */
   showStory: boolean;
 }) {
+  const [only, setOnly] = useState<string | null>(null);
+  const [opened, setOpened] = useState<Set<string>>(new Set());
+
   if (people.length === 0) return null;
+  const visible = only ? people.filter((p) => p.handle === only) : people;
+  const single = visible.length === 1;
+  const total = people.reduce((n, p) => n + p.rows.length, 0);
+
   return (
     <>
-      <nav className="xnav" aria-label="People">
-        {people.map((person) => (
-          <a key={person.handle} className="allbtn" href={`#${anchor}-${person.handle}`}>
-            {person.name}
-            <span className="count-box">{person.rows.length}</span>
-          </a>
-        ))}
-      </nav>
+      {people.length > 1 && (
+        <nav className="xnav" aria-label="Filter by person">
+          <button
+            type="button"
+            className={only === null ? "allbtn allbtn-on" : "allbtn"}
+            aria-pressed={only === null}
+            onClick={() => setOnly(null)}
+          >
+            All
+            <span className="count-box">{total}</span>
+          </button>
+          {people.map((person) => (
+            <button
+              type="button"
+              key={person.handle}
+              className={only === person.handle ? "allbtn allbtn-on" : "allbtn"}
+              aria-pressed={only === person.handle}
+              onClick={() => setOnly(only === person.handle ? null : person.handle)}
+            >
+              {person.name}
+              <span className="count-box">{person.rows.length}</span>
+            </button>
+          ))}
+        </nav>
+      )}
 
-      {people.map((person) => {
+      {visible.map((person) => {
+        const all = single || opened.has(person.handle);
+        const rows = all ? person.rows : person.rows.slice(0, PER_PERSON);
+        const rest = person.rows.length - rows.length;
         let lastDay = "";
         return (
-          <section
-            className="xperson"
-            key={person.handle}
-            id={`${anchor}-${person.handle}`}
-          >
+          <section className="xperson" key={person.handle}>
             <h3 className="xperson-head">
               {person.name}
               <span className="xperson-n">
                 {person.rows.length} {person.rows.length === 1 ? "post" : "posts"}
               </span>
             </h3>
-            {person.rows.map(({ post, story }) => {
+            {rows.map(({ post, story }) => {
               const day = dayLabel(post.published_at);
               const heading = day !== lastDay;
               lastDay = day;
@@ -57,6 +86,15 @@ export default function XPeople({
                 </div>
               );
             })}
+            {rest > 0 && (
+              <button
+                type="button"
+                className="xmore"
+                onClick={() => setOpened(new Set(opened).add(person.handle))}
+              >
+                Show every post by {person.name} ({rest} more)
+              </button>
+            )}
           </section>
         );
       })}

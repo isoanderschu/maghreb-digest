@@ -11,7 +11,6 @@ import {
   overview,
   xPeople,
 } from "@/lib/data";
-import { dayTimeLabel } from "@/lib/format";
 
 export function generateStaticParams() {
   return availableCountries().map((country) => ({ country }));
@@ -54,10 +53,7 @@ export default async function CountryPage({
   const unattached = xPeople(residue.map((post) => ({ post, story: null })));
   const postCount =
     commented.reduce((n, s) => n + (s.posts ?? []).length, 0) + residue.length;
-  const hidden = Math.max(0, (digest.stats.x_posts ?? 0) - postCount);
-  const since = new Date(
-    Date.parse(digest.generated_at) - digest.window_hours * 3_600_000,
-  ).toISOString();
+
 
   return (
     <Shell
@@ -103,25 +99,18 @@ export default async function CountryPage({
             </span>
           </div>
 
-          <p className="section-note">
-            Relevant posts by the tracked accounts since {dayTimeLabel(since)},
-            newest first. Not shown: their replies to other people
-            {hidden > 0 && <>, and {hidden} {hidden === 1 ? "post" : "posts"} judged
-            off-topic or too slight (greetings, self-promotion, one-line reactions)</>}.
-          </p>
-
           {postCount === 0 && (
             <p className="empty">No posts from the tracked accounts in this window.</p>
           )}
 
           <div className="x-all">
-            <XPeople people={everyone} anchor="xall" showStory />
+            <XPeople people={everyone} showStory />
           </div>
 
           {unattached.length > 0 && (
             <div className="x-residue">
               <div className="xgroup-label">Matching no story today</div>
-              <XPeople people={unattached} anchor="xrest" showStory={false} />
+              <XPeople people={unattached} showStory={false} />
             </div>
           )}
         </section>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Avatar from "@/components/Avatar";
-import { ALIGNMENT_LABEL, relativeTime } from "@/lib/format";
+import { relativeTime } from "@/lib/format";
 // Type-only, so it is erased at build and never pulls data.ts's node:fs into
 // this client bundle.
 import type { Post, PostCopy } from "@/lib/data";
@@ -52,8 +52,6 @@ export default function VoiceRow({
         <Avatar src={post.avatar} name={name} size={20} />
         <span className="src-name">{name}</span>
         <span className="voice-handle">@{post.handle}</span>
-        <span className="sep">·</span>
-        <span className="voice-align">{ALIGNMENT_LABEL[post.alignment]}</span>
         {post.published_at && (
           <>
             <span className="sep">·</span>

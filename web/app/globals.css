@@ -437,7 +437,6 @@ a:hover { text-decoration: underline; }
   margin-bottom: 2px;
 }
 .voice-handle { color: var(--ink-3); }
-.voice-align { color: var(--ink-3); font-style: italic; }
 
 /* The English gloss carries the row and IS the control: bold, full-contrast,
    and a button that opens the original wording. Reset the browser's button
@@ -490,6 +489,22 @@ a:hover { text-decoration: underline; }
 
 /* ---------- X section, grouped by person ---------- */
 .xnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 6px; }
+.xnav .allbtn { cursor: pointer; font: inherit; font-size: 13px; }
+.allbtn.allbtn-on,
+.allbtn.allbtn-on:hover { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.allbtn.allbtn-on .count-box { color: var(--paper); }
+.xmore {
+  margin: 6px 0 2px;
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.xmore:hover { border-color: var(--ink-3); color: var(--ink); }
 .xperson { margin-top: 18px; scroll-margin-top: 16px; }
 .xperson-head {
   margin: 0 0 4px;
