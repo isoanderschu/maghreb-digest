@@ -2,7 +2,7 @@
   "country": "algeria",
   "display_name": "Algeria",
   "country_code": "DZ",
-  "generated_at": "2026-09-26T16:13:57.226835+00:00",
+  "generated_at": "2026-09-26T16:34:11.072317+00:00",
   "digest_date": "2026-09-26",
   "window_hours": 48,
   "provenance": {
@@ -14,92 +14,47 @@
   "overview_order": [
     {
       "label": "",
-      "lead_id": "al-20260926-003",
+      "lead_id": "al-20260926-001",
       "member_ids": [
-        "al-20260926-003"
+        "al-20260926-001"
       ],
-      "why": "President appoints walis and institutional heads; governance structure change.",
+      "why": "President appoints numerous walis across the country - major governance reshuffl",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "al-20260926-000",
+      "lead_id": "al-20260926-037",
       "member_ids": [
-        "al-20260926-000"
+        "al-20260926-037"
       ],
-      "why": "Death of prominent journalist; press freedom and institutional accountability.",
+      "why": "Algeria bans costly foreign currency practice in ports - trade policy change",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "al-20260926-010",
+      "lead_id": "al-20260926-114",
       "member_ids": [
-        "al-20260926-010"
+        "al-20260926-114"
       ],
-      "why": "Import ban on plastic car parts; industrial policy and trade decision.",
+      "why": "Water minister orders dam channel reopened within 48 hours - infrastructure cris",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "al-20260926-035",
+      "lead_id": "al-20260926-041",
       "member_ids": [
-        "al-20260926-035"
+        "al-20260926-041"
       ],
-      "why": "Currency practice ban in ports; economic governance and foreign exchange control",
+      "why": "Algeria launches giant phosphate fertilizer complex - major economic project",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "al-20260926-011",
+      "lead_id": "al-20260926-103",
       "member_ids": [
-        "al-20260926-011"
+        "al-20260926-103"
       ],
-      "why": "German manufacturer resumes Algeria operations; foreign investment reversal.",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "al-20260926-002",
-      "member_ids": [
-        "al-20260926-002"
-      ],
-      "why": "",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "al-20260926-106",
-      "member_ids": [
-        "al-20260926-106"
-      ],
-      "why": "",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "al-20260926-060",
-      "member_ids": [
-        "al-20260926-060"
-      ],
-      "why": "",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "al-20260926-092",
-      "member_ids": [
-        "al-20260926-092"
-      ],
-      "why": "",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "al-20260926-039",
-      "member_ids": [
-        "al-20260926-039"
-      ],
-      "why": "",
+      "why": "Competition to hire 26,000 education administrators - large public service actio",
       "source": "ranked"
     },
     {
@@ -113,53 +68,98 @@
     },
     {
       "label": "",
-      "lead_id": "al-20260926-049",
+      "lead_id": "al-20260926-100",
       "member_ids": [
-        "al-20260926-049"
+        "al-20260926-100"
       ],
       "why": "",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "al-20260926-037",
+      "lead_id": "al-20260926-025",
       "member_ids": [
-        "al-20260926-037"
+        "al-20260926-025"
       ],
       "why": "",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "al-20260926-080",
+      "lead_id": "al-20260926-053",
       "member_ids": [
-        "al-20260926-080"
+        "al-20260926-053"
+      ],
+      "why": "",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "al-20260926-072",
+      "member_ids": [
+        "al-20260926-072"
+      ],
+      "why": "",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "al-20260926-011",
+      "member_ids": [
+        "al-20260926-011"
+      ],
+      "why": "",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "al-20260926-003",
+      "member_ids": [
+        "al-20260926-003"
+      ],
+      "why": "",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "al-20260926-086",
+      "member_ids": [
+        "al-20260926-086"
+      ],
+      "why": "",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "al-20260926-005",
+      "member_ids": [
+        "al-20260926-005"
       ],
       "why": "",
       "source": "ranked"
     }
   ],
   "stats": {
-    "articles": 201,
-    "stories": 131,
-    "visible": 122,
+    "articles": 206,
+    "stories": 139,
+    "visible": 131,
     "corroboration_only": 0,
     "dropped_gate0": 1,
-    "dropped_junk": 88,
-    "labelled": 131,
-    "x_posts": 14,
-    "x_attached": 3,
-    "x_unattached": 9
+    "dropped_junk": 89,
+    "labelled": 139,
+    "x_posts": 13,
+    "x_attached": 4,
+    "x_unattached": 7
   },
   "topics": {
     "lifestyle and leisure": 2,
-    "economy, business and finance": 50,
-    "politics": 45,
-    "environment": 6,
-    "education": 13,
+    "politics": 51,
+    "economy, business and finance": 53,
+    "education": 14,
     "crime, law and justice": 1,
     "health": 4,
-    "society": 6,
+    "environment": 5,
+    "society": 5,
     "disaster, accident and emergency incident": 2,
     "sport": 1,
     "religion": 1
@@ -168,17 +168,17 @@
     "tv_listing": 2,
     "too_short": 4,
     "jev:lifestyle": 2,
-    "jev:sport": 14,
-    "jev:feature": 7,
+    "jev:sport": 15,
+    "jev:feature": 4,
     "jev:foreign": 12,
-    "jev:reaction": 11,
+    "jev:reaction": 12,
+    "jev:crime": 3,
     "jev:weather": 8,
     "jev:promotion": 2,
-    "jev:celebrity": 16,
+    "jev:celebrity": 13,
     "jev:accident": 3,
-    "jev:obituary": 2,
+    "jev:obituary": 6,
     "jev:listing": 2,
-    "jev:crime": 2,
     "jev:notice": 1
   },
   "source_health": [
@@ -195,7 +195,7 @@
     {
       "id": "echorouk",
       "name": "Echorouk",
-      "count": 102
+      "count": 106
     },
     {
       "id": "elkhabar_ar",
@@ -210,7 +210,7 @@
     {
       "id": "oran",
       "name": "Le Quotidien d'Oran",
-      "count": 7
+      "count": 8
     },
     {
       "id": "algerieeco",
@@ -220,12 +220,12 @@
     {
       "id": "horizons",
       "name": "Horizons",
-      "count": 91
+      "count": 93
     },
     {
       "id": "lematin",
       "name": "Le Matin d'Algérie",
-      "count": 26
+      "count": 25
     },
     {
       "id": "twala",
@@ -236,8 +236,8 @@
   "stories": [
     {
       "id": "al-20260926-000",
-      "headline_en": "Journalist Mohamed Benchicou will be buried Saturday at Garidi Cemetery (Alger)",
-      "summary_en": "Journalist Mohamed Benchicou, 74, will be buried in Algiers; false claims about funeral restrictions circulated online.",
+      "headline_en": "Journalist Mohamed Benchicou to be buried Saturday at Garidi Cemetery in Algiers",
+      "summary_en": "Journalist Mohamed Benchicou will be buried in Algiers. False claims about his burial being blocked in Algeria were circulated online.",
       "topic": "lifestyle and leisure",
       "beat_relevance": "central",
       "labelled": true,
@@ -245,11 +245,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T19:54:25+00:00",
-      "salience": 0.8915,
+      "salience": 0.9297,
       "components": {
-        "attention_mass": 0.7304,
-        "alignment_entropy": 0.971,
-        "recency": 0.9964,
+        "attention_mass": 0.8329,
+        "alignment_entropy": 0.9183,
+        "recency": 0.9825,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -277,6 +277,16 @@
           "url": "https://www.tsa-algerie.com/mohamed-benchicou-la-derniere-page-dune-plume-libre/",
           "lang": "fr",
           "published_at": "2026-09-26T07:00:54+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "Le Quotidien d'Oran",
+          "newsroom": "oran",
+          "alignment": "independent",
+          "title": "La chaise vide, le criminel, et l’homme qui a dit le mot",
+          "url": "https://lequotidien-oran.dz/evenement/la-chaise-vide-le-criminel-et-l-homme-qui-a-dit-le-mot",
+          "lang": "fr",
+          "published_at": "2026-09-26T07:00:00+00:00",
           "is_lead": false
         },
         {
@@ -373,16 +383,6 @@
           "source_name": "Le Matin d'Algérie",
           "newsroom": "lematin",
           "alignment": "critical",
-          "title": "Décès de Mohamed Benchicou : la famille informe",
-          "url": "https://lematindalgerie.com/deces-de-mohamed-benchicou-la-famille-informe/",
-          "lang": "fr",
-          "published_at": "2026-09-25T10:28:41+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Le Matin d'Algérie",
-          "newsroom": "lematin",
-          "alignment": "critical",
           "title": "Mohamed Benchicou, le dernier des Mohicans ?",
           "url": "https://lematindalgerie.com/mohamed-benchicou-le-dernier-des-mohicans/",
           "lang": "fr",
@@ -414,20 +414,20 @@
     },
     {
       "id": "al-20260926-007",
-      "headline_en": "OPEC Secretary-General in Algeria for work visit",
+      "headline_en": "OPEC Secretary General in Algeria",
       "summary_en": "OPEC Secretary-General Haitham Al Ghais visits Algeria for the 10th anniversary of the 'Historic Agreement of Algiers' and to strengthen energy cooperation.",
-      "topic": "economy, business and finance",
+      "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T11:27:20+00:00",
-      "salience": 0.8398,
+      "salience": 0.8371,
       "components": {
         "attention_mass": 0.6092,
         "alignment_entropy": 0.8113,
-        "recency": 0.9806,
+        "recency": 0.9669,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -478,101 +478,36 @@
           "is_lead": false
         }
       ],
-      "posts": []
+      "posts": [
+        {
+          "id": "2103836401142014094",
+          "handle": "Maghrebemergent",
+          "author_name": "Maghreb Émergent",
+          "alignment": "independent",
+          "gloss_en": "Maghreb Émergent reports the OPEC secretary general is in Algiers for the tenth anniversary of a weakened alliance.",
+          "text": "Le secrétaire général de l’Opep à Alger pour les dix ans d’une alliance ébranlée https://t.co/2smys1Lvcz via @maghrebemergent",
+          "lang": "fr",
+          "url": "https://twitter.com/maghrebemergent/status/2103836401142014094",
+          "published_at": "2026-09-26T13:17:40+00:00",
+          "beat_relevance": "relevant",
+          "engagement": {
+            "likes": 1,
+            "reposts": 0,
+            "replies": 0,
+            "views": 221
+          },
+          "thread_parts": 1,
+          "parts": [],
+          "variants": [],
+          "quoted": null,
+          "reply_to": null
+        }
+      ]
     },
     {
       "id": "al-20260926-001",
-      "headline_en": "Attaf meets with the senior U.S. advisor on Arab and African affairs",
-      "summary_en": "Ahmed Attaf meets US and Russian officials in New York to discuss regional issues during UN General Assembly.",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-09-24T17:40:31+00:00",
-      "salience": 0.7784,
-      "components": {
-        "attention_mass": 0.4608,
-        "alignment_entropy": 1.0,
-        "recency": 0.9702,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "critical",
-        "independent",
-        "state"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/09/54112.webp",
-      "articles": [
-        {
-          "source_name": "Horizons",
-          "newsroom": "horizons",
-          "alignment": "state",
-          "title": "Une autre série d’entretiens pour Attaf à New York",
-          "url": "https://www.horizons.dz/2026/09/une-autre-serie-dentretiens-pour-attaf-a-new-york/",
-          "lang": "fr",
-          "published_at": "2026-09-26T15:30:24+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Horizons",
-          "newsroom": "horizons",
-          "alignment": "state",
-          "title": "Attaf multiplie les entretiens bilatéraux avec ses homologues africains à New York",
-          "url": "https://www.horizons.dz/2026/09/attaf-multiplie-les-entretiens-bilateraux-avec-ses-homologues-africains-a-new-york/",
-          "lang": "fr",
-          "published_at": "2026-09-25T15:42:21+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "Attaf s’entretient avec le haut conseiller du président américain pour les affaires arabes et africaines",
-          "url": "https://www.echoroukonline.com/attaf-sentretient-avec-le-haut-conseiller-du-president-americain-pour-les-affaires-arabes-et-africaines",
-          "lang": "fr",
-          "published_at": "2026-09-25T12:59:20+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "Le Matin d'Algérie",
-          "newsroom": "lematin",
-          "alignment": "critical",
-          "title": "Alger et Moscou : concertation sur les dossiers régionaux",
-          "url": "https://lematindalgerie.com/alger-et-moscou-concertation-sur-les-dossiers-regionaux/",
-          "lang": "fr",
-          "published_at": "2026-09-25T07:11:21+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Horizons",
-          "newsroom": "horizons",
-          "alignment": "state",
-          "title": "Ahmed Attaf s’entretient à New York avec Massad Boulos",
-          "url": "https://www.horizons.dz/2026/09/ahmed-attaf-sentretient-a-new-york-avec-massad-boulos/",
-          "lang": "fr",
-          "published_at": "2026-09-24T19:30:54+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Horizons",
-          "newsroom": "horizons",
-          "alignment": "state",
-          "title": "Ahmed Attaf rencontre José Manuel Albares à New York",
-          "url": "https://www.horizons.dz/2026/09/ahmed-attaf-rencontre-jose-manuel-albares-a-new-york/",
-          "lang": "fr",
-          "published_at": "2026-09-24T17:40:31+00:00",
-          "is_lead": false
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260926-003",
-      "headline_en": "President of the Republic appoints several walis, deputy walis, and heads of wilayas",
-      "summary_en": "President Tebboune completes partial reshuffle by appointing new walis, deputy walis, and regional secretaries.",
+      "headline_en": "President of the Republic appoints numerous walis, deputy walis, and general secretaries of wilayas",
+      "summary_en": "President Tebboune announced new appointments for walis, walis-délégués, and secretaries general of wilayas.",
       "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
@@ -580,11 +515,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T16:57:00+00:00",
-      "salience": 0.7862,
+      "salience": 0.7987,
       "components": {
         "attention_mass": 0.8329,
         "alignment_entropy": 0.65,
-        "recency": 0.265,
+        "recency": 0.3276,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -594,6 +529,16 @@
       ],
       "image_url": "https://algerie-eco.com/wp-content/uploads/2026/08/Tebboune.jpg",
       "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Le président Tebboune nomme Amine Benmalek wali de Boumerdès",
+          "url": "https://www.horizons.dz/2026/09/le-president-tebboune-nomme-amine-benmalek-wali-de-boumerdes/",
+          "lang": "fr",
+          "published_at": "2026-09-25T13:47:12+00:00",
+          "is_lead": false
+        },
         {
           "source_name": "Echorouk",
           "newsroom": "echorouk",
@@ -658,8 +603,8 @@
       "posts": []
     },
     {
-      "id": "al-20260926-005",
-      "headline_en": "Nigerian Prime Minister highlights Algeria's role in supporting his country",
+      "id": "al-20260926-004",
+      "headline_en": "Nigerian Prime Minister highlights the role of Algeria in supporting his country",
       "summary_en": "Niger's PM highlights Algeria's support for his country, calling Niger 'standing on its feet' due to Algerian backing.",
       "topic": "politics",
       "beat_relevance": "central",
@@ -668,11 +613,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T08:17:20+00:00",
-      "salience": 0.8027,
+      "salience": 0.8005,
       "components": {
         "attention_mass": 0.6092,
         "alignment_entropy": 0.8113,
-        "recency": 0.7953,
+        "recency": 0.7842,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -726,21 +671,21 @@
       "posts": []
     },
     {
-      "id": "al-20260926-002",
-      "headline_en": "Blast in main water pipe floods neighborhoods in Boudouaou",
+      "id": "al-20260926-003",
+      "headline_en": "Explosion of a main water pipe floods neighborhoods in Boudouaou",
       "summary_en": "A main water pipeline from Taksebt dam to Algiers burst in Boudouaou, causing flooding and prompting an emergency plan to maintain water supply.",
-      "topic": "environment",
+      "topic": "economy, business and finance",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T17:56:00+00:00",
-      "salience": 0.7423,
+      "salience": 0.7401,
       "components": {
         "attention_mass": 0.4608,
         "alignment_entropy": 0.9183,
-        "recency": 0.79,
+        "recency": 0.779,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -794,8 +739,56 @@
       "posts": []
     },
     {
+      "id": "al-20260926-018",
+      "headline_en": "181 cereal farmers indemnified",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T07:00:00+00:00",
+      "salience": 0.6701,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": 1.0,
+        "recency": 0.8112,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent",
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Indemnisation des agriculteurs victimes des incendies à Skikda",
+          "url": "https://www.horizons.dz/2026/09/indemnisation-des-agriculteurs-victimes-des-incendies-a-skikda/",
+          "lang": "fr",
+          "published_at": "2026-09-26T11:32:55+00:00",
+          "is_lead": true
+        },
+        {
+          "source_name": "Le Quotidien d'Oran",
+          "newsroom": "oran",
+          "alignment": "independent",
+          "title": "181 céréaliers sinistrés indemnisés",
+          "url": "https://lequotidien-oran.dz/est/181-cerealiers-sinistres-indemnises",
+          "lang": "fr",
+          "published_at": "2026-09-26T07:00:00+00:00",
+          "is_lead": false
+        }
+      ],
+      "posts": []
+    },
+    {
       "id": "al-20260926-011",
-      "headline_en": "German car giant to resume operations in Algeria",
+      "headline_en": "German car giant is looking to resume activity in Algeria",
       "summary_en": "German automaker BMW explores resuming operations in Algeria with a new local partner, signaling growing foreign interest in the sector.",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
@@ -804,11 +797,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T12:19:18+00:00",
-      "salience": 0.6818,
+      "salience": 0.6794,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.8697,
+        "recency": 0.8576,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -865,8 +858,8 @@
       ]
     },
     {
-      "id": "al-20260926-013",
-      "headline_en": "General Said Chengriha receives Vietnamese military official",
+      "id": "al-20260926-012",
+      "headline_en": "General Said Chanegriha receives a Vietnamese military official",
       "summary_en": "Algerian and Vietnamese military officials discuss strengthening bilateral cooperation.",
       "topic": "politics",
       "beat_relevance": "central",
@@ -875,11 +868,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T11:37:25+00:00",
-      "salience": 0.6942,
+      "salience": 0.6916,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.9316,
+        "recency": 0.9186,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -912,8 +905,8 @@
       "posts": []
     },
     {
-      "id": "al-20260926-006",
-      "headline_en": "Sionist speech at UN: Algeria boycotts, Morocco and UAE remain",
+      "id": "al-20260926-005",
+      "headline_en": "Zionist speech at the UN: Algerian boycott, Moroccan and Emirati presence",
       "summary_en": "Algeria and several countries boycotted a pro-Israel speech at the UN, while Morocco and the UAE stayed; domestic media highlighted the diplomatic split.",
       "topic": "politics",
       "beat_relevance": "central",
@@ -922,11 +915,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T17:10:03+00:00",
-      "salience": 0.6524,
+      "salience": 0.6504,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.723,
+        "recency": 0.7129,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -970,11 +963,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T18:13:17+00:00",
-      "salience": 0.6578,
+      "salience": 0.6557,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.7496,
+        "recency": 0.7392,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1017,21 +1010,69 @@
       "posts": []
     },
     {
-      "id": "al-20260926-004",
-      "headline_en": "Temporary closure of RN 5 and RN 11 for work",
+      "id": "al-20260926-009",
+      "headline_en": "President of the Greek Parliament begins an official visit to Algeria",
+      "summary_en": "Greek Parliament speaker begins official visit to Algeria at invitation of the Council of the Nation.",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T10:20:07+00:00",
+      "salience": 0.6789,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": 1.0,
+        "recency": 0.8554,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent",
+        "state"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/09/alywnan.webp",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "Le président du Parlement grec entame une visite officielle en Algérie",
+          "url": "https://www.echoroukonline.com/le-president-du-parlement-grec-entame-une-visite-officielle-en-algerie",
+          "lang": "fr",
+          "published_at": "2026-09-26T12:49:21+00:00",
+          "is_lead": true
+        },
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Le président du Parlement grec entame une visite officielle en Algérie",
+          "url": "https://www.horizons.dz/2026/09/le-president-du-parlement-grec-entame-une-visite-officielle-en-algerie/",
+          "lang": "fr",
+          "published_at": "2026-09-26T10:20:07+00:00",
+          "is_lead": false
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-002",
+      "headline_en": "Temporary closure of the RN 5 and RN 11 for work",
       "summary_en": "National roads RN 5 and RN 11 in Algiers will be temporarily closed for pedestrian bridge construction.",
-      "topic": "economy, business and finance",
+      "topic": "education",
       "beat_relevance": "relevant",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T19:10:00+00:00",
-      "salience": 0.6272,
+      "salience": 0.6249,
       "components": {
         "attention_mass": 0.4608,
         "alignment_entropy": -0.0,
-        "recency": 0.8144,
+        "recency": 0.803,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -1074,7 +1115,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-095",
+      "id": "al-20260926-103",
       "headline_en": "Completing support for educational staff: a competition to hire 26,000 administrators",
       "summary_en": "",
       "topic": "education",
@@ -1084,11 +1125,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T15:40:12+00:00",
-      "salience": 0.5954,
+      "salience": 0.5926,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9768,
+        "recency": 0.9632,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1111,56 +1152,8 @@
       "posts": []
     },
     {
-      "id": "al-20260926-009",
-      "headline_en": "President of the Greek Parliament begins official visit to Algeria",
-      "summary_en": "Greek Parliament speaker begins official visit to Algeria at invitation of the Council of the Nation.",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T10:20:07+00:00",
-      "salience": 0.6813,
-      "components": {
-        "attention_mass": 0.2696,
-        "alignment_entropy": 1.0,
-        "recency": 0.8675,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent",
-        "state"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/09/alywnan.webp",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "Le président du Parlement grec entame une visite officielle en Algérie",
-          "url": "https://www.echoroukonline.com/le-president-du-parlement-grec-entame-une-visite-officielle-en-algerie",
-          "lang": "fr",
-          "published_at": "2026-09-26T12:49:21+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "Horizons",
-          "newsroom": "horizons",
-          "alignment": "state",
-          "title": "Le président du Parlement grec entame une visite officielle en Algérie",
-          "url": "https://www.horizons.dz/2026/09/le-president-du-parlement-grec-entame-une-visite-officielle-en-algerie/",
-          "lang": "fr",
-          "published_at": "2026-09-26T10:20:07+00:00",
-          "is_lead": false
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260926-008",
-      "headline_en": "Startup and micro-enterprise commission installed to monitor incubators",
+      "id": "al-20260926-010",
+      "headline_en": "Economy of knowledge, start-ups and micro-enterprises: Installation of an intersectoral commission in charge of monitoring incubators",
       "summary_en": "Interministerial commission established to oversee startup incubators in the knowledge economy and micro-enterprise sector.",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
@@ -1169,11 +1162,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T08:02:41+00:00",
-      "salience": 0.6143,
+      "salience": 0.6122,
       "components": {
         "attention_mass": 0.4608,
         "alignment_entropy": 0.9183,
-        "recency": 0.7496,
+        "recency": 0.7392,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -1217,83 +1210,9 @@
       "posts": []
     },
     {
-      "id": "al-20260926-099",
-      "headline_en": "Algeria and Greece sign a parliamentary cooperation protocol",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T14:24:32+00:00",
-      "salience": 0.5854,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.9268,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/09/الجزائر-واليونان-توقعان-على-بروتوكول-تعاون-برلماني.png",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "الجزائر واليونان توقعان على بروتوكول تعاون برلماني",
-          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1-%d9%88%d8%a7%d9%84%d9%8a%d9%88%d9%86%d8%a7%d9%86-%d8%aa%d9%88%d9%82%d8%b9%d8%a7%d9%86-%d8%b9%d9%84%d9%89-%d8%a8%d8%b1%d9%88%d8%aa%d9%88%d9%83%d9%88%d9%84",
-          "lang": "ar",
-          "published_at": "2026-09-26T14:24:32+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260926-031",
-      "headline_en": "Massad Boulos: 'No Imminent Solution to Western Sahara'",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T12:31:24+00:00",
-      "salience": 0.5714,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.8568,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/09/IMG_9689.jpeg",
-      "articles": [
-        {
-          "source_name": "TSA Algérie",
-          "newsroom": "tsa",
-          "alignment": "independent",
-          "title": "Massad Boulos : « Aucune solution imminente au Sahara occidental »",
-          "url": "https://www.tsa-algerie.com/massad-boulos-aucune-solution-imminente-au-sahara-occidental/",
-          "lang": "fr",
-          "published_at": "2026-09-26T12:31:24+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260926-025",
+      "id": "al-20260926-026",
       "headline_en": "Attaf Meets with Colleagues in Eritrea, Namibia, and Nigeria",
-      "summary_en": "Ahmed Attaf meets foreign ministers from Eritrea, Namibia, and Nigeria on the sidelines of the UN General Assembly.",
+      "summary_en": "",
       "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
@@ -1301,11 +1220,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T15:16:27+00:00",
-      "salience": 0.59,
+      "salience": 0.5874,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.95,
+        "recency": 0.9368,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1338,7 +1257,175 @@
       "posts": []
     },
     {
-      "id": "al-20260926-104",
+      "id": "al-20260926-006",
+      "headline_en": "Another series of meetings for Attaf in New York",
+      "summary_en": "Minister Ahmed Attaf held talks with José Manuel Albares in New York.",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-09-24T17:40:31+00:00",
+      "salience": 0.5913,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9567,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Une autre série d’entretiens pour Attaf à New York",
+          "url": "https://www.horizons.dz/2026/09/une-autre-serie-dentretiens-pour-attaf-a-new-york/",
+          "lang": "fr",
+          "published_at": "2026-09-26T15:30:24+00:00",
+          "is_lead": true
+        },
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Attaf multiplie les entretiens bilatéraux avec ses homologues africains à New York",
+          "url": "https://www.horizons.dz/2026/09/attaf-multiplie-les-entretiens-bilateraux-avec-ses-homologues-africains-a-new-york/",
+          "lang": "fr",
+          "published_at": "2026-09-25T15:42:21+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Ahmed Attaf rencontre José Manuel Albares à New York",
+          "url": "https://www.horizons.dz/2026/09/ahmed-attaf-rencontre-jose-manuel-albares-a-new-york/",
+          "lang": "fr",
+          "published_at": "2026-09-24T17:40:31+00:00",
+          "is_lead": false
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-107",
+      "headline_en": "Algeria and Greece sign a parliamentary cooperation protocol",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T14:24:32+00:00",
+      "salience": 0.5828,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9139,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/09/الجزائر-واليونان-توقعان-على-بروتوكول-تعاون-برلماني.png",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "الجزائر واليونان توقعان على بروتوكول تعاون برلماني",
+          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1-%d9%88%d8%a7%d9%84%d9%8a%d9%88%d9%86%d8%a7%d9%86-%d8%aa%d9%88%d9%82%d8%b9%d8%a7%d9%86-%d8%b9%d9%84%d9%89-%d8%a8%d8%b1%d9%88%d8%aa%d9%88%d9%83%d9%88%d9%84",
+          "lang": "ar",
+          "published_at": "2026-09-26T14:24:32+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-033",
+      "headline_en": "Massad Boulos: 'No Imminent Solution to Western Sahara'",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T12:31:24+00:00",
+      "salience": 0.569,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8448,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/09/IMG_9689.jpeg",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "Massad Boulos : « Aucune solution imminente au Sahara occidental »",
+          "url": "https://www.tsa-algerie.com/massad-boulos-aucune-solution-imminente-au-sahara-occidental/",
+          "lang": "fr",
+          "published_at": "2026-09-26T12:31:24+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-090",
+      "headline_en": "Algeria-Greece: Algiers and Athens open a new page of cooperation",
+      "summary_en": "Algeria and Greece announced new cooperation initiatives.",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T16:19:15+00:00",
+      "salience": 0.5979,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9897,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Algérie-Grèce: Alger et Athènes ouvrent une nouvelle page de coopération",
+          "url": "https://www.horizons.dz/2026/09/algerie-grece-alger-et-athenes-ouvrent-une-nouvelle-page-de-cooperation/",
+          "lang": "fr",
+          "published_at": "2026-09-26T16:19:15+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-112",
       "headline_en": "Concordia exports 37 containers of household electrical products to six international markets",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -1348,11 +1435,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T09:24:24+00:00",
-      "salience": 0.5505,
+      "salience": 0.5484,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7525,
+        "recency": 0.742,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1375,165 +1462,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-098",
-      "headline_en": "Attaf affirms from New York Algeria's commitment to supporting security and stability in the Sahel",
-      "summary_en": "Algeria reaffirmed its commitment to supporting security and stability in the Sahel during a UN meeting.",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T14:38:13+00:00",
-      "salience": 0.5871,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.9357,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/09/عطاف-يؤكد-من-نيويورك-التزام-الجزائر-بدعم-أمن-واستقرار-دول-الساحل.png",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "عطاف يؤكد من نيويورك التزام الجزائر بدعم أمن واستقرار دول الساحل",
-          "url": "https://www.echoroukonline.com/%d8%b9%d8%b7%d8%a7%d9%81-%d9%8a%d8%a4%d9%83%d8%af-%d9%85%d9%86-%d9%86%d9%8a%d9%88%d9%8a%d9%88%d8%b1%d9%83-%d8%a7%d9%84%d8%aa%d8%b2%d8%a7%d9%85-%d8%a7%d9%84%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1-%d8%a8%d8%af",
-          "lang": "ar",
-          "published_at": "2026-09-26T14:38:13+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260926-032",
-      "headline_en": "Algeria and Sahelian Space Restructuring",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T11:54:32+00:00",
-      "salience": 0.567,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.8351,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/09/Amar-Belani-3.jpg",
-      "articles": [
-        {
-          "source_name": "TSA Algérie",
-          "newsroom": "tsa",
-          "alignment": "independent",
-          "title": "L’Algérie et la recomposition de l’espace sahélien",
-          "url": "https://www.tsa-algerie.com/lalgerie-et-la-recomposition-de-lespace-sahelien/",
-          "lang": "fr",
-          "published_at": "2026-09-26T11:54:32+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260926-106",
-      "headline_en": "Fault in the Taqseb dam channel... the Minister of Water orders it to be reopened within 48 hours",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T07:00:15+00:00",
-      "salience": 0.5362,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.6808,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/09/عطب-بقناة-سد-تاقسبت.-وزير-الري-يأمر-بإعادة-تشغيلها-خلال-48-ساعة.jpg",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "عطب بقناة سد تاقسبت.. وزير الري يأمر بإعادة تشغيلها خلال 48 ساعة",
-          "url": "https://www.echoroukonline.com/%d8%b9%d8%b7%d8%a8-%d8%a8%d9%82%d9%86%d8%a7%d8%a9-%d8%b3%d8%af-%d8%aa%d8%a7%d9%82%d8%b3%d8%a8%d8%aa-%d9%88%d8%b2%d9%8a%d8%b1-%d8%a7%d9%84%d8%b1%d9%8a-%d9%8a%d8%a3%d9%85%d8%b1-%d8%a8%d8%a5%d8%b9",
-          "lang": "ar",
-          "published_at": "2026-09-26T07:00:15+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260926-021",
-      "headline_en": "Alger Accord: 10 years of strategic impact on OPEC+",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-25T16:30:07+00:00",
-      "salience": 0.5822,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.9111,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "Horizons",
-          "newsroom": "horizons",
-          "alignment": "state",
-          "title": "Accord d’Alger: 10 ans d’impact stratégique sur l’OPEP+",
-          "url": "https://www.horizons.dz/2026/09/accord-dalger-10-ans-dimpact-strategique-sur-lopep/",
-          "lang": "fr",
-          "published_at": "2026-09-26T13:59:49+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "Horizons",
-          "newsroom": "horizons",
-          "alignment": "state",
-          "title": "L’OPEP célèbre 10 ans de l'accord d'Alger: l’entente qui a fait basculer la coopération pétrolière",
-          "url": "https://www.horizons.dz/2026/09/lopep-celebre-10-ans-de-laccord-dalger-lentente-qui-a-fait-basculer-la-cooperation-petroliere/",
-          "lang": "fr",
-          "published_at": "2026-09-25T16:30:07+00:00",
-          "is_lead": false
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260926-043",
+      "id": "al-20260926-045",
       "headline_en": "Speculation on agricultural fertilizers: network dismantled",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -1543,11 +1472,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T07:00:00+00:00",
-      "salience": 0.5361,
+      "salience": 0.5342,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6807,
+        "recency": 0.6712,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1570,8 +1499,8 @@
       "posts": []
     },
     {
-      "id": "al-20260926-100",
-      "headline_en": "Installation of the Algeria-Greece Parliamentary Friendship Group",
+      "id": "al-20260926-034",
+      "headline_en": "Algeria and Sahelian Space Restructuring",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "central",
@@ -1579,28 +1508,28 @@
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-09-26T13:48:28+00:00",
-      "salience": 0.5808,
+      "first_published": "2026-09-26T11:54:32+00:00",
+      "salience": 0.5647,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9039,
+        "recency": 0.8235,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/09/نصيب-مجموعة-الصداقة-البرلمانية-المشتركة-الجزائرية-ليونانية.jpg",
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/09/Amar-Belani-3.jpg",
       "articles": [
         {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
           "alignment": "independent",
-          "title": "تنصيب مجموعة الصداقة البرلمانية المشتركة “الجزائرية-اليونانية”",
-          "url": "https://www.echoroukonline.com/%d8%aa%d9%86%d8%b5%d9%8a%d8%a8-%d9%85%d8%ac%d9%85%d9%88%d8%b9%d8%a9-%d8%a7%d9%84%d8%b5%d8%af%d8%a7%d9%82%d8%a9-%d8%a7%d9%84%d8%a8%d8%b1%d9%84%d9%85%d8%a7%d9%86%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%b4",
-          "lang": "ar",
-          "published_at": "2026-09-26T13:48:28+00:00",
+          "title": "L’Algérie et la recomposition de l’espace sahélien",
+          "url": "https://www.tsa-algerie.com/lalgerie-et-la-recomposition-de-lespace-sahelien/",
+          "lang": "fr",
+          "published_at": "2026-09-26T11:54:32+00:00",
           "is_lead": true
         }
       ],
@@ -1608,7 +1537,7 @@
     },
     {
       "id": "al-20260926-022",
-      "headline_en": "Algeria calls for strengthening OIC and supporting Palestinian cause at UN",
+      "headline_en": "Algeria calls for strengthening the OIC and supporting the Palestinian cause at the UN",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "central",
@@ -1617,11 +1546,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T12:29:32+00:00",
-      "salience": 0.5744,
+      "salience": 0.5735,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.3329,
+        "recency": 0.3283,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1655,8 +1584,82 @@
       "posts": []
     },
     {
-      "id": "al-20260926-012",
-      "headline_en": "Attaf meets U.S. Deputy Secretary of State",
+      "id": "al-20260926-114",
+      "headline_en": "Fault in the Taqseb dam channel... the Minister of Water orders it to be reopened within 48 hours",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T07:00:15+00:00",
+      "salience": 0.5343,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.6713,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/09/عطب-بقناة-سد-تاقسبت.-وزير-الري-يأمر-بإعادة-تشغيلها-خلال-48-ساعة.jpg",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "عطب بقناة سد تاقسبت.. وزير الري يأمر بإعادة تشغيلها خلال 48 ساعة",
+          "url": "https://www.echoroukonline.com/%d8%b9%d8%b7%d8%a8-%d8%a8%d9%82%d9%86%d8%a7%d8%a9-%d8%b3%d8%af-%d8%aa%d8%a7%d9%82%d8%b3%d8%a8%d8%aa-%d9%88%d8%b2%d9%8a%d8%b1-%d8%a7%d9%84%d8%b1%d9%8a-%d9%8a%d8%a3%d9%85%d8%b1-%d8%a8%d8%a5%d8%b9",
+          "lang": "ar",
+          "published_at": "2026-09-26T07:00:15+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-106",
+      "headline_en": "Attaf affirms from New York Algeria's commitment to supporting security and stability in the Sahel",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T14:38:13+00:00",
+      "salience": 0.5845,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9226,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/09/عطاف-يؤكد-من-نيويورك-التزام-الجزائر-بدعم-أمن-واستقرار-دول-الساحل.png",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "عطاف يؤكد من نيويورك التزام الجزائر بدعم أمن واستقرار دول الساحل",
+          "url": "https://www.echoroukonline.com/%d8%b9%d8%b7%d8%a7%d9%81-%d9%8a%d8%a4%d9%83%d8%af-%d9%85%d9%86-%d9%86%d9%8a%d9%88%d9%8a%d9%88%d8%b1%d9%83-%d8%a7%d9%84%d8%aa%d8%b2%d8%a7%d9%85-%d8%a7%d9%84%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1-%d8%a8%d8%af",
+          "lang": "ar",
+          "published_at": "2026-09-26T14:38:13+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-008",
+      "headline_en": "Attaf meets with the high advisor of the US president for Arab and African affairs",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "central",
@@ -1664,45 +1667,130 @@
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
-      "first_published": "2026-09-25T14:50:46+00:00",
-      "salience": 0.5795,
+      "first_published": "2026-09-25T07:11:21+00:00",
+      "salience": 0.5712,
       "components": {
         "attention_mass": 0.2696,
-        "alignment_entropy": -0.0,
-        "recency": 0.3586,
+        "alignment_entropy": 1.0,
+        "recency": 0.3169,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "critical",
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/09/54112.webp",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "Attaf s’entretient avec le haut conseiller du président américain pour les affaires arabes et africaines",
+          "url": "https://www.echoroukonline.com/attaf-sentretient-avec-le-haut-conseiller-du-president-americain-pour-les-affaires-arabes-et-africaines",
+          "lang": "fr",
+          "published_at": "2026-09-25T12:59:20+00:00",
+          "is_lead": true
+        },
+        {
+          "source_name": "Le Matin d'Algérie",
+          "newsroom": "lematin",
+          "alignment": "critical",
+          "title": "Alger et Moscou : concertation sur les dossiers régionaux",
+          "url": "https://lematindalgerie.com/alger-et-moscou-concertation-sur-les-dossiers-regionaux/",
+          "lang": "fr",
+          "published_at": "2026-09-25T07:11:21+00:00",
+          "is_lead": false
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-021",
+      "headline_en": "Alger Agreement: 10 years of strategic impact on OPEC+",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-09-25T16:30:07+00:00",
+      "salience": 0.5797,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8983,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Accord d’Alger: 10 ans d’impact stratégique sur l’OPEP+",
+          "url": "https://www.horizons.dz/2026/09/accord-dalger-10-ans-dimpact-strategique-sur-lopep/",
+          "lang": "fr",
+          "published_at": "2026-09-26T13:59:49+00:00",
+          "is_lead": true
+        },
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "L’OPEP célèbre 10 ans de l'accord d'Alger: l’entente qui a fait basculer la coopération pétrolière",
+          "url": "https://www.horizons.dz/2026/09/lopep-celebre-10-ans-de-laccord-dalger-lentente-qui-a-fait-basculer-la-cooperation-petroliere/",
+          "lang": "fr",
+          "published_at": "2026-09-25T16:30:07+00:00",
+          "is_lead": false
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-108",
+      "headline_en": "Installation of the Algeria-Greece Parliamentary Friendship Group",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T13:48:28+00:00",
+      "salience": 0.5783,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8913,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/09/عطاف-يعقد-جلسة-عمل-مع-نائب-وزير-الخارجية-الأمريكي.jpg",
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/09/نصيب-مجموعة-الصداقة-البرلمانية-المشتركة-الجزائرية-ليونانية.jpg",
       "articles": [
-        {
-          "source_name": "El Khabar FR",
-          "newsroom": "elkhabar",
-          "alignment": "independent",
-          "title": "Attaf rencontre le vice-secrétaire d’État américain",
-          "url": "https://www.elkhabar.com/fr/nation/attaf-rencontre-le-vice-secretaire-d-etat-americain-264978",
-          "lang": "fr",
-          "published_at": "2026-09-25T15:37:00+00:00",
-          "is_lead": false
-        },
         {
           "source_name": "Echorouk",
           "newsroom": "echorouk",
           "alignment": "independent",
-          "title": "عطاف يعقد جلسة عمل مع نائب وزير الخارجية الأمريكي",
-          "url": "https://www.echoroukonline.com/%d8%b9%d8%b7%d8%a7%d9%81-%d9%8a%d8%b9%d9%82%d8%af-%d8%ac%d9%84%d8%b3%d8%a9-%d8%b9%d9%85%d9%84-%d9%85%d8%b9-%d9%86%d8%a7%d8%a6%d8%a8-%d9%88%d8%b2%d9%8a%d8%b1-%d8%a7%d9%84%d8%ae%d8%a7%d8%b1%d8%ac%d9%8a",
+          "title": "تنصيب مجموعة الصداقة البرلمانية المشتركة “الجزائرية-اليونانية”",
+          "url": "https://www.echoroukonline.com/%d8%aa%d9%86%d8%b5%d9%8a%d8%a8-%d9%85%d8%ac%d9%85%d9%88%d8%b9%d8%a9-%d8%a7%d9%84%d8%b5%d8%af%d8%a7%d9%82%d8%a9-%d8%a7%d9%84%d8%a8%d8%b1%d9%84%d9%85%d8%a7%d9%86%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%b4",
           "lang": "ar",
-          "published_at": "2026-09-25T14:50:46+00:00",
+          "published_at": "2026-09-26T13:48:28+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20260926-058",
+      "id": "al-20260926-061",
       "headline_en": "Sifi Ghrieb makes a friendly visit to Mali: Reactivating cooperation mechanisms",
       "summary_en": "",
       "topic": "politics",
@@ -1712,11 +1800,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T11:34:56+00:00",
-      "salience": 0.5648,
+      "salience": 0.5625,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8239,
+        "recency": 0.8124,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1739,66 +1827,92 @@
       "posts": []
     },
     {
-      "id": "al-20260926-010",
-      "headline_en": "End of import of plastic car parts by December 31",
+      "id": "al-20260926-046",
+      "headline_en": "A fractured Assembly",
       "summary_en": "",
-      "topic": "economy, business and finance",
+      "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-09-24T16:23:30+00:00",
-      "salience": 0.5367,
+      "day_n": 1,
+      "first_published": "2026-09-26T07:00:00+00:00",
+      "salience": 0.5342,
       "components": {
-        "attention_mass": 0.2696,
-        "alignment_entropy": 1.0,
-        "recency": 0.1445,
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.6712,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
-        "independent",
-        "state"
+        "independent"
       ],
-      "image_url": "https://algerie-eco.com/wp-content/uploads/2026/09/Usine-General-Plastic-Injection-GPI-Tissemsilt.jpeg",
+      "image_url": null,
       "articles": [
         {
-          "source_name": "Horizons",
-          "newsroom": "horizons",
-          "alignment": "state",
-          "title": "Arrêt définitif de l’importation des composants plastiques auto dès le 31 décembre",
-          "url": "https://www.horizons.dz/2026/09/arret-definitif-de-limportation-des-composants-plastiques-auto-des-le-31-decembre/",
-          "lang": "fr",
-          "published_at": "2026-09-24T17:48:21+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Horizons",
-          "newsroom": "horizons",
-          "alignment": "state",
-          "title": "Fin de l’importation des pièces plastiques destinées aux véhicules le 31 décembre",
-          "url": "https://www.horizons.dz/2026/09/fin-de-limportation-des-pieces-plastiques-destinees-aux-vehicules-le-31-decembre/",
-          "lang": "fr",
-          "published_at": "2026-09-24T17:44:53+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Algérie Eco",
-          "newsroom": "algerieeco",
+          "source_name": "Le Quotidien d'Oran",
+          "newsroom": "oran",
           "alignment": "independent",
-          "title": "Automobile : les pièces plastiques fabriquées en Algérie ne seront plus importées dès 2027",
-          "url": "https://algerie-eco.com/2026/09/24/automobile-les-pieces-plastiques-fabriquees-en-algerie-ne-seront-plus-importees-des-2027/",
+          "title": "Une Assemblée fracturée",
+          "url": "https://lequotidien-oran.dz/analyse/une-assemblee-fracturee",
           "lang": "fr",
-          "published_at": "2026-09-24T16:23:30+00:00",
+          "published_at": "2026-09-26T07:00:00+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20260926-015",
-      "headline_en": "Top Trump advisor refutes Moroccan narrative on Algeria's role in Western Sahara",
+      "id": "al-20260926-028",
+      "headline_en": "Attaf Holds Working Session with U.S. Deputy Foreign Minister",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-09-25T14:50:46+00:00",
+      "salience": 0.5779,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": -0.0,
+        "recency": 0.3504,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/09/عطاف-يعقد-جلسة-عمل-مع-نائب-وزير-الخارجية-الأمريكي.jpg",
+      "articles": [
+        {
+          "source_name": "El Khabar",
+          "newsroom": "elkhabar",
+          "alignment": "independent",
+          "title": "عطاف يلتقي نائب وزير الخارجية الأمريكي",
+          "url": "https://www.elkhabar.com/nation/%D8%B9%D8%B7%D8%A7%D9%81-%D9%8A%D9%84%D8%AA%D9%82%D9%8A-%D9%86%D8%A7%D8%A6%D8%A8-%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A-274894",
+          "lang": "ar",
+          "published_at": "2026-09-25T15:24:00+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "عطاف يعقد جلسة عمل مع نائب وزير الخارجية الأمريكي",
+          "url": "https://www.echoroukonline.com/%d8%b9%d8%b7%d8%a7%d9%81-%d9%8a%d8%b9%d9%82%d8%af-%d8%ac%d9%84%d8%b3%d8%a9-%d8%b9%d9%85%d9%84-%d9%85%d8%b9-%d9%86%d8%a7%d8%a6%d8%a8-%d9%88%d8%b2%d9%8a%d8%b1-%d8%a7%d9%84%d8%ae%d8%a7%d8%b1%d8%ac%d9%8a",
+          "lang": "ar",
+          "published_at": "2026-09-25T14:50:46+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-014",
+      "headline_en": "Trump's high advisor refutes the Moroccan narrative on Algeria's role in Western Sahara",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "central",
@@ -1807,11 +1921,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T14:34:00+00:00",
-      "salience": 0.5866,
+      "salience": 0.584,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9329,
+        "recency": 0.9199,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1834,7 +1948,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-061",
+      "id": "al-20260926-064",
       "headline_en": "Dozens of companies rehabilitated: the process continues",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -1844,11 +1958,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T04:51:53+00:00",
-      "salience": 0.5245,
+      "salience": 0.5228,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6227,
+        "recency": 0.614,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1871,7 +1985,44 @@
       "posts": []
     },
     {
-      "id": "al-20260926-110",
+      "id": "al-20260926-072",
+      "headline_en": "Telecommunications: A national operation to cover 3,000 localities",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T02:39:26+00:00",
+      "salience": 0.512,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.5601,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Télécommunications: une opération nationale pour couvrir 3.000 localités",
+          "url": "https://www.horizons.dz/2026/09/telecommunications-une-operation-nationale-pour-couvrir-3-000-localites/",
+          "lang": "fr",
+          "published_at": "2026-09-26T02:39:26+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-118",
       "headline_en": "Pedagogical plan to improve reading among primary students",
       "summary_en": "",
       "topic": "education",
@@ -1881,11 +2032,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T18:30:29+00:00",
-      "salience": 0.4809,
+      "salience": 0.4798,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4045,
+        "recency": 0.3988,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1908,7 +2059,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-072",
+      "id": "al-20260926-076",
       "headline_en": "Taxation, State Budget, CSGCL: How are the communes financed?",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -1918,11 +2069,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T19:38:41+00:00",
-      "salience": 0.4848,
+      "salience": 0.4836,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4241,
+        "recency": 0.4182,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1945,44 +2096,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-112",
-      "headline_en": "Deputies debate death penalty rulings... voting session on Thursday",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-25T18:00:35+00:00",
-      "salience": 0.4792,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3962,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/09/apn-1.jpg",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "النواب يناقشون أحكام الإعدام… وجلسة التصويت يوم الخميس",
-          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d9%86%d9%88%d8%a7%d8%a8-%d9%8a%d9%86%d8%a7%d9%82%d8%b4%d9%88%d9%86-%d8%a3%d8%ad%d9%83%d8%a7%d9%85-%d8%a7%d9%84%d8%a5%d8%b9%d8%af%d8%a7%d9%85-%d9%88%d8%ac%d9%84%d8%b3%d8%a9-%d8%a7%d9%84",
-          "lang": "ar",
-          "published_at": "2026-09-25T18:00:35+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260926-109",
+      "id": "al-20260926-117",
       "headline_en": "Procedures for exporting goods: no permit before cargo documents!",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -1992,11 +2106,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T18:45:19+00:00",
-      "salience": 0.4817,
+      "salience": 0.4806,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4087,
+        "recency": 0.403,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2019,44 +2133,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-066",
-      "headline_en": "More than 500 trainees mobilized to rehabilitate damaged areas in Jijel",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-25T17:09:03+00:00",
-      "salience": 0.4764,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3822,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "Horizons",
-          "newsroom": "horizons",
-          "alignment": "state",
-          "title": "Plus de 500 stagiaires mobilisés pour réhabiliter les zones sinistrées à Jijel",
-          "url": "https://www.horizons.dz/2026/09/plus-de-500-stagiaires-mobilises-pour-rehabiliter-les-zones-sinistrees-a-jijel/",
-          "lang": "fr",
-          "published_at": "2026-09-25T17:09:03+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260926-111",
+      "id": "al-20260926-119",
       "headline_en": "Green light to employ semi-medical school graduates in the private sector",
       "summary_en": "",
       "topic": "education",
@@ -2066,11 +2143,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T18:15:00+00:00",
-      "salience": 0.48,
+      "salience": 0.4789,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4001,
+        "recency": 0.3946,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2093,8 +2170,156 @@
       "posts": []
     },
     {
+      "id": "al-20260926-063",
+      "headline_en": "Conversion of Tanezrouft barracks into a prison for drug traffickers: Tebboune reviews progress of works",
+      "summary_en": "",
+      "topic": "crime, law and justice",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-25T19:43:06+00:00",
+      "salience": 0.4839,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4195,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Reconversion de la caserne de Tanezrouft en prison pour les narcotrafiquants: Tebboune examine l'avancement des travaux",
+          "url": "https://www.horizons.dz/2026/09/reconversion-de-la-caserne-de-tanezrouft-en-prison-pour-les-narcotrafiquants-tebboune-examine-lavancement-des-travaux/",
+          "lang": "fr",
+          "published_at": "2026-09-25T19:43:06+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-133",
+      "headline_en": "This Is How the UAE Fills the Stockpiles of the 'Base' in the Sahel",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-25T19:55:00+00:00",
+      "salience": 0.4846,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4229,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.elkhabar.com/storage/images/article/b6a672054fe1d23a665c8cab5d3a4f55.webp",
+      "articles": [
+        {
+          "source_name": "El Khabar",
+          "newsroom": "elkhabar",
+          "alignment": "independent",
+          "title": "هكذا تملأ الإمارات خزائن «القاعدة» في الساحل",
+          "url": "https://www.elkhabar.com/monde/%D9%87%D9%83%D8%B0%D8%A7-%D8%AA%D9%85%D9%84%D8%A3-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AE%D8%B2%D8%A7%D8%A6%D9%86-%D8%A7%D9%84%D9%82%D8%A7%D8%B9%D8%AF%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%A7%D8%AD%D9%84-274901",
+          "lang": "ar",
+          "published_at": "2026-09-25T19:55:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-120",
+      "headline_en": "Deputies debate death penalty rulings... voting session on Thursday",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-25T18:00:35+00:00",
+      "salience": 0.4781,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3906,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/09/apn-1.jpg",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "النواب يناقشون أحكام الإعدام… وجلسة التصويت يوم الخميس",
+          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d9%86%d9%88%d8%a7%d8%a8-%d9%8a%d9%86%d8%a7%d9%82%d8%b4%d9%88%d9%86-%d8%a3%d8%ad%d9%83%d8%a7%d9%85-%d8%a7%d9%84%d8%a5%d8%b9%d8%af%d8%a7%d9%85-%d9%88%d8%ac%d9%84%d8%b3%d8%a9-%d8%a7%d9%84",
+          "lang": "ar",
+          "published_at": "2026-09-25T18:00:35+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-069",
+      "headline_en": "More than 500 trainees mobilized to rehabilitate damaged areas in Jijel",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-25T17:09:03+00:00",
+      "salience": 0.4754,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3769,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Plus de 500 stagiaires mobilisés pour réhabiliter les zones sinistrées à Jijel",
+          "url": "https://www.horizons.dz/2026/09/plus-de-500-stagiaires-mobilises-pour-rehabiliter-les-zones-sinistrees-a-jijel/",
+          "lang": "fr",
+          "published_at": "2026-09-25T17:09:03+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
       "id": "al-20260926-019",
-      "headline_en": "Eastern mining railway line: Djellaoui inspects several sites in Souk Ahras, Guelma, and El Tarf",
+      "headline_en": "Eastern mining railway line: Djellaoui inspects several sites in Souk Ahras, Guelma and El Tarf",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
@@ -2103,11 +2328,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T14:10:58+00:00",
-      "salience": 0.4763,
+      "salience": 0.475,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.4421,
+        "recency": 0.4359,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2140,7 +2365,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-113",
+      "id": "al-20260926-121",
       "headline_en": "The drug-storing state imagines itself the pen-wielding one in the Security Council!",
       "summary_en": "",
       "topic": "politics",
@@ -2150,11 +2375,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T17:00:20+00:00",
-      "salience": 0.476,
+      "salience": 0.4749,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3799,
+        "recency": 0.3746,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2177,81 +2402,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-060",
-      "headline_en": "Conversion of Tanezrouft barracks into a prison for drug traffickers: Tebboune reviews progress of works",
-      "summary_en": "",
-      "topic": "crime, law and justice",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-25T19:43:06+00:00",
-      "salience": 0.4851,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4254,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "Horizons",
-          "newsroom": "horizons",
-          "alignment": "state",
-          "title": "Reconversion de la caserne de Tanezrouft en prison pour les narcotrafiquants: Tebboune examine l'avancement des travaux",
-          "url": "https://www.horizons.dz/2026/09/reconversion-de-la-caserne-de-tanezrouft-en-prison-pour-les-narcotrafiquants-tebboune-examine-lavancement-des-travaux/",
-          "lang": "fr",
-          "published_at": "2026-09-25T19:43:06+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260926-125",
-      "headline_en": "This Is How the UAE Fills the Stockpiles of the 'Base' in the Sahel",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-25T19:55:00+00:00",
-      "salience": 0.4858,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4289,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.elkhabar.com/storage/images/article/b6a672054fe1d23a665c8cab5d3a4f55.webp",
-      "articles": [
-        {
-          "source_name": "El Khabar",
-          "newsroom": "elkhabar",
-          "alignment": "independent",
-          "title": "هكذا تملأ الإمارات خزائن «القاعدة» في الساحل",
-          "url": "https://www.elkhabar.com/monde/%D9%87%D9%83%D8%B0%D8%A7-%D8%AA%D9%85%D9%84%D8%A3-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AE%D8%B2%D8%A7%D8%A6%D9%86-%D8%A7%D9%84%D9%82%D8%A7%D8%B9%D8%AF%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%A7%D8%AD%D9%84-274901",
-          "lang": "ar",
-          "published_at": "2026-09-25T19:55:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260926-114",
+      "id": "al-20260926-122",
       "headline_en": "The Minister of Vocational Training discusses with her Chinese counterpart to strengthen Algeria-China cooperation",
       "summary_en": "",
       "topic": "politics",
@@ -2261,11 +2412,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T16:13:55+00:00",
-      "salience": 0.4736,
+      "salience": 0.4725,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3679,
+        "recency": 0.3627,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2288,7 +2439,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-074",
+      "id": "al-20260926-079",
       "headline_en": "Two-state solution: Ahmed Attaf reaffirms Algeria's support for the Palestinian cause",
       "summary_en": "",
       "topic": "politics",
@@ -2298,11 +2449,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T16:10:43+00:00",
-      "salience": 0.4734,
+      "salience": 0.4724,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3671,
+        "recency": 0.3619,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2325,44 +2476,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-029",
-      "headline_en": "Wheat Price Rise: Algeria Among 5 Most Affected Countries",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T15:20:30+00:00",
-      "salience": 0.4727,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.9636,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/09/IMG_1084.jpeg",
-      "articles": [
-        {
-          "source_name": "TSA Algérie",
-          "newsroom": "tsa",
-          "alignment": "independent",
-          "title": "Hausse des prix du blé : l’Algérie parmi les 5 pays les plus touchés",
-          "url": "https://www.tsa-algerie.com/hausse-des-prix-du-ble-lalgerie-parmi-les-5-pays-les-plus-touches/",
-          "lang": "fr",
-          "published_at": "2026-09-26T15:20:30+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260926-050",
+      "id": "al-20260926-054",
       "headline_en": "Attaf and Christopher Landau review Algeria-US relations",
       "summary_en": "",
       "topic": "politics",
@@ -2372,11 +2486,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T15:53:57+00:00",
-      "salience": 0.4726,
+      "salience": 0.4715,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3628,
+        "recency": 0.3577,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2399,7 +2513,44 @@
       "posts": []
     },
     {
-      "id": "al-20260926-116",
+      "id": "al-20260926-043",
+      "headline_en": "Attaf meets the US Deputy Secretary of State",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-09-25T15:37:00+00:00",
+      "salience": 0.4707,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3536,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.elkhabar.com/storage/images/article/ee860d802d0acd81ee0df5ee0703f43d.webp",
+      "articles": [
+        {
+          "source_name": "El Khabar FR",
+          "newsroom": "elkhabar",
+          "alignment": "independent",
+          "title": "Attaf rencontre le vice-secrétaire d’État américain",
+          "url": "https://www.elkhabar.com/fr/nation/attaf-rencontre-le-vice-secretaire-d-etat-americain-264978",
+          "lang": "fr",
+          "published_at": "2026-09-25T15:37:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-124",
       "headline_en": "Algeria and South Africa Discuss Strengthening Economic Cooperation and Supporting the Sahrawi People's Right to Self-Determination",
       "summary_en": "",
       "topic": "politics",
@@ -2409,11 +2560,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T15:32:53+00:00",
-      "salience": 0.4715,
+      "salience": 0.4705,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3575,
+        "recency": 0.3525,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2436,7 +2587,44 @@
       "posts": []
     },
     {
-      "id": "al-20260926-096",
+      "id": "al-20260926-031",
+      "headline_en": "Wheat Price Rise: Algeria Among 5 Most Affected Countries",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T15:20:30+00:00",
+      "salience": 0.47,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9501,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/09/IMG_1084.jpeg",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "Hausse des prix du blé : l’Algérie parmi les 5 pays les plus touchés",
+          "url": "https://www.tsa-algerie.com/hausse-des-prix-du-ble-lalgerie-parmi-les-5-pays-les-plus-touches/",
+          "lang": "fr",
+          "published_at": "2026-09-26T15:20:30+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-104",
       "headline_en": "Call to facilitate treatment for uninsured cancer children in the private sector",
       "summary_en": "",
       "topic": "health",
@@ -2446,11 +2634,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T15:08:41+00:00",
-      "salience": 0.4711,
+      "salience": 0.4685,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9557,
+        "recency": 0.9424,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2473,7 +2661,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-097",
+      "id": "al-20260926-105",
       "headline_en": "A green revolution in the desert of Nammasheh",
       "summary_en": "",
       "topic": "environment",
@@ -2483,11 +2671,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T15:08:06+00:00",
-      "salience": 0.4711,
+      "salience": 0.4684,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9553,
+        "recency": 0.942,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2510,7 +2698,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-030",
+      "id": "al-20260926-032",
       "headline_en": "Interview with Massad Boulos: Four Phrases That Pain Rabat",
       "summary_en": "",
       "topic": "politics",
@@ -2520,11 +2708,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T14:53:00+00:00",
-      "salience": 0.4691,
+      "salience": 0.4664,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9453,
+        "recency": 0.9321,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2547,44 +2735,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-054",
-      "headline_en": "President Tebboune appoints Amine Benmalek as wali of Boumerdès",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-09-25T13:47:12+00:00",
-      "salience": 0.4664,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3322,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "Horizons",
-          "newsroom": "horizons",
-          "alignment": "state",
-          "title": "Le président Tebboune nomme Amine Benmalek wali de Boumerdès",
-          "url": "https://www.horizons.dz/2026/09/le-president-tebboune-nomme-amine-benmalek-wali-de-boumerdes/",
-          "lang": "fr",
-          "published_at": "2026-09-25T13:47:12+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260926-076",
+      "id": "al-20260926-081",
       "headline_en": "Hattab calls for modernizing the mechanisms of the ANEM",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2594,11 +2745,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T13:24:09+00:00",
-      "salience": 0.4654,
+      "salience": 0.4645,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.327,
+        "recency": 0.3224,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2621,7 +2772,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-070",
+      "id": "al-20260926-074",
       "headline_en": "Rehabilitation of schools damaged by wildfires nears completion",
       "summary_en": "",
       "topic": "education",
@@ -2631,11 +2782,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T13:17:57+00:00",
-      "salience": 0.4651,
+      "salience": 0.4642,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3256,
+        "recency": 0.321,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2658,7 +2809,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-121",
+      "id": "al-20260926-129",
       "headline_en": "Distance Learning Is No Longer an Option but a Necessity to Respond to the Growing Global and Local Demand for Education",
       "summary_en": "",
       "topic": "education",
@@ -2668,11 +2819,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T14:03:00+00:00",
-      "salience": 0.4626,
+      "salience": 0.4601,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9131,
+        "recency": 0.9003,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2695,7 +2846,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-047",
+      "id": "al-20260926-051",
       "headline_en": "Financial market: Cosob warns against conducting regulated activities without authorization",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2705,11 +2856,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T11:36:23+00:00",
-      "salience": 0.4607,
+      "salience": 0.4598,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3034,
+        "recency": 0.2992,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2733,6 +2884,43 @@
     },
     {
       "id": "al-20260926-089",
+      "headline_en": "Fruits and vegetables: The price surge weighs on households",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T14:00:32+00:00",
+      "salience": 0.4598,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8988,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Fruits et légumes: La flambée des prix pèse sur les ménages",
+          "url": "https://www.horizons.dz/2026/09/fruits-et-legumes-la-flambee-des-prix-pese-sur-les-menages/",
+          "lang": "fr",
+          "published_at": "2026-09-26T14:00:32+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-097",
       "headline_en": "Western Sahara: Algiers and Washington maintain the consultation channel",
       "summary_en": "",
       "topic": "politics",
@@ -2742,11 +2930,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T11:34:24+00:00",
-      "salience": 0.4606,
+      "salience": 0.4597,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.303,
+        "recency": 0.2987,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2769,8 +2957,8 @@
       "posts": []
     },
     {
-      "id": "al-20260926-018",
-      "headline_en": "Launch of first Algerian hotel brand",
+      "id": "al-20260926-017",
+      "headline_en": "Launch of the first Algerian hotel brand",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
@@ -2779,11 +2967,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T07:26:22+00:00",
-      "salience": 0.4586,
+      "salience": 0.4576,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.3539,
+        "recency": 0.3489,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2840,7 +3028,7 @@
       ]
     },
     {
-      "id": "al-20260926-035",
+      "id": "al-20260926-037",
       "headline_en": "Imports: Algeria bans a costly foreign currency practice in ports",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2850,11 +3038,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T10:25:58+00:00",
-      "salience": 0.4578,
+      "salience": 0.457,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2889,
+        "recency": 0.2849,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2877,7 +3065,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-092",
+      "id": "al-20260926-100",
       "headline_en": "From Tahkout to the state, the Tissemsilt factory returns to the heart of Algerian car production",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2887,11 +3075,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T09:35:17+00:00",
-      "salience": 0.4558,
+      "salience": 0.455,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2789,
+        "recency": 0.275,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2914,7 +3102,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-101",
+      "id": "al-20260926-109",
       "headline_en": "Does Russia see an opportunity in Algeria's massive railway project?",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2924,11 +3112,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T12:51:38+00:00",
-      "salience": 0.4538,
+      "salience": 0.4514,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8689,
+        "recency": 0.8568,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2952,7 +3140,7 @@
     },
     {
       "id": "al-20260926-020",
-      "headline_en": "Mandatory fire extinguishers: A struggle for drivers",
+      "headline_en": "Mandatory fire extinguishers: A battle for car owners",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
@@ -2961,11 +3149,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T18:18:01+00:00",
-      "salience": 0.4508,
+      "salience": 0.4499,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.3147,
+        "recency": 0.3103,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2999,81 +3187,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-102",
-      "headline_en": "In Saint Petersburg, Bendjedou calls for a dialogue respecting cultural identities",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T12:12:41+00:00",
-      "salience": 0.4491,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.8457,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/09/بن-دودة.png",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "سان بطرسبرغ.. بن دودة تدعو إلى حوار يحترم الخصوصيات الثقافية للدول",
-          "url": "https://www.echoroukonline.com/%d8%b3%d8%a7%d9%86-%d8%a8%d8%b7%d8%b1%d8%b3%d8%a8%d8%b1%d8%ba-%d8%a8%d9%86-%d8%af%d9%88%d8%af%d8%a9-%d8%aa%d8%af%d8%b9%d9%88-%d8%a5%d9%84%d9%89-%d8%ad%d9%88%d8%a7%d8%b1-%d9%8a%d8%ad%d8%aa%d8%b1",
-          "lang": "ar",
-          "published_at": "2026-09-26T12:12:41+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260926-122",
-      "headline_en": "Pope Francis’s Visit to France and Algeria",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T12:11:00+00:00",
-      "salience": 0.4489,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.8447,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.elkhabar.com/storage/images/article/99f08d91170a1373248ef741b9b50d84.webp",
-      "articles": [
-        {
-          "source_name": "El Khabar",
-          "newsroom": "elkhabar",
-          "alignment": "independent",
-          "title": "زيارة البابا ليو الرابع عشر إلى فرنسا والجزائر",
-          "url": "https://www.elkhabar.com/nation/%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A8%D8%A7%D8%A8%D8%A7-%D9%84%D9%8A%D9%88-%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B9-%D8%B9%D8%B4%D8%B1-%D8%A5%D9%84%D9%89-%D9%81%D8%B1%D9%86%D8%B3%D8%A7-%D9%88%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1-274912",
-          "lang": "ar",
-          "published_at": "2026-09-26T12:11:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260926-037",
+      "id": "al-20260926-039",
       "headline_en": "Foreign currency transfers from Algeria to Turkey: traders risk heavy penalties",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3083,11 +3197,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T06:00:19+00:00",
-      "salience": 0.448,
+      "salience": 0.4474,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2402,
+        "recency": 0.2369,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3110,7 +3224,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-062",
+      "id": "al-20260926-065",
       "headline_en": "Stability in the Sahel: Algeria, a key player",
       "summary_en": "",
       "topic": "politics",
@@ -3120,11 +3234,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T05:56:37+00:00",
-      "salience": 0.4479,
+      "salience": 0.4473,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2396,
+        "recency": 0.2363,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3147,81 +3261,81 @@
       "posts": []
     },
     {
-      "id": "al-20260926-103",
-      "headline_en": "In video: Hadjab makes an unannounced visit to social security offices in the capital",
+      "id": "al-20260926-110",
+      "headline_en": "In Saint Petersburg, Bendjedou calls for a dialogue respecting cultural identities",
       "summary_en": "",
-      "topic": "economy, business and finance",
+      "topic": "politics",
       "beat_relevance": "relevant",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-09-26T10:54:46+00:00",
-      "salience": 0.4402,
+      "first_published": "2026-09-26T12:12:41+00:00",
+      "salience": 0.4468,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8012,
+        "recency": 0.8339,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/09/خطاب.png",
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/09/بن-دودة.png",
       "articles": [
         {
           "source_name": "Echorouk",
           "newsroom": "echorouk",
           "alignment": "independent",
-          "title": "بالفيديو.. حطاب في زيارة فجائية لمصالح الضمان الاجتماعي بالعاصمة",
-          "url": "https://www.echoroukonline.com/%d8%a8%d8%a7%d9%84%d9%81%d9%8a%d8%af%d9%8a%d9%88-%d8%ad%d8%b7%d8%a7%d8%a8-%d9%81%d9%8a-%d8%b2%d9%8a%d8%a7%d8%b1%d8%a9-%d9%81%d8%ac%d8%a7%d8%a6%d9%8a%d8%a9-%d9%84%d9%85%d8%b5%d8%a7%d9%84%d8%ad-%d8%a7",
+          "title": "سان بطرسبرغ.. بن دودة تدعو إلى حوار يحترم الخصوصيات الثقافية للدول",
+          "url": "https://www.echoroukonline.com/%d8%b3%d8%a7%d9%86-%d8%a8%d8%b7%d8%b1%d8%b3%d8%a8%d8%b1%d8%ba-%d8%a8%d9%86-%d8%af%d9%88%d8%af%d8%a9-%d8%aa%d8%af%d8%b9%d9%88-%d8%a5%d9%84%d9%89-%d8%ad%d9%88%d8%a7%d8%b1-%d9%8a%d8%ad%d8%aa%d8%b1",
           "lang": "ar",
-          "published_at": "2026-09-26T10:54:46+00:00",
+          "published_at": "2026-09-26T12:12:41+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20260926-075",
-      "headline_en": "Pharmaceutical industry: Algerian delegation on a working mission to Benin",
+      "id": "al-20260926-130",
+      "headline_en": "Pope Francis’s Visit to France and Algeria",
       "summary_en": "",
-      "topic": "economy, business and finance",
+      "topic": "politics",
       "beat_relevance": "relevant",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-09-26T10:50:53+00:00",
-      "salience": 0.4398,
+      "first_published": "2026-09-26T12:11:00+00:00",
+      "salience": 0.4466,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.799,
+        "recency": 0.833,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
       "alignments": [
-        "state"
+        "independent"
       ],
-      "image_url": null,
+      "image_url": "https://www.elkhabar.com/storage/images/article/99f08d91170a1373248ef741b9b50d84.webp",
       "articles": [
         {
-          "source_name": "Horizons",
-          "newsroom": "horizons",
-          "alignment": "state",
-          "title": "Industrie pharmaceutique: Une délégation algérienne en mission de travail au Bénin",
-          "url": "https://www.horizons.dz/2026/09/industrie-pharmaceutique-une-delegation-algerienne-en-mission-de-travail-au-benin/",
-          "lang": "fr",
-          "published_at": "2026-09-26T10:50:53+00:00",
+          "source_name": "El Khabar",
+          "newsroom": "elkhabar",
+          "alignment": "independent",
+          "title": "زيارة البابا ليو الرابع عشر إلى فرنسا والجزائر",
+          "url": "https://www.elkhabar.com/nation/%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A8%D8%A7%D8%A8%D8%A7-%D9%84%D9%8A%D9%88-%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B9-%D8%B9%D8%B4%D8%B1-%D8%A5%D9%84%D9%89-%D9%81%D8%B1%D9%86%D8%B3%D8%A7-%D9%88%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1-274912",
+          "lang": "ar",
+          "published_at": "2026-09-26T12:11:00+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20260926-086",
+      "id": "al-20260926-093",
       "headline_en": "Air Algérie signs an agreement with the SPLA",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3231,11 +3345,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T01:09:47+00:00",
-      "salience": 0.4393,
+      "salience": 0.4387,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1963,
+        "recency": 0.1936,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3258,8 +3372,8 @@
       "posts": []
     },
     {
-      "id": "al-20260926-016",
-      "headline_en": "Tizi Ouzou: 77 businesses closed",
+      "id": "al-20260926-111",
+      "headline_en": "In video: Hadjab makes an unannounced visit to social security offices in the capital",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
@@ -3267,28 +3381,28 @@
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-09-26T10:38:00+00:00",
-      "salience": 0.4384,
+      "first_published": "2026-09-26T10:54:46+00:00",
+      "salience": 0.438,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7919,
+        "recency": 0.79,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://www.elkhabar.com/storage/images/article/c2cc210529bb32f253656a5f8cd0348f.webp",
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/09/خطاب.png",
       "articles": [
         {
-          "source_name": "El Khabar FR",
-          "newsroom": "elkhabar",
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
           "alignment": "independent",
-          "title": "Tizi Ouzou : fermeture de 77 commerces",
-          "url": "https://www.elkhabar.com/fr/societe/tizi-ouzou-fermeture-de-77-commerces-264988",
-          "lang": "fr",
-          "published_at": "2026-09-26T10:38:00+00:00",
+          "title": "بالفيديو.. حطاب في زيارة فجائية لمصالح الضمان الاجتماعي بالعاصمة",
+          "url": "https://www.echoroukonline.com/%d8%a8%d8%a7%d9%84%d9%81%d9%8a%d8%af%d9%8a%d9%88-%d8%ad%d8%b7%d8%a7%d8%a8-%d9%81%d9%8a-%d8%b2%d9%8a%d8%a7%d8%b1%d8%a9-%d9%81%d8%ac%d8%a7%d8%a6%d9%8a%d8%a9-%d9%84%d9%85%d8%b5%d8%a7%d9%84%d8%ad-%d8%a7",
+          "lang": "ar",
+          "published_at": "2026-09-26T10:54:46+00:00",
           "is_lead": true
         }
       ],
@@ -3296,6 +3410,43 @@
     },
     {
       "id": "al-20260926-080",
+      "headline_en": "Pharmaceutical industry: Algerian delegation on a working mission to Benin",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T10:50:53+00:00",
+      "salience": 0.4376,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7879,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Industrie pharmaceutique: Une délégation algérienne en mission de travail au Bénin",
+          "url": "https://www.horizons.dz/2026/09/industrie-pharmaceutique-une-delegation-algerienne-en-mission-de-travail-au-benin/",
+          "lang": "fr",
+          "published_at": "2026-09-26T10:50:53+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-085",
       "headline_en": "Air Algérie: Launch of the Algiers-Berlin air route",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3305,11 +3456,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T23:44:14+00:00",
-      "salience": 0.437,
+      "salience": 0.4365,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.185,
+        "recency": 0.1824,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3332,7 +3483,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-081",
+      "id": "al-20260926-086",
       "headline_en": "Local elections: ANIE sets the candidacy conditions",
       "summary_en": "",
       "topic": "politics",
@@ -3342,11 +3493,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T23:35:47+00:00",
-      "salience": 0.4368,
+      "salience": 0.4363,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1839,
+        "recency": 0.1814,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3369,44 +3520,44 @@
       "posts": []
     },
     {
-      "id": "al-20260926-017",
-      "headline_en": "Ministry of Education clarifies",
+      "id": "al-20260926-015",
+      "headline_en": "Tizi Ouzou: closure of 77 businesses",
       "summary_en": "",
-      "topic": "education",
+      "topic": "economy, business and finance",
       "beat_relevance": "relevant",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-09-26T10:10:00+00:00",
-      "salience": 0.4353,
+      "first_published": "2026-09-26T10:38:00+00:00",
+      "salience": 0.4362,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7767,
+        "recency": 0.7809,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://www.elkhabar.com/storage/images/article/89e45d446016a4a0755c69662baa9d7c.webp",
+      "image_url": "https://www.elkhabar.com/storage/images/article/c2cc210529bb32f253656a5f8cd0348f.webp",
       "articles": [
         {
           "source_name": "El Khabar FR",
           "newsroom": "elkhabar",
           "alignment": "independent",
-          "title": "Les précisions du ministère de l’Éducation",
-          "url": "https://www.elkhabar.com/fr/nation/les-precisions-du-ministere-de-l-education-264986",
+          "title": "Tizi Ouzou : fermeture de 77 commerces",
+          "url": "https://www.elkhabar.com/fr/societe/tizi-ouzou-fermeture-de-77-commerces-264988",
           "lang": "fr",
-          "published_at": "2026-09-26T10:10:00+00:00",
+          "published_at": "2026-09-26T10:38:00+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20260926-059",
+      "id": "al-20260926-062",
       "headline_en": "Relying on prevention: Toward a national integrated system to combat climate change",
       "summary_en": "",
       "topic": "environment",
@@ -3416,11 +3567,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T22:22:45+00:00",
-      "salience": 0.435,
+      "salience": 0.4345,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1748,
+        "recency": 0.1724,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3443,7 +3594,81 @@
       "posts": []
     },
     {
-      "id": "al-20260926-051",
+      "id": "al-20260926-016",
+      "headline_en": "Clarifications from the Ministry of Education",
+      "summary_en": "",
+      "topic": "education",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T10:10:00+00:00",
+      "salience": 0.4332,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7658,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.elkhabar.com/storage/images/article/89e45d446016a4a0755c69662baa9d7c.webp",
+      "articles": [
+        {
+          "source_name": "El Khabar FR",
+          "newsroom": "elkhabar",
+          "alignment": "independent",
+          "title": "Les précisions du ministère de l’Éducation",
+          "url": "https://www.elkhabar.com/fr/nation/les-precisions-du-ministere-de-l-education-264986",
+          "lang": "fr",
+          "published_at": "2026-09-26T10:10:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-095",
+      "headline_en": "Art supplies: Shortage and price increase in Algiers",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T10:05:48+00:00",
+      "salience": 0.4327,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7636,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Matériel artistique: Pénurie et hausse des prix à Alger",
+          "url": "https://www.horizons.dz/2026/09/materiel-artistique-penurie-et-hausse-des-prix-a-alger/",
+          "lang": "fr",
+          "published_at": "2026-09-26T10:05:48+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-055",
       "headline_en": "World Skills Championships: Arhab praises Algerian youth in Shanghai",
       "summary_en": "",
       "topic": "education",
@@ -3453,11 +3678,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T09:49:50+00:00",
-      "salience": 0.4332,
+      "salience": 0.431,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7659,
+        "recency": 0.7552,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3480,7 +3705,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-038",
+      "id": "al-20260926-040",
       "headline_en": "Algeria at the center of two viral fake news stories in France",
       "summary_en": "",
       "topic": "society",
@@ -3490,11 +3715,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T19:38:43+00:00",
-      "salience": 0.4312,
+      "salience": 0.4308,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.156,
+        "recency": 0.1538,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3517,7 +3742,44 @@
       "posts": []
     },
     {
-      "id": "al-20260926-027",
+      "id": "al-20260926-066",
+      "headline_en": "Ahmed Attaf meets with Massad Boulos in New York",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-09-24T19:30:54+00:00",
+      "salience": 0.4306,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.153,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Ahmed Attaf s’entretient à New York avec Massad Boulos",
+          "url": "https://www.horizons.dz/2026/09/ahmed-attaf-sentretient-a-new-york-avec-massad-boulos/",
+          "lang": "fr",
+          "published_at": "2026-09-24T19:30:54+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-029",
       "headline_en": "Algeria and Russia Reaffirm Strategic Partnership and Prepare for Russia-Africa Summit",
       "summary_en": "",
       "topic": "politics",
@@ -3527,11 +3789,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T19:26:28+00:00",
-      "salience": 0.4309,
+      "salience": 0.4305,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1547,
+        "recency": 0.1525,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3554,7 +3816,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-128",
+      "id": "al-20260926-136",
       "headline_en": "Attaf and Boush Discuss Regional and International Issues",
       "summary_en": "",
       "topic": "politics",
@@ -3564,11 +3826,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T19:20:00+00:00",
-      "salience": 0.4308,
+      "salience": 0.4304,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.154,
+        "recency": 0.1519,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3591,7 +3853,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-028",
+      "id": "al-20260926-030",
       "headline_en": "Algeria and Spain Seal Reconciliation with Plans for Bilateral Summit",
       "summary_en": "",
       "topic": "politics",
@@ -3601,11 +3863,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T19:09:10+00:00",
-      "salience": 0.4306,
+      "salience": 0.4301,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1528,
+        "recency": 0.1507,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3628,7 +3890,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-088",
+      "id": "al-20260926-096",
       "headline_en": "Diplomacy at the UN: Ahmed Attaf strengthens cooperation with Sweden and the Czech Republic",
       "summary_en": "",
       "topic": "politics",
@@ -3638,11 +3900,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T19:05:06+00:00",
-      "salience": 0.4305,
+      "salience": 0.4301,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1524,
+        "recency": 0.1503,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3665,7 +3927,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-087",
+      "id": "al-20260926-094",
       "headline_en": "Algeria - Niger: A new impetus for energy cooperation and major infrastructure projects",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3675,11 +3937,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T18:42:02+00:00",
-      "salience": 0.43,
+      "salience": 0.4296,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.15,
+        "recency": 0.1479,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3702,7 +3964,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-048",
+      "id": "al-20260926-052",
       "headline_en": "Algeria: start of operations to export electronic and home appliances",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3712,11 +3974,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T18:36:10+00:00",
-      "salience": 0.4299,
+      "salience": 0.4295,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1494,
+        "recency": 0.1473,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3739,7 +4001,54 @@
       "posts": []
     },
     {
-      "id": "al-20260926-049",
+      "id": "al-20260926-025",
+      "headline_en": "Import of Plastic Car Parts to End on December 31",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-09-24T17:44:53+00:00",
+      "salience": 0.4285,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.1425,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Arrêt définitif de l’importation des composants plastiques auto dès le 31 décembre",
+          "url": "https://www.horizons.dz/2026/09/arret-definitif-de-limportation-des-composants-plastiques-auto-des-le-31-decembre/",
+          "lang": "fr",
+          "published_at": "2026-09-24T17:48:21+00:00",
+          "is_lead": true
+        },
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Fin de l’importation des pièces plastiques destinées aux véhicules le 31 décembre",
+          "url": "https://www.horizons.dz/2026/09/fin-de-limportation-des-pieces-plastiques-destinees-aux-vehicules-le-31-decembre/",
+          "lang": "fr",
+          "published_at": "2026-09-24T17:44:53+00:00",
+          "is_lead": false
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-053",
       "headline_en": "Saidal restarts a solvent distillation unit in Médéa after more than 20 years of closure",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3749,11 +4058,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T17:27:58+00:00",
-      "salience": 0.4285,
+      "salience": 0.4281,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1425,
+        "recency": 0.1405,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3800,7 +4109,7 @@
       ]
     },
     {
-      "id": "al-20260926-053",
+      "id": "al-20260926-057",
       "headline_en": "Alger-Bamako: Strengthening economic corridors to consolidate regional stability",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3810,11 +4119,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T17:00:35+00:00",
-      "salience": 0.428,
+      "salience": 0.4276,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1398,
+        "recency": 0.1378,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3837,7 +4146,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-068",
+      "id": "al-20260926-071",
       "headline_en": "Algeria-Russia cooperation: Ahmed Attaf meets with Sergei Lavrov in New York",
       "summary_en": "",
       "topic": "politics",
@@ -3847,11 +4156,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T17:02:24+00:00",
-      "salience": 0.428,
+      "salience": 0.4276,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.14,
+        "recency": 0.138,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3874,7 +4183,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-039",
+      "id": "al-20260926-041",
       "headline_en": "Phosphate: Algeria launches the construction of the giant fertilizer complex of Souk Ahras",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3884,11 +4193,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T16:57:45+00:00",
-      "salience": 0.4279,
+      "salience": 0.4275,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1395,
+        "recency": 0.1376,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3911,7 +4220,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-105",
+      "id": "al-20260926-113",
       "headline_en": "Tazerouk boosts fruit tree farming with rising youth interest",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3921,11 +4230,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T07:27:20+00:00",
-      "salience": 0.4187,
+      "salience": 0.4168,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6937,
+        "recency": 0.684,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3948,44 +4257,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-041",
-      "headline_en": "181 grain farmers indemnified for losses",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T07:00:00+00:00",
-      "salience": 0.4161,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.6807,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "Le Quotidien d'Oran",
-          "newsroom": "oran",
-          "alignment": "independent",
-          "title": "181 céréaliers sinistrés indemnisés",
-          "url": "https://lequotidien-oran.dz/est/181-cerealiers-sinistres-indemnises",
-          "lang": "fr",
-          "published_at": "2026-09-26T07:00:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260926-123",
+      "id": "al-20260926-131",
       "headline_en": "Ministry of Health Opens Recruitment for This Category",
       "summary_en": "",
       "topic": "health",
@@ -3995,11 +4267,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T21:13:00+00:00",
-      "salience": 0.3706,
+      "salience": 0.3693,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4528,
+        "recency": 0.4465,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4022,7 +4294,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-124",
+      "id": "al-20260926-132",
       "headline_en": "University of El Oued Leads Algerian Universities",
       "summary_en": "",
       "topic": "education",
@@ -4032,11 +4304,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T21:07:00+00:00",
-      "salience": 0.3702,
+      "salience": 0.3689,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4509,
+        "recency": 0.4446,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4059,7 +4331,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-071",
+      "id": "al-20260926-075",
       "headline_en": "Urban transport in Constantine: New direct services",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -4069,11 +4341,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T20:43:56+00:00",
-      "salience": 0.3687,
+      "salience": 0.3675,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4437,
+        "recency": 0.4376,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4096,8 +4368,8 @@
       "posts": []
     },
     {
-      "id": "al-20260926-014",
-      "headline_en": "European project to support organic farming in Algeria",
+      "id": "al-20260926-013",
+      "headline_en": "European Project to Support Organic Farming in Algeria",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
@@ -4106,11 +4378,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T18:19:21+00:00",
-      "salience": 0.3603,
+      "salience": 0.3592,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4014,
+        "recency": 0.3958,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4133,7 +4405,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-034",
+      "id": "al-20260926-036",
       "headline_en": "Air Algérie returns to Doha after 7 months of suspension",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -4143,11 +4415,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T17:48:36+00:00",
-      "salience": 0.3586,
+      "salience": 0.3575,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3929,
+        "recency": 0.3874,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4170,7 +4442,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-115",
+      "id": "al-20260926-123",
       "headline_en": "Awards the President of the African Parliament, Fathi Bouthabib, the Global Leadership Excellence Award",
       "summary_en": "",
       "topic": "politics",
@@ -4180,11 +4452,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T15:50:42+00:00",
-      "salience": 0.3524,
+      "salience": 0.3514,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.362,
+        "recency": 0.3569,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4207,7 +4479,44 @@
       "posts": []
     },
     {
-      "id": "al-20260926-077",
+      "id": "al-20260926-050",
+      "headline_en": "Tamanrasset: Agriculture develops above 1,800 meters in Tazrouk",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-09-25T14:55:48+00:00",
+      "salience": 0.3487,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3436,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://algerie-eco.com/wp-content/uploads/2026/09/Agriculture-Tazrouk-Tamanrasset.webp",
+      "articles": [
+        {
+          "source_name": "Algérie Eco",
+          "newsroom": "algerieeco",
+          "alignment": "independent",
+          "title": "Tamanrasset : l’agriculture se développe à plus de 1.800 mètres d’altitude à Tazrouk",
+          "url": "https://algerie-eco.com/2026/09/25/tamanrasset-lagriculture-se-developpe-a-plus-de-1-800-metres-daltitude-a-tazrouk/",
+          "lang": "fr",
+          "published_at": "2026-09-25T14:55:48+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-082",
       "headline_en": "Training and skills: Algeria presents its expertise in Shanghai",
       "summary_en": "",
       "topic": "education",
@@ -4217,11 +4526,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T13:44:46+00:00",
-      "salience": 0.3463,
+      "salience": 0.3454,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3317,
+        "recency": 0.327,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4244,7 +4553,81 @@
       "posts": []
     },
     {
-      "id": "al-20260926-117",
+      "id": "al-20260926-078",
+      "headline_en": "International Forum of United Cultures: The Algerian experience highlighted in St. Petersburg",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-09-25T12:45:29+00:00",
+      "salience": 0.3428,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3139,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Forum international des cultures unies: L'expérience algérienne mise en avant à Saint-Pétersbourg",
+          "url": "https://www.horizons.dz/2026/09/forum-international-des-cultures-unies-lexperience-algerienne-mise-en-avant-a-saint-petersbourg/",
+          "lang": "fr",
+          "published_at": "2026-09-25T12:45:29+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-047",
+      "headline_en": "« Ecsel Expo 2026 »: More than 260 exhibitors at the e-commerce and online services fair",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "marginal",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T16:20:46+00:00",
+      "salience": 0.3381,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9907,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://algerie-eco.com/wp-content/uploads/2026/09/Ecsel-Expo-2026.webp",
+      "articles": [
+        {
+          "source_name": "Algérie Eco",
+          "newsroom": "algerieeco",
+          "alignment": "independent",
+          "title": "« Ecsel Expo 2026 » : plus de 260 exposants au Salon du e-commerce et des services en ligne",
+          "url": "https://algerie-eco.com/2026/09/26/ecsel-expo-2026-plus-de-260-exposants-au-salon-du-e-commerce-et-des-services-en-ligne/",
+          "lang": "fr",
+          "published_at": "2026-09-26T16:20:46+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-125",
       "headline_en": "The “CNAS” Fund Announces Opening Payment Centers on Saturdays",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -4254,11 +4637,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T09:55:39+00:00",
-      "salience": 0.3366,
+      "salience": 0.3358,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2829,
+        "recency": 0.2789,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4281,7 +4664,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-118",
+      "id": "al-20260926-126",
       "headline_en": "From Roads and Ports to Platforms: Algeria Faces the Digital Version of the “Silk Road!”",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -4291,11 +4674,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T08:00:34+00:00",
-      "salience": 0.3322,
+      "salience": 0.3315,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2612,
+        "recency": 0.2575,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4318,7 +4701,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-119",
+      "id": "al-20260926-127",
       "headline_en": "Ammar Abdel Latif Discusses with Red Meat Importers Ensuring Market Supply Stability",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -4328,11 +4711,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T06:57:28+00:00",
-      "salience": 0.33,
+      "salience": 0.3293,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.25,
+        "recency": 0.2465,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4355,7 +4738,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-056",
+      "id": "al-20260926-059",
       "headline_en": "Algeria advocates for international control of pregabalin",
       "summary_en": "",
       "topic": "health",
@@ -4365,11 +4748,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T05:27:51+00:00",
-      "salience": 0.327,
+      "salience": 0.3263,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2349,
+        "recency": 0.2316,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4392,7 +4775,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-079",
+      "id": "al-20260926-084",
       "headline_en": "South H2 Corridor: An international meeting in Algiers on October 1st",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -4402,11 +4785,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T02:02:44+00:00",
-      "salience": 0.3207,
+      "salience": 0.3202,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2037,
+        "recency": 0.2009,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4429,7 +4812,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-073",
+      "id": "al-20260926-077",
       "headline_en": "Trade: Algeria and Belarus focus on new market sectors",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -4439,11 +4822,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T23:19:36+00:00",
-      "salience": 0.3164,
+      "salience": 0.3159,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1819,
+        "recency": 0.1793,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4466,7 +4849,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-040",
+      "id": "al-20260926-042",
       "headline_en": "Léon XIV in France and Algeria: two visits, two receptions and two approaches",
       "summary_en": "",
       "topic": "society",
@@ -4476,11 +4859,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T12:54:00+00:00",
-      "salience": 0.3141,
+      "salience": 0.3116,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8704,
+        "recency": 0.8582,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4503,7 +4886,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-127",
+      "id": "al-20260926-135",
       "headline_en": "The Provinces Concerned with Extending Study Hours to 9 PM in Universities",
       "summary_en": "",
       "topic": "education",
@@ -4513,11 +4896,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T19:36:00+00:00",
-      "salience": 0.3111,
+      "salience": 0.3107,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1557,
+        "recency": 0.1535,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4540,7 +4923,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-120",
+      "id": "al-20260926-128",
       "headline_en": "“Wide Opportunities for Integration Between Saudi Arabia’s Vision 2030 and Algeria’s Development Plans”",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -4550,11 +4933,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T18:45:56+00:00",
-      "salience": 0.3101,
+      "salience": 0.3097,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1504,
+        "recency": 0.1483,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4587,11 +4970,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T10:20:00+00:00",
-      "salience": 0.308,
+      "salience": 0.3072,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.3009,
+        "recency": 0.2967,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4625,7 +5008,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-130",
+      "id": "al-20260926-138",
       "headline_en": "Launch of Phosphate Enrichment and Conversion Plant Construction in Badis Region",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -4635,11 +5018,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T16:41:00+00:00",
-      "salience": 0.3076,
+      "salience": 0.3072,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1379,
+        "recency": 0.136,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4662,7 +5045,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-093",
+      "id": "al-20260926-101",
       "headline_en": "Patriotism by prescription",
       "summary_en": "",
       "topic": "politics",
@@ -4672,11 +5055,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T16:36:04+00:00",
-      "salience": 0.3075,
+      "salience": 0.3071,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1374,
+        "recency": 0.1355,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4699,7 +5082,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-026",
+      "id": "al-20260926-027",
       "headline_en": "Second Earthquake in Batna",
       "summary_en": "",
       "topic": "disaster, accident and emergency incident",
@@ -4709,11 +5092,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T08:05:09+00:00",
-      "salience": 0.3012,
+      "salience": 0.3004,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.2667,
+        "recency": 0.263,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4746,7 +5129,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-069",
+      "id": "al-20260926-073",
       "headline_en": "Boutbig receives in New York the 2026 Distinguished Global Leadership Award",
       "summary_en": "",
       "topic": "politics",
@@ -4756,11 +5139,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T11:01:24+00:00",
-      "salience": 0.301,
+      "salience": 0.2987,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8049,
+        "recency": 0.7937,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4783,7 +5166,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-052",
+      "id": "al-20260926-056",
       "headline_en": "Tebboune congratulates 'Nna Nora' for gold medal at international culinary competition",
       "summary_en": "",
       "topic": "lifestyle and leisure",
@@ -4793,11 +5176,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T10:06:28+00:00",
-      "salience": 0.295,
+      "salience": 0.2928,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7748,
+        "recency": 0.764,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4820,7 +5203,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-078",
+      "id": "al-20260926-083",
       "headline_en": "UMMTO: More than half of the students are housed in dormitories",
       "summary_en": "",
       "topic": "education",
@@ -4830,11 +5213,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T07:45:07+00:00",
-      "salience": 0.2805,
+      "salience": 0.2785,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7023,
+        "recency": 0.6925,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4857,7 +5240,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-042",
+      "id": "al-20260926-044",
       "headline_en": "Flood prevention mobilizes resources for winter",
       "summary_en": "",
       "topic": "environment",
@@ -4867,11 +5250,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T07:00:00+00:00",
-      "salience": 0.2761,
+      "salience": 0.2742,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6807,
+        "recency": 0.6712,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4894,44 +5277,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-044",
-      "headline_en": "The empty chair, the criminal, and the man who said the word",
-      "summary_en": "",
-      "topic": "society",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T07:00:00+00:00",
-      "salience": 0.2761,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.6807,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "Le Quotidien d'Oran",
-          "newsroom": "oran",
-          "alignment": "independent",
-          "title": "La chaise vide, le criminel, et l’homme qui a dit le mot",
-          "url": "https://lequotidien-oran.dz/evenement/la-chaise-vide-le-criminel-et-l-homme-qui-a-dit-le-mot",
-          "lang": "fr",
-          "published_at": "2026-09-26T07:00:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260926-107",
+      "id": "al-20260926-115",
       "headline_en": "Delegations of countries",
       "summary_en": "",
       "topic": "politics",
@@ -4941,11 +5287,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T19:28:12+00:00",
-      "salience": 0.2242,
+      "salience": 0.223,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.421,
+        "recency": 0.4151,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4968,7 +5314,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-046",
+      "id": "al-20260926-049",
       "headline_en": "Nearly 300 exhibitors at the Beni Maouche fig fair",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -4978,11 +5324,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T17:52:30+00:00",
-      "salience": 0.2188,
+      "salience": 0.2177,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3939,
+        "recency": 0.3884,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5005,44 +5351,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-126",
-      "headline_en": "Ben Cheikh to Be Buried Tomorrow at Parc Cemetery",
-      "summary_en": "",
-      "topic": "society",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-25T17:29:00+00:00",
-      "salience": 0.2175,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3876,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.elkhabar.com/storage/images/article/0c36775a94dcf221205bc0a0e2c54e93.webp",
-      "articles": [
-        {
-          "source_name": "El Khabar",
-          "newsroom": "elkhabar",
-          "alignment": "independent",
-          "title": "بن شيكو يوارى الثرى غدا بمقبرة ڤاريدي",
-          "url": "https://www.elkhabar.com/nation/%D8%A8%D9%86-%D8%B4%D9%8A%D9%83%D9%88-%D9%8A%D9%88%D8%A7%D8%B1%D9%89-%D8%A7%D9%84%D8%AB%D8%B1%D9%89-%D8%BA%D8%AF%D8%A7-%D8%A8%D9%85%D9%82%D8%A8%D8%B1%D8%A9-%DA%A4%D8%A7%D8%B1%D9%8A%D8%AF%D9%8A-274897",
-          "lang": "ar",
-          "published_at": "2026-09-25T17:29:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260926-085",
+      "id": "al-20260926-092",
       "headline_en": "University year: Nearly 90,000 teaching researchers are in place",
       "summary_en": "",
       "topic": "education",
@@ -5052,11 +5361,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T17:27:43+00:00",
-      "salience": 0.2174,
+      "salience": 0.2164,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3872,
+        "recency": 0.3818,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5079,7 +5388,44 @@
       "posts": []
     },
     {
-      "id": "al-20260926-082",
+      "id": "al-20260926-134",
+      "headline_en": "Ben Cheikh to Be Buried Tomorrow at Parc Cemetery",
+      "summary_en": "",
+      "topic": "society",
+      "beat_relevance": "marginal",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-25T17:29:00+00:00",
+      "salience": 0.2164,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3822,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.elkhabar.com/storage/images/article/0c36775a94dcf221205bc0a0e2c54e93.webp",
+      "articles": [
+        {
+          "source_name": "El Khabar",
+          "newsroom": "elkhabar",
+          "alignment": "independent",
+          "title": "بن شيكو يوارى الثرى غدا بمقبرة ڤاريدي",
+          "url": "https://www.elkhabar.com/nation/%D8%A8%D9%86-%D8%B4%D9%8A%D9%83%D9%88-%D9%8A%D9%88%D8%A7%D8%B1%D9%89-%D8%A7%D9%84%D8%AB%D8%B1%D9%89-%D8%BA%D8%AF%D8%A7-%D8%A8%D9%85%D9%82%D8%A8%D8%B1%D8%A9-%DA%A4%D8%A7%D8%B1%D9%8A%D8%AF%D9%8A-274897",
+          "lang": "ar",
+          "published_at": "2026-09-25T17:29:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20260926-087",
       "headline_en": "Major urban cleaning operation after the rainstorms in Constantine",
       "summary_en": "",
       "topic": "environment",
@@ -5089,11 +5435,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T12:02:33+00:00",
-      "salience": 0.2018,
+      "salience": 0.2009,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3089,
+        "recency": 0.3046,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5116,7 +5462,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-091",
+      "id": "al-20260926-099",
       "headline_en": "Merouana: why hundreds of Algerians attended Salah's wedding",
       "summary_en": "",
       "topic": "society",
@@ -5126,11 +5472,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T11:31:46+00:00",
-      "salience": 0.2005,
+      "salience": 0.1996,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3024,
+        "recency": 0.2982,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5153,7 +5499,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-090",
+      "id": "al-20260926-098",
       "headline_en": "Mohamed Benchicou on the wall of the brave",
       "summary_en": "",
       "topic": "society",
@@ -5163,11 +5509,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T11:26:33+00:00",
-      "salience": 0.2003,
+      "salience": 0.1994,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3013,
+        "recency": 0.2971,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5190,7 +5536,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-055",
+      "id": "al-20260926-058",
       "headline_en": "Radio return: New grids of the Algerian radio",
       "summary_en": "",
       "topic": "education",
@@ -5200,11 +5546,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T10:54:41+00:00",
-      "salience": 0.1989,
+      "salience": 0.1981,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2947,
+        "recency": 0.2906,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5227,7 +5573,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-094",
+      "id": "al-20260926-102",
       "headline_en": "Audi and Volkswagen launch a precautionary recall campaign for 2.8 million cars",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -5237,11 +5583,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-09-26T15:48:21+00:00",
-      "salience": 0.1965,
+      "salience": 0.1937,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9824,
+        "recency": 0.9687,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5264,7 +5610,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-045",
+      "id": "al-20260926-048",
       "headline_en": "TSGP: Niger announces the launch of topographic surveys in October",
       "summary_en": "",
       "topic": "politics",
@@ -5274,11 +5620,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-09-26T15:08:34+00:00",
-      "salience": 0.1911,
+      "salience": 0.1885,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9556,
+        "recency": 0.9423,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5301,7 +5647,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-083",
+      "id": "al-20260926-088",
       "headline_en": "Tebboune, Chanegriha, Nasri and Boufedeche congratulate Sedjati",
       "summary_en": "",
       "topic": "sport",
@@ -5311,11 +5657,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T06:18:11+00:00",
-      "salience": 0.1886,
+      "salience": 0.188,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2432,
+        "recency": 0.2398,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5338,7 +5684,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-057",
+      "id": "al-20260926-060",
       "headline_en": "Bouira: A 3.6 magnitude tremor recorded in the night",
       "summary_en": "",
       "topic": "environment",
@@ -5348,11 +5694,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T03:39:48+00:00",
-      "salience": 0.1836,
+      "salience": 0.183,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2179,
+        "recency": 0.2149,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5375,7 +5721,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-084",
+      "id": "al-20260926-091",
       "headline_en": "The rector of Djamaâ El-Djazaïr participates in the 39th International Conference on the Sira in Nouakchott",
       "summary_en": "",
       "topic": "religion",
@@ -5385,11 +5731,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T22:00:01+00:00",
-      "salience": 0.1744,
+      "salience": 0.1739,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1721,
+        "recency": 0.1697,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5412,7 +5758,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-129",
+      "id": "al-20260926-137",
       "headline_en": "“Melfai” Causes Mass Poisoning in Djelfa",
       "summary_en": "",
       "topic": "health",
@@ -5422,11 +5768,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T18:57:00+00:00",
-      "salience": 0.1703,
+      "salience": 0.1699,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1516,
+        "recency": 0.1494,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5449,7 +5795,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-033",
+      "id": "al-20260926-035",
       "headline_en": "Moroccan elections: miracle in a disillusioned kingdom",
       "summary_en": "",
       "topic": "politics",
@@ -5459,11 +5805,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-09-25T19:50:03+00:00",
-      "salience": 0.0855,
+      "salience": 0.0843,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4274,
+        "recency": 0.4215,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5486,7 +5832,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-108",
+      "id": "al-20260926-116",
       "headline_en": "What is Mauritania's neutrality in the Western Sahara file?",
       "summary_en": "",
       "topic": "politics",
@@ -5496,11 +5842,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-09-25T19:00:10+00:00",
-      "salience": 0.0826,
+      "salience": 0.0814,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4129,
+        "recency": 0.4071,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5523,44 +5869,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-065",
-      "headline_en": "How will the SoutH2 Corridor be funded?",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "off_beat",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": true,
-      "day_n": 1,
-      "first_published": "2026-09-25T17:58:25+00:00",
-      "salience": 0.0791,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3956,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "Horizons",
-          "newsroom": "horizons",
-          "alignment": "state",
-          "title": "Comment sera financé le SoutH2 Corridor",
-          "url": "https://www.horizons.dz/2026/09/comment-sera-finance-le-south2-corridor/",
-          "lang": "fr",
-          "published_at": "2026-09-25T17:58:25+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20260926-063",
+      "id": "al-20260926-067",
       "headline_en": "Brent oil passes $105",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -5570,11 +5879,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-09-25T11:26:25+00:00",
-      "salience": 0.0603,
+      "salience": 0.0594,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3013,
+        "recency": 0.2971,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5597,7 +5906,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-064",
+      "id": "al-20260926-068",
       "headline_en": "Mass gathering in New York for the end of the genocide in Gaza",
       "summary_en": "",
       "topic": "politics",
@@ -5607,11 +5916,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-09-25T09:18:37+00:00",
-      "salience": 0.0551,
+      "salience": 0.0544,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2757,
+        "recency": 0.2719,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5634,7 +5943,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-067",
+      "id": "al-20260926-070",
       "headline_en": "The UN adopts a resolution on maritime areas",
       "summary_en": "",
       "topic": "politics",
@@ -5644,11 +5953,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-09-25T08:14:58+00:00",
-      "salience": 0.0528,
+      "salience": 0.052,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2638,
+        "recency": 0.2601,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5671,7 +5980,7 @@
       "posts": []
     },
     {
-      "id": "al-20260926-036",
+      "id": "al-20260926-038",
       "headline_en": "Dakhla-Nouakchott road: Moroccan push, Mauritanian ambiguity, and Emirati funding",
       "summary_en": "",
       "topic": "politics",
@@ -5681,11 +5990,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-09-25T07:33:57+00:00",
-      "salience": 0.0513,
+      "salience": 0.0506,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2564,
+        "recency": 0.2528,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5709,29 +6018,6 @@
     }
   ],
   "voices": [
-    {
-      "id": "2103836401142014094",
-      "handle": "Maghrebemergent",
-      "author_name": "Maghreb Émergent",
-      "alignment": "independent",
-      "gloss_en": "Maghreb Émergent reports the OPEC secretary general is in Algiers for the tenth anniversary of a weakened alliance.",
-      "text": "Le secrétaire général de l’Opep à Alger pour les dix ans d’une alliance ébranlée https://t.co/2smys1Lvcz via @maghrebemergent",
-      "lang": "fr",
-      "url": "https://twitter.com/maghrebemergent/status/2103836401142014094",
-      "published_at": "2026-09-26T13:17:40+00:00",
-      "beat_relevance": "relevant",
-      "engagement": {
-        "likes": 1,
-        "reposts": 0,
-        "replies": 0,
-        "views": 221
-      },
-      "thread_parts": 1,
-      "parts": [],
-      "variants": [],
-      "quoted": null,
-      "reply_to": null
-    },
     {
       "id": "2103817098195878156",
       "handle": "Maghrebemergent",
@@ -5886,29 +6172,6 @@
         "reposts": 0,
         "replies": 0,
         "views": 361
-      },
-      "thread_parts": 1,
-      "parts": [],
-      "variants": [],
-      "quoted": null,
-      "reply_to": null
-    },
-    {
-      "id": "2103157856216506585",
-      "handle": "Maghrebemergent",
-      "author_name": "Maghreb Émergent",
-      "alignment": "independent",
-      "gloss_en": "Rachid Sekak analyzes banking intermediation, its share of GDP, and the public sector's 86% dominance over the private sector in Algeria.",
-      "text": "Rachid Sekak analyse l'intermédiation bancaire, le rapport au PIB et la domination écrasante du secteur public (86%) face au privé (13,75%). 🎥 Émission complèteà voir ici : https://t.co/5Tk2YeARWJ #Algérie #Economie #Banque https://t.co/azv1YSqv5O",
-      "lang": "fr",
-      "url": "https://twitter.com/maghrebemergent/status/2103157856216506585",
-      "published_at": "2026-09-24T16:21:22+00:00",
-      "beat_relevance": "central",
-      "engagement": {
-        "likes": 32,
-        "reposts": 6,
-        "replies": 0,
-        "views": 2534
       },
       "thread_parts": 1,
       "parts": [],
