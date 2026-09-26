@@ -33,7 +33,7 @@ export default async function CountryPage({
 
   // Everything ingested today, grouped by topic — the completeness backstop
   // that makes aggressive ranking safe. One row per story, not per article.
-  const { groups, offBeat } = groupedHeadlines(digest);
+  const { groups } = groupedHeadlines(digest);
   const inScope = groups.reduce((n, g) => n + g.stories.length, 0);
 
   const failed = digest.source_health.filter((s) => s.count === 0);
@@ -119,22 +119,12 @@ export default async function CountryPage({
             <h2>All headlines</h2>
             <span className="note">
               <span className="count-box">{inScope}</span> stories by topic
-              {offBeat.length > 0 && (
-                <>
-                  {" · "}
-                  <span className="count-box count-box-muted">
-                    {offBeat.length}
-                  </span>{" "}
-                  not relevant
-                </>
-              )}
             </span>
           </div>
 
           <details className="sweep">
             <summary>
-              Show everything ingested today, grouped by topic — including
-              stories the ranking pushed down
+              Show everything ingested today, grouped by topic
             </summary>
             <div>
               {/* Collapsed by default: the count alone answers "was there
@@ -157,51 +147,11 @@ export default async function CountryPage({
                   </div>
                 </details>
               ))}
-
-              {/* Kept rather than dropped, and this is the point of the whole
-                  view: a story we judged wrongly has to stay findable. The
-                  ranked list can only be this aggressive because nothing
-                  actually disappears. */}
-              {offBeat.length > 0 && (
-                <details className="tgroup tgroup-off">
-                  <summary>
-                    Judged not relevant
-                    <span className="tgroup-n">{offBeat.length}</span>
-                  </summary>
-                  <div>
-                    {offBeat.map((story) => (
-                      <HeadlineRow key={story.id} story={story} />
-                    ))}
-                  </div>
-                </details>
-              )}
             </div>
           </details>
 
           <div className="health">
-            <strong>What was filtered.</strong>{" "}
-            {digest.stats.dropped_junk ?? 0} items dropped as non-articles
-            {digest.junk_dropped &&
-              Object.keys(digest.junk_dropped).length > 0 && (
-                <>
-                  {" ("}
-                  {Object.entries(digest.junk_dropped)
-                    .map(([k, v]) => `${k.replace(/_/g, " ")} ${v}`)
-                    .join(", ")}
-                  {")"}
-                </>
-              )}
-            {(digest.stats.dropped_gate0 ?? 0) > 0 &&
-              `, ${digest.stats.dropped_gate0} on URL section`}
-            {(digest.stats.corroboration_only ?? 0) > 0 && (
-              <>
-                {`, ${digest.stats.corroboration_only} kept out of the ranked view as `}
-                corroboration-only sources (Google-News-only outlets, which carry
-                no section metadata to filter sport or foreign copy)
-              </>
-            )}
-            .
-            <div style={{ marginTop: 6 }}>
+            <div>
               <strong>Source health.</strong>{" "}
               {digest.source_health.map((s) => `${s.name} ${s.count}`).join(" · ")}
             </div>
