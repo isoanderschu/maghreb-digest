@@ -2,11 +2,11 @@ import Collapse from "@/components/Collapse";
 import SourceMark from "@/components/SourceMark";
 import Thumb from "@/components/Thumb";
 import VoiceRow from "@/components/VoiceRow";
+import { daysAgo } from "@/lib/format";
 import {
   dayLabel,
   logoFor,
   outletCount,
-  relativeTime,
   type Article,
   type Story,
 } from "@/lib/data";
@@ -28,9 +28,11 @@ function dirOf(text: string): "rtl" | "ltr" {
 
 function SourceRow({
   article,
+  digestDate,
   lead = false,
 }: {
   article: Article;
+  digestDate: string;
   lead?: boolean;
 }) {
   return (
@@ -47,7 +49,7 @@ function SourceRow({
           <>
             <span className="sep">·</span>
             <time dateTime={article.published_at}>
-              {relativeTime(article.published_at)}
+              {daysAgo(article.published_at, new Date(`${digestDate}T00:00:00Z`))}
             </time>
           </>
         )}
@@ -120,14 +122,14 @@ export default function StoryBlock({
             story a dozen papers ran should not bury the X commentary under it
             or push the next story off the screen. */}
         <div className="sources">
-          <SourceRow article={lead} lead />
+          <SourceRow article={lead} digestDate={digestDate} lead />
           {rich && rest.slice(0, 3).map((a) => (
-            <SourceRow key={a.url} article={a} />
+            <SourceRow key={a.url} article={a} digestDate={digestDate} />
           ))}
           {rich && rest.length > 3 && (
             <Collapse count={outlets} label="Show all {n} outlets reporting this">
               {rest.slice(3).map((a) => (
-                <SourceRow key={a.url} article={a} />
+                <SourceRow key={a.url} article={a} digestDate={digestDate} />
               ))}
             </Collapse>
           )}

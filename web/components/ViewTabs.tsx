@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-/** Standard / News / X switcher for a country page.
+/** Overview / X / All-headlines switcher for a country page.
  *
  *  The three views are all rendered server-side and toggled with CSS on a
  *  `data-view` attribute, rather than re-fetching or re-rendering. That keeps
@@ -12,13 +12,13 @@ import { useState } from "react";
  *  Children are passed through from the server component, so none of the digest
  *  data is serialised into the client bundle. */
 const VIEWS = [
-  { key: "standard", label: "Standard", hint: "News, with X commentary in place" },
-  { key: "news", label: "News", hint: "Articles only" },
-  { key: "x", label: "X / Twitter", hint: "Posts only" },
+  { key: "overview", label: "Overview", hint: "The day's main stories, with commentary from X" },
+  { key: "x", label: "X / Twitter", hint: "Every post from the followed accounts" },
+  { key: "headlines", label: "All headlines", hint: "All of today's stories, by topic" },
 ] as const;
 
 export default function ViewTabs({ children }: { children: React.ReactNode }) {
-  const [view, setView] = useState<string>("standard");
+  const [view, setView] = useState<string>("overview");
 
   return (
     <>

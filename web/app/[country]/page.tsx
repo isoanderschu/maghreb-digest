@@ -9,6 +9,7 @@ import {
   getDigest,
   groupedHeadlines,
   overview,
+  visibleStories,
   xPeople,
 } from "@/lib/data";
 
@@ -53,6 +54,14 @@ export default async function CountryPage({
   const unattached = xPeople(residue.map((post) => ({ post, story: null })));
   const postCount =
     commented.reduce((n, s) => n + (s.posts ?? []).length, 0) + residue.length;
+  // What the Overview actually shows: posts under the overview stories plus
+  // the unattached ones. The X view shows every post.
+  const overviewPostCount =
+    items.reduce((n, it) => n + (it.lead.posts ?? []).length, 0) + residue.length;
+  // Counts in the header are what she can find on the page: off-topic
+  // stories are not shown, so they are not counted.
+  const shown = visibleStories(digest);
+  const shownArticles = shown.reduce((n, s) => n + s.articles.length, 0);
 
 
   return (
@@ -60,9 +69,9 @@ export default async function CountryPage({
       title={digest.display_name}
       date={digest.digest_date}
       stats={[
-        `${digest.stats.articles} articles`,
+        `${shownArticles} articles`,
         `${digest.source_health.length} sources`,
-        `${digest.stats.stories} stories`,
+        `${shown.length} stories`,
       ]}
       current={country}
       available={available}
@@ -93,8 +102,9 @@ export default async function CountryPage({
           <div className="section-head">
             <h2>X / Twitter</h2>
             <span className="note">
-              <span className="count-box">{postCount}</span> posts from tracked
-              accounts
+              <span className="count-box xcount-all">{postCount}</span>
+              <span className="count-box xcount-overview">{overviewPostCount}</span>{" "}
+              posts from tracked accounts
             </span>
           </div>
 
@@ -108,7 +118,7 @@ export default async function CountryPage({
 
           {unattached.length > 0 && (
             <div className="x-residue">
-              <div className="xgroup-label">Matching no story today</div>
+              <div className="xgroup-label">More commentary</div>
               <XPeople people={unattached} showStory={false} />
             </div>
           )}
@@ -122,10 +132,8 @@ export default async function CountryPage({
             </span>
           </div>
 
-          <details className="sweep">
-            <summary>
-              Show everything ingested today, grouped by topic
-            </summary>
+          <details className="sweep" open>
+            <summary>Show all of today&apos;s stories, by topic</summary>
             <div>
               {/* Collapsed by default: the count alone answers "was there
                   anything in the economy today", and opening a section is one
@@ -141,6 +149,7 @@ export default async function CountryPage({
                       <HeadlineRow
                         key={story.id}
                         story={story}
+                        digestDate={digest.digest_date}
                         ranked={rankedIds.has(story.id)}
                       />
                     ))}
@@ -152,20 +161,16 @@ export default async function CountryPage({
 
           <div className="health">
             <div>
-              <strong>Source health.</strong>{" "}
+              <strong>Articles collected per source.</strong>{" "}
               {digest.source_health.map((s) => `${s.name} ${s.count}`).join(" · ")}
             </div>
             {failed.length > 0 && (
               <div className="bad" style={{ marginTop: 6 }}>
-                Returned nothing this run: {failed.map((s) => s.name).join(", ")}
+                No articles received today: {failed.map((s) => s.name).join(", ")}
               </div>
             )}
             {digest.stats.labelled === 0 && (
-              <div style={{ marginTop: 6 }}>
-                English headlines and summaries are off — no{" "}
-                <code>ANTHROPIC_API_KEY</code> was set when this digest was
-                built, so stories fall back to their lead headline.
-              </div>
+              <div style={{ marginTop: 6 }}>English headlines unavailable today.</div>
             )}
           </div>
         </section>

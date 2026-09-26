@@ -429,7 +429,7 @@ export function groupedHeadlines(digest: Digest): {
   const offBeat = digest.stories
     .filter((s) => s.beat_relevance === "off_beat")
     .sort(byRecency);
-  const rest = digest.stories.filter((s) => s.beat_relevance !== "off_beat");
+  const rest = visibleStories(digest);
 
   const buckets = new Map<string, Story[]>();
   for (const s of rest) {
@@ -482,12 +482,13 @@ export function dayLabel(story: Story, digestDate: string): string | null {
   );
   if (days <= 0) return "today";
   if (days === 1) return "yesterday";
-  if (days === 2) return "day before yesterday";
-  return newest.toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  });
+  return `${days}d ago`;
+}
+
+/** The stories she can find on the page: everything except those judged
+ *  off-topic. Every story count on the site uses this one set. */
+export function visibleStories(digest: Digest): Story[] {
+  return digest.stories.filter((s) => s.beat_relevance !== "off_beat");
 }
 
 /** Outlet logos, fetched at build time by pipeline/fetch_logos.py. Absent means

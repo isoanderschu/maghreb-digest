@@ -36,13 +36,24 @@ export function lettermark(sourceName: string): { text: string; hue: number } {
   return { text, hue: hash };
 }
 
+/** "today" / "yesterday" / "2d ago", by calendar day relative to `ref`.
+ *  One wording across the site (Tonio, 2026-09-26). */
+export function daysAgo(iso: string | null, ref: Date): string {
+  if (!iso) return "";
+  const day = (d: Date) => Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  const days = Math.round((day(ref) - day(new Date(iso))) / 86_400_000);
+  if (days <= 0) return "today";
+  if (days === 1) return "yesterday";
+  return `${days}d ago`;
+}
+
+/** For X posts: hours while under a day ("7h ago"), then day words. */
 export function relativeTime(iso: string | null): string {
   if (!iso) return "";
   const hours = (Date.now() - new Date(iso).getTime()) / 3_600_000;
   if (hours < 1) return "just now";
   if (hours < 24) return `${Math.round(hours)}h ago`;
-  const days = Math.round(hours / 24);
-  return `${days}d ago`;
+  return daysAgo(iso, new Date());
 }
 
 /** "Thu 25 Sep" in Maghreb local time, for the date headings in the X section.

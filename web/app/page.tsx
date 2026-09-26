@@ -5,6 +5,7 @@ import {
   availableCountries,
   getDigest,
   overview,
+  visibleStories,
 } from "@/lib/data";
 
 export default function TopPage() {
@@ -51,7 +52,7 @@ export default function TopPage() {
             </h2>
             <span className="note">
               <a className="allbtn" href={`/${country.slug}`}>
-                All <span className="count-box">{digest.stats.visible}</span>{" "}
+                All <span className="count-box">{visibleStories(digest).length}</span>{" "}
                 stories &rsaquo;
               </a>
             </span>

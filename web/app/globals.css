@@ -342,12 +342,15 @@ a:hover { text-decoration: underline; }
 }
 
 /* All three views are in the DOM; only the attribute changes. */
-.viewroot[data-view="standard"] .x-all { display: none; }
-.viewroot[data-view="x"] .x-residue { display: none; }
-.viewroot[data-view="news"] .v-x { display: none; }
-.viewroot[data-view="news"] .voices { display: none; }
-.viewroot[data-view="x"] .v-news { display: none; }
+.viewroot[data-view="overview"] .x-all,
+.viewroot[data-view="overview"] .xcount-all,
+.viewroot[data-view="overview"] .v-headlines { display: none; }
+.viewroot[data-view="x"] .x-residue,
+.viewroot[data-view="x"] .xcount-overview,
+.viewroot[data-view="x"] .v-news,
 .viewroot[data-view="x"] .v-headlines { display: none; }
+.viewroot[data-view="headlines"] .v-news,
+.viewroot[data-view="headlines"] .v-x { display: none; }
 
 .xgroup { margin-bottom: 14px; }
 /* The story a set of posts comments on, highlighted so the eye separates it

@@ -79,7 +79,9 @@ export default function VoiceRow({
           onClick={() => setOpen((v) => !v)}
         >
           {post.gloss_en}
-          <span className="voice-expand">{open ? "− hide" : "+ post"}</span>
+          <span className="voice-expand">
+            {open ? "Hide original post" : "Show original post"}
+          </span>
         </button>
       )}
 

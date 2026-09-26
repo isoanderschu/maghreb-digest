@@ -49,7 +49,7 @@ export default function Shell({
 
       <nav className="nav">
         <a href="/" aria-current={current === "top" ? "page" : undefined}>
-          Top
+          Home
         </a>
         {COUNTRIES.map((c) => {
           const ready = available.includes(c.slug);

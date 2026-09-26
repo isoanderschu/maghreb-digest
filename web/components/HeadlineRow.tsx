@@ -1,5 +1,6 @@
 import SourceMark from "@/components/SourceMark";
-import { outletCount, relativeTime, type Story } from "@/lib/data";
+import { outletCount, type Story } from "@/lib/data";
+import { daysAgo } from "@/lib/format";
 
 const ARABIC = /[؀-ۿݐ-ݿ]/;
 
@@ -11,9 +12,11 @@ const ARABIC = /[؀-ۿݐ-ݿ]/;
  */
 export default function HeadlineRow({
   story,
+  digestDate,
   ranked = false,
 }: {
   story: Story;
+  digestDate: string;
   ranked?: boolean;
 }) {
   const lead = story.articles.find((a) => a.is_lead) ?? story.articles[0];
@@ -40,9 +43,9 @@ export default function HeadlineRow({
             +{others} {others === 1 ? "outlet" : "outlets"}
           </span>
         )}
-        {ranked && <span className="hrow-ranked">above</span>}
+        {ranked && <span className="hrow-ranked">in overview</span>}
       </span>
-      <time>{relativeTime(lead.published_at)}</time>
+      <time>{daysAgo(lead.published_at, new Date(`${digestDate}T00:00:00Z`))}</time>
     </div>
   );
 }
