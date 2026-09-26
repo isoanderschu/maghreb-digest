@@ -140,6 +140,8 @@ sources:
     newsroom: elkhabar
     method: sitemap_news
     url: https://www.elkhabar.com/sitemap/ar/news/google_news.xml
+    # og:title carries the section and masthead: "... - الوطن : الخبر".
+    title_strip: '\s+-\s+[^-]{1,40}:\s*(الخبر|El Khabar)\s*$'
     lang: ar
     alignment: independent
     sections:
@@ -152,6 +154,8 @@ sources:
     newsroom: elkhabar
     method: sitemap_news
     url: https://www.elkhabar.com/sitemap/fr/news/google_news.xml
+    # og:title carries the section and masthead: "... - الوطن : الخبر".
+    title_strip: '\s+-\s+[^-]{1,40}:\s*(الخبر|El Khabar)\s*$'
     lang: fr
     alignment: independent
     sections:

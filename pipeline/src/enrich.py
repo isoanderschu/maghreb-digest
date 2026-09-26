@@ -358,6 +358,10 @@ def enrich_item(item: dict) -> dict:
             or _clean(ld.get("headline"))
             or _clean((re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S) or [None, ""])[1])
         )
+        # Per-source masthead suffix on og:title, e.g. El Khabar's
+        # "... - الوطن : الخبر" / "... - Nation : El Khabar" (config title_strip).
+        if item.get("title_strip") and item["title"]:
+            item["title"] = re.sub(item["title_strip"], "", item["title"]).strip()
     if not item.get("summary"):
         item["summary"] = (
             _meta(html, "og:description", "twitter:description", "description")

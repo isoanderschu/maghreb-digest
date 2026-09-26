@@ -871,5 +871,7 @@ def fetch_source(source: dict, window_hours: int) -> list[dict]:
         # longer true. SNRT is discovered through Google News because its feeds
         # are hard-blocked, and then read directly once the link resolves.
         it["browser"] = bool(source.get("browser"))
+        if source.get("title_strip"):
+            it["title_strip"] = source["title_strip"]
         out.append(it)
     return out
