@@ -131,21 +131,43 @@ export default function VoiceRow({
             </div>
           )}
 
-          {variants.map((v) => (
-            <a
-              key={v.id}
-              className="voice-text voice-variant"
-              href={v.url ?? post.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              dir={dirOf(v.text)}
-            >
+          {variants.map((v) => {
+            const label = (
               <span className="voice-copy-label">
                 {(v.lang ?? "").toUpperCase() || "Other"} version:
-              </span>{" "}
-              {v.text}
-            </a>
-          ))}
+              </span>
+            );
+            const vparts = v.parts ?? [];
+            return vparts.length > 1 ? (
+              <div key={v.id} className="voice-variant">
+                {label}
+                {vparts.map((part, i) => (
+                  <a
+                    key={part.id}
+                    className="voice-text voice-part"
+                    href={part.url ?? v.url ?? post.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    dir={dirOf(part.text)}
+                  >
+                    <span className="voice-part-n">{i + 1}/{vparts.length}</span>{" "}
+                    {part.text}
+                  </a>
+                ))}
+              </div>
+            ) : (
+              <a
+                key={v.id}
+                className="voice-text voice-variant"
+                href={v.url ?? post.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                dir={dirOf(v.text)}
+              >
+                {label} {v.text}
+              </a>
+            );
+          })}
         </div>
       )}
 

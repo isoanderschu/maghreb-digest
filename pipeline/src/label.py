@@ -668,6 +668,8 @@ def _run_pass(
     effort: str = "medium",
     results_key: str = "stories",
     content_keyed: bool = False,
+    prefer: list[str] | None = None,
+    model: str | None = None,
 ) -> list[dict | None]:
     """One schema-enforced batched pass; None per cluster on failure/no key.
 
@@ -682,6 +684,8 @@ def _run_pass(
         return results
 
     version = _judgement_version(system, schema)
+    if model:
+        version += "-" + hashlib.sha256(model.encode()).hexdigest()[:6]
     cache = _load_cache(cache_path) if cache_path else {}
     if content_keyed:
         prints = [
@@ -718,6 +722,8 @@ def _run_pass(
             schema=schema,
             max_tokens=max_tokens,
             tag=f"{tag} batch {start}",
+            prefer=prefer,
+            model=model,
         )
 
     def _returned(data) -> set[int]:
@@ -881,8 +887,15 @@ def summarise_clusters(
 # The whole post, thread included. At 420 characters a 14-part thread was
 # glossed from its first part and Bennis's explicit endorsement of Bourita was
 # cut off (Codex review, 2026-09-26). ~26 posts a day, so this is cheap.
-MAX_CHARS_PER_POST = 4000
+MAX_CHARS_PER_POST = 12000
 POST_BATCH = 25
+# The gloss is the row the reader sees, and Qwen3-32B kept writing the topic
+# instead of the position ("discusses the legal complexities" for a post that
+# explicitly backs Bourita) and confused who threatened whom, even with the
+# rules below. Qwen3-235B on the same 14 posts (26/09) got positions, actors and
+# direction right and read Radi's sarcasm. ~10k tokens a day: ~$0.002.
+POST_MODEL = os.getenv("DIGEST_POST_MODEL", "Qwen/Qwen3-235B-A22B-Instruct-2507")
+POST_PROVIDER = os.getenv("DIGEST_POST_PROVIDER", "deepinfra")
 
 POST_TRIAGE_TEMPLATE = """You triage social-media posts by named public figures \
 - journalists, politicians, academics, former ministers - for a daily digest.
@@ -899,7 +912,15 @@ story: "Benali accuses the interior minister of hiding the protest death toll", 
 not "a post about the protests". Do NOT \
 translate the whole post, do NOT editorialise, and do NOT assert the claim is \
 true - attribute it to the author. Max 160 characters.
-  Refer to the author by the name given in `author`. Keep the names of people, parties and places exactly as the post writes them. State only what this post itself says: no superlatives it does not state ("record", "first", "historic"), and never a meaning the words do not carry. For a thread, give the author's overall position, not just its opening line.
+  Refer to the author by the name given in `author`. Keep the names of people, \
+parties and places exactly as the post writes them. State only what this post \
+itself says: no superlatives or comparisons it does not state ("record", \
+"first", "increased"), and never a meaning the words do not carry. Give the \
+author's POSITION, not the topic ("argues PAM needs coalition partners", not \
+"analyses the results"). Check who does what: who acts, who accuses, who is \
+accused or threatened, and the direction of any movement (returned FROM where \
+TO where). For a thread, give the overall position, not just its opening line. \
+For a joke or sarcasm, say that it is one.
 - beat_relevance: 'central' - a disclosure, accusation or call to action about \
 this country's institutions, rights or public money that she would want to see. \
 'relevant' - a substantive argument about the country's politics, economy, \
@@ -978,6 +999,8 @@ def triage_posts(
         effort=effort,
         results_key="posts",
         content_keyed=True,
+        prefer=[POST_PROVIDER],
+        model=POST_MODEL,
     )
     return results
 

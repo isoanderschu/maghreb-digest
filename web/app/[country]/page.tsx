@@ -107,7 +107,7 @@ export default async function CountryPage({
             Relevant posts by the tracked accounts since {dayTimeLabel(since)},
             newest first. Not shown: their replies to other people
             {hidden > 0 && <>, and {hidden} {hidden === 1 ? "post" : "posts"} judged
-            off-topic (greetings, self-promotion, foreign matters)</>}.
+            off-topic or too slight (greetings, self-promotion, one-line reactions)</>}.
           </p>
 
           {postCount === 0 && (

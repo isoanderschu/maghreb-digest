@@ -60,13 +60,15 @@ NEAR_DUP = 0.55
 TRANSLATION_WINDOW_MIN = 360
 TRANSLATION_SIM = 0.80
 # Arabic scores lower against Latin-script copies: Lmrabet's FR/AR 3-part
-# thread of 26/09 (posted 5 min apart) is a true translation at 0.73. A second,
-# narrower gate covers his habit - the same thread in several languages within
-# minutes - without lowering the general one: >= 0.65 when the two were posted
-# within 15 minutes AND have the same number of thread parts. Own posts that are
-# NOT translations scored at most 0.60 on 24/09 and 26/09 (replies excluded).
+# thread of 26/09 (posted 5 min apart) is a true translation at 0.73 overall.
+# A second gate covers his habit - the same THREAD in several languages within
+# minutes - by checking equivalence part by part rather than lowering the
+# general bar: two threads with the same number of parts, posted within 15
+# minutes, where every part matches its counterpart (>= 0.65) better than it
+# matches any other part. Lmrabet: matching parts 0.71-0.77, mismatched at most
+# 0.51. Single posts only merge at >= 0.80.
 TRANSLATION_BURST_MIN = 15
-TRANSLATION_BURST_SIM = 0.65
+TRANSLATION_PART_SIM = 0.65
 
 # Which copy of a multilingual repost to keep: English, then French, then
 # Arabic (Tonio, 2026-09-24), and all three over the Spanish/Catalan copies
@@ -412,7 +414,9 @@ def _merge_group(group: list[dict]) -> dict:
     others = [p for p in group if p["id"] != keeper["id"]]
     keeper["variants"] = list(keeper.get("variants") or []) + [
         {"id": p["id"], "lang": p.get("lang"), "url": p.get("url"), "text": p["text"],
-         "published_at": p["published_at"].isoformat()}
+         "published_at": p["published_at"].isoformat(),
+         # A translated thread keeps its own parts: id, link and time of each.
+         "parts": p.get("parts") or []}
         for p in others
     ] + [v for p in others for v in (p.get("variants") or [])]
     # Engagement is summed across copies: four language versions of one argument
@@ -450,6 +454,22 @@ def _embed_texts(texts: list[str]):
         return jevmerge._embed(texts) if texts else None
     except Exception:  # noqa: BLE001
         return None
+
+
+def _same_thread(a: dict, b: dict) -> bool:
+    """Two threads that are translations of each other, part for part."""
+    pa, pb = a.get("parts") or [], b.get("parts") or []
+    if len(pa) < 2 or len(pa) != len(pb):
+        return False
+    vecs = _embed_texts([_prose(p["text"])[:2000] for p in pa + pb])
+    if vecs is None:
+        return False
+    n = len(pa)
+    sim = vecs[:n] @ vecs[n:].T
+    return all(
+        sim[k, k] >= TRANSLATION_PART_SIM and sim[k, k] == sim[k].max() == sim[:, k].max()
+        for k in range(n)
+    )
 
 
 def drop_replies(posts: list[dict]) -> tuple[list[dict], int]:
@@ -560,7 +580,7 @@ def collapse_duplicates(
     # the texts actually say the same thing (multilingual embeddings). Without
     # an embedding key nothing merges here - a missed merge shows a post twice,
     # a wrong one silently destroys a post.
-    vecs = _embed_texts([_prose(p["text"])[:1000] for p in threaded])
+    vecs = _embed_texts([_prose(p["text"])[:2000] for p in threaded])
     index = {id(p): k for k, p in enumerate(threaded)}
     by_author: dict[str, list[dict]] = {}
     for p in threaded:
@@ -580,9 +600,8 @@ def collapse_duplicates(
                 if group[i]["lang"] == group[j]["lang"] or vecs is None:
                     continue
                 sim = float(vecs[index[id(group[i])]] @ vecs[index[id(group[j])]])
-                burst = (gap <= TRANSLATION_BURST_MIN
-                         and group[i].get("thread_parts", 1) == group[j].get("thread_parts", 1))
-                same = sim >= TRANSLATION_SIM or (burst and sim >= TRANSLATION_BURST_SIM)
+                same = sim >= TRANSLATION_SIM or (
+                    gap <= TRANSLATION_BURST_MIN and _same_thread(group[i], group[j]))
                 if trace is not None:
                     trace.append({"a": group[i]["id"], "b": group[j]["id"],
                                   "langs": [group[i]["lang"], group[j]["lang"]],

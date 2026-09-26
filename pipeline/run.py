@@ -159,7 +159,9 @@ def build(
                  "text": p["text"]}
                 for p in posts
             ]
+            raw_ids = {p["id"] for p in posts}
             posts, n_replies = x_fetch.drop_replies(posts)
+            x_trace["dropped_as_reply"] = sorted(raw_ids - {p["id"] for p in posts})
             print(f"       x: dropped {n_replies} replies to other people, "
                   f"{len(posts)} own posts left")
             posts, x_stats = x_fetch.collapse_duplicates(

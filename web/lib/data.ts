@@ -34,6 +34,8 @@ export type PostCopy = {
   text: string;
   lang?: string | null;
   published_at?: string | null;
+  /** A translated thread's own parts. */
+  parts?: PostCopy[];
 };
 
 export type Post = {
