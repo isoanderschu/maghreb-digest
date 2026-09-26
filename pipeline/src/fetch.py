@@ -13,7 +13,7 @@ from collections import Counter
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 import feedparser
 
@@ -553,7 +553,9 @@ _LANG_SEGMENTS = {"fr", "ar", "en", "es", "kab", "amazigh", "tamazight"}
 def url_section(url: str) -> str | None:
     """First meaningful path segment, which most of these outlets use as the
     section (`/politique`, `/sports`, `/culture`), skipping a language prefix."""
-    path = urlparse(url).path.strip("/").split("/")
+    # Percent-decoded: Nessma files sport under /رياضة/, which arrives as
+    # %d8%b1%d9%8a%d8%a7%d8%b6%d8%a9 and could never match an exclude list.
+    path = unquote(urlparse(url).path).strip("/").split("/")
     for seg in path:
         if not seg or seg.isdigit() or len(seg) >= 40:
             continue
