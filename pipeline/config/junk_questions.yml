@@ -383,11 +383,6 @@ countries:
     # figures without a named institution. Each override states the principle,
     # not the article that exposed it. Morocco's wording is untouched (frozen).
     overrides:
-      obituary:
-        unless: >-
-          Was the person a public figure in politics, government, the press or
-          civil society, or does the death itself raise a question of policy,
-          accountability or succession?
       celebrity:
         unless: >-
           Does this involve {HEAD_OF_STATE}, a minister, a government official, an
@@ -400,8 +395,20 @@ countries:
           union, a court, or someone detained or prosecuted?
       feature:
         unless: >-
-          Does it report a national figure, a measure or a policy, or something
-          the government, a public body or a named company is doing?
+          Does it report prices or the cost of living, a national figure, a
+          measure or a policy, or something the government, a public body or a
+          named company is doing?
+      accident:
+        unless: >-
+          Did it kill or injure many people, or does it raise a question of
+          official responsibility, negligence or public safety policy, or report
+          the state's response - compensation, an inquiry, a sanction?
+      obituary:
+        unless: >-
+          Was the person a public figure in politics, government, the press or
+          civil society, or does the story blame the death on an institution,
+          the state or a failure of public services, or raise a question of
+          policy, accountability or succession?
       crime:
         unless: >-
           Is the person accused a serving or former public official, a
@@ -434,11 +441,6 @@ countries:
     # figures without a named institution. Each override states the principle,
     # not the article that exposed it. Morocco's wording is untouched (frozen).
     overrides:
-      obituary:
-        unless: >-
-          Was the person a public figure in politics, government, the press or
-          civil society, or does the death itself raise a question of policy,
-          accountability or succession?
       celebrity:
         unless: >-
           Does this involve {HEAD_OF_STATE}, a minister, a government official, an
@@ -451,8 +453,20 @@ countries:
           union, a court, or someone detained or prosecuted?
       feature:
         unless: >-
-          Does it report a national figure, a measure or a policy, or something
-          the government, a public body or a named company is doing?
+          Does it report prices or the cost of living, a national figure, a
+          measure or a policy, or something the government, a public body or a
+          named company is doing?
+      accident:
+        unless: >-
+          Did it kill or injure many people, or does it raise a question of
+          official responsibility, negligence or public safety policy, or report
+          the state's response - compensation, an inquiry, a sanction?
+      obituary:
+        unless: >-
+          Was the person a public figure in politics, government, the press or
+          civil society, or does the story blame the death on an institution,
+          the state or a failure of public services, or raise a question of
+          policy, accountability or succession?
       crime:
         unless: >-
           Is the person accused a serving or former public official, a
