@@ -2,7 +2,7 @@
   "country": "morocco",
   "display_name": "Morocco",
   "country_code": "MA",
-  "generated_at": "2026-09-26T15:55:51.422832+00:00",
+  "generated_at": "2026-09-26T16:13:46.359291+00:00",
   "digest_date": "2026-09-26",
   "window_hours": 48,
   "provenance": {
@@ -18,7 +18,16 @@
       "member_ids": [
         "mo-20260926-000"
       ],
-      "why": "Final election results confirm provisional results; government formation now beg",
+      "why": "Final election results confirm provisional—parliament composition now settled.",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "mo-20260926-016",
+      "member_ids": [
+        "mo-20260926-016"
+      ],
+      "why": "Integrity issues: vote-buying and intimidation recorded—democratic legitimacy at",
       "source": "ranked"
     },
     {
@@ -27,34 +36,7 @@
       "member_ids": [
         "mo-20260926-001"
       ],
-      "why": "Electoral fraud warrant against sitting mayor; accountability mechanism triggere",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "mo-20260926-015",
-      "member_ids": [
-        "mo-20260926-015"
-      ],
-      "why": "Vote-buying and coercion cases documented; election integrity failure quantified",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "mo-20260926-002",
-      "member_ids": [
-        "mo-20260926-002"
-      ],
-      "why": "Cabinet formation: majority composition determines governance direction.",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "mo-20260926-018",
-      "member_ids": [
-        "mo-20260926-018"
-      ],
-      "why": "PJD refuses PAM coalition; blocks largest party from government.",
+      "why": "Mayor faces election fraud warrant—accountability action on electoral integrity.",
       "source": "ranked"
     },
     {
@@ -62,6 +44,24 @@
       "lead_id": "mo-20260926-006",
       "member_ids": [
         "mo-20260926-006"
+      ],
+      "why": "US reaffirms Sahara sovereignty support—major foreign backing for Morocco's posi",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "mo-20260926-008",
+      "member_ids": [
+        "mo-20260926-008"
+      ],
+      "why": "Peru opens consulate in Dakhla, backs Moroccan Sahara—international recognition ",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "mo-20260926-015",
+      "member_ids": [
+        "mo-20260926-015"
       ],
       "why": "",
       "source": "ranked"
@@ -77,45 +77,9 @@
     },
     {
       "label": "",
-      "lead_id": "mo-20260926-013",
-      "member_ids": [
-        "mo-20260926-013"
-      ],
-      "why": "",
-      "source": "ranked"
-    },
-    {
-      "label": "",
       "lead_id": "mo-20260926-004",
       "member_ids": [
         "mo-20260926-004"
-      ],
-      "why": "",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "mo-20260926-008",
-      "member_ids": [
-        "mo-20260926-008"
-      ],
-      "why": "",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "mo-20260926-115",
-      "member_ids": [
-        "mo-20260926-115"
-      ],
-      "why": "",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "mo-20260926-060",
-      "member_ids": [
-        "mo-20260926-060"
       ],
       "why": "",
       "source": "ranked"
@@ -131,28 +95,64 @@
     },
     {
       "label": "",
-      "lead_id": "mo-20260926-144",
+      "lead_id": "mo-20260926-120",
       "member_ids": [
-        "mo-20260926-144"
+        "mo-20260926-120"
+      ],
+      "why": "",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "mo-20260926-048",
+      "member_ids": [
+        "mo-20260926-048"
+      ],
+      "why": "",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "mo-20260926-060",
+      "member_ids": [
+        "mo-20260926-060"
+      ],
+      "why": "",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "mo-20260926-096",
+      "member_ids": [
+        "mo-20260926-096"
+      ],
+      "why": "",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "mo-20260926-003",
+      "member_ids": [
+        "mo-20260926-003"
       ],
       "why": "",
       "source": "ranked"
     }
   ],
   "stats": {
-    "articles": 251,
-    "stories": 177,
-    "visible": 168,
+    "articles": 253,
+    "stories": 181,
+    "visible": 172,
     "corroboration_only": 0,
     "dropped_gate0": 11,
-    "dropped_junk": 135,
-    "labelled": 177,
+    "dropped_junk": 134,
+    "labelled": 181,
     "x_posts": 14,
-    "x_attached": 4,
-    "x_unattached": 6
+    "x_attached": 3,
+    "x_unattached": 7
   },
   "topics": {
-    "politics": 102,
+    "politics": 106,
     "crime, law and justice": 7,
     "economy, business and finance": 50,
     "society": 2,
@@ -170,20 +170,20 @@
     "market_bulletin": 4,
     "index_page": 1,
     "too_short": 9,
-    "jev:reaction": 22,
     "jev:promotion": 5,
-    "jev:obituary": 8,
+    "jev:lifestyle": 6,
+    "jev:obituary": 7,
+    "jev:reaction": 21,
     "jev:weather": 5,
     "jev:crime": 16,
     "jev:accident": 4,
-    "jev:feature": 13,
-    "jev:technology": 2,
+    "jev:feature": 15,
+    "jev:technology": 1,
     "jev:listing": 4,
-    "jev:celebrity": 13,
+    "jev:celebrity": 12,
     "jev:research": 1,
     "jev:sport": 7,
-    "jev:foreign": 8,
-    "jev:lifestyle": 5
+    "jev:foreign": 8
   },
   "source_health": [
     {
@@ -209,7 +209,7 @@
     {
       "id": "yabiladi",
       "name": "Yabiladi",
-      "count": 45
+      "count": 46
     },
     {
       "id": "le360",
@@ -230,7 +230,7 @@
   "stories": [
     {
       "id": "mo-20260926-000",
-      "headline_en": "2026 legislative elections: final results confirm provisional results",
+      "headline_en": "2026 legislative elections: Final results confirm provisional results",
       "summary_en": "2026 legislative election final results confirmed as identical to provisional ones.",
       "topic": "politics",
       "beat_relevance": "central",
@@ -239,11 +239,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T19:30:31+00:00",
-      "salience": 0.8635,
+      "salience": 0.8619,
       "components": {
         "attention_mass": 0.8329,
         "alignment_entropy": 0.8962,
-        "recency": 0.6517,
+        "recency": 0.6436,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -360,7 +360,7 @@
     },
     {
       "id": "mo-20260926-001",
-      "headline_en": "Tangier: arrest warrant against mayor Mounir Limouri over electoral fraud suspicions",
+      "headline_en": "Tangier: Warrant issued against mayor Mounir Laymouri amid election fraud suspicions",
       "summary_en": "Tangier: Warrant issued for mayor Mounir Limouri over alleged electoral fraud.",
       "topic": "crime, law and justice",
       "beat_relevance": "central",
@@ -369,11 +369,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T15:41:07+00:00",
-      "salience": 0.7676,
+      "salience": 0.7654,
       "components": {
         "attention_mass": 0.4608,
         "alignment_entropy": 0.9183,
-        "recency": 0.9164,
+        "recency": 0.9051,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -438,7 +438,7 @@
     },
     {
       "id": "mo-20260926-006",
-      "headline_en": "The United States reaffirms its support for Moroccan sovereignty over the Sahara",
+      "headline_en": "United States reaffirms support for Moroccan sovereignty over Sahara",
       "summary_en": "U.S. reaffirms support for Moroccan sovereignty over Western Sahara, vowing cooperation in the region's development.",
       "topic": "politics",
       "beat_relevance": "central",
@@ -447,11 +447,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T19:30:59+00:00",
-      "salience": 0.7725,
+      "salience": 0.7709,
       "components": {
         "attention_mass": 0.6092,
         "alignment_entropy": 1.0,
-        "recency": 0.6439,
+        "recency": 0.636,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -507,8 +507,77 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-003",
-      "headline_en": "Tanger-Assilah: traditional parties split the five seats in the legislative elections",
+      "id": "mo-20260926-007",
+      "headline_en": "UC and MDS renew joint parliamentary group for 12th legislature",
+      "summary_en": "UC and MDS form a joint parliamentary group again, strengthening their political alliance in the Chamber of Representatives.",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-09-25T13:23:49+00:00",
+      "salience": 0.7191,
+      "components": {
+        "attention_mass": 0.6092,
+        "alignment_entropy": 0.9464,
+        "recency": 0.3773,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "diaspora",
+        "independent",
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/MK3RNVJ6BBHZFBMFMKDXELRRVU.png?auth=88f3e01f1ca4e066ee23f70abf915178d0118f76d79acd666b8b38d1649bae1c&smart=true&width=1920&height=1080",
+      "articles": [
+        {
+          "source_name": "L'Économiste",
+          "newsroom": "leconomiste",
+          "alignment": "independent",
+          "title": "UC-MDS : un groupe parlementaire commun pour la 12e législature",
+          "url": "https://www.leconomiste.com/flash-infos/uc-mds-un-groupe-parlementaire-commun-pour-la-12e-legislature/",
+          "lang": "fr",
+          "published_at": "2026-09-25T16:50:00+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "Yabiladi",
+          "newsroom": "yabiladi",
+          "alignment": "diaspora",
+          "title": "Constitutional Union and Democratic and Social Movement renew joint parliamentary group",
+          "url": "https://en.yabiladi.com/articles/details/203682/constitutional-union-democratic-social-movement.html",
+          "lang": "fr",
+          "published_at": "2026-09-25T14:32:30+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "TelQuel",
+          "newsroom": "telquel",
+          "alignment": "independent",
+          "title": "L’UC et le MDS reconduisent leur groupe parlementaire commun",
+          "url": "https://telquel.ma/instant-t/2026/09/25/luc-et-le-mds-reconduisent-leur-groupe-parlementaire-commun_2009970/",
+          "lang": "fr",
+          "published_at": "2026-09-25T14:19:10+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "Législatives 2026: l’UC et le MDS forment un groupe parlementaire commun",
+          "url": "https://fr.le360.ma/politique/legislatives-2026-chambre-des-representants-luc-et-le-mds-forment-un-groupe-parlementaire-commun_2VGPXROJGNFARO3YC6UQVZP4OA/",
+          "lang": "fr",
+          "published_at": "2026-09-25T13:23:49+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20260926-002",
+      "headline_en": "Agadir: PJD leads, RNI second in legislative election results",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "central",
@@ -517,11 +586,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T17:30:00+00:00",
-      "salience": 0.7343,
+      "salience": 0.7332,
       "components": {
         "attention_mass": 0.6092,
         "alignment_entropy": 0.9464,
-        "recency": 0.453,
+        "recency": 0.4474,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -716,77 +785,8 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-007",
-      "headline_en": "UC and MDS renew their joint parliamentary group",
-      "summary_en": "UC and MDS form a joint parliamentary group again, strengthening their political alliance in the Chamber of Representatives.",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-09-25T13:23:49+00:00",
-      "salience": 0.7201,
-      "components": {
-        "attention_mass": 0.6092,
-        "alignment_entropy": 0.9464,
-        "recency": 0.382,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "diaspora",
-        "independent",
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/MK3RNVJ6BBHZFBMFMKDXELRRVU.png?auth=88f3e01f1ca4e066ee23f70abf915178d0118f76d79acd666b8b38d1649bae1c&smart=true&width=1920&height=1080",
-      "articles": [
-        {
-          "source_name": "L'Économiste",
-          "newsroom": "leconomiste",
-          "alignment": "independent",
-          "title": "UC-MDS : un groupe parlementaire commun pour la 12e législature",
-          "url": "https://www.leconomiste.com/flash-infos/uc-mds-un-groupe-parlementaire-commun-pour-la-12e-legislature/",
-          "lang": "fr",
-          "published_at": "2026-09-25T16:50:00+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Yabiladi",
-          "newsroom": "yabiladi",
-          "alignment": "diaspora",
-          "title": "Constitutional Union and Democratic and Social Movement renew joint parliamentary group",
-          "url": "https://en.yabiladi.com/articles/details/203682/constitutional-union-democratic-social-movement.html",
-          "lang": "fr",
-          "published_at": "2026-09-25T14:32:30+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
-          "alignment": "independent",
-          "title": "L’UC et le MDS reconduisent leur groupe parlementaire commun",
-          "url": "https://telquel.ma/instant-t/2026/09/25/luc-et-le-mds-reconduisent-leur-groupe-parlementaire-commun_2009970/",
-          "lang": "fr",
-          "published_at": "2026-09-25T14:19:10+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Législatives 2026: l’UC et le MDS forment un groupe parlementaire commun",
-          "url": "https://fr.le360.ma/politique/legislatives-2026-chambre-des-representants-luc-et-le-mds-forment-un-groupe-parlementaire-commun_2VGPXROJGNFARO3YC6UQVZP4OA/",
-          "lang": "fr",
-          "published_at": "2026-09-25T13:23:49+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20260926-004",
-      "headline_en": "Nasser Bourita: \"The Morocco-Spain partnership cannot be built on baseless accusations and sterile rhetoric\"",
+      "id": "mo-20260926-003",
+      "headline_en": "Nasser Bourita: Morocco-Spain partnership should not be based on unfounded accusations",
       "summary_en": "Bourita criticizes Spain over migrant returns, calls rhetoric 'sterile'.",
       "topic": "politics",
       "beat_relevance": "central",
@@ -795,11 +795,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T22:51:23+00:00",
-      "salience": 0.704,
+      "salience": 0.7033,
       "components": {
         "attention_mass": 0.6092,
         "alignment_entropy": 1.0,
-        "recency": 0.3017,
+        "recency": 0.298,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -865,8 +865,55 @@
       "posts": []
     },
     {
+      "id": "mo-20260926-024",
+      "headline_en": "UN General Assembly: Bourita reviews bilateral relations with several countries",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-09-25T10:00:56+00:00",
+      "salience": 0.6911,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": -0.0,
+        "recency": 0.9163,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/09/bourita_emirats.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress FR",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "AG de l'ONU : Bourita 'entretient avec le ministre émirati de l'Industrie et des Technologies avancées",
+          "url": "https://fr.hespress.com/490091-ag-de-lonu-bourita-entretient-avec-le-ministre-emirati-de-lindustrie-et-des-technologies-avancees.html",
+          "lang": "fr",
+          "published_at": "2026-09-26T14:07:55+00:00",
+          "is_lead": true
+        },
+        {
+          "source_name": "L'Économiste",
+          "newsroom": "leconomiste",
+          "alignment": "independent",
+          "title": "AG de l’ONU : Bourita passe en revue les relations bilatérales avec plusieurs pays",
+          "url": "https://www.leconomiste.com/flash-infos/ag-de-lonu-bourita-passe-en-revue-les-relations-bilaterales-avec-plusieurs-pays/",
+          "lang": "fr",
+          "published_at": "2026-09-25T10:00:56+00:00",
+          "is_lead": false
+        }
+      ],
+      "posts": []
+    },
+    {
       "id": "mo-20260926-008",
-      "headline_en": "Peru decides to open a consulate in Dakhla",
+      "headline_en": "Peru decides to open consulate in Dakhla, supports Moroccan sovereignty over Sahara",
       "summary_en": "Peru opens consulate in Dakhla, reaffirms support for Moroccan Sahara sovereignty.",
       "topic": "politics",
       "beat_relevance": "central",
@@ -875,11 +922,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T08:45:38+00:00",
-      "salience": 0.7032,
+      "salience": 0.7024,
       "components": {
         "attention_mass": 0.6092,
         "alignment_entropy": 1.0,
-        "recency": 0.2975,
+        "recency": 0.2938,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -935,55 +982,8 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-025",
-      "headline_en": "UN General Assembly: Bourita reviews bilateral relations with several countries",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-09-25T10:00:56+00:00",
-      "salience": 0.6934,
-      "components": {
-        "attention_mass": 0.2696,
-        "alignment_entropy": -0.0,
-        "recency": 0.9278,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/09/bourita_emirats.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress FR",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "AG de l'ONU : Bourita 'entretient avec le ministre émirati de l'Industrie et des Technologies avancées",
-          "url": "https://fr.hespress.com/490091-ag-de-lonu-bourita-entretient-avec-le-ministre-emirati-de-lindustrie-et-des-technologies-avancees.html",
-          "lang": "fr",
-          "published_at": "2026-09-26T14:07:55+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "L'Économiste",
-          "newsroom": "leconomiste",
-          "alignment": "independent",
-          "title": "AG de l’ONU : Bourita passe en revue les relations bilatérales avec plusieurs pays",
-          "url": "https://www.leconomiste.com/flash-infos/ag-de-lonu-bourita-passe-en-revue-les-relations-bilaterales-avec-plusieurs-pays/",
-          "lang": "fr",
-          "published_at": "2026-09-25T10:00:56+00:00",
-          "is_lead": false
-        }
-      ],
-      "posts": []
-    },
-    {
       "id": "mo-20260926-005",
-      "headline_en": "Morocco’s candidacy for the Security Council reflects the kingdom’s international standing",
+      "headline_en": "Morocco seeks non-permanent UN Security Council seat, highlights diplomatic experience",
       "summary_en": "Morocco's UN Security Council bid framed as reflecting international credibility.",
       "topic": "politics",
       "beat_relevance": "central",
@@ -992,11 +992,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T18:13:20+00:00",
-      "salience": 0.6669,
+      "salience": 0.6649,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.7953,
+        "recency": 0.7854,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1039,8 +1039,45 @@
       "posts": []
     },
     {
+      "id": "mo-20260926-029",
+      "headline_en": "Benkirane: The future smiles for Justice and Development ... and we will not practice populist opposition",
+      "summary_en": "Justice and Development Party leader Abdeslam Benkirane calls recent election results a major victory, signaling the party's resilience and ruling out populist opposition.",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T16:00:04+00:00",
+      "salience": 0.5981,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9905,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/09/benkirane-conseil-national-PJD-bouznika.jpeg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "بنكيران: المستقبل يبتسم للعدالة والتنمية .. ولن نمارس معارضة شعبوية",
+          "url": "https://www.hespress.com/%d8%a8%d9%86%d9%83%d9%8a%d8%b1%d8%a7%d9%86-%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d9%82%d8%a8%d9%84-%d9%8a%d8%a8%d8%aa%d8%b3%d9%85-%d9%84%d9%84%d8%b9%d8%af%d8%a7%d9%84%d8%a9-%d9%88%d8%a7%d9%84%d8%aa%d9%86-1813950.html",
+          "lang": "ar",
+          "published_at": "2026-09-26T16:00:04+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
       "id": "mo-20260926-012",
-      "headline_en": "Armenia supports the Moroccan autonomy plan for the Sahara",
+      "headline_en": "Armenia supports Moroccan autonomy plan for Sahara",
       "summary_en": "Armenia backs Moroccan autonomy plan, calls it 'strengthening territorial unity'.",
       "topic": "politics",
       "beat_relevance": "central",
@@ -1049,11 +1086,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T21:12:19+00:00",
-      "salience": 0.6354,
+      "salience": 0.6338,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.6378,
+        "recency": 0.6299,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1087,9 +1124,131 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-002",
-      "headline_en": "Future PAM government: what majority will govern?",
-      "summary_en": "Post-election analysis focuses on how the new parliamentary majority will form and the constitutional steps for government formation.",
+      "id": "mo-20260926-030",
+      "headline_en": "Bilateral cooperation brings together Bourita and Al-Jaber",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T15:33:22+00:00",
+      "salience": 0.5945,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9723,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/09/bourita-Sultan-Ahmed-Al-Jaber-UAE.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "التعاون الثنائي يجمع بوريطة والجابر",
+          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%aa%d8%b9%d8%a7%d9%88%d9%86-%d8%a7%d9%84%d8%ab%d9%86%d8%a7%d8%a6%d9%8a-%d9%8a%d8%ac%d9%85%d8%b9-%d8%a8%d9%88%d8%b1%d9%8a%d8%b7%d8%a9-%d9%88%d8%a7%d9%84%d8%ac%d8%a7%d8%a8%d8%b1-1813959.html",
+          "lang": "ar",
+          "published_at": "2026-09-26T15:33:22+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20260926-014",
+      "headline_en": "8th ministerial meeting of Atlantic African States process held in New York",
+      "summary_en": "Morocco's Bourita chairs 8th ministerial meeting of Atlantic States, advancing the Moroccan-launched Atlantic Initiative.",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-25T17:30:19+00:00",
+      "salience": 0.6002,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": 1.0,
+        "recency": 0.4618,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent",
+        "state"
+      ],
+      "image_url": "https://static.snrtnews.com/sites/default/files/2026/09/23/WhatsApp%20Image%202026-09-23%20at%2009.57.21.jpeg",
+      "articles": [
+        {
+          "source_name": "SNRT News",
+          "newsroom": "snrt",
+          "alignment": "state",
+          "title": "نيويورك.. انعقاد الاجتماع الوزاري الثامن لمسلسل الدول الإفريقية الأطلسية",
+          "url": "https://snrtnews.com/article/159251",
+          "lang": "ar",
+          "published_at": "2026-09-25T21:41:03+00:00",
+          "is_lead": true
+        },
+        {
+          "source_name": "TelQuel",
+          "newsroom": "telquel",
+          "alignment": "independent",
+          "title": "Tenue à New York de la 8è réunion ministérielle du Processus des Etats Africains Atlantiques",
+          "url": "https://telquel.ma/instant-t/2026/09/25/tenue-a-new-york-de-la-8e-reunion-ministerielle-du-processus-des-etats-africains-atlantiques_2010029/",
+          "lang": "fr",
+          "published_at": "2026-09-25T17:30:19+00:00",
+          "is_lead": false
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20260926-117",
+      "headline_en": "Sahara: Trump's advisor absolves Algeria and holds the Polisario responsible",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T15:48:35+00:00",
+      "salience": 0.5965,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9827,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "diaspora"
+      ],
+      "image_url": "https://static.yabiladi.com/files/articles/fa911d9a1dcb63a7b4fb7444fcf3613120260926174747.webp",
+      "articles": [
+        {
+          "source_name": "Yabiladi",
+          "newsroom": "yabiladi",
+          "alignment": "diaspora",
+          "title": "Sahara: Le conseiller de Trump dédouane l’Algérie et responsabilise le Polisario",
+          "url": "https://www.yabiladi.com/articles/details/203744/sahara-conseiller-trump-dedouane-l-algerie.html",
+          "lang": "fr",
+          "published_at": "2026-09-26T15:48:35+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20260926-004",
+      "headline_en": "Future PAM government: What majority will govern?",
+      "summary_en": "",
       "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
@@ -1097,11 +1256,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T22:02:20+00:00",
-      "salience": 0.5881,
+      "salience": 0.5871,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.4012,
+        "recency": 0.3962,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1111,16 +1270,6 @@
       ],
       "image_url": "https://fr.le360.ma/resizer/v2/P6F6WLFF25FITF7TC4YKORUBXM.jpg?auth=c310daddb5f8dd6fe4fd0c2f0a66e5e51074fb981c882181c031206a7ba98051&smart=true&width=1920&height=1080",
       "articles": [
-        {
-          "source_name": "SNRT News",
-          "newsroom": "snrt",
-          "alignment": "state",
-          "title": "بعد الانتخابات .. ما أبرز المحطات الدستورية لتشكيل الحكومة؟",
-          "url": "https://snrtnews.com/article/159165",
-          "lang": "ar",
-          "published_at": "2026-09-25T18:00:33+00:00",
-          "is_lead": false
-        },
         {
           "source_name": "SNRT News",
           "newsroom": "snrt",
@@ -1155,166 +1304,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-030",
-      "headline_en": "Bilateral cooperation brings together Bourita and Al-Jaber",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T15:33:22+00:00",
-      "salience": 0.5969,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.9845,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/09/bourita-Sultan-Ahmed-Al-Jaber-UAE.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "التعاون الثنائي يجمع بوريطة والجابر",
-          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%aa%d8%b9%d8%a7%d9%88%d9%86-%d8%a7%d9%84%d8%ab%d9%86%d8%a7%d8%a6%d9%8a-%d9%8a%d8%ac%d9%85%d8%b9-%d8%a8%d9%88%d8%b1%d9%8a%d8%b7%d8%a9-%d9%88%d8%a7%d9%84%d8%ac%d8%a7%d8%a8%d8%b1-1813959.html",
-          "lang": "ar",
-          "published_at": "2026-09-26T15:33:22+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20260926-014",
-      "headline_en": "8th ministerial meeting of the Atlantic African States Process to be held in New York",
-      "summary_en": "Morocco's Bourita chairs 8th ministerial meeting of Atlantic States, advancing the Moroccan-launched Atlantic Initiative.",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-25T17:30:19+00:00",
-      "salience": 0.6013,
-      "components": {
-        "attention_mass": 0.2696,
-        "alignment_entropy": 1.0,
-        "recency": 0.4675,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent",
-        "state"
-      ],
-      "image_url": "https://static.snrtnews.com/sites/default/files/2026/09/23/WhatsApp%20Image%202026-09-23%20at%2009.57.21.jpeg",
-      "articles": [
-        {
-          "source_name": "SNRT News",
-          "newsroom": "snrt",
-          "alignment": "state",
-          "title": "نيويورك.. انعقاد الاجتماع الوزاري الثامن لمسلسل الدول الإفريقية الأطلسية",
-          "url": "https://snrtnews.com/article/159251",
-          "lang": "ar",
-          "published_at": "2026-09-25T21:41:03+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
-          "alignment": "independent",
-          "title": "Tenue à New York de la 8è réunion ministérielle du Processus des Etats Africains Atlantiques",
-          "url": "https://telquel.ma/instant-t/2026/09/25/tenue-a-new-york-de-la-8e-reunion-ministerielle-du-processus-des-etats-africains-atlantiques_2010029/",
-          "lang": "fr",
-          "published_at": "2026-09-25T17:30:19+00:00",
-          "is_lead": false
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20260926-170",
-      "headline_en": "Legislative elections: PJD saves the day",
-      "summary_en": "PJD salvages results in legislative elections; political dynamics shift.",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T15:09:48+00:00",
-      "salience": 0.5937,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.9685,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "L'Économiste",
-          "newsroom": "leconomiste",
-          "alignment": "independent",
-          "title": "Elections législatives: Le PJD sauve les meubles",
-          "url": "https://www.leconomiste.com/elections-legislatives-le-pjd-sauve-les-meubles/",
-          "lang": "fr",
-          "published_at": "2026-09-26T15:09:48+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20260926-031",
-      "headline_en": "Al-Mustaqim: Election results return the Justice and Development Party to its rightful electoral position",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T14:00:05+00:00",
-      "salience": 0.5845,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.9227,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/09/PJD-conseil-national2.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "المعتصم: نتائج الاقتراع تعيد حزب العدالة والتنمية إلى الموقع الانتخابي المستحق",
-          "url": "https://www.hespress.com/%d8%a7%d9%84%d9%85%d8%b9%d8%aa%d8%b5%d9%85-%d9%86%d8%aa%d8%a7%d8%a6%d8%ac-%d8%a7%d9%84%d8%a7%d9%82%d8%aa%d8%b1%d8%a7%d8%b9-%d8%aa%d8%b9%d9%8a%d8%af-%d8%ad%d8%b2%d8%a8-%d8%a7%d9%84%d8%b9%d8%af%d8%a7-1813897.html",
-          "lang": "ar",
-          "published_at": "2026-09-26T14:00:05+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20260926-146",
+      "id": "mo-20260926-150",
       "headline_en": "Strait of Hormuz crisis: Morocco affected by sulfur shortage",
       "summary_en": "Morocco faces sulfur shortages due to the Strait of Hormuz crisis, raising concerns over economic impacts.",
       "topic": "economy, business and finance",
@@ -1324,11 +1314,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T14:40:27+00:00",
-      "salience": 0.5898,
+      "salience": 0.5874,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.949,
+        "recency": 0.9372,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1351,58 +1341,21 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-033",
-      "headline_en": "2026 elections: European delegation urges Moroccan expatriates to vote",
-      "summary_en": "",
+      "id": "mo-20260926-174",
+      "headline_en": "Legislative elections: PJD saves the day",
+      "summary_en": "PJD salvages results in legislative elections; political dynamics shift.",
       "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-09-26T12:00:09+00:00",
-      "salience": 0.5698,
+      "first_published": "2026-09-26T15:09:48+00:00",
+      "salience": 0.5913,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.849,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/09/Vote2026.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "انتخابات 2026 .. وفد أوروبي يدعو إلى تصويت الجالية المغربية في الخارج",
-          "url": "https://www.hespress.com/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8%d8%a7%d8%aa-2026-%d9%88%d9%81%d8%af-%d8%a3%d9%88%d8%b1%d9%88%d8%a8%d9%8a-%d9%8a%d8%af%d8%b9%d9%88-%d8%a5%d9%84%d9%89-%d8%aa%d8%b5%d9%88%d9%8a%d8%aa-%d8%a7%d9%84-1813818.html",
-          "lang": "ar",
-          "published_at": "2026-09-26T12:00:09+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20260926-149",
-      "headline_en": "BAM indicators: Foreign exchange reserves reach 503 MMDH",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T10:27:00+00:00",
-      "salience": 0.5592,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.7958,
+        "recency": 0.9565,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1415,18 +1368,18 @@
           "source_name": "L'Économiste",
           "newsroom": "leconomiste",
           "alignment": "independent",
-          "title": "Indicateurs BAM : les réserves de change atteignent 503 MMDH",
-          "url": "https://www.leconomiste.com/flash-infos/indicateurs-bam-les-reserves-de-change-atteignent-503-mmdh/",
+          "title": "Elections législatives: Le PJD sauve les meubles",
+          "url": "https://www.leconomiste.com/elections-legislatives-le-pjd-sauve-les-meubles/",
           "lang": "fr",
-          "published_at": "2026-09-26T10:27:00+00:00",
+          "published_at": "2026-09-26T15:09:48+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20260926-015",
-      "headline_en": "2026 elections: 59 suspected cases of vote-buying and 279 cases of voter coercion identified",
+      "id": "mo-20260926-016",
+      "headline_en": "2026 elections: 59 suspected cases of vote-buying and 279 cases of voter intimidation recorded",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "central",
@@ -1435,11 +1388,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T23:00:58+00:00",
-      "salience": 0.585,
+      "salience": 0.584,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.3857,
+        "recency": 0.3809,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1472,8 +1425,45 @@
       "posts": []
     },
     {
+      "id": "mo-20260926-154",
+      "headline_en": "BAM indicators: Foreign exchange reserves reach 503 MMDH",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T10:27:00+00:00",
+      "salience": 0.5572,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.786,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "L'Économiste",
+          "newsroom": "leconomiste",
+          "alignment": "independent",
+          "title": "Indicateurs BAM : les réserves de change atteignent 503 MMDH",
+          "url": "https://www.leconomiste.com/flash-infos/indicateurs-bam-les-reserves-de-change-atteignent-503-mmdh/",
+          "lang": "fr",
+          "published_at": "2026-09-26T10:27:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
       "id": "mo-20260926-019",
-      "headline_en": "ONCF partners with Germany to improve the performance of Morocco’s rail network",
+      "headline_en": "ONCF partners with German firm DB Systemtechnik to improve Moroccan rail performance",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
@@ -1482,11 +1472,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T16:25:00+00:00",
-      "salience": 0.5766,
+      "salience": 0.5743,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.9441,
+        "recency": 0.9324,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -1520,8 +1510,45 @@
       "posts": []
     },
     {
+      "id": "mo-20260926-054",
+      "headline_en": "Complaints about election results in Chefchaouen",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T14:25:31+00:00",
+      "salience": 0.5855,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9276,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/09/vote-2026-election-1.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "طعون في نتائج الانتخابات بشفشاون‬",
+          "url": "https://www.hespress.com/%d8%b7%d8%b9%d9%88%d9%86-%d9%81%d9%8a-%d9%86%d8%aa%d8%a7%d8%a6%d8%ac-%d8%a7%d9%84%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8%d8%a7%d8%aa-%d8%a8%d8%b4%d9%81%d8%b4%d8%a7%d9%88%d9%86-1813806.html",
+          "lang": "ar",
+          "published_at": "2026-09-26T14:25:31+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
       "id": "mo-20260926-009",
-      "headline_en": "Nasser Bourita: Morocco will continue to work for a solution preserving the legitimate rights of the Palestinian people",
+      "headline_en": "Nasser Bourita: Morocco will continue to work for a solution preserving legitimate rights of the Palestinian people",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "central",
@@ -1530,11 +1557,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T09:38:36+00:00",
-      "salience": 0.5873,
+      "salience": 0.5863,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.3972,
+        "recency": 0.3923,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1568,7 +1595,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-123",
+      "id": "mo-20260926-125",
       "headline_en": "Morocco-US military cooperation: Joint exercise 'Mantlet 2026' ends near Al Wahda Dam",
       "summary_en": "",
       "topic": "politics",
@@ -1578,11 +1605,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T13:15:06+00:00",
-      "salience": 0.5789,
+      "salience": 0.5767,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8944,
+        "recency": 0.8833,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1605,196 +1632,37 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-018",
-      "headline_en": "Benkirane: PJD will not join a government led by PAM",
+      "id": "mo-20260926-033",
+      "headline_en": "2026 elections: European delegation urges Moroccan expatriates to vote",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-09-24T17:26:00+00:00",
-      "salience": 0.5832,
-      "components": {
-        "attention_mass": 0.2696,
-        "alignment_entropy": 1.0,
-        "recency": 0.3767,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "diaspora",
-        "palace_close"
-      ],
-      "image_url": "https://static.yabiladi.com/files/articles/yabiladi.bc5dddda50d5477bb93ec4c9a935070920260924182310.webp",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "L’œil de Gueddar. Benkirane au PAM: circulez, il n’y a rien à négocier",
-          "url": "https://fr.le360.ma/medias/loeil-de-gueddar-benkirane-au-pam-circulez-il-ny-a-rien-a-negocier_4XQL2EPLENHVFNULPBGI7RR5GE/",
-          "lang": "fr",
-          "published_at": "2026-09-25T16:30:00+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Yabiladi",
-          "newsroom": "yabiladi",
-          "alignment": "diaspora",
-          "title": "Benkirane : Le PJD ne participera pas à un gouvernement dirigé par le PAM",
-          "url": "https://www.yabiladi.com/articles/details/203633/benkirane-participera-gouvernement-dirige.html",
-          "lang": "fr",
-          "published_at": "2026-09-24T17:26:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20260926-048",
-      "headline_en": "Accessibility barriers hinder participation of people with disabilities",
-      "summary_en": "",
-      "topic": "society",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
       "day_n": 1,
-      "first_published": "2026-09-26T08:10:11+00:00",
-      "salience": 0.5447,
+      "first_published": "2026-09-26T12:00:09+00:00",
+      "salience": 0.5677,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7237,
+        "recency": 0.8385,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/09/vote-elections.jpg",
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/09/Vote2026.jpg",
       "articles": [
         {
           "source_name": "Hespress",
           "newsroom": "hespress",
           "alignment": "independent",
-          "title": "الولوجيات تعيق مشاركة ذوي الإعاقة",
-          "url": "https://www.hespress.com/%d8%a7%d9%84%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7%d8%aa-%d8%aa%d8%b9%d9%8a%d9%82-%d9%85%d8%b4%d8%a7%d8%b1%d9%83%d8%a9-%d8%b0%d9%88%d9%8a-%d8%a7%d9%84%d8%a5%d8%b9%d8%a7%d9%82%d8%a9-1813380.html",
+          "title": "انتخابات 2026 .. وفد أوروبي يدعو إلى تصويت الجالية المغربية في الخارج",
+          "url": "https://www.hespress.com/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8%d8%a7%d8%aa-2026-%d9%88%d9%81%d8%af-%d8%a3%d9%88%d8%b1%d9%88%d8%a8%d9%8a-%d9%8a%d8%af%d8%b9%d9%88-%d8%a5%d9%84%d9%89-%d8%aa%d8%b5%d9%88%d9%8a%d8%aa-%d8%a7%d9%84-1813818.html",
           "lang": "ar",
-          "published_at": "2026-09-26T08:10:11+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20260926-054",
-      "headline_en": "Complaints about election results in Chefchaouen",
-      "summary_en": "Five parties challenge election results in Chefchaouen, citing irregularities and demanding investigation.",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T14:25:31+00:00",
-      "salience": 0.5878,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.9392,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/09/vote-2026-election-1.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "طعون في نتائج الانتخابات بشفشاون‬",
-          "url": "https://www.hespress.com/%d8%b7%d8%b9%d9%88%d9%86-%d9%81%d9%8a-%d9%86%d8%aa%d8%a7%d8%a6%d8%ac-%d8%a7%d9%84%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8%d8%a7%d8%aa-%d8%a8%d8%b4%d9%81%d8%b4%d8%a7%d9%88%d9%86-1813806.html",
-          "lang": "ar",
-          "published_at": "2026-09-26T14:25:31+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20260926-032",
-      "headline_en": "Lavrov and Bourita discuss in New York",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T12:31:32+00:00",
-      "salience": 0.5735,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.8677,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/09/nasser-bourita-lavrov.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "لافروف وبوريطة يتباحثان بنيويورك",
-          "url": "https://www.hespress.com/%d9%84%d8%a7%d9%81%d8%b1%d9%88%d9%81-%d9%88%d8%a8%d9%88%d8%b1%d9%8a%d8%b7%d8%a9-%d9%8a%d8%aa%d8%a8%d8%a7%d8%ad%d8%ab%d8%a7%d9%86-%d8%a8%d9%86%d9%8a%d9%88%d9%8a%d9%88%d8%b1%d9%83-1813860.html",
-          "lang": "ar",
-          "published_at": "2026-09-26T12:31:32+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20260926-070",
-      "headline_en": "Nasser Bourita: The 81st session of the UN General Assembly provided an opportunity to strengthen international support for Moroccan Sahara",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T12:47:34+00:00",
-      "salience": 0.5755,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.8774,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": "https://static.snrtnews.com/sites/default/files/2026/09/24/Bourita.jpg",
-      "articles": [
-        {
-          "source_name": "SNRT News",
-          "newsroom": "snrt",
-          "alignment": "state",
-          "title": "ناصر بوريطة : الدورة الـ81 للجمعية العامة للأمم المتحدة شكلت مناسبة لتعزيز الدينامية الدولية الداعمة لمغربية الصحراء",
-          "url": "https://snrtnews.com/article/159290",
-          "lang": "ar",
-          "published_at": "2026-09-26T12:47:34+00:00",
+          "published_at": "2026-09-26T12:00:09+00:00",
           "is_lead": true
         }
       ],
@@ -1811,11 +1679,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T08:00:18+00:00",
-      "salience": 0.5437,
+      "salience": 0.542,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7187,
+        "recency": 0.7099,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1838,7 +1706,203 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-088",
+      "id": "mo-20260926-048",
+      "headline_en": "Accessibility barriers hinder participation of people with disabilities",
+      "summary_en": "",
+      "topic": "society",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T08:10:11+00:00",
+      "salience": 0.5429,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7147,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/09/vote-elections.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "الولوجيات تعيق مشاركة ذوي الإعاقة",
+          "url": "https://www.hespress.com/%d8%a7%d9%84%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7%d8%aa-%d8%aa%d8%b9%d9%8a%d9%82-%d9%85%d8%b4%d8%a7%d8%b1%d9%83%d8%a9-%d8%b0%d9%88%d9%8a-%d8%a7%d9%84%d8%a5%d8%b9%d8%a7%d9%82%d8%a9-1813380.html",
+          "lang": "ar",
+          "published_at": "2026-09-26T08:10:11+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20260926-031",
+      "headline_en": "Al-Mustaqim: Election results return the Justice and Development Party to its rightful electoral position",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T14:00:05+00:00",
+      "salience": 0.5823,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9113,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/09/PJD-conseil-national2.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "المعتصم: نتائج الاقتراع تعيد حزب العدالة والتنمية إلى الموقع الانتخابي المستحق",
+          "url": "https://www.hespress.com/%d8%a7%d9%84%d9%85%d8%b9%d8%aa%d8%b5%d9%85-%d9%86%d8%aa%d8%a7%d8%a6%d8%ac-%d8%a7%d9%84%d8%a7%d9%82%d8%aa%d8%b1%d8%a7%d8%b9-%d8%aa%d8%b9%d9%8a%d8%af-%d8%ad%d8%b2%d8%a8-%d8%a7%d9%84%d8%b9%d8%af%d8%a7-1813897.html",
+          "lang": "ar",
+          "published_at": "2026-09-26T14:00:05+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20260926-070",
+      "headline_en": "Nasser Bourita: The 81st session of the UN General Assembly provided an opportunity to strengthen international support for Moroccan Sahara",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T12:47:34+00:00",
+      "salience": 0.5733,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8666,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": "https://static.snrtnews.com/sites/default/files/2026/09/24/Bourita.jpg",
+      "articles": [
+        {
+          "source_name": "SNRT News",
+          "newsroom": "snrt",
+          "alignment": "state",
+          "title": "ناصر بوريطة : الدورة الـ81 للجمعية العامة للأمم المتحدة شكلت مناسبة لتعزيز الدينامية الدولية الداعمة لمغربية الصحراء",
+          "url": "https://snrtnews.com/article/159290",
+          "lang": "ar",
+          "published_at": "2026-09-26T12:47:34+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20260926-032",
+      "headline_en": "Lavrov and Bourita discuss in New York",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T12:31:32+00:00",
+      "salience": 0.5714,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.857,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/09/nasser-bourita-lavrov.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "لافروف وبوريطة يتباحثان بنيويورك",
+          "url": "https://www.hespress.com/%d9%84%d8%a7%d9%81%d8%b1%d9%88%d9%81-%d9%88%d8%a8%d9%88%d8%b1%d9%8a%d8%b7%d8%a9-%d9%8a%d8%aa%d8%a8%d8%a7%d8%ad%d8%ab%d8%a7%d9%86-%d8%a8%d9%86%d9%8a%d9%88%d9%8a%d9%88%d8%b1%d9%83-1813860.html",
+          "lang": "ar",
+          "published_at": "2026-09-26T12:31:32+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20260926-015",
+      "headline_en": "Morocco and United States strengthen defense ties during US Congress visit",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-09-24T16:36:38+00:00",
+      "salience": 0.5365,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": 1.0,
+        "recency": 0.1434,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "diaspora",
+        "state"
+      ],
+      "image_url": "https://static.snrtnews.com/sites/default/files/2021/10/07/loudyi-1633630205.jpg",
+      "articles": [
+        {
+          "source_name": "Yabiladi",
+          "newsroom": "yabiladi",
+          "alignment": "diaspora",
+          "title": "Morocco and United States strengthen defense ties during US Congress visit",
+          "url": "https://en.yabiladi.com/articles/details/203639/morocco-united-states-strengthen-defense.html",
+          "lang": "fr",
+          "published_at": "2026-09-24T17:36:47+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "SNRT News",
+          "newsroom": "snrt",
+          "alignment": "state",
+          "title": "تنفيذا للتعليمات الملكية السامية، لوديي يستقبل وفدا من الكونغرس الأمريكي برئاسة براين ماست",
+          "url": "https://snrtnews.com/article/159153",
+          "lang": "ar",
+          "published_at": "2026-09-24T16:36:38+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20260926-089",
       "headline_en": "Legislative elections: PPS delays its position",
       "summary_en": "",
       "topic": "politics",
@@ -1848,11 +1912,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T10:30:38+00:00",
-      "salience": 0.5596,
+      "salience": 0.5576,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7978,
+        "recency": 0.788,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1885,11 +1949,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T09:38:17+00:00",
-      "salience": 0.5539,
+      "salience": 0.552,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7694,
+        "recency": 0.7598,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1912,7 +1976,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-152",
+      "id": "mo-20260926-157",
       "headline_en": "Morocco/UK: 'We want to stop European protectionism'",
       "summary_en": "",
       "topic": "politics",
@@ -1922,11 +1986,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T02:42:17+00:00",
-      "salience": 0.5153,
+      "salience": 0.5138,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5763,
+        "recency": 0.5692,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1959,11 +2023,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T03:18:22+00:00",
-      "salience": 0.5182,
+      "salience": 0.5167,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5909,
+        "recency": 0.5836,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1986,128 +2050,6 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-021",
-      "headline_en": "Sahel countries praise the King's insight",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-25T21:50:52+00:00",
-      "salience": 0.497,
-      "components": {
-        "attention_mass": 0.2696,
-        "alignment_entropy": 1.0,
-        "recency": 0.5461,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent",
-        "state"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/09/bourita.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "دول الساحل تشيد ببصيرة الملك",
-          "url": "https://www.hespress.com/%d8%af%d9%88%d9%84-%d8%a7%d9%84%d8%b3%d8%a7%d8%ad%d9%84-%d8%aa%d8%b4%d9%8a%d8%af-%d8%a8%d8%a8%d8%b5%d9%8a%d8%b1%d8%a9-%d8%a7%d9%84%d9%85%d9%84%d9%83-1813652.html",
-          "lang": "ar",
-          "published_at": "2026-09-26T01:24:37+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "SNRT News",
-          "newsroom": "snrt",
-          "alignment": "state",
-          "title": "دول الساحل تشيد بالإجماع بالرؤية المتبصرة لجلالة الملك لتنمية المنطقة",
-          "url": "https://snrtnews.com/ar/article/159263",
-          "lang": "ar",
-          "published_at": "2026-09-25T22:13:50+00:00",
-          "is_lead": false
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20260926-035",
-      "headline_en": "Justice and Development and the Left outline a fierce opposition to the 'World Cup government'",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T10:00:51+00:00",
-      "salience": 0.5563,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.7815,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2024/11/parlement-parties-opposition-1.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "\"العدالة والتنمية واليسار\" يرسمان ملامح معارضة شرسة لـ\"حكومة المونديال\"",
-          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%b9%d8%af%d8%a7%d9%84%d8%a9-%d9%88%d8%a7%d9%84%d8%aa%d9%86%d9%85%d9%8a%d8%a9-%d9%88%d8%a7%d9%84%d9%8a%d8%b3%d8%a7%d8%b1-%d9%8a%d8%b1%d8%b3%d9%85%d8%a7%d9%86-%d9%85%d9%84%d8%a7%d9%85-1813391.html",
-          "lang": "ar",
-          "published_at": "2026-09-26T10:00:51+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20260926-065",
-      "headline_en": "Morocco calls in New York for more appropriate international cooperation for the needs of middle-income countries",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T06:01:35+00:00",
-      "salience": 0.5324,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.6619,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": "https://static.snrtnews.com/sites/default/files/2025/10/17/nasser-1760706851.jpg",
-      "articles": [
-        {
-          "source_name": "SNRT News",
-          "newsroom": "snrt",
-          "alignment": "state",
-          "title": "المغرب يدعو بنيويورك إلى تعاون دولي أكثر ملاءمة لاحتياجات البلدان متوسطة الدخل",
-          "url": "https://snrtnews.com/article/159276",
-          "lang": "ar",
-          "published_at": "2026-09-26T06:01:35+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
       "id": "mo-20260926-049",
       "headline_en": "Protests in Morocco show solidarity with Palestine",
       "summary_en": "",
@@ -2118,11 +2060,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T22:39:29+00:00",
-      "salience": 0.4974,
+      "salience": 0.4962,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4869,
+        "recency": 0.4809,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2145,6 +2087,43 @@
       "posts": []
     },
     {
+      "id": "mo-20260926-065",
+      "headline_en": "Morocco calls in New York for more appropriate international cooperation for the needs of middle-income countries",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T06:01:35+00:00",
+      "salience": 0.5307,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.6537,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": "https://static.snrtnews.com/sites/default/files/2025/10/17/nasser-1760706851.jpg",
+      "articles": [
+        {
+          "source_name": "SNRT News",
+          "newsroom": "snrt",
+          "alignment": "state",
+          "title": "المغرب يدعو بنيويورك إلى تعاون دولي أكثر ملاءمة لاحتياجات البلدان متوسطة الدخل",
+          "url": "https://snrtnews.com/article/159276",
+          "lang": "ar",
+          "published_at": "2026-09-26T06:01:35+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
       "id": "mo-20260926-067",
       "headline_en": "New York: Bourita highlights Morocco's approach to enhancing African leadership in crisis prevention and promoting peace",
       "summary_en": "",
@@ -2155,11 +2134,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T05:36:30+00:00",
-      "salience": 0.5301,
+      "salience": 0.5285,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6504,
+        "recency": 0.6424,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2182,7 +2161,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-127",
+      "id": "mo-20260926-128",
       "headline_en": "Morocco-US military cooperation: Joint drone training organized in Agadir",
       "summary_en": "",
       "topic": "politics",
@@ -2192,11 +2171,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T09:30:00+00:00",
-      "salience": 0.553,
+      "salience": 0.5511,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7649,
+        "recency": 0.7555,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2219,37 +2198,37 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-124",
-      "headline_en": "Salé: investigation opened after presumed attack on a PAM MP",
+      "id": "mo-20260926-035",
+      "headline_en": "Justice and Development and the Left outline a fierce opposition to the 'World Cup government'",
       "summary_en": "",
-      "topic": "crime, law and justice",
+      "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-09-25T21:52:33+00:00",
-      "salience": 0.4943,
+      "first_published": "2026-09-26T10:00:51+00:00",
+      "salience": 0.5544,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4713,
+        "recency": 0.7718,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
-        "palace_close"
+        "independent"
       ],
-      "image_url": "https://fr.le360.ma/resizer/v2/SRS65IC2PFEBFCABVLXWDYMMZI.JPG?auth=7f557855655797ccf9694c02ddbe278903ba9504c81d017b98404d6c7486d2e9&smart=true&width=3840&height=2160",
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2024/11/parlement-parties-opposition-1.jpg",
       "articles": [
         {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Salé: une enquête ouverte après l’agression présumée d’un député du PAM",
-          "url": "https://fr.le360.ma/societe/sale-une-enquete-ouverte-apres-lagression-presumee-dun-depute-du-pam_SFA7XLHCVJFUNG2AFR77R3AETI/",
-          "lang": "fr",
-          "published_at": "2026-09-25T21:52:33+00:00",
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "\"العدالة والتنمية واليسار\" يرسمان ملامح معارضة شرسة لـ\"حكومة المونديال\"",
+          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%b9%d8%af%d8%a7%d9%84%d8%a9-%d9%88%d8%a7%d9%84%d8%aa%d9%86%d9%85%d9%8a%d8%a9-%d9%88%d8%a7%d9%84%d9%8a%d8%b3%d8%a7%d8%b1-%d9%8a%d8%b1%d8%b3%d9%85%d8%a7%d9%86-%d9%85%d9%84%d8%a7%d9%85-1813391.html",
+          "lang": "ar",
+          "published_at": "2026-09-26T10:00:51+00:00",
           "is_lead": true
         }
       ],
@@ -2257,7 +2236,7 @@
     },
     {
       "id": "mo-20260926-013",
-      "headline_en": "Mali reaffirms its support for Moroccan sovereignty over the Sahara",
+      "headline_en": "Mali reaffirms support for Moroccan sovereignty over Sahara",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "central",
@@ -2266,11 +2245,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T16:39:03+00:00",
-      "salience": 0.5367,
+      "salience": 0.5364,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.1446,
+        "recency": 0.1428,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2304,7 +2283,92 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-129",
+      "id": "mo-20260926-020",
+      "headline_en": "Sahel countries praise the King's insight",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-25T21:50:52+00:00",
+      "salience": 0.4957,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": 1.0,
+        "recency": 0.5393,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent",
+        "state"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/09/bourita.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "دول الساحل تشيد ببصيرة الملك",
+          "url": "https://www.hespress.com/%d8%af%d9%88%d9%84-%d8%a7%d9%84%d8%b3%d8%a7%d8%ad%d9%84-%d8%aa%d8%b4%d9%8a%d8%af-%d8%a8%d8%a8%d8%b5%d9%8a%d8%b1%d8%a9-%d8%a7%d9%84%d9%85%d9%84%d9%83-1813652.html",
+          "lang": "ar",
+          "published_at": "2026-09-26T01:24:37+00:00",
+          "is_lead": true
+        },
+        {
+          "source_name": "SNRT News",
+          "newsroom": "snrt",
+          "alignment": "state",
+          "title": "دول الساحل تشيد بالإجماع بالرؤية المتبصرة لجلالة الملك لتنمية المنطقة",
+          "url": "https://snrtnews.com/ar/article/159263",
+          "lang": "ar",
+          "published_at": "2026-09-25T22:13:50+00:00",
+          "is_lead": false
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20260926-126",
+      "headline_en": "Salé: investigation opened after presumed attack on a PAM MP",
+      "summary_en": "",
+      "topic": "crime, law and justice",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-25T21:52:33+00:00",
+      "salience": 0.4931,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4655,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/SRS65IC2PFEBFCABVLXWDYMMZI.JPG?auth=7f557855655797ccf9694c02ddbe278903ba9504c81d017b98404d6c7486d2e9&smart=true&width=3840&height=2160",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "Salé: une enquête ouverte après l’agression présumée d’un député du PAM",
+          "url": "https://fr.le360.ma/societe/sale-une-enquete-ouverte-apres-lagression-presumee-dun-depute-du-pam_SFA7XLHCVJFUNG2AFR77R3AETI/",
+          "lang": "fr",
+          "published_at": "2026-09-25T21:52:33+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20260926-130",
       "headline_en": "Health: last-minute appointments and dismissals continue",
       "summary_en": "",
       "topic": "politics",
@@ -2314,11 +2378,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T21:21:15+00:00",
-      "salience": 0.4922,
+      "salience": 0.4911,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4611,
+        "recency": 0.4554,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2341,7 +2405,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-130",
+      "id": "mo-20260926-131",
       "headline_en": "Cabinet formation: PPS deems premature to comment on alliances before meeting its leadership bodies",
       "summary_en": "",
       "topic": "politics",
@@ -2351,11 +2415,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T21:15:10+00:00",
-      "salience": 0.4918,
+      "salience": 0.4907,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4592,
+        "recency": 0.4535,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2378,7 +2442,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-131",
+      "id": "mo-20260926-132",
       "headline_en": "PJD: leadership challenges Benkirane over government participation",
       "summary_en": "",
       "topic": "politics",
@@ -2388,11 +2452,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T21:09:08+00:00",
-      "salience": 0.4915,
+      "salience": 0.4903,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4573,
+        "recency": 0.4516,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2425,11 +2489,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T21:05:42+00:00",
-      "salience": 0.4912,
+      "salience": 0.4901,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4562,
+        "recency": 0.4506,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2452,7 +2516,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-027",
+      "id": "mo-20260926-026",
       "headline_en": "After the AU, Russia contradicts Algeria's version on the Sahara",
       "summary_en": "",
       "topic": "politics",
@@ -2462,11 +2526,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T20:33:00+00:00",
-      "salience": 0.4892,
+      "salience": 0.4881,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4462,
+        "recency": 0.4407,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2489,8 +2553,8 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-016",
-      "headline_en": "Tindouf camps: the UN warns of worsening humanitarian conditions",
+      "id": "mo-20260926-017",
+      "headline_en": "UN warns of worsening humanitarian conditions in Tindouf camps",
       "summary_en": "",
       "topic": "human interest",
       "beat_relevance": "central",
@@ -2499,11 +2563,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T17:22:31+00:00",
-      "salience": 0.4864,
+      "salience": 0.4854,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4322,
+        "recency": 0.4269,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2536,7 +2600,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-097",
+      "id": "mo-20260926-098",
       "headline_en": "2026 Legislative Elections: Interior ministry freezes counters",
       "summary_en": "",
       "topic": "politics",
@@ -2546,11 +2610,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T19:28:37+00:00",
-      "salience": 0.4853,
+      "salience": 0.4842,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4265,
+        "recency": 0.4212,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2573,7 +2637,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-134",
+      "id": "mo-20260926-135",
       "headline_en": "2026 legislative elections: Istiqlal declines, its historic strongholds waver",
       "summary_en": "",
       "topic": "politics",
@@ -2583,11 +2647,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T19:20:39+00:00",
-      "salience": 0.4848,
+      "salience": 0.4838,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4241,
+        "recency": 0.4189,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2610,7 +2674,44 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-098",
+      "id": "mo-20260926-073",
+      "headline_en": "After the elections: What are the key constitutional steps to form the government?",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-25T18:00:33+00:00",
+      "salience": 0.4792,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3962,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": "https://static.snrtnews.com/sites/default/files/2021/03/22/parlemment%20%20copie.jpg",
+      "articles": [
+        {
+          "source_name": "SNRT News",
+          "newsroom": "snrt",
+          "alignment": "state",
+          "title": "بعد الانتخابات .. ما أبرز المحطات الدستورية لتشكيل الحكومة؟",
+          "url": "https://snrtnews.com/article/159165",
+          "lang": "ar",
+          "published_at": "2026-09-25T18:00:33+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20260926-099",
       "headline_en": "Ceuta: Videos confirm violence by Spanish soldiers against Moroccan migrants",
       "summary_en": "",
       "topic": "politics",
@@ -2620,11 +2721,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T18:00:41+00:00",
-      "salience": 0.4802,
+      "salience": 0.4792,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4012,
+        "recency": 0.3962,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2647,7 +2748,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-085",
+      "id": "mo-20260926-086",
       "headline_en": "For Jamaa Mouaatassim, \"the natural place for PJD is first position\"",
       "summary_en": "",
       "topic": "politics",
@@ -2657,11 +2758,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T15:40:05+00:00",
-      "salience": 0.4778,
+      "salience": 0.4754,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9891,
+        "recency": 0.9769,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2694,11 +2795,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T16:35:52+00:00",
-      "salience": 0.4756,
+      "salience": 0.4747,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3782,
+        "recency": 0.3736,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2721,7 +2822,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-092",
+      "id": "mo-20260926-093",
       "headline_en": "AfDB: Morocco among the most resilient economies in the SEMED",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2731,11 +2832,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T16:20:22+00:00",
-      "salience": 0.4748,
+      "salience": 0.4739,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3742,
+        "recency": 0.3696,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2758,7 +2859,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-099",
+      "id": "mo-20260926-100",
       "headline_en": "Legislative elections: PJD praises the election while contesting its rules",
       "summary_en": "",
       "topic": "politics",
@@ -2766,13 +2867,13 @@
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-09-25T16:00:21+00:00",
-      "salience": 0.4738,
+      "salience": 0.4729,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.369,
+        "recency": 0.3645,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2795,7 +2896,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-136",
+      "id": "mo-20260926-138",
       "headline_en": "Did Morocco vote against its own record?",
       "summary_en": "",
       "topic": "politics",
@@ -2805,11 +2906,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T15:45:00+00:00",
-      "salience": 0.473,
+      "salience": 0.4721,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3651,
+        "recency": 0.3606,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2832,7 +2933,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-095",
+      "id": "mo-20260926-096",
       "headline_en": "Ceuta: After Rabat's clarifications, Madrid accelerates legislative reform",
       "summary_en": "",
       "topic": "politics",
@@ -2842,11 +2943,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T15:20:02+00:00",
-      "salience": 0.4718,
+      "salience": 0.4709,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3588,
+        "recency": 0.3544,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2879,11 +2980,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T15:16:06+00:00",
-      "salience": 0.4716,
+      "salience": 0.4707,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3579,
+        "recency": 0.3534,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2906,111 +3007,37 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-151",
-      "headline_en": "Tangier Logistics Days: How AI is transforming logistics jobs",
+      "id": "mo-20260926-116",
+      "headline_en": "Indonesia and Morocco seek to strengthen their bilateral partnership",
       "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
+      "topic": "politics",
+      "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T14:34:00+00:00",
-      "salience": 0.4689,
+      "day_n": 2,
+      "first_published": "2026-09-25T14:18:12+00:00",
+      "salience": 0.4679,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9447,
+        "recency": 0.3395,
         "burst": 0.0,
-        "beat_affinity": 0.7
+        "beat_affinity": 1.0
       },
       "alignments": [
-        "independent"
+        "diaspora"
       ],
-      "image_url": null,
+      "image_url": "https://static.yabiladi.com/files/articles/yabiladi.2c2ddaf249396e87f8d1c3e4da1efc1a20260925154958.webp",
       "articles": [
         {
-          "source_name": "L'Économiste",
-          "newsroom": "leconomiste",
-          "alignment": "independent",
-          "title": "Tangier Logistics Days : comment l’IA transforme les métiers de la logistique",
-          "url": "https://www.leconomiste.com/flash-infos/tangier-logistics-days-comment-lia-transforme-les-metiers-de-la-logistique/",
+          "source_name": "Yabiladi",
+          "newsroom": "yabiladi",
+          "alignment": "diaspora",
+          "title": "L’Indonésie et le Maroc cherchent à renforcer leur partenariat bilatéral",
+          "url": "https://www.yabiladi.com/articles/details/203681",
           "lang": "fr",
-          "published_at": "2026-09-26T14:34:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20260926-148",
-      "headline_en": "Stock market: Touissit Mining leads gains, Cartier Saada among losers",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T14:31:11+00:00",
-      "salience": 0.4686,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.9429,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "L'Économiste",
-          "newsroom": "leconomiste",
-          "alignment": "independent",
-          "title": "Bourse : Minière Touissit en tête des hausses, Cartier Saada parmi les replis",
-          "url": "https://www.leconomiste.com/flash-infos/bourse-miniere-touissit-en-tete-des-hausses-cartier-saada-parmi-les-replis/",
-          "lang": "fr",
-          "published_at": "2026-09-26T14:31:11+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20260926-157",
-      "headline_en": "Stock market: Market cap exceeds 1,048 MMDH",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T14:30:35+00:00",
-      "salience": 0.4685,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.9425,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "L'Économiste",
-          "newsroom": "leconomiste",
-          "alignment": "independent",
-          "title": "Bourse : la capitalisation dépasse 1.048 MMDH",
-          "url": "https://www.leconomiste.com/flash-infos/bourse-la-capitalisation-depasse-1-048-mmdh/",
-          "lang": "fr",
-          "published_at": "2026-09-26T14:30:35+00:00",
+          "published_at": "2026-09-25T14:18:12+00:00",
           "is_lead": true
         }
       ],
@@ -3027,11 +3054,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T14:11:22+00:00",
-      "salience": 0.4684,
+      "salience": 0.4676,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3421,
+        "recency": 0.3379,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3054,68 +3081,81 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-115",
-      "headline_en": "Morocco: RSF denounces five years of pressure on journalists under Akhannouch",
+      "id": "mo-20260926-156",
+      "headline_en": "Tangier Logistics Days: How AI is transforming logistics jobs",
       "summary_en": "",
-      "topic": "crime, law and justice",
-      "beat_relevance": "central",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-09-25T14:01:00+00:00",
-      "salience": 0.4679,
+      "day_n": 1,
+      "first_published": "2026-09-26T14:34:00+00:00",
+      "salience": 0.4666,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3397,
+        "recency": 0.9331,
         "burst": 0.0,
-        "beat_affinity": 1.0
+        "beat_affinity": 0.7
       },
       "alignments": [
-        "diaspora"
+        "independent"
       ],
-      "image_url": "https://static.yabiladi.com/files/articles/yabiladi.252f2c1d5d8b3de5a5f32b5e814d4f7420260925130900.webp",
+      "image_url": null,
       "articles": [
         {
-          "source_name": "Yabiladi",
-          "newsroom": "yabiladi",
-          "alignment": "diaspora",
-          "title": "Maroc : RSF dénonce 5 années pressions sur les journalistes sous Akhannouch",
-          "url": "https://www.yabiladi.com/articles/details/203669",
+          "source_name": "L'Économiste",
+          "newsroom": "leconomiste",
+          "alignment": "independent",
+          "title": "Tangier Logistics Days : comment l’IA transforme les métiers de la logistique",
+          "url": "https://www.leconomiste.com/flash-infos/tangier-logistics-days-comment-lia-transforme-les-metiers-de-la-logistique/",
           "lang": "fr",
-          "published_at": "2026-09-25T14:01:00+00:00",
+          "published_at": "2026-09-26T14:34:00+00:00",
           "is_lead": true
         }
       ],
-      "posts": [
-        {
-          "id": "2103168415384969479",
-          "handle": "OmarRADI",
-          "author_name": "Omar Radi",
-          "alignment": "critical",
-          "gloss_en": "Omar Radi shares a RSF report on five major obstacles to journalism in Morocco over the past five years.",
-          "text": "Au Maroc, cinq ans sous tension : RSF revient sur cinq entraves majeures au journalisme au cours de la dernière légis https://t.co/3Z1i4BvFOe",
-          "lang": "fr",
-          "url": "https://twitter.com/OmarRADI/status/2103168415384969479",
-          "published_at": "2026-09-24T17:03:19+00:00",
-          "beat_relevance": "central",
-          "engagement": {
-            "likes": 36,
-            "reposts": 6,
-            "replies": 1,
-            "views": 3688
-          },
-          "thread_parts": 1,
-          "parts": [],
-          "variants": [],
-          "quoted": null,
-          "reply_to": null
-        }
-      ]
+      "posts": []
     },
     {
-      "id": "mo-20260926-100",
+      "id": "mo-20260926-152",
+      "headline_en": "Stock market: Touissit Mining leads gains, Cartier Saada among losers",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T14:31:47+00:00",
+      "salience": 0.4663,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9316,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "L'Économiste",
+          "newsroom": "leconomiste",
+          "alignment": "independent",
+          "title": "Bourse : Minière Touissit en tête des hausses, Cartier Saada parmi les replis",
+          "url": "https://www.leconomiste.com/flash-infos/bourse-miniere-touissit-en-tete-des-hausses-cartier-saada-parmi-les-replis/",
+          "lang": "fr",
+          "published_at": "2026-09-26T14:31:47+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20260926-101",
       "headline_en": "Faced with the migration crisis, the local government of Ceuta proposes a new reception camp near the prison",
       "summary_en": "",
       "topic": "politics",
@@ -3125,11 +3165,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T12:54:09+00:00",
-      "salience": 0.4649,
+      "salience": 0.4641,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3243,
+        "recency": 0.3203,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3152,7 +3192,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-086",
+      "id": "mo-20260926-087",
       "headline_en": "Between continuity and limited realignment, analysis of the legislative election results",
       "summary_en": "",
       "topic": "politics",
@@ -3162,11 +3202,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T13:52:54+00:00",
-      "salience": 0.4636,
+      "salience": 0.4614,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9182,
+        "recency": 0.9068,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3186,35 +3226,11 @@
           "is_lead": true
         }
       ],
-      "posts": [
-        {
-          "id": "2103459056941736335",
-          "handle": "Lahcenhaddad",
-          "author_name": "Lahcen Haddad",
-          "alignment": "palace_close",
-          "gloss_en": "Lahcen Haddad analyzes Morocco's election results, noting PAM's lead and the need for coalition-building amid shifting parliamentary arithmetic.",
-          "text": "Marruecos: el PAM gana, pero la nueva aritmética obliga a pactar Las elecciones reordenan Marruecos, pero no producen un vuelco total: El PAM queda primero con 97 escaños (24,6%; +10), lejos de los 198 para gobernar solo. El RNI cae de 102 a 66; el Istiqlal anuncia 66 (81 en 2021), pendiente de integración; el PJD remonta de 13 a 54, lejos de sus 125 en 2016. La antigua mayoría pasa de 270 a 229 escaños. PAM-RNI-Istiqlal sumaría 229; PAM-Istiqlal-PJD, 217. El Istiqlal será clave. Art. 47: el Rey nombra al jefe de Gobierno del partido primero. El desgaste gubernamental puede explicar parte de la caída del RNI, pero no es una causalidad demostrada. El CNDH registró usos electorales de símbolos religiosos y contenidos digitales, sin probar que impulsaran al PJD. Participación: 38,02% (38,08% citado después); votaron unos 6 millones de 15,8 millones inscritos. El próximo Gobierno afronta precios, empleo, educación, sanidad, desigualdades y el reto de recuperar la confianza. Más detalles en mi artículo publicado esta mañana en @le360es : https://t.co/aMprEA3Ha8",
-          "lang": "es",
-          "url": "https://twitter.com/Lahcenhaddad/status/2103459056941736335",
-          "published_at": "2026-09-25T12:18:14+00:00",
-          "beat_relevance": "central",
-          "engagement": {
-            "likes": 15,
-            "reposts": 2,
-            "replies": 4,
-            "views": 802
-          },
-          "thread_parts": 1,
-          "parts": [],
-          "variants": [],
-          "quoted": null,
-          "reply_to": null
-        }
-      ]
+      "posts": []
     },
     {
       "id": "mo-20260926-010",
-      "headline_en": "Abdelali Benamour, the economist who wanted to empower the Competition Council, has died",
+      "headline_en": "Death of Abdelali Benamour, economist who advocated for the independence of the Competition Council",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
@@ -3223,11 +3239,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T12:46:12+00:00",
-      "salience": 0.4616,
+      "salience": 0.4607,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.369,
+        "recency": 0.3644,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3261,7 +3277,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-093",
+      "id": "mo-20260926-094",
       "headline_en": "Advertising: Meta will apply VAT in Morocco from October",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3271,11 +3287,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T11:33:45+00:00",
-      "salience": 0.4613,
+      "salience": 0.4606,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3067,
+        "recency": 0.3029,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3298,7 +3314,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-102",
+      "id": "mo-20260926-103",
       "headline_en": "2026 legislative elections: abstention, a serious challenge for democracy, according to European observers",
       "summary_en": "",
       "topic": "politics",
@@ -3308,11 +3324,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T11:22:26+00:00",
-      "salience": 0.4609,
+      "salience": 0.4601,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3043,
+        "recency": 0.3005,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3335,8 +3351,8 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-020",
-      "headline_en": "Legislative elections: the losers, the winners, and what the abstention rate says about the divorce between Moroccans and the political class",
+      "id": "mo-20260926-141",
+      "headline_en": "Elections: the losers, the winners, and what the abstention rate says about the divorce between Moroccans and the political class",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "central",
@@ -3344,19 +3360,19 @@
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
-      "first_published": "2026-09-24T19:22:31+00:00",
-      "salience": 0.4608,
+      "first_published": "2026-09-25T11:20:04+00:00",
+      "salience": 0.46,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3038,
+        "recency": 0.3,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
         "palace_close"
       ],
-      "image_url": "https://fr.le360.ma/resizer/v2/4PXRY6AQZRAQDKXNBGGQCAAYHY.jpg?auth=cc2e53c5faba929436b6c35cf4e20e476c0405d6467612a92f66499ae4af898b&smart=true&width=1600&height=899",
+      "image_url": "https://fr.le360.ma/resizer/v2/RV4ATHQ6QVDZVDLKOAIK7DKSOM.jpg?auth=dba2974bcb0fcba7844de0fedb0379e9004445868f56460ee27d5706f4e9ea99&smart=true&width=4900&height=3267",
       "articles": [
         {
           "source_name": "Le360",
@@ -3366,23 +3382,74 @@
           "url": "https://fr.le360.ma/politique/legislatives-les-perdants-les-gagnants-et-ce-que-labstention-dit-du-divorce-entre-les-marocains-et_HHJJ3ZA4ENGAFA5BFTS6NH6WMI/",
           "lang": "fr",
           "published_at": "2026-09-25T11:20:04+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Élections: la débâcle d’anciens leaders, et l’émergence d’un électorat plus exigeant",
-          "url": "https://fr.le360.ma/politique/elections-la-debacle-danciens-leaders-et-lemergence-dun-electorat-plus-exigeant_GQ6MUIASSBC3TH5M4C4RAUUHKM/",
-          "lang": "fr",
-          "published_at": "2026-09-24T19:22:31+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20260926-125",
+      "id": "mo-20260926-120",
+      "headline_en": "Morocco: RSF denounces five years of pressure on journalists under Akhannouch",
+      "summary_en": "",
+      "topic": "crime, law and justice",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-09-25T11:07:00+00:00",
+      "salience": 0.4595,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2973,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "diaspora"
+      ],
+      "image_url": "https://static.yabiladi.com/files/articles/yabiladi.252f2c1d5d8b3de5a5f32b5e814d4f7420260925130900.webp",
+      "articles": [
+        {
+          "source_name": "Yabiladi",
+          "newsroom": "yabiladi",
+          "alignment": "diaspora",
+          "title": "Maroc : RSF dénonce 5 années pressions sur les journalistes sous Akhannouch",
+          "url": "https://www.yabiladi.com/articles/details/203669/maroc-denonce-pressions-persistantes-journalistes.html",
+          "lang": "fr",
+          "published_at": "2026-09-25T11:07:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": [
+        {
+          "id": "2103168415384969479",
+          "handle": "OmarRADI",
+          "author_name": "Omar Radi",
+          "alignment": "critical",
+          "gloss_en": "Omar Radi shares a RSF report on five major obstacles to journalism in Morocco over the past five years.",
+          "text": "Au Maroc, cinq ans sous tension : RSF revient sur cinq entraves majeures au journalisme au cours de la dernière légis https://t.co/3Z1i4BvFOe",
+          "lang": "fr",
+          "url": "https://twitter.com/OmarRADI/status/2103168415384969479",
+          "published_at": "2026-09-24T17:03:19+00:00",
+          "beat_relevance": "central",
+          "engagement": {
+            "likes": 36,
+            "reposts": 6,
+            "replies": 1,
+            "views": 3688
+          },
+          "thread_parts": 1,
+          "parts": [],
+          "variants": [],
+          "quoted": null,
+          "reply_to": null
+        }
+      ]
+    },
+    {
+      "id": "mo-20260926-127",
       "headline_en": "Future government: PJD to examine its choice of opposition on Saturday",
       "summary_en": "",
       "topic": "politics",
@@ -3392,11 +3459,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T13:30:24+00:00",
-      "salience": 0.4608,
+      "salience": 0.4585,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9039,
+        "recency": 0.8927,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3419,7 +3486,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-105",
+      "id": "mo-20260926-106",
       "headline_en": "2026 Elections: PJD calls an extraordinary session of its National Council",
       "summary_en": "",
       "topic": "politics",
@@ -3429,11 +3496,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T09:57:46+00:00",
-      "salience": 0.4574,
+      "salience": 0.4567,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2869,
+        "recency": 0.2833,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3456,7 +3523,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-094",
+      "id": "mo-20260926-095",
       "headline_en": "Listed real estate: Over 3 billion dirham in turnover in Q1-2026, shares down 7.3%",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3466,11 +3533,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T09:45:32+00:00",
-      "salience": 0.4569,
+      "salience": 0.4562,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2845,
+        "recency": 0.2809,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3503,11 +3570,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T09:40:37+00:00",
-      "salience": 0.4567,
+      "salience": 0.456,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2835,
+        "recency": 0.28,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3540,11 +3607,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T09:38:32+00:00",
-      "salience": 0.4566,
+      "salience": 0.4559,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2831,
+        "recency": 0.2796,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3712,11 +3779,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T09:38:34+00:00",
-      "salience": 0.4566,
+      "salience": 0.4559,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2831,
+        "recency": 0.2796,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3749,11 +3816,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T09:29:36+00:00",
-      "salience": 0.4563,
+      "salience": 0.4556,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2813,
+        "recency": 0.2778,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3776,7 +3843,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-026",
+      "id": "mo-20260926-025",
       "headline_en": "Managem: RNPG reaches 3.8 billion dirhams in the first half of 2026",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3786,11 +3853,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T12:34:49+00:00",
-      "salience": 0.456,
+      "salience": 0.4552,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.3409,
+        "recency": 0.3367,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3825,7 +3892,7 @@
     },
     {
       "id": "mo-20260926-011",
-      "headline_en": "Casablanca hosts The Bridge 2026, a business and investor event on October 17",
+      "headline_en": "Casablanca hosts The Bridge 2026, business and investor event on 17 October",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
@@ -3834,11 +3901,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T13:00:00+00:00",
-      "salience": 0.4546,
+      "salience": 0.4538,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.3339,
+        "recency": 0.3297,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3882,11 +3949,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T08:35:47+00:00",
-      "salience": 0.4542,
+      "salience": 0.4535,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.271,
+        "recency": 0.2677,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3909,6 +3976,43 @@
       "posts": []
     },
     {
+      "id": "mo-20260926-085",
+      "headline_en": "Middle East conflict – Nasser Bourita says the Kingdom condemns and rejects all irresponsible actions",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-09-25T08:08:55+00:00",
+      "salience": 0.4525,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2627,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": "https://static.snrtnews.com/sites/default/files/2022/04/15/jerusalem-1650053903.jpg",
+      "articles": [
+        {
+          "source_name": "SNRT News",
+          "newsroom": "snrt",
+          "alignment": "state",
+          "title": "نزاع الشرق الأوسط .. ناصر بوريطة يؤكد أن المملكة تدين وترفض كل تصرف غير مسؤول",
+          "url": "https://snrtnews.com/fr/article/70365",
+          "lang": "ar",
+          "published_at": "2026-09-25T08:08:55+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
       "id": "mo-20260926-081",
       "headline_en": "Morocco's foreign exchange reserves rise to 36.61 billion dirham",
       "summary_en": "",
@@ -3919,11 +4023,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T07:05:08+00:00",
-      "salience": 0.4509,
+      "salience": 0.4503,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2545,
+        "recency": 0.2513,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3946,7 +4050,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-087",
+      "id": "mo-20260926-088",
       "headline_en": "Universal Periodic Review: Morocco aims to move from recommendations to results",
       "summary_en": "",
       "topic": "politics",
@@ -3956,11 +4060,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T12:03:05+00:00",
-      "salience": 0.4501,
+      "salience": 0.448,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8507,
+        "recency": 0.8402,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3993,11 +4097,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T02:09:28+00:00",
-      "salience": 0.4414,
+      "salience": 0.4409,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2072,
+        "recency": 0.2047,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -4020,7 +4124,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-150",
+      "id": "mo-20260926-155",
       "headline_en": "Legislative elections: PJD intends to continue its work in opposition",
       "summary_en": "",
       "topic": "politics",
@@ -4030,11 +4134,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T10:31:00+00:00",
-      "salience": 0.4396,
+      "salience": 0.4376,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.798,
+        "recency": 0.7882,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4057,7 +4161,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-153",
+      "id": "mo-20260926-158",
       "headline_en": "Treasury: 4.5 MMDH of cash surpluses placed",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -4067,11 +4171,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T10:30:41+00:00",
-      "salience": 0.4396,
+      "salience": 0.4376,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7979,
+        "recency": 0.788,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4094,7 +4198,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-156",
+      "id": "mo-20260926-161",
       "headline_en": "Moroccan Cements: Heidelberg Materials Italia Cementi exits the capital",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -4104,11 +4208,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T10:29:00+00:00",
-      "salience": 0.4394,
+      "salience": 0.4374,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7969,
+        "recency": 0.7871,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4131,44 +4235,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-119",
-      "headline_en": "Spain rejects shared sovereignty with Morocco on Ceuta and Melilla",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-09-24T21:10:00+00:00",
-      "salience": 0.4337,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.1683,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "diaspora"
-      ],
-      "image_url": "https://static.yabiladi.com/files/articles/0948cef2c4e163d5e917c55402464ade20260924231016.webp",
-      "articles": [
-        {
-          "source_name": "Yabiladi",
-          "newsroom": "yabiladi",
-          "alignment": "diaspora",
-          "title": "L’Espagne rejette une souveraineté partagée avec le Maroc sur Ceuta et Melilla",
-          "url": "https://www.yabiladi.com/articles/details/203645/l-espagne-rejette-souverainete-partagee-avec.html",
-          "lang": "fr",
-          "published_at": "2026-09-24T21:10:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20260926-120",
+      "id": "mo-20260926-122",
       "headline_en": "The question of the Sahara on the agenda of the meeting between Massad Boulos and Ahmed Attaf",
       "summary_en": "",
       "topic": "politics",
@@ -4178,11 +4245,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T21:12:00+00:00",
-      "salience": 0.4337,
+      "salience": 0.4333,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1686,
+        "recency": 0.1665,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -4205,7 +4272,44 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-141",
+      "id": "mo-20260926-121",
+      "headline_en": "Spain rejects shared sovereignty with Morocco on Ceuta and Melilla",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-09-24T21:10:00+00:00",
+      "salience": 0.4332,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.1662,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "diaspora"
+      ],
+      "image_url": "https://static.yabiladi.com/files/articles/0948cef2c4e163d5e917c55402464ade20260924231016.webp",
+      "articles": [
+        {
+          "source_name": "Yabiladi",
+          "newsroom": "yabiladi",
+          "alignment": "diaspora",
+          "title": "L’Espagne rejette une souveraineté partagée avec le Maroc sur Ceuta et Melilla",
+          "url": "https://www.yabiladi.com/articles/details/203645/l-espagne-rejette-souverainete-partagee-avec.html",
+          "lang": "fr",
+          "published_at": "2026-09-24T21:10:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20260926-144",
       "headline_en": "Legislative elections: PAM wins its first seat in Sidi Slimane",
       "summary_en": "",
       "topic": "politics",
@@ -4215,11 +4319,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T20:41:32+00:00",
-      "salience": 0.433,
+      "salience": 0.4326,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.165,
+        "recency": 0.163,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -4242,7 +4346,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-142",
+      "id": "mo-20260926-145",
       "headline_en": "2026 elections: Major parties divide regional women's seats in the South",
       "summary_en": "",
       "topic": "politics",
@@ -4252,11 +4356,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T20:31:29+00:00",
-      "salience": 0.4328,
+      "salience": 0.4324,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1639,
+        "recency": 0.1619,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -4289,11 +4393,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T20:07:34+00:00",
-      "salience": 0.4322,
+      "salience": 0.4318,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1612,
+        "recency": 0.1592,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -4316,7 +4420,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-145",
+      "id": "mo-20260926-149",
       "headline_en": "Legislative elections: Who will be the next prime minister?",
       "summary_en": "",
       "topic": "politics",
@@ -4326,11 +4430,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T19:44:09+00:00",
-      "salience": 0.4317,
+      "salience": 0.4313,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1586,
+        "recency": 0.1566,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -4353,7 +4457,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-172",
+      "id": "mo-20260926-176",
       "headline_en": "Legislative elections: Voter turnout, the Achilles' heel",
       "summary_en": "",
       "topic": "politics",
@@ -4363,11 +4467,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T19:36:49+00:00",
-      "salience": 0.4316,
+      "salience": 0.4312,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1578,
+        "recency": 0.1558,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -4390,7 +4494,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-174",
+      "id": "mo-20260926-178",
       "headline_en": "Legislative elections in Marrakech: PAM resists, PJD returns...",
       "summary_en": "",
       "topic": "politics",
@@ -4400,11 +4504,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T19:37:19+00:00",
-      "salience": 0.4316,
+      "salience": 0.4312,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1578,
+        "recency": 0.1559,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -4427,7 +4531,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-144",
+      "id": "mo-20260926-147",
       "headline_en": "Morocco-US: The Kingdom establishes itself as a strategic trade partner and surpasses China",
       "summary_en": "",
       "topic": "politics",
@@ -4437,11 +4541,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T19:28:12+00:00",
-      "salience": 0.4314,
+      "salience": 0.431,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1568,
+        "recency": 0.1549,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -4465,43 +4569,6 @@
     },
     {
       "id": "mo-20260926-173",
-      "headline_en": "Legislative elections in Oriental: The same quartet in disarray",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-09-24T19:27:31+00:00",
-      "salience": 0.4314,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.1568,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "L'Économiste",
-          "newsroom": "leconomiste",
-          "alignment": "independent",
-          "title": "Élections législatives Oriental: Le même quatuor en désordre",
-          "url": "https://www.leconomiste.com/elections-legislatives-oriental-le-meme-quatuor-en-desordre/",
-          "lang": "fr",
-          "published_at": "2026-09-24T19:27:31+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20260926-169",
       "headline_en": "Legislative elections in Fes: PJD wins two seats, MP emerges as second force",
       "summary_en": "",
       "topic": "politics",
@@ -4511,11 +4578,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T19:26:52+00:00",
-      "salience": 0.4313,
+      "salience": 0.431,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1567,
+        "recency": 0.1548,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -4538,44 +4605,44 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-040",
-      "headline_en": "Rating: Morocco advances through tourism development",
+      "id": "mo-20260926-177",
+      "headline_en": "Legislative elections in Oriental: The same quartet in disarray",
       "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
+      "topic": "politics",
+      "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T09:12:45+00:00",
-      "salience": 0.4312,
+      "day_n": 2,
+      "first_published": "2026-09-24T19:27:31+00:00",
+      "salience": 0.431,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7558,
+        "recency": 0.1548,
         "burst": 0.0,
-        "beat_affinity": 0.7
+        "beat_affinity": 1.0
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/04/tourisme-1.jpg",
+      "image_url": null,
       "articles": [
         {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
+          "source_name": "L'Économiste",
+          "newsroom": "leconomiste",
           "alignment": "independent",
-          "title": "تصنيف: المغرب يتقدم بتطوير السياحة",
-          "url": "https://www.hespress.com/%d8%aa%d8%b5%d9%86%d9%8a%d9%81-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d9%8a%d8%aa%d9%82%d8%af%d9%85-%d8%a8%d8%aa%d8%b7%d9%88%d9%8a%d8%b1-%d8%a7%d9%84%d8%b3%d9%8a%d8%a7%d8%ad%d8%a9-1813504.html",
-          "lang": "ar",
-          "published_at": "2026-09-26T09:12:45+00:00",
+          "title": "Élections législatives Oriental: Le même quatuor en désordre",
+          "url": "https://www.leconomiste.com/elections-legislatives-oriental-le-meme-quatuor-en-desordre/",
+          "lang": "fr",
+          "published_at": "2026-09-24T19:27:31+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20260926-109",
+      "id": "mo-20260926-110",
       "headline_en": "From RNI's silence to PAM's celebration: Behind the scenes of the election night",
       "summary_en": "",
       "topic": "politics",
@@ -4585,11 +4652,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T19:20:42+00:00",
-      "salience": 0.4312,
+      "salience": 0.4308,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.156,
+        "recency": 0.1541,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -4612,8 +4679,8 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-041",
-      "headline_en": "Report: Accelerating credit and growth of 'cash' shape the monetary landscape in Morocco",
+      "id": "mo-20260926-040",
+      "headline_en": "Rating: Morocco advances through tourism development",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
@@ -4621,72 +4688,35 @@
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-09-26T09:00:37+00:00",
-      "salience": 0.4299,
+      "first_published": "2026-09-26T09:12:45+00:00",
+      "salience": 0.4293,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7495,
+        "recency": 0.7465,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/09/billet.jpg",
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/04/tourisme-1.jpg",
       "articles": [
         {
           "source_name": "Hespress",
           "newsroom": "hespress",
           "alignment": "independent",
-          "title": "تقرير: تسارع الائتمان ونمو \"الكاش\" يطبعان المشهد النقدي بالمغرب",
-          "url": "https://www.hespress.com/%d8%aa%d9%82%d8%b1%d9%8a%d8%b1-%d8%aa%d8%b3%d8%a7%d8%b1%d8%b9-%d8%a7%d9%84%d8%a7%d8%a6%d8%aa%d9%85%d8%a7%d9%86-%d9%88%d9%86%d9%85%d9%88-%d8%a7%d9%84%d9%83%d8%a7%d8%b4-%d9%8a%d8%b7%d8%a8%d8%b9-1811562.html",
+          "title": "تصنيف: المغرب يتقدم بتطوير السياحة",
+          "url": "https://www.hespress.com/%d8%aa%d8%b5%d9%86%d9%8a%d9%81-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d9%8a%d8%aa%d9%82%d8%af%d9%85-%d8%a8%d8%aa%d8%b7%d9%88%d9%8a%d8%b1-%d8%a7%d9%84%d8%b3%d9%8a%d8%a7%d8%ad%d8%a9-1813504.html",
           "lang": "ar",
-          "published_at": "2026-09-26T09:00:37+00:00",
+          "published_at": "2026-09-26T09:12:45+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20260926-128",
-      "headline_en": "Political advertising on Meta: What each party spent and what it gained",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T09:00:00+00:00",
-      "salience": 0.4298,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.7492,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/XGG46KLW5BG67O63CDU7P2FGWY.png?auth=c21a4e6607814d19fbf7b7dbff1b3f51f7a098494c2250b282ace04543e2cbe3&smart=true&width=1536&height=1024",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Publicité politique sur Meta: ce que chaque parti a dépensé et ce que ça lui a rapporté",
-          "url": "https://fr.le360.ma/politique/publicite-politique-sur-meta-ce-que-chaque-parti-a-depense-et-ce-que-ca-lui-a-rapporte_P6BYMM6LENGANOS4Z4ORVWHIMU/",
-          "lang": "fr",
-          "published_at": "2026-09-26T09:00:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20260926-110",
+      "id": "mo-20260926-111",
       "headline_en": "PPS suffers a poor defeat: A troubled evening for the progressives",
       "summary_en": "",
       "topic": "politics",
@@ -4696,11 +4726,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T17:58:05+00:00",
-      "salience": 0.4295,
+      "salience": 0.4291,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1473,
+        "recency": 0.1455,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -4723,45 +4753,8 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-122",
-      "headline_en": "Morocco and United States strengthen defense ties during US Congress visit",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-09-24T17:36:47+00:00",
-      "salience": 0.429,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.1452,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "diaspora"
-      ],
-      "image_url": "https://static.yabiladi.com/files/articles/yabiladi.7175d2a6315fb71a7bfadb9b20d5d21420260924190954.webp",
-      "articles": [
-        {
-          "source_name": "Yabiladi",
-          "newsroom": "yabiladi",
-          "alignment": "diaspora",
-          "title": "Morocco and United States strengthen defense ties during US Congress visit",
-          "url": "https://en.yabiladi.com/articles/details/203639/morocco-united-states-strengthen-defense.html",
-          "lang": "fr",
-          "published_at": "2026-09-24T17:36:47+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20260926-017",
-      "headline_en": "Fatima Zahra Mansouri: there are no red lines in terms of alliances",
+      "id": "mo-20260926-018",
+      "headline_en": "Fatima Zahra Mansouri: There are no red lines in terms of alliances",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "central",
@@ -4770,11 +4763,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T17:11:46+00:00",
-      "salience": 0.4288,
+      "salience": 0.4285,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1441,
+        "recency": 0.1423,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -4807,7 +4800,44 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-166",
+      "id": "mo-20260926-123",
+      "headline_en": "Benkirane: The PJD will not participate in a government led by the PAM",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-09-24T17:26:00+00:00",
+      "salience": 0.4285,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.1423,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "diaspora"
+      ],
+      "image_url": "https://static.yabiladi.com/files/articles/yabiladi.bc5dddda50d5477bb93ec4c9a935070920260924182310.webp",
+      "articles": [
+        {
+          "source_name": "Yabiladi",
+          "newsroom": "yabiladi",
+          "alignment": "diaspora",
+          "title": "Benkirane : Le PJD ne participera pas à un gouvernement dirigé par le PAM",
+          "url": "https://www.yabiladi.com/articles/details/203633/benkirane-participera-gouvernement-dirige.html",
+          "lang": "fr",
+          "published_at": "2026-09-24T17:26:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20260926-170",
       "headline_en": "2026 Legislative Elections: Akhannouch congratulates PAM",
       "summary_en": "",
       "topic": "politics",
@@ -4817,11 +4847,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T17:24:00+00:00",
-      "salience": 0.4288,
+      "salience": 0.4284,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1439,
+        "recency": 0.1421,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -4844,7 +4874,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-111",
+      "id": "mo-20260926-112",
       "headline_en": "[Reportage] From joy to a twist of fate, the long and flickering night of La Balance",
       "summary_en": "",
       "topic": "politics",
@@ -4854,11 +4884,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T17:11:27+00:00",
-      "salience": 0.4285,
+      "salience": 0.4282,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1426,
+        "recency": 0.1409,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -4881,6 +4911,80 @@
       "posts": []
     },
     {
+      "id": "mo-20260926-041",
+      "headline_en": "Report: Accelerating credit and growth of 'cash' shape the monetary landscape in Morocco",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T09:00:37+00:00",
+      "salience": 0.428,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7402,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/09/billet.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "تقرير: تسارع الائتمان ونمو \"الكاش\" يطبعان المشهد النقدي بالمغرب",
+          "url": "https://www.hespress.com/%d8%aa%d9%82%d8%b1%d9%8a%d8%b1-%d8%aa%d8%b3%d8%a7%d8%b1%d8%b9-%d8%a7%d9%84%d8%a7%d8%a6%d8%aa%d9%85%d8%a7%d9%86-%d9%88%d9%86%d9%85%d9%88-%d8%a7%d9%84%d9%83%d8%a7%d8%b4-%d9%8a%d8%b7%d8%a8%d8%b9-1811562.html",
+          "lang": "ar",
+          "published_at": "2026-09-26T09:00:37+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20260926-129",
+      "headline_en": "Political advertising on Meta: What each party spent and what it gained",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-26T09:00:00+00:00",
+      "salience": 0.428,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7399,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/XGG46KLW5BG67O63CDU7P2FGWY.png?auth=c21a4e6607814d19fbf7b7dbff1b3f51f7a098494c2250b282ace04543e2cbe3&smart=true&width=1536&height=1024",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "Publicité politique sur Meta: ce que chaque parti a dépensé et ce que ça lui a rapporté",
+          "url": "https://fr.le360.ma/politique/publicite-politique-sur-meta-ce-que-chaque-parti-a-depense-et-ce-que-ca-lui-a-rapporte_P6BYMM6LENGANOS4Z4ORVWHIMU/",
+          "lang": "fr",
+          "published_at": "2026-09-26T09:00:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
       "id": "mo-20260926-064",
       "headline_en": "2026 legislative elections... Belgian deputy: Election strengthens Morocco's cooperation prospects with its partners",
       "summary_en": "",
@@ -4891,11 +4995,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T16:44:05+00:00",
-      "salience": 0.428,
+      "salience": 0.4276,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1399,
+        "recency": 0.1382,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -4918,43 +5022,6 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-073",
-      "headline_en": "School absence and the \"Moussa\" system: Unions demand a comprehensive approach and the Ministry bets on digitalization",
-      "summary_en": "",
-      "topic": "education",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-09-24T16:39:12+00:00",
-      "salience": 0.4279,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.1395,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": "https://static.snrtnews.com/sites/default/files/2021/04/19/ecole%20ibno%20douraide%20-%20ecole%20publique%20-%20bic%20septembre%202018%20%28122%29%20copie.jpg",
-      "articles": [
-        {
-          "source_name": "SNRT News",
-          "newsroom": "snrt",
-          "alignment": "state",
-          "title": "الغياب المدرسي ومنظومة \"مسار\".. نقابات تطالب بمقاربة شمولية والوزارة تراهن على الرقمنة",
-          "url": "https://snrtnews.com/article/158978",
-          "lang": "ar",
-          "published_at": "2026-09-24T16:39:12+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
       "id": "mo-20260926-069",
       "headline_en": "Mansouri comments on leading the elections and reveals the party's priorities and the fate of its leadership",
       "summary_en": "",
@@ -4965,11 +5032,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T16:35:44+00:00",
-      "salience": 0.4278,
+      "salience": 0.4275,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1391,
+        "recency": 0.1374,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -4993,43 +5060,43 @@
     },
     {
       "id": "mo-20260926-072",
-      "headline_en": "In implementation of the King's instructions, Loudiyi receives a U.S. Congressional delegation led by Brian Mast",
+      "headline_en": "School absence and the \"Moussa\" system: Unions demand a comprehensive approach and the Ministry bets on digitalization",
       "summary_en": "",
-      "topic": "politics",
+      "topic": "education",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
-      "first_published": "2026-09-24T16:36:38+00:00",
-      "salience": 0.4278,
+      "first_published": "2026-09-24T16:39:12+00:00",
+      "salience": 0.4275,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1392,
+        "recency": 0.1377,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
         "state"
       ],
-      "image_url": "https://static.snrtnews.com/sites/default/files/2021/10/07/loudyi-1633630205.jpg",
+      "image_url": "https://static.snrtnews.com/sites/default/files/2021/04/19/ecole%20ibno%20douraide%20-%20ecole%20publique%20-%20bic%20septembre%202018%20%28122%29%20copie.jpg",
       "articles": [
         {
           "source_name": "SNRT News",
           "newsroom": "snrt",
           "alignment": "state",
-          "title": "تنفيذا للتعليمات الملكية السامية، لوديي يستقبل وفدا من الكونغرس الأمريكي برئاسة براين ماست",
-          "url": "https://snrtnews.com/article/159153",
+          "title": "الغياب المدرسي ومنظومة \"مسار\".. نقابات تطالب بمقاربة شمولية والوزارة تراهن على الرقمنة",
+          "url": "https://snrtnews.com/article/158978",
           "lang": "ar",
-          "published_at": "2026-09-24T16:36:38+00:00",
+          "published_at": "2026-09-24T16:39:12+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20260926-089",
+      "id": "mo-20260926-090",
       "headline_en": "2026 Legislative Elections: 14 outgoing ministers re-elected to Parliament",
       "summary_en": "",
       "topic": "politics",
@@ -5039,11 +5106,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T08:33:13+00:00",
-      "salience": 0.4271,
+      "salience": 0.4253,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7354,
+        "recency": 0.7263,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -5076,11 +5143,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T05:40:34+00:00",
-      "salience": 0.4105,
+      "salience": 0.4088,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6523,
+        "recency": 0.6442,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -5113,11 +5180,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T05:17:29+00:00",
-      "salience": 0.4084,
+      "salience": 0.4068,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6419,
+        "recency": 0.634,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -5150,11 +5217,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T05:00:02+00:00",
-      "salience": 0.4068,
+      "salience": 0.4053,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6342,
+        "recency": 0.6263,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -5187,11 +5254,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T04:00:24+00:00",
-      "salience": 0.4017,
+      "salience": 0.4002,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6084,
+        "recency": 0.6009,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -5224,11 +5291,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T03:00:06+00:00",
-      "salience": 0.3967,
+      "salience": 0.3953,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5835,
+        "recency": 0.5763,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -5251,7 +5318,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-154",
+      "id": "mo-20260926-159",
       "headline_en": "Low-carbon: CGEM shares its experience in Rwanda",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -5261,11 +5328,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T23:48:41+00:00",
-      "salience": 0.3822,
+      "salience": 0.3809,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5109,
+        "recency": 0.5045,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -5288,7 +5355,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-090",
+      "id": "mo-20260926-091",
       "headline_en": "In Casablanca, parliamentary renewal remains limited despite the arrival of 12 new deputies",
       "summary_en": "",
       "topic": "politics",
@@ -5298,11 +5365,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T23:00:02+00:00",
-      "salience": 0.3788,
+      "salience": 0.3776,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4939,
+        "recency": 0.4878,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -5325,7 +5392,81 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-022",
+      "id": "mo-20260926-153",
+      "headline_en": "Corporate gift: Orders fall by half",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-25T22:33:56+00:00",
+      "salience": 0.3758,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.479,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "L'Économiste",
+          "newsroom": "leconomiste",
+          "alignment": "independent",
+          "title": "Cadeau d'entreprise: Les commandes baissent de moitié",
+          "url": "https://www.leconomiste.com/cadeau-dentreprise-les-commandes-baissent-de-moitie/",
+          "lang": "fr",
+          "published_at": "2026-09-25T22:33:56+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20260926-092",
+      "headline_en": "Dawajine 2026: Moroccan poultry fair prepares to meet 2030 challenges",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-25T22:10:18+00:00",
+      "salience": 0.3742,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4712,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/09/dawajinee.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress FR",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "Dawajine 2026 : le salon avicole marocain se prépare à relever les défis de 2030",
+          "url": "https://fr.hespress.com/489930-dawajine-2026-le-salon-avicole-marocain-se-prepare-a-relever-les-defis-de-2030.html",
+          "lang": "fr",
+          "published_at": "2026-09-25T22:10:18+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20260926-021",
       "headline_en": "France: Saad Lamjarred sentenced in appeal to 10 years in prison",
       "summary_en": "",
       "topic": "crime, law and justice",
@@ -5335,11 +5476,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-09-26T13:29:35+00:00",
-      "salience": 0.3761,
+      "salience": 0.3737,
       "components": {
         "attention_mass": 0.4608,
         "alignment_entropy": 0.9183,
-        "recency": 0.9589,
+        "recency": 0.9471,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5383,43 +5524,6 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-091",
-      "headline_en": "Dawajine 2026: Moroccan poultry fair prepares to meet 2030 challenges",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-25T22:10:18+00:00",
-      "salience": 0.3754,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4771,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/09/dawajinee.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress FR",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "Dawajine 2026 : le salon avicole marocain se prépare à relever les défis de 2030",
-          "url": "https://fr.hespress.com/489930-dawajine-2026-le-salon-avicole-marocain-se-prepare-a-relever-les-defis-de-2030.html",
-          "lang": "fr",
-          "published_at": "2026-09-25T22:10:18+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
       "id": "mo-20260926-044",
       "headline_en": "OMODA and JAECOO expand in Morocco",
       "summary_en": "",
@@ -5430,11 +5534,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T21:11:39+00:00",
-      "salience": 0.3716,
+      "salience": 0.3705,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4581,
+        "recency": 0.4524,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -5467,11 +5571,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T21:08:41+00:00",
-      "salience": 0.3714,
+      "salience": 0.3703,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4571,
+        "recency": 0.4515,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -5494,7 +5598,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-117",
+      "id": "mo-20260926-118",
       "headline_en": "Why is electoral participation strong in Morocco's southern provinces?",
       "summary_en": "",
       "topic": "politics",
@@ -5504,11 +5608,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T19:46:00+00:00",
-      "salience": 0.3663,
+      "salience": 0.3653,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4316,
+        "recency": 0.4263,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -5531,7 +5635,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-133",
+      "id": "mo-20260926-134",
       "headline_en": "Web review. 2026 elections: Fatima Zahra Mansouri at the head of government? What the Web is saying",
       "summary_en": "",
       "topic": "politics",
@@ -5541,11 +5645,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T19:33:16+00:00",
-      "salience": 0.3656,
+      "salience": 0.3645,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4278,
+        "recency": 0.4225,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -5568,7 +5672,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-023",
+      "id": "mo-20260926-022",
       "headline_en": "Green color marks the opening of Casablanca stock exchange",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -5578,11 +5682,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T11:12:03+00:00",
-      "salience": 0.3608,
+      "salience": 0.3598,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.404,
+        "recency": 0.399,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -5615,7 +5719,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-029",
+      "id": "mo-20260926-028",
       "headline_en": "Bank Al-Maghrib extends the deadline for applications to its Economic and Financial Research Award",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -5625,11 +5729,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T15:16:00+00:00",
-      "salience": 0.3566,
+      "salience": 0.3556,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3828,
+        "recency": 0.378,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -5662,7 +5766,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-162",
+      "id": "mo-20260926-166",
       "headline_en": "Managem: operating profit jumps to 4.83 billion dirhams in the first half of 2026",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -5672,11 +5776,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T16:49:00+00:00",
-      "salience": 0.3563,
+      "salience": 0.3554,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3817,
+        "recency": 0.377,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -5700,6 +5804,43 @@
     },
     {
       "id": "mo-20260926-137",
+      "headline_en": "The eye of Gueddar. Benkirane at PAM: move along, there's nothing to negotiate",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-09-25T16:30:00+00:00",
+      "salience": 0.3544,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.372,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/LCGV2QDR6FA5HC5QPNUKOF6HEI.jpeg?auth=68d8543537fe64f0bdf5963a7df3580b7e2cd5051615c2b48940d96992ff2c18&smart=true&width=3840&height=2160",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "L’œil de Gueddar. Benkirane au PAM: circulez, il n’y a rien à négocier",
+          "url": "https://fr.le360.ma/medias/loeil-de-gueddar-benkirane-au-pam-circulez-il-ny-a-rien-a-negocier_4XQL2EPLENHVFNULPBGI7RR5GE/",
+          "lang": "fr",
+          "published_at": "2026-09-25T16:30:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20260926-139",
       "headline_en": "Elected as a deputy, Nabila Rmili keeps her mayoral seat in Casablanca",
       "summary_en": "",
       "topic": "politics",
@@ -5709,11 +5850,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T15:32:55+00:00",
-      "salience": 0.3524,
+      "salience": 0.3515,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3621,
+        "recency": 0.3576,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -5736,7 +5877,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-160",
+      "id": "mo-20260926-164",
       "headline_en": "Fes: Nights in tourist accommodation establishments up 7% by end of July",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -5746,11 +5887,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T15:02:00+00:00",
-      "salience": 0.3509,
+      "salience": 0.35,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3544,
+        "recency": 0.35,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -5773,44 +5914,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-116",
-      "headline_en": "Indonesia and Morocco seek to strengthen bilateral partnership",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-09-25T14:13:25+00:00",
-      "salience": 0.3485,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3426,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "diaspora"
-      ],
-      "image_url": "https://static.yabiladi.com/files/articles/yabiladi.2c2ddaf249396e87f8d1c3e4da1efc1a20260925154958.webp",
-      "articles": [
-        {
-          "source_name": "Yabiladi",
-          "newsroom": "yabiladi",
-          "alignment": "diaspora",
-          "title": "L’Indonésie et le Maroc cherchent à renforcer leur partenariat bilatéral",
-          "url": "https://www.yabiladi.com/articles/details/203681/indon-maroc-cherchent-renforcer-leur.html",
-          "lang": "fr",
-          "published_at": "2026-09-25T14:13:25+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20260926-138",
+      "id": "mo-20260926-140",
       "headline_en": "Ormuz at a standstill, Bab al-Mandeb under pressure: African agriculture reaps an alarming lack of fertilizers and sulfur",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -5820,11 +5924,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T14:03:25+00:00",
-      "salience": 0.348,
+      "salience": 0.3472,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3402,
+        "recency": 0.336,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -5847,7 +5951,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-164",
+      "id": "mo-20260926-168",
       "headline_en": "Deep-sea fishing: ten boats launched in Agadir",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -5857,11 +5961,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T13:08:38+00:00",
-      "salience": 0.3455,
+      "salience": 0.3447,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3275,
+        "recency": 0.3235,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -5884,7 +5988,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-101",
+      "id": "mo-20260926-102",
       "headline_en": "Legislative elections: citizens remind PAM of its promise to make small electricity bills free",
       "summary_en": "",
       "topic": "politics",
@@ -5894,11 +5998,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T12:39:33+00:00",
-      "salience": 0.3442,
+      "salience": 0.3434,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.321,
+        "recency": 0.317,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -5921,7 +6025,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-135",
+      "id": "mo-20260926-136",
       "headline_en": "F-16 and Rafale in the same sky: large joint Franco-Moroccan training in Vaucluse",
       "summary_en": "",
       "topic": "science and technology",
@@ -5931,11 +6035,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T12:15:13+00:00",
-      "salience": 0.3431,
+      "salience": 0.3423,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3156,
+        "recency": 0.3117,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -5958,7 +6062,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-158",
+      "id": "mo-20260926-162",
       "headline_en": "Attijariwafa Bank: potential for a 34.9% increase according to BKGR",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -5968,11 +6072,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T11:59:00+00:00",
-      "salience": 0.3424,
+      "salience": 0.3416,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3121,
+        "recency": 0.3082,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -5995,7 +6099,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-161",
+      "id": "mo-20260926-165",
       "headline_en": "Bank liquidity: the deficit eases, BAM forecasts 63.7 billion dirhams in advances",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -6005,11 +6109,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T11:59:00+00:00",
-      "salience": 0.3424,
+      "salience": 0.3416,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3121,
+        "recency": 0.3082,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6032,7 +6136,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-114",
+      "id": "mo-20260926-115",
       "headline_en": "Sanlam Morocco: Positive momentum observed as of June 30",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -6042,11 +6146,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T11:12:14+00:00",
-      "salience": 0.3404,
+      "salience": 0.3397,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3021,
+        "recency": 0.2984,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6069,7 +6173,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-159",
+      "id": "mo-20260926-163",
       "headline_en": "Industry: The chemicals sector creates its federation",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -6079,11 +6183,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T11:08:32+00:00",
-      "salience": 0.3403,
+      "salience": 0.3395,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3013,
+        "recency": 0.2976,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6116,11 +6220,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T11:00:02+00:00",
-      "salience": 0.3399,
+      "salience": 0.3392,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2996,
+        "recency": 0.2959,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6143,7 +6247,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-103",
+      "id": "mo-20260926-104",
       "headline_en": "Mohamed Chouki: “One should not minimize the scope of this RNI regression”",
       "summary_en": "",
       "topic": "politics",
@@ -6153,11 +6257,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T10:52:11+00:00",
-      "salience": 0.3396,
+      "salience": 0.3388,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2979,
+        "recency": 0.2942,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6190,11 +6294,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T10:20:30+00:00",
-      "salience": 0.3383,
+      "salience": 0.3376,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2914,
+        "recency": 0.2878,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6217,7 +6321,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-139",
+      "id": "mo-20260926-142",
       "headline_en": "Medicines: a first wave of price cuts expected for nearly 300 products",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -6227,11 +6331,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T10:18:52+00:00",
-      "salience": 0.3382,
+      "salience": 0.3375,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2911,
+        "recency": 0.2875,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6254,7 +6358,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-163",
+      "id": "mo-20260926-167",
       "headline_en": "TGCC: a cash management program capped at 500 million dirhams",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -6264,11 +6368,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T10:08:00+00:00",
-      "salience": 0.3378,
+      "salience": 0.3371,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2889,
+        "recency": 0.2854,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6291,7 +6395,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-024",
+      "id": "mo-20260926-023",
       "headline_en": "Bourita holds talks with the head of the African Union Commission",
       "summary_en": "",
       "topic": "politics",
@@ -6301,11 +6405,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T09:38:35+00:00",
-      "salience": 0.3366,
+      "salience": 0.3359,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2831,
+        "recency": 0.2796,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6348,11 +6452,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T08:05:40+00:00",
-      "salience": 0.3331,
+      "salience": 0.3324,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2654,
+        "recency": 0.2621,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6385,11 +6489,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T06:35:14+00:00",
-      "salience": 0.3298,
+      "salience": 0.3292,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2492,
+        "recency": 0.2462,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6422,11 +6526,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T04:15:43+00:00",
-      "salience": 0.3252,
+      "salience": 0.3247,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2262,
+        "recency": 0.2234,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6449,7 +6553,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-165",
+      "id": "mo-20260926-169",
       "headline_en": "Why the first French fruit and vegetable distributor is launching production in Morocco",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -6459,11 +6563,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T03:53:26+00:00",
-      "salience": 0.3246,
+      "salience": 0.324,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2228,
+        "recency": 0.22,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6496,11 +6600,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T00:09:16+00:00",
-      "salience": 0.3181,
+      "salience": 0.3177,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1906,
+        "recency": 0.1883,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6523,7 +6627,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-106",
+      "id": "mo-20260926-107",
       "headline_en": "2026 Legislative Elections: the winners of the death constituencies",
       "summary_en": "",
       "topic": "politics",
@@ -6533,11 +6637,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T00:00:00+00:00",
-      "salience": 0.3179,
+      "salience": 0.3174,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1894,
+        "recency": 0.1871,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6560,7 +6664,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-107",
+      "id": "mo-20260926-108",
       "headline_en": "New faces: the big surprises of the 2026 legislative elections",
       "summary_en": "",
       "topic": "politics",
@@ -6570,11 +6674,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T00:00:00+00:00",
-      "salience": 0.3179,
+      "salience": 0.3174,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1894,
+        "recency": 0.1871,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6607,11 +6711,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T23:43:05+00:00",
-      "salience": 0.3174,
+      "salience": 0.317,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1872,
+        "recency": 0.1849,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6634,7 +6738,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-140",
+      "id": "mo-20260926-143",
       "headline_en": "Legislative elections: First reactions from M'barek Hammia and El Khattat Yanja after their election in Oued Ed-Dahab",
       "summary_en": "",
       "topic": "politics",
@@ -6644,11 +6748,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T21:30:10+00:00",
-      "salience": 0.3141,
+      "salience": 0.3137,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1707,
+        "recency": 0.1686,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6671,7 +6775,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-143",
+      "id": "mo-20260926-146",
       "headline_en": "Construction sector: Control laboratories seek a new legal framework",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -6681,11 +6785,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T19:36:28+00:00",
-      "salience": 0.3115,
+      "salience": 0.3112,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1577,
+        "recency": 0.1558,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6708,7 +6812,44 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-147",
+      "id": "mo-20260926-148",
+      "headline_en": "Elections: The downfall of former leaders and the emergence of a more demanding electorate",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-09-24T19:22:31+00:00",
+      "salience": 0.3109,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.1543,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/4PXRY6AQZRAQDKXNBGGQCAAYHY.jpg?auth=cc2e53c5faba929436b6c35cf4e20e476c0405d6467612a92f66499ae4af898b&smart=true&width=1600&height=899",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "Élections: la débâcle d’anciens leaders, et l’émergence d’un électorat plus exigeant",
+          "url": "https://fr.le360.ma/politique/elections-la-debacle-danciens-leaders-et-lemergence-dun-electorat-plus-exigeant_GQ6MUIASSBC3TH5M4C4RAUUHKM/",
+          "lang": "fr",
+          "published_at": "2026-09-24T19:22:31+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20260926-151",
       "headline_en": "Drinking water in rural areas: Casa-Settat SRM accelerates project deployment",
       "summary_en": "",
       "topic": "environment",
@@ -6718,11 +6859,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T19:09:50+00:00",
-      "salience": 0.311,
+      "salience": 0.3106,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1549,
+        "recency": 0.1529,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6745,7 +6886,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-171",
+      "id": "mo-20260926-175",
       "headline_en": "InsurTech: What Acaps has planned until 2028",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -6755,11 +6896,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T19:03:49+00:00",
-      "salience": 0.3108,
+      "salience": 0.3105,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1542,
+        "recency": 0.1523,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6782,7 +6923,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-167",
+      "id": "mo-20260926-171",
       "headline_en": "LabelVie Results: Half-year revenue exceeds 10 billion dirhams",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -6792,11 +6933,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T18:48:46+00:00",
-      "salience": 0.3105,
+      "salience": 0.3101,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1526,
+        "recency": 0.1507,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6819,44 +6960,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-126",
-      "headline_en": "Responsibles: the obligation to respond",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-09-26T12:00:00+00:00",
-      "salience": 0.3098,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.8489,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/M4KJTNTUINB5PHCWEXDTZ6JVJY.jpg?auth=bd7ca83cff0c2318409a19a31aa8a5d608a7313f2bd0dc4e178663a92107c04b&smart=true&width=2409&height=1355",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Responsables: l’obligation de répondre",
-          "url": "https://fr.le360.ma/politique/responsables-lobligation-de-repondre_TCZC2WO4XZHJNGB4K4AVA4H6IA/",
-          "lang": "fr",
-          "published_at": "2026-09-26T12:00:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20260926-176",
+      "id": "mo-20260926-180",
       "headline_en": "Morocco-China: Casablanca at the heart of exchanges",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -6866,11 +6970,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T18:14:01+00:00",
-      "salience": 0.3098,
+      "salience": 0.3094,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.149,
+        "recency": 0.1471,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6893,7 +6997,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-112",
+      "id": "mo-20260926-113",
       "headline_en": "2026 legislative elections: The market remains cautious, far from the euphoria of 2021",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -6903,11 +7007,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T16:41:48+00:00",
-      "salience": 0.3079,
+      "salience": 0.3076,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1397,
+        "recency": 0.138,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -6940,11 +7044,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-26T11:04:52+00:00",
-      "salience": 0.3034,
+      "salience": 0.3014,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.817,
+        "recency": 0.8069,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -6977,11 +7081,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T23:12:47+00:00",
-      "salience": 0.2397,
+      "salience": 0.2384,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4983,
+        "recency": 0.4921,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -7004,7 +7108,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-132",
+      "id": "mo-20260926-133",
       "headline_en": "Chefchaouen-Bab Berred: when a rumor disrupts traffic",
       "summary_en": "",
       "topic": "education",
@@ -7014,11 +7118,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-09-25T20:08:01+00:00",
-      "salience": 0.2277,
+      "salience": 0.2266,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4383,
+        "recency": 0.4329,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -7051,11 +7155,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T14:11:59+00:00",
-      "salience": 0.2085,
+      "salience": 0.2076,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3423,
+        "recency": 0.338,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -7078,7 +7182,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-121",
+      "id": "mo-20260926-124",
       "headline_en": "Yabiladi Actualités",
       "summary_en": "",
       "topic": "education",
@@ -7088,11 +7192,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T11:46:43+00:00",
-      "salience": 0.2019,
+      "salience": 0.2011,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3094,
+        "recency": 0.3056,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -7115,7 +7219,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-113",
+      "id": "mo-20260926-114",
       "headline_en": "Deep transformation continues",
       "summary_en": "",
       "topic": "politics",
@@ -7125,11 +7229,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T11:20:35+00:00",
-      "salience": 0.2008,
+      "salience": 0.2,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3039,
+        "recency": 0.3001,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -7152,7 +7256,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-104",
+      "id": "mo-20260926-105",
       "headline_en": "Cuisine: Morocco qualifies for the World Pastry Cup and the Bocuse d'Or final",
       "summary_en": "",
       "topic": "crime, law and justice",
@@ -7162,11 +7266,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T10:44:47+00:00",
-      "salience": 0.1993,
+      "salience": 0.1985,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2964,
+        "recency": 0.2927,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -7189,7 +7293,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-155",
+      "id": "mo-20260926-160",
       "headline_en": "Volkswagen-Audi: Global recall of over 2.8 million vehicles",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -7199,11 +7303,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-09-26T14:34:00+00:00",
-      "salience": 0.1889,
+      "salience": 0.1866,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9447,
+        "recency": 0.9331,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -7236,11 +7340,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T03:16:51+00:00",
-      "salience": 0.1834,
+      "salience": 0.1829,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2172,
+        "recency": 0.2145,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -7263,7 +7367,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-108",
+      "id": "mo-20260926-109",
       "headline_en": "Management change",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -7273,11 +7377,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-25T00:00:00+00:00",
-      "salience": 0.1779,
+      "salience": 0.1774,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1894,
+        "recency": 0.1871,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -7300,7 +7404,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-096",
+      "id": "mo-20260926-097",
       "headline_en": "NARSA denies having pressured delivery companies",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -7310,11 +7414,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T22:10:42+00:00",
-      "salience": 0.1751,
+      "salience": 0.1747,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1756,
+        "recency": 0.1734,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -7337,7 +7441,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-175",
+      "id": "mo-20260926-179",
       "headline_en": "Aurélien Pichon, independent member of the Board of Directors of Chari",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -7347,11 +7451,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T18:11:32+00:00",
-      "salience": 0.1697,
+      "salience": 0.1694,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1487,
+        "recency": 0.1469,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -7384,11 +7488,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-09-24T18:01:57+00:00",
-      "salience": 0.1695,
+      "salience": 0.1692,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1477,
+        "recency": 0.1459,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -7411,7 +7515,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-028",
+      "id": "mo-20260926-027",
       "headline_en": "Casablanca and Algeria news",
       "summary_en": "",
       "topic": "lifestyle and leisure",
@@ -7421,11 +7525,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-09-25T13:53:34+00:00",
-      "salience": 0.0888,
+      "salience": 0.0877,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4442,
+        "recency": 0.4387,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -7458,7 +7562,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-118",
+      "id": "mo-20260926-119",
       "headline_en": "Italy bans burqa and niqab in schools and limits non-Italian-speaking students",
       "summary_en": "",
       "topic": "politics",
@@ -7468,11 +7572,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-09-25T11:29:53+00:00",
-      "salience": 0.0612,
+      "salience": 0.0604,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3058,
+        "recency": 0.3021,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -7505,11 +7609,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-09-25T09:38:38+00:00",
-      "salience": 0.0566,
+      "salience": 0.0559,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2831,
+        "recency": 0.2796,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -7542,11 +7646,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-09-25T08:26:00+00:00",
-      "salience": 0.0538,
+      "salience": 0.0532,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2692,
+        "recency": 0.2658,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -7579,11 +7683,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-09-25T06:39:18+00:00",
-      "salience": 0.05,
+      "salience": 0.0494,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2499,
+        "recency": 0.2469,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -7606,7 +7710,7 @@
       "posts": []
     },
     {
-      "id": "mo-20260926-168",
+      "id": "mo-20260926-172",
       "headline_en": "Global climate action: Guterres' latest call",
       "summary_en": "",
       "topic": "environment",
@@ -7616,11 +7720,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-09-24T19:08:39+00:00",
-      "salience": 0.0309,
+      "salience": 0.0306,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1547,
+        "recency": 0.1528,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -7653,11 +7757,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-09-24T16:38:59+00:00",
-      "salience": 0.0279,
+      "salience": 0.0275,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.1394,
+        "recency": 0.1377,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -7695,8 +7799,8 @@
       "engagement": {
         "likes": 110,
         "reposts": 20,
-        "replies": 62,
-        "views": 5404
+        "replies": 64,
+        "views": 5901
       },
       "thread_parts": 1,
       "parts": [],
@@ -7720,6 +7824,29 @@
         "reposts": 91,
         "replies": 200,
         "views": 33109
+      },
+      "thread_parts": 1,
+      "parts": [],
+      "variants": [],
+      "quoted": null,
+      "reply_to": null
+    },
+    {
+      "id": "2103459056941736335",
+      "handle": "Lahcenhaddad",
+      "author_name": "Lahcen Haddad",
+      "alignment": "palace_close",
+      "gloss_en": "Lahcen Haddad analyzes Morocco's election results, noting PAM's lead and the need for coalition-building amid shifting parliamentary arithmetic.",
+      "text": "Marruecos: el PAM gana, pero la nueva aritmética obliga a pactar Las elecciones reordenan Marruecos, pero no producen un vuelco total: El PAM queda primero con 97 escaños (24,6%; +10), lejos de los 198 para gobernar solo. El RNI cae de 102 a 66; el Istiqlal anuncia 66 (81 en 2021), pendiente de integración; el PJD remonta de 13 a 54, lejos de sus 125 en 2016. La antigua mayoría pasa de 270 a 229 escaños. PAM-RNI-Istiqlal sumaría 229; PAM-Istiqlal-PJD, 217. El Istiqlal será clave. Art. 47: el Rey nombra al jefe de Gobierno del partido primero. El desgaste gubernamental puede explicar parte de la caída del RNI, pero no es una causalidad demostrada. El CNDH registró usos electorales de símbolos religiosos y contenidos digitales, sin probar que impulsaran al PJD. Participación: 38,02% (38,08% citado después); votaron unos 6 millones de 15,8 millones inscritos. El próximo Gobierno afronta precios, empleo, educación, sanidad, desigualdades y el reto de recuperar la confianza. Más detalles en mi artículo publicado esta mañana en @le360es : https://t.co/aMprEA3Ha8",
+      "lang": "es",
+      "url": "https://twitter.com/Lahcenhaddad/status/2103459056941736335",
+      "published_at": "2026-09-25T12:18:14+00:00",
+      "beat_relevance": "central",
+      "engagement": {
+        "likes": 15,
+        "reposts": 2,
+        "replies": 4,
+        "views": 802
       },
       "thread_parts": 1,
       "parts": [],
@@ -7788,35 +7915,7 @@
           "published_at": "2026-09-24T19:46:51+00:00"
         }
       ],
-      "variants": [
-        {
-          "id": "2103210911460630853",
-          "lang": "ar",
-          "url": "https://twitter.com/Alilmrabet/status/2103210911460630853",
-          "text": "1. هل تعرفون فوزي لقجع، الرجل الذي انضم قبل أسابيع قليلة فقط إلى حزب الأصالة والمعاصرة (PAM)، الذي فاز رسميا بالانتخابات التشريعية في المغرب؟ 2. إحدى الشكايات، المرفقة بمذكرة بحث واعتقال، التي تقدم بها ضدي هؤلاء العديمو الجدوى في النيابة العامة بالمغرب، كانت تتعلق بفيديو قلت فيه إن \"البنية الخفية\" التي تحكم المغرب من وراء الستار كانت تُعِدّ هذا المجهول الشهير آنذاك ليصبح رئيسا للحكومة. 3. المصدر كان جيدا، جيدا جدا. الآن، لنر ماذا سيقرر سيد البلاد. امرأة على رأس الحكومة، أم فوزي \"مول الفلوس\"، رجل المال؟",
-          "published_at": "2026-09-24T19:52:11+00:00",
-          "parts": [
-            {
-              "id": "2103210911460630853",
-              "url": "https://twitter.com/Alilmrabet/status/2103210911460630853",
-              "text": "1. هل تعرفون فوزي لقجع، الرجل الذي انضم قبل أسابيع قليلة فقط إلى حزب الأصالة والمعاصرة (PAM)، الذي فاز رسميا بالانتخابات التشريعية في المغرب؟",
-              "published_at": "2026-09-24T19:52:11+00:00"
-            },
-            {
-              "id": "2103210919329182100",
-              "url": "https://twitter.com/Alilmrabet/status/2103210919329182100",
-              "text": "2. إحدى الشكايات، المرفقة بمذكرة بحث واعتقال، التي تقدم بها ضدي هؤلاء العديمو الجدوى في النيابة العامة بالمغرب، كانت تتعلق بفيديو قلت فيه إن \"البنية الخفية\" التي تحكم المغرب من وراء الستار كانت تُعِدّ هذا المجهول الشهير آنذاك ليصبح رئيسا للحكومة.",
-              "published_at": "2026-09-24T19:52:13+00:00"
-            },
-            {
-              "id": "2103210925893533959",
-              "url": "https://twitter.com/Alilmrabet/status/2103210925893533959",
-              "text": "3. المصدر كان جيدا، جيدا جدا. الآن، لنر ماذا سيقرر سيد البلاد. امرأة على رأس الحكومة، أم فوزي \"مول الفلوس\"، رجل المال؟",
-              "published_at": "2026-09-24T19:52:15+00:00"
-            }
-          ]
-        }
-      ],
+      "variants": [],
       "quoted": null,
       "reply_to": null
     },
