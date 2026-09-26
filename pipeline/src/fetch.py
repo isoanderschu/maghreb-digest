@@ -9,6 +9,7 @@ import hashlib
 import html
 import json
 import re
+import time
 from collections import Counter
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -520,8 +521,25 @@ def fetch_gnews(source, window_hours):
         "https://news.google.com/rss/search"
         f"?q={requests.utils.quote(query)}&hl={hl}&gl={gl}&ceid={gl}:{hl}"
     )
-    r = _get(url)
+    # Retried: a runner occasionally gets one refused Google News request, and
+    # with no retry the whole outlet read as empty. On the 2026-09-26 Algeria
+    # candidate El Watan and Horizons both fell back here and got 0, while the
+    # audit on the same config hours earlier got 10 and 92.
+    r = None
+    for attempt in range(3):
+        try:
+            r = _SESSION.get(url, headers=HEADERS, timeout=TIMEOUT)
+            if r.status_code == 200:
+                break
+            reason = f"HTTP {r.status_code}"
+        except Exception as exc:  # noqa: BLE001
+            reason = type(exc).__name__
+        r = None
+        if attempt < 2:
+            time.sleep(3 * (attempt + 1) ** 2)
     if r is None:
+        print(f"       {source.get('id', '?')}: Google News failed 3 times ({reason})",
+              flush=True)
         return []
     feed = feedparser.parse(r.content)
     out = []
