@@ -193,6 +193,7 @@ def _state_for(item: dict, kind: str, context: str = "") -> str:
 def judge(item: dict, bank: dict, key: str) -> dict:
     """Every question's verdict for one article. Never raises."""
     probs: dict = {}
+    states: dict = {}
     for kind in ("title", "title+description"):
         questions = _questions_payload(bank, kind)
         if not questions:
@@ -200,6 +201,7 @@ def judge(item: dict, bank: dict, key: str) -> dict:
         state = _state_for(item, kind, bank.get("context", ""))
         if not state.strip():
             continue
+        states[kind] = state          # the exact input, so a verdict can be replayed
         got = _evaluate(state, questions, key)
         if got:
             probs.update(got)
@@ -219,10 +221,19 @@ def judge(item: dict, bank: dict, key: str) -> dict:
         (dropped if q["status"] == "exclude" else would_drop).append(q["id"])
     return {
         "probs": probs,
+        "states": states,
         "fired": fired,          # matched, whatever the status
         "would_drop": would_drop,  # matched, but the question is report-only
         "drop": dropped,         # matched, and the question is allowed to act
     }
+
+
+def bank_id(bank: dict) -> str:
+    """Identity of a rendered bank + model, stamped on gate traces so a replay
+    knows exactly which questions, thresholds and statuses produced them."""
+    import hashlib  # noqa: PLC0415
+    blob = json.dumps({"model": MODEL, "bank": bank}, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(blob.encode()).hexdigest()[:12]
 
 
 def stats() -> str:

@@ -307,7 +307,10 @@ def build(
         Path(gate_path).write_text(json.dumps({
             "country": country,
             "section_removed": [_row(it) for it in section_removed],
-            "junk": [_row(it) | {k: it["junk"].get(k) for k in ("probs", "fired", "would_drop", "drop")}
+            "junk_bank": junkgate.bank_id(bank) if judged else None,
+            "junk_model": junkgate.MODEL,
+            "junk": [_row(it) | {k: it["junk"].get(k)
+                                 for k in ("probs", "states", "fired", "would_drop", "drop")}
                      for it in judged],
         }, ensure_ascii=False))
         print(f"       gate trace -> {gate_path}")
