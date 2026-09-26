@@ -117,6 +117,13 @@ sources:
     name: Aujourd'hui le Maroc
     method: rss
     url: https://aujourdhui.ma/feed
+    # 2026-09-24 audit: the feed only ever holds the latest 10 (10 in 48h
+    # against 44 in Google News), so Google News runs alongside it.
+    supplement_method: gnews
+    query: site:aujourdhui.ma
+    hl: fr
+    gl: MA
+    enrich: full
     lang: fr
     alignment: independent
 

@@ -58,12 +58,12 @@ def _domain(source: dict) -> str | None:
 def _feed_via_browser(url: str) -> str:
     if not browser.available():
         return "no browser"
-    raw = browser.fetch(url)
-    if raw is None:
+    body = browser.fetch_bytes(url)
+    if body is None:
         return "browser failed"
-    if browser._is_challenge(raw[:4000]):
-        return "browser challenged"
-    n = len(feedparser.parse(raw).entries) or len(re.findall(r"<loc>", raw))
+    raw = body.decode("utf-8", "replace")
+    n = len(feedparser.parse(body).entries) or len(re.findall(r"<loc>", raw)) \
+        or (len(raw) > 2 and raw.lstrip()[:1] in "[{" and raw.count('"link"'))
     return f"browser OK, {n} entries" if n else f"browser 200, {len(raw)} bytes, no entries"
 
 
@@ -126,6 +126,7 @@ def audit(country: str, window: int) -> list[dict]:
         row["_items"] = kept
         rows.append(row)
 
+    srcs = cfg["sources"]
     allitems = [it for r in rows for it in r["_items"]]
     print(f"enriching {len(allitems)} items", flush=True)
     enrich.enrich_all(allitems, deadline_seconds=300)
@@ -135,8 +136,11 @@ def audit(country: str, window: int) -> list[dict]:
         gn = [it for it in its if it.get("via_gnews")]
         r["via_gnews"] = len(gn)
         r["resolved"] = sum("news.google." not in (it.get("url") or "") for it in gn)
-        r["with_section"] = sum(bool(it.get("section")) for it in its)
-        r["sections_seen"] = Counter(it.get("section") for it in its if it.get("section")).most_common(8)
+        def sec(it):
+            u = it.get("url") or ""
+            return it.get("section") or (None if "news.google." in u else F.url_section(u))
+        r["with_section"] = sum(bool(sec(it)) for it in its)
+        r["sections_seen"] = Counter(sec(it) for it in its if sec(it)).most_common(8)
         r["with_description"] = sum(
             bool((it.get("summary") or "").strip()) and (it.get("summary") or "").strip() != (it.get("title") or "").strip()
             for it in its)
@@ -146,10 +150,9 @@ def audit(country: str, window: int) -> list[dict]:
             sample = [it["url"] for it in gn if "news.google." not in it["url"]][:4]
             if sample:
                 r["page_probe"] = _page_probe(sample)
-        if r["with_section"] and any(s.get("id") == r["id"] and (s.get("sections") or {}).get("from_jsonld")
-                                     for s in yaml.safe_load((ROOT / "config" / f"{country}.yml").read_text())["sources"]):
-            spec = next(s["sections"] for s in yaml.safe_load((ROOT / "config" / f"{country}.yml").read_text())["sources"] if s["id"] == r["id"])
-            r["section_dropped_after_enrich"] = sum(not F._section_allowed(it, spec) for it in its)
+        _, dropped = F.late_section_gate(its, srcs)
+        if dropped:
+            r["section_dropped_after_enrich"] = sum(dropped.values())
         r["pct"] = {k: round(100 * r[k] / n) for k in ("with_section", "with_description", "with_image")}
     return rows
 

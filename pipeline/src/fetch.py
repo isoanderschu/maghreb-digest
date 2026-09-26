@@ -7,7 +7,9 @@ from __future__ import annotations
 
 import hashlib
 import html
+import json
 import re
+from collections import Counter
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -321,7 +323,7 @@ _WP_FIELDS = "date_gmt,link,title,excerpt,categories,yoast_head_json"
 _wp_category_cache: dict[str, dict[int, str]] = {}
 
 
-def _wp_categories(base: str) -> dict[int, str]:
+def _wp_categories(base: str, source: dict | None = None) -> dict[int, str]:
     """Map WordPress category IDs to names, once per host per run.
 
     The point is REUSE: translating IDs to names here means the ordinary
@@ -332,10 +334,10 @@ def _wp_categories(base: str) -> dict[int, str]:
     if base in _wp_category_cache:
         return _wp_category_cache[base]
     mapping: dict[int, str] = {}
-    r = _get(f"{base}/wp-json/wp/v2/categories?per_page=100&_fields=id,name")
-    if r is not None:
+    raw = _get_bytes(source or {}, f"{base}/wp-json/wp/v2/categories?per_page=100&_fields=id,name")
+    if raw is not None:
         try:
-            for row in r.json():
+            for row in json.loads(raw):
                 mapping[int(row["id"])] = _clean(row.get("name") or "")
         except Exception:  # noqa: BLE001 - no taxonomy just means no section data
             mapping = {}
@@ -373,11 +375,13 @@ def fetch_wordpress_api(source, window_hours):
             f"{base}/wp-json/wp/v2/posts?per_page={per_page}"
             f"{paging}&_fields={_WP_FIELDS}"
         )
-        r = _get(url)
-        if r is None:
+        # _get_bytes, not _get: a `browser: true` source gets a Chromium retry
+        # when the API answers a scripted client with a block or a challenge.
+        raw = _get_bytes(source, url)
+        if raw is None:
             break
         try:
-            batch = r.json()
+            batch = json.loads(raw)
         except Exception:
             break
         if not isinstance(batch, list) or not batch:
@@ -392,7 +396,7 @@ def fetch_wordpress_api(source, window_hours):
     if not posts:
         return []
 
-    cats = _wp_categories(base)
+    cats = _wp_categories(base, source)
     out = []
     for p in posts:
         if not isinstance(p, dict):
@@ -464,10 +468,10 @@ def fetch_sitemap_news(source, window_hours):
 @adapter("sitemap_index")
 def fetch_sitemap_index(source, window_hours):
     """WordPress-style rolling index: follow the newest matching child sitemap."""
-    r = _get(source["url"])
-    if r is None:
+    raw = _get_bytes(source, source["url"])
+    if raw is None:
         return []
-    root = _parse_xml(r.content)
+    root = _parse_xml(raw)
     if root is None:
         return []
     pattern = source.get("child_pattern", "post-sitemap")
@@ -483,10 +487,10 @@ def fetch_sitemap_index(source, window_hours):
     out = []
     # Newest posts live in the last child; walk backwards until we fall out of window.
     for child in reversed(children[-2:]):
-        rc = _get(child)
+        rc = _get_bytes(source, child)
         if rc is None:
             continue
-        croot = _parse_xml(rc.content)
+        croot = _parse_xml(rc)
         if croot is None:
             continue
         for url_el in croot.findall("sm:url", NS):
@@ -602,7 +606,11 @@ def _labels_of(item: dict, spec: dict) -> set[str]:
     """Every section-ish label we know for an item: feed categories, the URL
     path segment, and any section stamped on it at fetch time."""
     labels = {c.lower() for c in (item.get("categories") or [])}
-    seg = url_section(item.get("url") or "")
+    url = item.get("url") or ""
+    # A news.google.com redirect's first segment is "rss", which is not a
+    # section; reading it as one made every unresolved Google News item carry
+    # a label, so a source with an `include` list dropped all of them.
+    seg = None if "news.google." in url else url_section(url)
     if seg:
         labels.add(seg)
     if item.get("section"):
@@ -721,6 +729,32 @@ def _diagnose(source: dict) -> str:
     )
 
 
+def _title_key(title: str | None) -> str:
+    return re.sub(r"\W+", " ", (title or "").lower()).strip()
+
+
+def late_section_gate(items: list[dict], sources: list[dict]) -> tuple[list[dict], Counter]:
+    """Apply each source's section spec AFTER enrichment, where only then it can see.
+
+    Two cases. `from_jsonld` sources (SNRT, Echorouk) write their section only
+    in the article page's JSON-LD. And any Google News item - a gnews source,
+    a fallback, a supplement - was a news.google.com redirect at fetch time,
+    so the fetch-time filter saw no section at all; once enrichment has
+    resolved the link, the publisher's URL path and page metadata are there.
+    Items with no section information still pass (see _section_allowed).
+    """
+    specs = {s["id"]: s["sections"] for s in sources if s.get("sections")}
+    kept, dropped = [], Counter()
+    for it in items:
+        spec = specs.get(it.get("source_id"))
+        if spec and (spec.get("from_jsonld") or it.get("via_gnews")) \
+                and not _section_allowed(it, spec):
+            dropped[it.get("section") or url_section(it.get("url") or "") or "-"] += 1
+            continue
+        kept.append(it)
+    return kept, dropped
+
+
 def fetch_source(source: dict, window_hours: int) -> list[dict]:
     """Run one source's adapter and normalise the results.
 
@@ -758,6 +792,20 @@ def fetch_source(source: dict, window_hours: int) -> list[dict]:
                 f"       {source['id']}: 0 items — {_diagnose(source)}",
                 flush=True,
             )
+        # A second route ALONGSIDE the primary. Some feeds only ever hold the
+        # latest 10 items (WordPress default): audited 2026-09-24 from a runner,
+        # Aujourd'hui le Maroc's feed had 10 inside 48h against 44 in Google
+        # News, Business News 10 against 82. `supplement_method: gnews` adds the
+        # Google News items whose title the primary does not already carry.
+        if source.get("supplement_method"):
+            sup = {**source, "method": source["supplement_method"]}
+            have = {_title_key(it.get("title")) for it in items}
+            extra = [it for it in get_adapter(sup["method"])(sup, window_hours)
+                     if _title_key(it.get("title")) not in have]
+            if extra:
+                print(f"       {source['id']}: +{len(extra)} via {sup['method']} "
+                      f"on top of {len(items)} from {source['method']}", flush=True)
+            items = items + extra
         if spec:
             items = [it for it in items if _section_allowed(it, spec)]
         for it in items:

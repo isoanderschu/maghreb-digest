@@ -202,35 +202,18 @@ def build(
         dropped.extend(dropped_late)
         print(f"       post-enrich URL gate: dropped {len(dropped_late)}")
 
-    # Section filtering for sources whose section exists ONLY on the article
-    # page. SNRT publishes everything at /[lang]/article/<id> - no section in
-    # the URL, no reachable feed carrying one - but its pages carry a JSON-LD
-    # articleSection, which enrichment has just read. That cannot be applied at
-    # fetch time like every other source's spec, so it is applied here.
-    #
-    # Opt-in per source via `sections.from_jsonld`, deliberately: re-running the
-    # whole section machinery over every source post-enrichment would silently
-    # change intake for outlets that are already filtered correctly upstream.
-    late_specs = {
-        src["id"]: src["sections"]
-        for src in sources
-        if (src.get("sections") or {}).get("from_jsonld")
-    }
-    if late_specs:
-        kept_late, dropped_late_sec = [], Counter()
-        for it in items:
-            spec = late_specs.get(it.get("source_id"))
-            if spec and not fetch_mod._section_allowed(it, spec):
-                dropped_late_sec[it.get("section") or "-"] += 1
-                continue
-            kept_late.append(it)
-        if dropped_late_sec:
-            detail = ", ".join(f"{k} {v}" for k, v in dropped_late_sec.most_common())
-            print(
-                f"       post-enrich section gate: dropped "
-                f"{sum(dropped_late_sec.values())} ({detail})"
-            )
-        items = kept_late
+    # Section filtering that can only happen after enrichment: sources whose
+    # section exists only in the page's JSON-LD (SNRT publishes everything at
+    # /[lang]/article/<id>), and every Google News item, which was a
+    # news.google.com redirect at fetch time and has only now resolved to the
+    # publisher's URL and page (fetch.late_section_gate).
+    items, dropped_late_sec = fetch_mod.late_section_gate(items, sources)
+    if dropped_late_sec:
+        detail = ", ".join(f"{k} {v}" for k, v in dropped_late_sec.most_common())
+        print(
+            f"       post-enrich section gate: dropped "
+            f"{sum(dropped_late_sec.values())} ({detail})"
+        )
     print(f"       {browser.status()}")
 
     # ---- The junk gate. Jev, asked a bank of narrow questions, one article at

@@ -61,6 +61,11 @@ sources:
     gl: DZ
     url: https://elwatan.dz
     per_page: 50
+    # Audited 2026-09-24: the API still hits the captcha wall, but the article
+    # pages behind the Google News links answer a plain request - so they are
+    # read (description, image, URL section) instead of kept title-only.
+    enrich: full
+    browser: true
     lang: fr
     alignment: independent
     sections:
@@ -99,6 +104,15 @@ sources:
     url: https://www.echoroukonline.com/news-sitemap.xml
     lang: ar
     alignment: independent
+    # The URLs carry no section, but the article pages do (JSON-LD
+    # articleSection, 100% of 134 pages in the 2026-09-24 audit: الجزائر 42,
+    # رياضة 35, العالم 15, اقتصاد 14, الرأي 10), so the filter runs after
+    # enrichment, as for SNRT. A quarter of the intake was sport.
+    sections:
+      from_jsonld: true
+      exclude: [رياضة, "كرة القدم", "كرة قدم", ثقافة, "ثقافة وفن", فن, منوعات,
+                "فن ومشاهير", مشاهير, "علوم وتكنولوجيا", تكنولوجيا, "صحة وجمال",
+                sport, sports, culture]
 
   # ---- El Khabar. Cloudflare 403s its /feed, /rss, /sitemap.xml and even its
   #      bare homepage, and Google News is no substitute (exactly ONE item,
@@ -150,6 +164,10 @@ sources:
     hl: fr
     gl: DZ
     url: https://lequotidien-oran.dz/feed
+    # 2026-09-24 audit: feed 403 to a runner, article pages refuse Chromium
+    # too. Chromium gets one try at the feed (raw bytes, host cleared first);
+    # otherwise the Google News fallback stays title-only.
+    browser: true
     lang: fr
     alignment: independent
     sections:
@@ -198,6 +216,16 @@ sources:
     name: Horizons
     method: wordpress_api
     url: https://www.horizons.dz
+    # 2026-09-24 audit: the API times out from a runner (0 items) while Google
+    # News carries ~97 in 48h. Chromium is tried on the API first, then Google
+    # News with the pages read; the section list below then applies to the
+    # resolved URLs and page metadata (fetch.late_section_gate).
+    browser: true
+    fallback_method: gnews
+    query: site:horizons.dz
+    hl: fr
+    gl: DZ
+    enrich: full
     # >100 items inside 48h, and section filtering runs AFTER the fetch - so a
     # cap here silently discards relevant older articles to make room for sport
     # and culture that are then thrown away. Raised so the 48h window, not the
@@ -246,6 +274,14 @@ sources:
     name: Le Matin d'Algérie
     method: rss
     url: https://www.lematindalgerie.com/feed
+    # 2026-09-24 audit: HTTP 403 to a runner (0 items). Chromium first, then
+    # Google News (15 in 48h) with the pages read where they answer.
+    browser: true
+    fallback_method: gnews
+    query: site:lematindalgerie.com
+    hl: fr
+    gl: DZ
+    enrich: full
     lang: fr
     alignment: critical
     sections:

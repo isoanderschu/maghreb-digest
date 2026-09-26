@@ -87,6 +87,13 @@ sources:
     name: Business News
     method: rss
     url: https://www.businessnews.com.tn/feed
+    # 2026-09-24 audit: the feed only ever holds the latest 10 (10 in 48h
+    # against 82 in Google News), so Google News runs alongside it.
+    supplement_method: gnews
+    query: site:businessnews.com.tn
+    hl: fr
+    gl: TN
+    enrich: full
     lang: fr
     alignment: independent
 
@@ -106,6 +113,10 @@ sources:
     query: site:tap.info.tn
     hl: fr
     gl: TN
+    # 2026-09-24 audit: Google News only, and the article pages answer
+    # Chromium but not a plain request - so they are read through the browser
+    # (description, image). No articleSection; the URL path is the section.
+    browser: true
     lang: fr
     alignment: state
 
@@ -114,12 +125,17 @@ sources:
   # news site is tunisiatv.tn - a Next.js app that answers /feed and /wp-json
   # with 404 and every sitemap path with the 231KB homepage, and lists no
   # sitemap in robots.txt. Google News indexes it in Arabic only: 10 items.
+    sections:
+      exclude: [sport, sports, football, culture, people, lifestyle, auto,
+                رياضة, "كرة القدم", ثقافة, فن, منوعات, مشاهير]
   - id: watania
     name: Télévision Tunisienne
     method: gnews
     query: site:tunisiatv.tn
     hl: ar
     gl: TN
+    # 2026-09-24 audit: pages answer a plain request, so they are read.
+    enrich: full
     lang: ar
     alignment: state
 
@@ -130,12 +146,17 @@ sources:
   # hl MUST be `ar`. Measured: `site:nessma.tv` returns 100 items in Arabic and
   # exactly 0 in French, even though the outlet publishes in both. The language
   # of the Google News edition decides what is indexed, not what exists.
+    sections:
+      exclude: [sport, sports, football, culture, people, lifestyle, auto,
+                رياضة, "كرة القدم", ثقافة, فن, منوعات, مشاهير]
   - id: nessma
     name: Nessma TV
     method: gnews
     query: site:nessma.tv
     hl: ar
     gl: TN
+    # 2026-09-24 audit: as TAP - pages answer Chromium only.
+    browser: true
     lang: ar
     alignment: independent
 
@@ -153,6 +174,9 @@ sources:
   # to serve and cannot at 2 items/48h. Publishes rarely (1 item in the tested
   # window), which is the nature of investigative work, not a fault. Its
   # taxonomy is unusable ("Non classe"), so no section filter: triage judges it.
+    sections:
+      exclude: [sport, sports, football, culture, people, lifestyle, auto,
+                رياضة, "كرة القدم", ثقافة, فن, منوعات, مشاهير]
   - id: inkyfada
     name: Inkyfada
     method: wordpress_api
@@ -167,6 +191,14 @@ sources:
     name: Réalités
     method: rss
     url: https://realites.com.tn/feed
+    # 2026-09-24 audit: feed 403 to a runner, Google News has ~64 in 48h.
+    # Chromium first (raw feed bytes, host cleared first), then Google News.
+    browser: true
+    fallback_method: gnews
+    query: site:realites.com.tn
+    hl: fr
+    gl: TN
+    enrich: full
     lang: fr
     alignment: independent
     sections:
@@ -183,6 +215,13 @@ sources:
     name: African Manager
     method: rss
     url: https://africanmanager.com/feed
+    # 2026-09-24 audit: feed 403 to a runner, Google News has ~100 in 48h.
+    browser: true
+    fallback_method: gnews
+    query: site:africanmanager.com
+    hl: fr
+    gl: TN
+    enrich: full
     lang: fr
     alignment: independent
     sections:
