@@ -115,7 +115,8 @@ sources:
     gl: TN
     # 2026-09-24 audit: Google News only, and the article pages answer
     # Chromium but not a plain request - so they are read through the browser
-    # (description, image). No articleSection; the URL path is the section.
+    # (image; og:description repeats the title). No articleSection; the URL
+    # path is the section (portail-politique, portail-sports-fr, ...).
     browser: true
     lang: fr
     alignment: state
@@ -126,7 +127,9 @@ sources:
   # with 404 and every sitemap path with the 231KB homepage, and lists no
   # sitemap in robots.txt. Google News indexes it in Arabic only: 10 items.
     sections:
-      exclude: [sport, sports, football, culture, people, lifestyle, auto,
+      exclude: [portail-sports-fr, portail-sports-ar, portail-sport, portail-culture,
+                portail-culture-fr, portail-culture-ar,
+                sport, sports, football, culture, people, lifestyle, auto,
                 رياضة, "كرة القدم", ثقافة, فن, منوعات, مشاهير]
   - id: watania
     name: Télévision Tunisienne

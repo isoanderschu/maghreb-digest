@@ -422,7 +422,15 @@ def _enrich_in_threads(
     """Run the thread fan-out. Returns (filled, hosts, stuck)."""
     by_host: dict[str, list[dict]] = defaultdict(list)
     for item in items:
-        by_host[_host_of(item.get("url") or "")].append(item)
+        url = item.get("url") or ""
+        # Google News items are keyed by their PUBLISHER, not by news.google.com.
+        # Keyed by host they all landed in one host's three slices: on the
+        # 2026-09-24 Tunisia audit 330 items from five outlets queued behind
+        # each other, the 300s deadline expired, and 277 kept title-only data.
+        # The slow part is the publisher's page (often through Chromium), so
+        # politeness belongs to the publisher anyway.
+        key = f"gnews:{item.get('source_id')}" if "news.google." in url else _host_of(url)
+        by_host[key].append(item)
 
     # PER_HOST independent slices per host: politeness without locking.
     batches = [

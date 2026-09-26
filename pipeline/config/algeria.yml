@@ -61,11 +61,9 @@ sources:
     gl: DZ
     url: https://elwatan.dz
     per_page: 50
-    # Audited 2026-09-24: the API still hits the captcha wall, but the article
-    # pages behind the Google News links answer a plain request - so they are
-    # read (description, image, URL section) instead of kept title-only.
-    enrich: full
-    browser: true
+    # Audited 2026-09-24: the API still hits the captcha wall, and so do the
+    # article pages (they answer 200 with the captcha, no og: tags). Title-only
+    # via Google News remains the best available route.
     lang: fr
     alignment: independent
     sections:
@@ -164,10 +162,8 @@ sources:
     hl: fr
     gl: DZ
     url: https://lequotidien-oran.dz/feed
-    # 2026-09-24 audit: feed 403 to a runner, article pages refuse Chromium
-    # too. Chromium gets one try at the feed (raw bytes, host cleared first);
-    # otherwise the Google News fallback stays title-only.
-    browser: true
+    # 2026-09-24 audit: feed 403 to a runner, Chromium refused on the feed
+    # and the article pages too; the Google News fallback stays title-only.
     lang: fr
     alignment: independent
     sections:
@@ -216,16 +212,14 @@ sources:
     name: Horizons
     method: wordpress_api
     url: https://www.horizons.dz
-    # 2026-09-24 audit: the API times out from a runner (0 items) while Google
-    # News carries ~97 in 48h. Chromium is tried on the API first, then Google
-    # News with the pages read; the section list below then applies to the
-    # resolved URLs and page metadata (fetch.late_section_gate).
-    browser: true
+    # 2026-09-24 audit: the API times out from a runner (0 items), Chromium
+    # included, and so do the article pages. Google News carries ~90 in 48h,
+    # title-only; the section list below then applies to the resolved URLs
+    # (fetch.late_section_gate).
     fallback_method: gnews
     query: site:horizons.dz
     hl: fr
     gl: DZ
-    enrich: full
     # >100 items inside 48h, and section filtering runs AFTER the fetch - so a
     # cap here silently discards relevant older articles to make room for sport
     # and culture that are then thrown away. Raised so the 48h window, not the
