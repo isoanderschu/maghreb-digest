@@ -14,6 +14,7 @@ triage payload so the model sees "تبسة -> Tébessa" beside the headline.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 _GAZ = Path(__file__).parent.parent / "gazetteer" / "gazetteer.json"
@@ -50,7 +51,36 @@ _STOPWORDS = {
     "المغرب",   # Morocco / the Maghreb
     "العراق",   # Iraq
     "رباط",     # bare: "bond/tie"; the city is الرباط
+    # Common words that are also a name somewhere, found in the 2026-09-26
+    # A/B on real DZ/TN/MA headlines (Codex 012). Full phrases that contain
+    # them ("ولاية الخميس ...") still match; only the bare word is dropped.
+    "الخميس",   # Thursday (also Khemis Miliana)
+    "خميس",
+    "الأولى",   # "the first" (was hinting First Lady of Tunisia)
+    "التونسي",  # "Tunisian" (was hinting Tunisian Presidential Security)
+    "التونسية",
+    "الجزائري",
+    "الجزائرية",
+    "المغربي",
+    "المغربية",
+    "عزيز",     # a given name / "dear"
+    "لحمر",     # "the red"
+    "العلا",    # "height"
+    "فوار",
 }
+
+# Bare words that are a real place in one country but an ordinary word in
+# another: الجديدة is El Jadida in Morocco, "the new" in a Tunisian headline.
+_STOPWORDS_BY_COUNTRY = {
+    "tunisia": {"الجديدة"},
+    "algeria": {"الجديدة"},
+}
+
+# Part of the cache key (see version()): changing HOW names are matched must
+# relabel headlines exactly as rebuilding the data does.
+MATCH_POLICY = "2026-09-26: whole Arabic words with proclitics; stopwords v2; no ' City'; _EN_FIX v1"
+
+_AR = "\u0600-\u06FF"
 
 _entries: list[dict] | None = None
 
@@ -78,23 +108,48 @@ def match(titles: list[str], country: str | None) -> dict[str, str]:
     if not entries:
         return {}
     scope = _SCOPES.get(country or "", {None})
+    stop = _STOPWORDS | _STOPWORDS_BY_COUNTRY.get(country or "", set())
     blob = "\n".join(t for t in titles if t)
     found: dict[str, str] = {}
     # Longest Arabic key first: "مجلس النواب العراقي" before "مجلس النواب".
     pairs = sorted(
         (
-            (ar, e["en"])
+            (ar, _english(e))
             for e in entries
             if e["country"] in scope
             for ar in e["ar"]
-            if ar not in _STOPWORDS
+            if ar not in stop
         ),
         key=lambda p: -len(p[0]),
     )
     for ar, en in pairs:
-        if len(ar) >= 3 and ar in blob:
+        if len(ar) < 3 or ar not in blob:
+            continue
+        # A whole word, allowing the attached proclitics و ف ب ل ك in front
+        # ("بباتنة", "وسطيف"). A bare substring hinted Igli inside إقليم.
+        if re.search(rf"(?<![{_AR}])[وفبلك]{{0,2}}{re.escape(ar)}(?![{_AR}])", blob):
             found.setdefault(ar, en)
     return found
+
+
+# GeoNames English labels that no current headline uses: colonial-era or
+# transliterated forms. The French label is the one the press writes.
+_EN_FIX = {
+    "Jijelli": "Jijel",
+    "Mazaghan": "El Jadida",
+    "Mogador": "Essaouira",
+    "Aryanah": "Ariana",
+    "El Goléa": "El Menia",
+    "Masakin": "M'saken",
+}
+
+
+def _english(entry: dict) -> str:
+    """GeoNames labels some seats "Batna City"; headlines say Batna."""
+    en = _EN_FIX.get(entry["en"], entry["en"])
+    if entry.get("type") == "city" and en.endswith(" City"):
+        en = en[: -len(" City")]
+    return en
 
 
 def version() -> str:
@@ -102,6 +157,6 @@ def version() -> str:
     gazetteer must invalidate every cached headline that could have used it."""
     try:
         import hashlib
-        return hashlib.sha256(_GAZ.read_bytes()).hexdigest()[:8]
+        return hashlib.sha256(_GAZ.read_bytes() + MATCH_POLICY.encode()).hexdigest()[:8]
     except OSError:
         return "none"

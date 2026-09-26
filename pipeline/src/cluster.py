@@ -199,7 +199,9 @@ def _normalise_places(text: str) -> str:
     out = text.lower()
     for form in sorted(variants, key=len, reverse=True):
         if form in out:
-            out = out.replace(form, variants[form])
+            # Whole words only: a bare substring replace also rewrote inside
+            # other words (any form that is part of a longer word).
+            out = re.sub(r"(?<!\w)" + re.escape(form) + r"(?!\w)", variants[form], out)
     return out
 
 

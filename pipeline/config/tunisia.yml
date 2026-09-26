@@ -241,8 +241,10 @@ sources:
     alignment: independent
     sections:
       from_feed_category: true
-      exclude: [sport, sports, culture, monde, afrique, maroc, algérie, algerie,
-                "presse locale"]
+      # "presse locale" was excluded too, but it carries domestic reporting:
+      # the 2026-09-26 gate trace lost a proposed political-work law, school
+      # dropout figures, the tax burden and expected price cuts (Codex 012).
+      exclude: [sport, sports, culture, monde, afrique, maroc, algérie, algerie]
       protect: ["actualités - tunisie : actualités en temps réel", "la une",
                 "dette publique", eau, entreprises, économie, economie]
 

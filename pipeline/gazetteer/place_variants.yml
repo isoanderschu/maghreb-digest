@@ -19,7 +19,9 @@ canonical:
   larache: [larache, "el araich", "al araiesh", araich]
   nador: [nador]
   oujda: [oujda, oujdah]
-  casablanca: [casablanca, "dar el beida", "casa blanca"]
+  # Not "dar el beida": that is also an Algiers district (the airport), and
+  # the table is applied to every country's text.
+  casablanca: [casablanca, "casa blanca"]
   marrakech: [marrakech, marrakesh, marraquech]
   fes: [fes, "fès", fez]
   rabat: [rabat]

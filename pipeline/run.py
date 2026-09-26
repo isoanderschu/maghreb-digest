@@ -306,6 +306,9 @@ def build(
         Path(gate_path).parent.mkdir(parents=True, exist_ok=True)
         Path(gate_path).write_text(json.dumps({
             "country": country,
+            "url_removed": [_row(it) for it in dropped],
+            "quality_removed": {reason: [_row(it) for it in rows]
+                                for reason, rows in junk.items() if not reason.startswith("jev:")},
             "section_removed": [_row(it) for it in section_removed],
             "junk_bank": junkgate.bank_id(bank) if judged else None,
             "junk_model": junkgate.MODEL,
