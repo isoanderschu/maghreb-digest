@@ -70,10 +70,10 @@ TRANSLATION_SIM = 0.80
 TRANSLATION_BURST_MIN = 15
 TRANSLATION_PART_SIM = 0.65
 
-# Which copy of a multilingual repost to keep: English, then French, then
-# Arabic (Tonio, 2026-09-24), and all three over the Spanish/Catalan copies
-# these accounts aim at foreign audiences.
-LANG_PREFERENCE = ["en", "fr", "ar"]
+# Which copy of a multilingual post to keep: English, then French, then
+# Arabic, then Spanish (Tonio, 2026-09-26), then anything else (Catalan...).
+# Only that copy is shown; the others are not displayed or mentioned.
+LANG_PREFERENCE = ["en", "fr", "ar", "es"]
 
 
 class XConfigError(RuntimeError):

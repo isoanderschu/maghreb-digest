@@ -535,7 +535,10 @@ def build(
                       f"{st_['failed']} failed, ${st_['cost_usd']}, {st_['seconds']}s")
             attachments, residue = x_attach.attach_posts(posts, labels, scored)
             if os.getenv("DIGEST_X_TRACE"):
-                x_trace["posts"] = [x_attach.render_post(p) for p in posts]
+                x_trace["posts"] = [
+                    {**x_attach.render_post(p), "variants": p.get("variants") or []}
+                    for p in posts
+                ]
                 x_trace["attach_scores"] = {
                     pid: [[labels[i].get("headline_en"), v] for i, v in rows]
                     for pid, rows in ((scored or {}).get("scores") or {}).items()}

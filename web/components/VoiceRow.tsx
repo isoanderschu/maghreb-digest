@@ -19,9 +19,8 @@ const dirOf = (text: string) => (ARABIC.test(text) ? "rtl" : "ltr");
  *  behind a click, so a screen of commentary stays skimmable and a reader opens
  *  only the ones she wants to quote.
  *
- *  Opening a row shows everything we hold, so she never has to go to X: every
- *  part of a thread, the full quoted post, and each other-language copy with
- *  its own text.
+ *  Opening a row shows everything she needs so she never has to go to X: every
+ *  part of a thread and the full quoted post.
  *
  *  `story` is the headline of the story the post was attached to, shown as
  *  context in the X view (in the news view the post already sits under it). */
@@ -35,21 +34,11 @@ export default function VoiceRow({
   const [open, setOpen] = useState(false);
 
   const parts: PostCopy[] = post.parts ?? [];
-  const variants: PostCopy[] = Array.isArray(post.variants) ? post.variants : [];
-  const variantCount = Array.isArray(post.variants)
-    ? post.variants.length
-    : (post.variants ?? 0);
 
+  // Other-language copies of the same post are never shown or mentioned: the
+  // pipeline keeps English > French > Arabic > Spanish and that one is enough.
   const notes: string[] = [];
   if (post.thread_parts > 1) notes.push(`thread of ${post.thread_parts}`);
-  if (variantCount > 0) {
-    const langs = variants.map((v) => (v.lang ?? "").toUpperCase()).filter(Boolean);
-    notes.push(
-      langs.length > 0
-        ? `also posted in ${langs.join(", ")}`
-        : `posted in ${variantCount + 1} languages`,
-    );
-  }
   if (post.quoted) notes.push(`quoting @${post.quoted.handle ?? "?"}`);
 
   const name = post.author_name ?? post.handle;
@@ -131,43 +120,6 @@ export default function VoiceRow({
             </div>
           )}
 
-          {variants.map((v) => {
-            const label = (
-              <span className="voice-copy-label">
-                {(v.lang ?? "").toUpperCase() || "Other"} version:
-              </span>
-            );
-            const vparts = v.parts ?? [];
-            return vparts.length > 1 ? (
-              <div key={v.id} className="voice-variant">
-                {label}
-                {vparts.map((part, i) => (
-                  <a
-                    key={part.id}
-                    className="voice-text voice-part"
-                    href={part.url ?? v.url ?? post.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    dir={dirOf(part.text)}
-                  >
-                    <span className="voice-part-n">{i + 1}/{vparts.length}</span>{" "}
-                    {part.text}
-                  </a>
-                ))}
-              </div>
-            ) : (
-              <a
-                key={v.id}
-                className="voice-text voice-variant"
-                href={v.url ?? post.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                dir={dirOf(v.text)}
-              >
-                {label} {v.text}
-              </a>
-            );
-          })}
         </div>
       )}
 

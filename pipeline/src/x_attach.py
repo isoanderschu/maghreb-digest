@@ -204,10 +204,12 @@ def render_post(post: dict) -> dict:
         "beat_relevance": post.get("beat_relevance"),
         "engagement": post.get("engagement"),
         "thread_parts": post.get("thread_parts", 1),
-        # Every part of a collapsed thread, and every other-language or
-        # near-identical copy, with its own text - readable in place.
+        # Every part of a collapsed thread, readable in place. Other-language
+        # copies are NOT published (Tonio, 2026-09-26): the preferred language
+        # is enough, and the page does not mention the others. They stay in
+        # the X trace for review.
         "parts": post.get("parts") or [],
-        "variants": post.get("variants") or [],
+        "variants": [],
         "quoted": post.get("quoted"),
         "reply_to": post.get("reply_to"),
     }
