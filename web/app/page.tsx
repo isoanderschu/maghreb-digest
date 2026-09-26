@@ -31,7 +31,7 @@ export default function TopPage() {
 
   return (
     <Shell
-      title="Maghreb & Iraq"
+      title="Daily News Briefing"
       date={built === 0 ? undefined : sections[0].digest.digest_date}
       meta={built === 0 ? "No digests built yet" : undefined}
       current="top"

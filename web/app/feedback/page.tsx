@@ -2,7 +2,7 @@ import FeedbackForm from "@/components/FeedbackForm";
 import Shell from "@/components/Shell";
 import { availableCountries } from "@/lib/data";
 
-export const metadata = { title: "Feedback — Maghreb & Iraq digest" };
+export const metadata = { title: "Feedback — Daily News Briefing" };
 
 export default function FeedbackPage() {
   return (

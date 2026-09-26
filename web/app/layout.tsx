@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Maghreb & Iraq — daily digest",
+  title: "Daily News Briefing",
   description: "What Morocco, Algeria, Tunisia and Iraq are arguing about today.",
   robots: { index: false, follow: false },
 };
