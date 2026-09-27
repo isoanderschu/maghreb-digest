@@ -37,6 +37,14 @@ geography: >-
 
 junk_gate: true
 
+# Straight translations between a newsroom's editions are removed before the
+# junk gate; the English copy stays and links the Arabic (src/transgate.py,
+# bridge thread iraq-enar-duplicates, Tonio 2026-09-27).
+translation_gate:
+  newsrooms: [shafaq, n964, rudaw]
+  keep: en
+  drop: ar
+
 # Probed live 2026-09-27 from a residential IP (bridge thread iraq-launch). As
 # everywhere in this repo, the comment on each source says what was tried and
 # why it is routed the way it is. Arabic and English editions of one outlet are

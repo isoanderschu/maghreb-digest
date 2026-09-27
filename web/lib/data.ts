@@ -19,6 +19,9 @@ export type Article = {
   lang: string;
   published_at: string | null;
   is_lead: boolean;
+  /** The same newsroom's copy in another language, removed upstream as a
+   *  straight translation (pipeline/src/transgate.py). Linked, not an outlet. */
+  translations?: { url: string; title: string; lang: string }[];
 };
 
 /** A post by a named public figure, shown as commentary on a story.

@@ -36,7 +36,7 @@ from enrich import enrich_all  # noqa: E402
 import browser  # noqa: E402
 import junkgate  # noqa: E402
 import jevmerge  # noqa: E402
-import llm  # noqa: E402
+import transgate  # noqa: E402
 import fetch as fetch_mod  # noqa: E402
 from fetch import fetch_source  # noqa: E402
 from label import MODEL as LABEL_MODEL  # noqa: E402
@@ -273,6 +273,22 @@ def build(
     #
     # It never breaks the digest: a missing key, a failed call or an empty
     # title all keep the article.
+    # ---- The translation gate (src/transgate.py): a newsroom's straight
+    # translations leave the stream before the junk gate pays for both copies.
+    # Iraq's Shafaq, 964 and Rudaw: 64 of 121 English articles on 27/09 were
+    # the same report as that newsroom's Arabic one. The English copy stays and
+    # carries the Arabic as `translations`, which the page links.
+    translation_trace: list[dict] = []
+    if cfg.get("translation_gate") and items:
+        tkey = junkgate._key()
+        memory = ROOT / "cache" / f"junk-{country}.json"
+        junkgate.load_memory(memory)
+        before = len(items)
+        items, translation_trace = transgate.dedupe(items, cfg["translation_gate"], tkey)
+        junkgate.save_memory(memory)
+        print(f"       translation gate: {len(translation_trace)} candidate pair(s), "
+              f"removed {before - len(items)} translated copies")
+
     junk_mode = (os.getenv("DIGEST_JUNK_MODE") or "approved").strip().lower()
     # Opt-in per country via `junk_gate: true` in its config. Until 2026-09-26
     # the bank was worded for Morocco only, and running it elsewhere produced
@@ -336,6 +352,7 @@ def build(
             "quality_removed": {reason: [_row(it) for it in rows]
                                 for reason, rows in junk.items() if not reason.startswith("jev:")},
             "section_removed": [_row(it) for it in section_removed],
+            "translations": translation_trace,
             "junk_bank": junkgate.bank_id(bank) if judged else None,
             "junk_model": junkgate.MODEL,
             "junk": [_row(it) | {k: it["junk"].get(k)
@@ -659,6 +676,11 @@ def build(
                         "lang": a.get("lang"),
                         "published_at": _iso(a.get("published_at")),
                         "is_lead": a["url_hash"] == lead["url_hash"],
+                        # The same newsroom's translated copy, removed by the
+                        # translation gate: linked, never counted as an outlet.
+                        **({"translations": [
+                            {"url": t["url"], "title": t["title"], "lang": t["lang"]}
+                            for t in a["translations"]]} if a.get("translations") else {}),
                     }
                     for a in articles
                 ],

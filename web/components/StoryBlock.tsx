@@ -41,6 +41,7 @@ function SourceRow({
   lead?: boolean;
 }) {
   return (
+    <>
     <a
       className={lead ? "src src-lead" : "src"}
       href={article.url}
@@ -65,8 +66,26 @@ function SourceRow({
         {article.title}
       </span>
     </a>
+    {(article.translations ?? []).map((t) => (
+      <a
+        key={t.url}
+        className="src-alt"
+        href={t.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        lang={t.lang}
+        dir={isRTL(t.lang) ? "rtl" : "ltr"}
+        title={t.title}
+      >
+        {LANG_LINK[t.lang] ?? t.lang} ↗
+      </a>
+    ))}
+    </>
   );
 }
+
+/** Label for the link to a translated copy, in that copy's own language. */
+const LANG_LINK: Record<string, string> = { ar: "النسخة العربية", fr: "Version française", en: "English version" };
 
 export default function StoryBlock({
   story,

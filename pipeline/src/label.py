@@ -568,6 +568,9 @@ def _triage_payload(
     # Canonical spellings for any Arabic place/institution names in this story,
     # looked up (not guessed) in the gazetteer. Advisory - see TRIAGE_TEMPLATE.
     ar_titles = [it.get("title") or "" for it in cluster if it.get("lang") == "ar"]
+    # An Arabic copy removed by the translation gate still names the places.
+    ar_titles += [t.get("title") or "" for it in cluster
+                  for t in it.get("translations") or [] if t.get("lang") == "ar"]
     names = gazetteer.match(ar_titles, country) if ar_titles else {}
     if names:
         payload["known_names"] = names

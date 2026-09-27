@@ -63,9 +63,15 @@ _stats = {"calls": 0, "errors": 0, "throttles": 0, "tokens": 0, "seconds": 0.0,
 # pipeline/cache restore, like the label cache. Tonio, 2026-09-27.
 _memory: dict[str, dict] = {}
 _used: set[str] = set()
+_memory_path: list[Path] = []
 
 
 def load_memory(path: Path) -> None:
+    """Idempotent per path: the translation gate (transgate.py) loads it first
+    and the junk gate's second load must not forget what the first used."""
+    if _memory_path and _memory_path[0] == path:
+        return
+    _memory_path[:] = [path]
     _memory.clear()
     _used.clear()
     try:
