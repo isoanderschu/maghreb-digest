@@ -20,11 +20,22 @@ lost; >= 0.75: 10 right, 0 lost):
    later dollar-rate update), 41 of the 64 translations caught. Jev errs
    conservative: a missed translation is still merged downstream.
 
-The English copy stays (the reader's preferred language, and the one triage
-would produce anyway); the Arabic one leaves the article stream but rides on
-the English article as `translations`, so the page links it and nothing is
-invisible. No evidence keeps both: a failed call, a missing probability, a
-failed embedding.
+What happens to a confirmed pair (run.py) - revised the same day, after the
+first version DELETED the Arabic copy here and a candidate build showed the
+cost of that (Codex had warned): clustering runs within one language, so the
+Arabic copy was often the only bridge between the English article and the
+other Arabic outlets on the event. 10 of 36 removals left the English story
+with fewer outlets, and the Nasiriyah land probe then appeared twice. So now:
+
+- the Arabic copy is NOT junk-gated (the saving Tonio asked for): it inherits
+  the English copy's verdict, removed if and only if that one is;
+- it stays in the stream as a bridge, and the pair is a forced merge edge, so
+  the two copies always end in one story;
+- at publish it is folded into the English article's `translations` link, so
+  the reader sees one article, the Arabic one link away.
+
+No evidence keeps both as ordinary articles: a failed call, a missing
+probability, a failed embedding.
 
 A pair check costs ~460 tokens of Jev against ~1,870 for junk-gating the
 article it removes. Verdicts share the junk gate's memory (keyed on the exact
@@ -71,14 +82,15 @@ def _close_in_time(a: dict, b: dict) -> bool:
     return abs(pa - pb) <= timedelta(hours=MAX_HOURS)
 
 
-def dedupe(items: list[dict], spec: dict, key: str | None) -> tuple[list[dict], list[dict]]:
-    """Returns (items to keep, trace rows). `spec` is the country's
-    `translation_gate`: {newsrooms: [...], keep: "en", drop: "ar"}."""
+def link(items: list[dict], spec: dict, key: str | None) -> list[dict]:
+    """Mark confirmed translation pairs in place and return the trace rows.
+    The copy in `drop` gets `translation_of` = the kept copy's url_hash; the
+    kept copy gets `translations`. `spec` is the country's `translation_gate`:
+    {newsrooms: [...], keep: "en", drop: "ar"}."""
     trace: list[dict] = []
     if not key or not spec:
-        return items, trace
+        return trace
     keep_lang, drop_lang = spec.get("keep", "en"), spec.get("drop", "ar")
-    drop_ids: set[int] = set()
     for room in spec.get("newsrooms", []):
         keep = [it for it in items if it.get("newsroom") == room and it.get("lang") == keep_lang]
         other = [it for it in items if it.get("newsroom") == room and it.get("lang") == drop_lang]
@@ -117,9 +129,9 @@ def dedupe(items: list[dict], spec: dict, key: str | None) -> tuple[list[dict], 
                 "state": state,
             })
             if drop:
-                drop_ids.add(id(ar))
+                ar["translation_of"] = en["url_hash"]
                 en.setdefault("translations", []).append({
                     "url": ar.get("url"), "title": ar.get("title"),
                     "lang": ar.get("lang"), "published_at": ar.get("published_at"),
                 })
-    return [it for it in items if id(it) not in drop_ids], trace
+    return trace

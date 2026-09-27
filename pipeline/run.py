@@ -89,6 +89,28 @@ def _load_dotenv() -> None:
 WATCHDOG_SECONDS = 1500.0
 
 
+def _union(groups: list[list[int]]) -> list[list[int]]:
+    """Connected components of overlapping index groups (merge groups plus
+    forced translation edges), for cluster.apply_groups."""
+    parent: dict[int, int] = {}
+
+    def find(x: int) -> int:
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for g in groups:
+        for x in g[1:]:
+            parent[find(x)] = find(g[0])
+        find(g[0])
+    comps: dict[int, list[int]] = {}
+    for x in parent:
+        comps.setdefault(find(x), []).append(x)
+    return [sorted(c) for c in comps.values() if len(c) > 1]
+
+
 def gate_0(items: list[dict], patterns: list[str]) -> tuple[list[dict], list[dict]]:
     """Structural pre-filter on URL and subdomain only.
 
@@ -274,20 +296,21 @@ def build(
     # It never breaks the digest: a missing key, a failed call or an empty
     # title all keep the article.
     # ---- The translation gate (src/transgate.py): a newsroom's straight
-    # translations leave the stream before the junk gate pays for both copies.
+    # translations are paired before the junk gate, so it pays for one copy.
     # Iraq's Shafaq, 964 and Rudaw: 64 of 121 English articles on 27/09 were
-    # the same report as that newsroom's Arabic one. The English copy stays and
-    # carries the Arabic as `translations`, which the page links.
+    # the same report as that newsroom's Arabic one. The Arabic copy inherits
+    # the English one's junk verdict, is forced into its story, and is shown
+    # as a link on it (see the module docstring for why it is not deleted).
     translation_trace: list[dict] = []
     if cfg.get("translation_gate") and items:
         tkey = junkgate._key()
         memory = ROOT / "cache" / f"junk-{country}.json"
         junkgate.load_memory(memory)
-        before = len(items)
-        items, translation_trace = transgate.dedupe(items, cfg["translation_gate"], tkey)
+        translation_trace = transgate.link(items, cfg["translation_gate"], tkey)
         junkgate.save_memory(memory)
         print(f"       translation gate: {len(translation_trace)} candidate pair(s), "
-              f"removed {before - len(items)} translated copies")
+              f"{sum(t['drop'] for t in translation_trace)} Arabic copies ride on "
+              f"their English one (not junk-gated)")
 
     junk_mode = (os.getenv("DIGEST_JUNK_MODE") or "approved").strip().lower()
     # Opt-in per country via `junk_gate: true` in its config. Until 2026-09-26
@@ -307,29 +330,36 @@ def build(
             junkgate.load_memory(memory)
             def _judge(it: dict) -> None:
                 it["junk"] = junkgate.judge(it, bank, key)
+            # A confirmed translation is not asked about: it follows its
+            # English copy (transgate.py).
+            judged = [it for it in items if not it.get("translation_of")]
             with ThreadPoolExecutor(junkgate.WORKERS) as pool:
-                list(pool.map(_judge, items))
+                list(pool.map(_judge, judged))
             junkgate.save_memory(memory)
-            judged = list(items)
-            fired = Counter(q for it in items for q in it["junk"]["fired"])
-            would = sum(1 for it in items if it["junk"]["fired"])
+            fired = Counter(q for it in judged for q in it["junk"]["fired"])
+            would = sum(1 for it in judged if it["junk"]["fired"])
             print(f"       {junkgate.stats()} in {time.time() - t_junk:.0f}s")
             if fired:
                 detail = ", ".join(f"{q} {n}" for q, n in fired.most_common())
-                print(f"       junk gate: {would} of {len(items)} matched ({detail})")
+                print(f"       junk gate: {would} of {len(judged)} matched ({detail})")
             n_approved = sum(q["status"] == "exclude" for q in bank["questions"])
             if junk_mode == "report":
                 print("       junk gate: DIGEST_JUNK_MODE=report, nothing removed")
             elif not n_approved:
                 print(f"       junk gate: no question approved for {country}, "
-                      f"report only ({sum(1 for it in items if it['junk']['fired'])} "
+                      f"report only ({sum(1 for it in judged if it['junk']['fired'])} "
                       f"would be removed)")
             else:
                 before = len(items)
-                removed = [it for it in items if it["junk"]["drop"]]
-                items = [it for it in items if not it["junk"]["drop"]]
+                removed = [it for it in judged if it["junk"]["drop"]]
+                gone = {it["url_hash"] for it in removed}
+                removed += [it for it in items if it.get("translation_of") in gone]
+                items = [it for it in items
+                         if not (it.get("junk") or {}).get("drop")
+                         and it.get("translation_of") not in gone]
                 for it in removed:
-                    junk.setdefault("jev:" + it["junk"]["drop"][0], []).append(it)
+                    reason = it["junk"]["drop"][0] if it.get("junk") else "translation"
+                    junk.setdefault("jev:" + reason, []).append(it)
                 junk_total += len(removed)
                 print(f"       junk gate: REMOVED {before - len(items)} "
                       f"({n_approved} approved question(s) for {country})")
@@ -440,7 +470,18 @@ def build(
         jev = jevmerge.propose(clusters, labels)
     except Exception as exc:  # noqa: BLE001 - a failed merge must not break a build
         print(f"       jev merge: ERROR {type(exc).__name__}: {exc}")
+    # A confirmed translation pair (transgate.py) is a merge edge whatever the
+    # headlines score: without it 11 of 64 translation pairs were published as
+    # two stories on 27/09 (Jev 0.66-0.84 on the English headlines).
+    where = {a["url_hash"]: k for k, c in enumerate(clusters) for a in c}
+    translation_edges = [[where[a["url_hash"]], where[a["translation_of"]]]
+                         for c in clusters for a in c
+                         if a.get("translation_of") in where
+                         and where[a["url_hash"]] != where[a["translation_of"]]]
     merges, regrouped = 0, []
+    if translation_edges:
+        print(f"       translation pairs: {len(translation_edges)} split across "
+              f"stories, joined")
     if jev:
         st_ = jev["stats"]
         sizes = [len(g) for g in jev["groups"]]
@@ -449,7 +490,7 @@ def build(
               f"{len(jev['edges'])} pair(s) >= {jev['threshold']} into {len(sizes)} "
               f"stories (largest {sizes[:5]})")
         clusters, labels, merges, regrouped = apply_groups(
-            clusters, labels, jev["cluster_groups"])
+            clusters, labels, _union(jev["cluster_groups"] + translation_edges))
         if trace_path:
             Path(trace_path).parent.mkdir(parents=True, exist_ok=True)
             Path(trace_path).write_text(json.dumps(
@@ -458,6 +499,9 @@ def build(
             print(f"       merge trace -> {trace_path}")
     else:
         print("       jev merge: unavailable, nothing merged")
+        if translation_edges:
+            clusters, labels, merges, regrouped = apply_groups(
+                clusters, labels, _union(translation_edges))
     if merges:
         print(f"       merged {merges} precursor(s) into other stories")
 
@@ -506,19 +550,25 @@ def build(
     # languages contributes one copy: the French one, per the reader's
     # preference. Arabic-only stories are untouched - dropping those would lose
     # coverage, and triage has already given them an English headline.
+    #
+    # A confirmed translation (transgate.py) whose English copy is in the same
+    # story is folded into that copy's `translations` link the same way.
     dropped_ar = 0
     for k, cluster in enumerate(clusters):
         fr_rooms = {a.get("newsroom") for a in cluster if a.get("lang") == "fr"}
+        hashes = {a["url_hash"] for a in cluster}
         kept = [
             a
             for a in cluster
             if not (a.get("lang") == "ar" and a.get("newsroom") in fr_rooms)
+            and a.get("translation_of") not in hashes
         ]
         if kept and len(kept) < len(cluster):
             dropped_ar += len(cluster) - len(kept)
             clusters[k] = kept
     if dropped_ar:
-        print(f"       dropped {dropped_ar} Arabic duplicate(s) of same-newsroom French copies")
+        print(f"       folded {dropped_ar} Arabic duplicate(s) into same-newsroom "
+              f"French/English copies")
 
     # Pass 2 (summaries + topics) only for stories that can reach the ranked
     # view: salience-ranked, off_beat excluded. The long tail appears only in
