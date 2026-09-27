@@ -291,7 +291,10 @@ def rank_stories(
         random.Random(shuffle_seed).shuffle(shown)
     payload = [
         {"id": sids[s["id"]], "en": s["headline_en"],
-         "outlets": len({a.get("source_name") for a in s.get("articles") or []}),
+         # Newsrooms, not feeds: Hespress AR+FR or Shafaq AR+EN are one outlet
+         # (Tonio's rule; score.attention_mass already counts this way).
+         "outlets": len({a.get("newsroom") or a.get("source_name")
+                         for a in s.get("articles") or []}),
          "day_n": s.get("day_n")}
         for s in shown
     ]

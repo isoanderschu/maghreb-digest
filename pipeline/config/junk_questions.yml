@@ -478,3 +478,64 @@ countries:
           Does this report dam or reservoir levels, a drought, water shortages or
           rationing, crop losses, damage that requires a government response, or
           a state measure or investment against climate risk?
+
+  # Iraq (2026-09-27, bridge thread iraq-launch): all 18 applied from the first
+  # build, as for DZ/TN, with the same principle-level overrides. Two differ:
+  # `crime` also names armed factions and attacks (much of Iraq's political
+  # violence is not "election-related"), and the standing rescue names what
+  # the neighbours' wars touch in Iraq - territory, airspace, oil, water and
+  # the armed factions - so a strike on Iraqi soil is never "foreign".
+  # HEAD_OF_STATE names the Prime Minister: Iraq's executive power sits there.
+  iraq:
+    values:
+      COUNTRY: Iraq
+      DEMONYM: Iraqi
+      DEMONYM_PLURAL: Iraqis
+      HEAD_OF_STATE: the Prime Minister, the President
+      STANDING_RESCUE: >-
+        Does this involve Iraq, Iraqis abroad, the Kurdistan Region, an Iraqi
+        institution, official, armed faction or company, Iraqi territory,
+        airspace, oil or water, or a foreign government or force acting toward
+        Iraq?
+    approved: [weather, listing, personal_post, obituary, lifestyle, video_only,
+               sport, celebrity, accident, crime, promotion, devotional,
+               reaction, technology, research, feature, notice, foreign]
+    overrides:
+      celebrity:
+        unless: >-
+          Does this involve {HEAD_OF_STATE}, a minister, a government official, an
+          election candidate, a political party, a court case, censorship or
+          press freedom?
+      reaction:
+        unless: >-
+          Does it concern a national policy, public money, rights or the conduct
+          of the state, or is the person speaking an official, a party, an armed
+          faction, a trade union, a court, or someone detained or prosecuted?
+      feature:
+        unless: >-
+          Does it report prices or the cost of living, a national figure, a
+          measure or a policy, or something the government, a public body or a
+          named company is doing?
+      accident:
+        unless: >-
+          Did it kill or injure many people, or does it raise a question of
+          official responsibility, negligence or public safety policy, or report
+          the state's response - compensation, an inquiry, a sanction?
+      obituary:
+        unless: >-
+          Was the person a public figure in politics, government, the press or
+          civil society, or does the story blame the death on an institution,
+          the state or a failure of public services, or raise a question of
+          policy, accountability or succession?
+      crime:
+        unless: >-
+          Is the person accused a serving or former public official, a
+          politician, a journalist, an activist, a lawyer, a member of an armed
+          faction, or a business figure in a case of public interest, or is this
+          about corruption, a protest, an armed attack or assassination,
+          political violence, or a change in the law?
+      weather:
+        unless: >-
+          Does this report dam or reservoir levels, a drought, water shortages or
+          rationing, crop losses, damage that requires a government response, or
+          a state measure or investment against climate risk?

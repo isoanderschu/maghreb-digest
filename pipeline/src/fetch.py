@@ -515,6 +515,15 @@ def fetch_sitemap_index(source, window_hours):
 def fetch_gnews(source, window_hours):
     """Google News RSS. `when:1d` is mandatory - without it results are
     relevance-sorted and include years-old archive pages."""
+    # `query` may be a list: Google News caps one search at 100 results, and
+    # INA publishes ~160 in-scope articles a day, so it is read section by
+    # section (site:ina.iq/ar/political, .../local, ...). Duplicates across
+    # queries are removed on the resolved link later, by url_hash.
+    if isinstance(source["query"], list):
+        out = []
+        for q in source["query"]:
+            out.extend(fetch_gnews({**source, "query": q}, window_hours))
+        return out
     hl, gl = source.get("hl", "fr"), source.get("gl", "MA")
     query = f"{source['query']} when:{max(1, window_hours // 24)}d"
     url = (
@@ -565,27 +574,38 @@ def fetch_gnews(source, window_hours):
 # Language prefixes some outlets put ahead of the section: El Khabar files its
 # French edition under /fr/economie/..., so the naive "first segment" rule
 # returned "fr" for every French article and no section filter could ever match.
-_LANG_SEGMENTS = {"fr", "ar", "en", "es", "kab", "amazigh", "tamazight"}
+_LANG_SEGMENTS = {"fr", "ar", "en", "es", "kab", "amazigh", "tamazight",
+                  # Rudaw spells the edition out: /english/categories/iraq/...
+                  "english", "arabic", "sorani", "kurmanci", "turkish", "ku"}
 
 
-def url_section(url: str) -> str | None:
+def url_section(url: str, skip=()) -> str | None:
     """First meaningful path segment, which most of these outlets use as the
-    section (`/politique`, `/sports`, `/culture`), skipping a language prefix."""
+    section (`/politique`, `/sports`, `/culture`), skipping a language prefix.
+
+    `skip`: per-source container segments that precede the section (the
+    source's `sections.skip_segments`) - Alsumaria files under
+    /news/<section>/, Rudaw under /english/categories/<section>/. Per source,
+    because "news" IS the section on other sites."""
     # Percent-decoded: Nessma files sport under /رياضة/, which arrives as
     # %d8%b1%d9%8a%d8%a7%d8%b6%d8%a9 and could never match an exclude list.
     path = unquote(urlparse(url).path).strip("/").split("/")
     for seg in path:
         if not seg or seg.isdigit() or len(seg) >= 40:
             continue
-        if seg.lower() in _LANG_SEGMENTS:
+        if seg.lower() in _LANG_SEGMENTS or seg.lower() in skip:
             continue
         return seg.lower()
     return None
 
 
+def _skip(spec: dict) -> set[str]:
+    return {s.lower() for s in spec.get("skip_segments", [])}
+
+
 def _section_of(item: dict, spec: dict) -> str | None:
     if spec.get("from_url"):
-        return url_section(item.get("url") or "")
+        return url_section(item.get("url") or "", _skip(spec))
     if spec.get("from_feed_category"):
         cats = item.get("categories") or []
         return cats[0] if cats else None
@@ -630,7 +650,7 @@ def _labels_of(item: dict, spec: dict) -> set[str]:
     # A news.google.com redirect's first segment is "rss", which is not a
     # section; reading it as one made every unresolved Google News item carry
     # a label, so a source with an `include` list dropped all of them.
-    seg = None if "news.google." in url else url_section(url)
+    seg = None if "news.google." in url else url_section(url, _skip(spec))
     if seg:
         labels.add(seg)
     if item.get("section"):
@@ -709,7 +729,8 @@ def _diagnose(source: dict) -> str:
         # the source, and it read as if Google News were down when the real
         # finding was "this outlet is not indexed".
         hl, gl = source.get("hl", "fr"), source.get("gl", "MA")
-        query = f"{source['query']} when:1d"
+        q = source["query"]
+        query = f"{q[0] if isinstance(q, list) else q} when:1d"
         url = (
             "https://news.google.com/rss/search"
             f"?q={requests.utils.quote(query)}&hl={hl}&gl={gl}&ceid={gl}:{hl}"
@@ -769,7 +790,7 @@ def late_section_gate(items: list[dict], sources: list[dict]) -> tuple[list[dict
         spec = specs.get(it.get("source_id"))
         if spec and (spec.get("from_jsonld") or it.get("via_gnews")) \
                 and not _section_allowed(it, spec):
-            dropped[it.get("section") or url_section(it.get("url") or "") or "-"] += 1
+            dropped[it.get("section") or url_section(it.get("url") or "", _skip(spec)) or "-"] += 1
             continue
         kept.append(it)
     return kept, dropped
@@ -826,6 +847,19 @@ def fetch_source(source: dict, window_hours: int) -> list[dict]:
                 print(f"       {source['id']}: +{len(extra)} via {sup['method']} "
                       f"on top of {len(items)} from {source['method']}", flush=True)
             items = items + extra
+        # `url_match`: keep only publisher URLs matching this regex. Rudaw has
+        # ONE sitemap for five language editions (45k rows); without this the
+        # Sorani, Kurmanji and Turkish articles would all be enriched and
+        # labelled. Google News links are not publisher URLs yet; they pass.
+        if source.get("url_match"):
+            rx = re.compile(source["url_match"])
+            items = [it for it in items
+                     if it.get("via_gnews") or rx.search(it.get("url") or "")]
+        # `drop_title`: a regular column that is not news, recognisable only by
+        # its title (Amwaj's "Old News:" history reprints).
+        if source.get("drop_title"):
+            rx = re.compile(source["drop_title"])
+            items = [it for it in items if not rx.search(it.get("title") or "")]
         if spec:
             items = [it for it in items if _section_allowed(it, spec)]
         for it in items:

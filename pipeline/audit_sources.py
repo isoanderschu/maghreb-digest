@@ -87,6 +87,11 @@ def audit(country: str, window: int) -> list[dict]:
     gl = cfg.get("country_code", "MA")
     rows = []
     for s in cfg["sources"]:
+        if s["method"] == "x":
+            # An X account read as a news source (Iraq's @AlArabiya_Iraq): no
+            # site to audit; its volume is in the digest's own fetch log.
+            print(f"--- {s['id']}: X news source, not audited here", flush=True)
+            continue
         row: dict = {"id": s["id"], "name": s["name"], "active": s.get("active", True),
                      "method": s["method"], "fallback": s.get("fallback_method"),
                      "lang": s.get("lang"), "browser_cfg": bool(s.get("browser"))}

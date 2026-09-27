@@ -1,0 +1,314 @@
+country: iraq
+country_code: IQ
+display_name: Iraq
+languages: [ar, en]
+
+# See the note in morocco.yml: these feed the cross-language merge, not editorial
+# judgement.
+demonym: Iraqi
+
+places:
+  - Baghdad
+  - Basra
+  - Mosul
+  - Erbil
+  - Sulaymaniyah
+  - Kirkuk
+  - Najaf
+  - Karbala
+  - Duhok
+  - Anbar
+  - Nineveh
+  - Diyala
+
+# Read by triage (step 1) and the overview ranker. Drafted 2026-09-27 for the
+# first Iraq builds (bridge thread iraq-launch); Tonio to confirm.
+geography: >-
+  GEOGRAPHIC CASES: the Kurdistan Region is part of Iraq - its government,
+  parties, budget and oil disputes with Baghdad are Iraqi domestic news. Iran,
+  Turkey, Syria, the Gulf states and the United States pass step 1 only when
+  Iraq is in the event: action on Iraqi territory or airspace, Iraqi armed
+  factions, Iraqi oil, water, trade or borders, US forces in Iraq, or Iraq's
+  own diplomacy; their internal news and wars without an Iraqi party are their
+  news, not Iraq's. Armed factions and the Popular Mobilization Forces acting
+  toward the state, or from Iraq abroad, are Iraqi political news. A routine
+  counter-terrorism operation (a few militants killed or arrested) is marginal
+  unless it is large or becomes a dispute.
+
+junk_gate: true
+
+# Probed live 2026-09-27 from a residential IP (bridge thread iraq-launch). As
+# everywhere in this repo, the comment on each source says what was tried and
+# why it is routed the way it is. Arabic and English editions of one outlet are
+# separate sources sharing a `newsroom`, so outlet counts count the newsroom
+# once. Kurdish-language editions (Rudaw, Shafaq) are not read: both outlets
+# cover Kurdistan in English and Arabic too.
+#
+# `alignment` is an outsider's guess and drives nothing until the reader
+# confirms it - see README.
+
+sources:
+  # ---- Shafaq News: no RSS; per-language Google News sitemaps with titles and
+  #      the section in the path (/ar/<section>/<slug>). The sitemap only holds
+  #      the latest 100: ~54 h in English but only ~30 h of Arabic (~80/day),
+  #      so the Arabic edition gets Google News alongside it.
+  - id: shafaq_ar
+    name: Shafaq News
+    method: sitemap_news
+    url: https://www.shafaq.com/ar/sitemap.xml
+    supplement_method: gnews
+    query: site:shafaq.com/ar
+    hl: ar
+    gl: IQ
+    lang: ar
+    newsroom: shafaq
+    alignment: independent
+    sections:
+      from_url: true
+      # The site's section names carry tatweel (ريـاضة); match them as written.
+      exclude: [ريـاضة, رياضة, منوعـات, منوعات]
+
+  - id: shafaq_en
+    name: Shafaq News (English)
+    method: sitemap_news
+    url: https://www.shafaq.com/en/sitemap.xml
+    lang: en
+    newsroom: shafaq
+    alignment: independent
+    # og:title carries a masthead prefix ("Shafaq News..US lifts ..."); the
+    # sitemap title does not, but an item enriched from its page would.
+    title_strip: '^Shafaq News\.*\s*'
+    sections:
+      from_url: true
+      exclude: [sport]
+
+  # ---- 964: its RSS answers an "access denied" JSON document; the Google
+  #      News sitemap works (titles, ~45/day Arabic, ~9/day English). URLs are
+  #      bare ids (/720776/), so there is no section to filter on.
+  - id: n964_ar
+    name: "964"
+    method: sitemap_news
+    url: https://964media.com/sitemap-news.xml/
+    lang: ar
+    newsroom: n964
+    alignment: independent
+
+  - id: n964_en
+    name: 964 (English)
+    method: sitemap_news
+    url: https://en.964media.com/sitemap-news.xml/
+    lang: en
+    newsroom: n964
+    alignment: independent
+
+  # ---- Alsumaria: Arabic only (no English edition exists). News sitemap of
+  #      1,000 rows (~12 days) with titles; section is the segment after /news/.
+  #      og:title is the channel's generic tagline, so titles come from the
+  #      sitemap (enrichment only fills a missing title).
+  - id: alsumaria
+    name: Alsumaria
+    method: sitemap_news
+    url: https://www.alsumaria.tv/newssitemap.xml
+    lang: ar
+    alignment: independent
+    sections:
+      from_url: true
+      skip_segments: [news]
+      exclude: [horoscopenews, artculture, entertainment-news, trends-alsumaria,
+                miscellaneous, technology, science, sport, sports]
+
+  # ---- Rudaw: ONE sitemap for five editions (sorani, kurmanci, english,
+  #      arabic, turkish; 45k rows, lastmod only, no titles), so each source
+  #      keeps its own edition by URL and takes titles from the article page.
+  #      ~27/day English, ~45/day Arabic (Arabic pages redirect to
+  #      rudawarabia.net). @RudawEnglish on X repeats this and is not read.
+  - id: rudaw_en
+    name: Rudaw (English)
+    method: sitemap_news
+    url: https://rudaw.net/sitemap.xml
+    url_match: '^https://(www\.)?rudaw\.net/english/categories/[a-z-]+/\d+'
+    lang: en
+    newsroom: rudaw
+    alignment: independent
+    sections:
+      from_url: true
+      skip_segments: [categories]
+      exclude: [sport, culture, multimedia, careers, presenters, reporters,
+                submissions, rudaw-frequencies, weather, lifestyle]
+
+  - id: rudaw_ar
+    name: Rudaw
+    method: sitemap_news
+    url: https://rudaw.net/sitemap.xml
+    url_match: '^https://(www\.)?rudaw\.net/arabic/categories/[a-z-]+/\d+'
+    lang: ar
+    newsroom: rudaw
+    alignment: independent
+    sections:
+      from_url: true
+      skip_segments: [categories]
+      exclude: [sport, culture, multimedia, careers, presenters, reporters,
+                submissions, rudaw-frequencies, weather, lifestyle, health]
+
+  # ---- Iraqi News Agency (state). The site root, sitemaps and the English
+  #      edition answer 403; /rss.xml stopped updating in May 2026;
+  #      /rssturbo.xml is current but holds only the latest 13 (~2.5 h), and
+  #      the "latest" page ignores ?page= while /page/N/ answers 403. So Google
+  #      News carries it, one query per section because one search caps at
+  #      100 and INA publishes ~160 in-scope articles a day (when:1d counts on
+  #      27/09: political 33, local 65, security 8, economie 15,
+  #      international 39). Article pages themselves answer 200.
+  #      Coverage is measurable exactly: INA ids are sequential across
+  #      sections (274697 ...), so captured ids / id range in the window.
+  - id: ina
+    name: Iraqi News Agency
+    method: rss
+    url: https://ina.iq/rssturbo.xml
+    supplement_method: gnews
+    query:
+      - site:ina.iq/ar/political
+      - site:ina.iq/ar/local
+      - site:ina.iq/ar/security
+      - site:ina.iq/ar/economie
+      - site:ina.iq/ar/international
+      - site:ina.iq/ar/reports
+    hl: ar
+    gl: IQ
+    enrich: full
+    lang: ar
+    alignment: state
+    sections:
+      from_url: true
+      exclude: [sport, art, video, photo-reports, infograph]
+
+  # ---- Amwaj.media: regional analysis, ~2 pieces a day but in bursts (none
+  #      inside the 48 h window on 27/09), about half on Iran
+  #      and the Gulf (triage's geography rule sorts those). The Arabic feed
+  #      carries the same pieces translated, so only English is read. Pages
+  #      answer 429 readily; the feed carries the full text, so no page fetch.
+  - id: amwaj
+    name: Amwaj.media
+    method: rss
+    url: https://amwaj.media/feed/en/rss2.xml
+    enrich: resolve_only
+    drop_title: '^Old News:'
+    lang: en
+    alignment: independent
+
+  # ---- Al Arabiya Iraq, read from X: alarabiya.net answers 403 to
+  #      everything (sections, news sitemap, the ara.tv short links in its
+  #      posts) and Google News sees ~2 of its Iraq items a day, while
+  #      @AlArabiya_Iraq posts ~60 one-line news items a day. Its posts enter
+  #      the ARTICLE stream (Tonio, 2026-09-27: the "hybrid" design): they
+  #      are stories and count as one outlet, not commentary.
+  - id: alarabiya_iraq
+    name: Al Arabiya (Iraq)
+    method: x
+    handle: AlArabiya_Iraq
+    lang: ar
+    newsroom: alarabiya
+    alignment: foreign
+
+exclude_url_patterns:
+  - tag
+  - tags
+  - category
+  - page
+  - author
+  - sport
+  - sports
+  - horoscope
+  - videos
+
+# Commentary: attached under the stories they discuss, the rest in the X
+# section. Volumes are own posts a day (not replies or reposts), measured
+# 2026-09-27 from each account's last 20 posts. The reader's list; @Hydkm as
+# given resolves to an unrelated 0-follower account - pending her correction.
+x_accounts:
+  # ~37/day, English: Kurdistan, Syria, Iran; much relayed from others.
+  # Commentary, not news (Tonio, 2026-09-27), until the trial shows he carries
+  # Iraqi news no outlet has.
+  - handle: vvanwilgenburg
+    name: Wladimir van Wilgenburg
+    alignment: independent
+
+  - handle: KurdistanWatch
+    name: Kurdistan Watch
+    alignment: independent
+
+  # ~8/day own posts plus ~70 replies a day (replies are dropped at fetch).
+  - handle: Thaer350
+    name: Thaer al-Bayati
+    alignment: independent
+
+  - handle: RubaAlHassani
+    name: Ruba Ali Al-Hassani
+    alignment: independent
+
+  - handle: harryistepanian
+    name: Harry Istepanian
+    alignment: independent
+
+  - handle: mashabani
+    name: Mohammad Ali Shabani
+    alignment: independent
+
+  - handle: HamdiAMalik
+    name: Hamdi Malik
+    alignment: independent
+
+  - handle: MohammedASalih
+    name: Mohammed A. Salih
+    alignment: independent
+
+  - handle: VictoriaT_
+    name: Victoria J. Taylor
+    alignment: independent
+
+  - handle: AlmarofMohamed
+    name: Mohamed Almaroof
+    alignment: independent
+
+  - handle: BayanCenter
+    name: Al-Bayan Center
+    alignment: independent
+
+  # Analysts: weekly or less, but the reader's core list.
+  - handle: omar_nidawi
+    name: Omar Al-Nidawi
+    alignment: independent
+
+  - handle: aalmawlawi
+    name: Ali Al-Mawlawi
+    alignment: independent
+
+  - handle: sinansm
+    name: Sinan Mahmoud
+    alignment: independent
+
+  - handle: LahibHigel
+    name: Lahib Higel
+    alignment: independent
+
+  # Office-holders: rare, mostly ceremonial, occasionally the official line.
+  - handle: mohamedshia
+    name: Mohammed Shia al-Sudani
+    alignment: state
+
+  - handle: AlHaLboosii
+    name: Mohammed al-Halbousi
+    alignment: state
+
+  - handle: masrourbarzani
+    name: Masrour Barzani
+    alignment: state
+
+  # Given as @qassemalaraji (an empty account); the verified one is this.
+  - handle: qassimalaraji
+    name: Qasim al-Araji
+    alignment: state
+
+  # Given as @USAMBTurkyie; US ambassador to Türkiye and Syria envoy.
+  - handle: USAMBTurkiye
+    name: Tom Barrack
+    alignment: foreign

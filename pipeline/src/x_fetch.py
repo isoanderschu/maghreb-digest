@@ -37,6 +37,8 @@ import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
+import fetch
+
 API = "https://api.twitterapi.io/twitter/tweet/advanced_search"
 # Balance, in credits (100,000 = $1; a post costs ~15). Free to read. Used only
 # to PRINT spend per run - the one number that turns "why did we burn $0.10 in
@@ -383,6 +385,51 @@ def fetch_accounts(
     if closing is not None and closing < LOW_CREDITS:
         print(f"       x: WARNING balance below {LOW_CREDITS:,} credits - "
               "the X layer dies into 402 soon; top up at twitterapi.io")
+    return out
+
+
+def as_articles(posts: list[dict], source: dict) -> list[dict]:
+    """Posts of an X account configured as a NEWS SOURCE, as article records.
+
+    The same fields fetch.fetch_source stamps on an outlet's items, so the
+    posts go through gate 0, the junk gate, clustering, triage and merging like
+    any outlet's articles, and count as one outlet (`newsroom`). Deliberately
+    NOT passed through collapse_duplicates: that joins every part of a
+    conversation into one post, which is right for a commentator's thread and
+    wrong for a wire posting successive updates on one event.
+
+    Replies to other accounts are dropped (a news account's reply is a
+    correction or a chat, not a news item); pure reposts were already dropped
+    at fetch. The language is the post's own, not guessed from the script.
+    """
+    out = []
+    for p in posts:
+        if p.get("is_reply") and (p.get("reply_to") or "").lower() != p["handle"].lower():
+            continue
+        # The headline is the post minus its links (the ara.tv short link in
+        # every Al Arabiya post). Hashtags stay: they are often the place name.
+        title = re.sub(r"\s+", " ", _URL_RE.sub(" ", p["text"])).strip()
+        if not title or not p.get("url"):
+            continue
+        out.append({
+            "url": p["url"],
+            "title": title,
+            "summary": "",
+            "published_at": p["published_at"],
+            "image_url": None,
+            "via_x": True,
+            "source_id": source["id"],
+            "source_name": source["name"],
+            "newsroom": source.get("newsroom", source["id"]),
+            "alignment": source.get("alignment", "independent"),
+            "lang": p["lang"] if p["lang"] in ("ar", "en", "fr") else source.get("lang", "ar"),
+            "url_hash": fetch.url_hash(p["url"]),
+            "section": None,
+            "corroboration_only": False,
+            # Nothing to fetch: the post IS the article.
+            "enrich_mode": "resolve_only",
+            "browser": False,
+        })
     return out
 
 

@@ -11,6 +11,11 @@ import {
   type Story,
 } from "@/lib/data";
 
+/** Posts shown under a story before "Show all": Iraq's accounts write ~10x
+ *  Morocco's volume, and one busy story could carry a dozen. Collapsed, never
+ *  dropped - every post stays one click away (Tonio, 2026-09-26/27). */
+const POSTS_SHOWN = 5;
+
 function isRTL(lang: string) {
   return lang === "ar";
 }
@@ -143,9 +148,16 @@ export default function StoryBlock({
       {posts.length > 0 && (
         <div className="voices">
           <div className="voices-head">On X</div>
-          {posts.map((p) => (
+          {posts.slice(0, POSTS_SHOWN).map((p) => (
             <VoiceRow key={p.id} post={p} />
           ))}
+          {posts.length > POSTS_SHOWN && (
+            <Collapse count={posts.length} label="Show all {n} posts on this">
+              {posts.slice(POSTS_SHOWN).map((p) => (
+                <VoiceRow key={p.id} post={p} />
+              ))}
+            </Collapse>
+          )}
         </div>
       )}
     </article>

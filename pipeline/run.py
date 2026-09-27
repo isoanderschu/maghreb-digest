@@ -125,6 +125,14 @@ def build(
     cfg = yaml.safe_load((ROOT / "config" / f"{country}.yml").read_text())
     sources = [s for s in cfg["sources"] if s.get("active", True)]
     x_accounts = [a for a in cfg.get("x_accounts", []) if a.get("active", True)]
+    # X accounts that are NEWS SOURCES (`method: x` under `sources`), not
+    # commentary: Iraq's @AlArabiya_Iraq, whose website answers 403 to
+    # everything. Fetched in the same call as the commentary accounts - two
+    # fetch_accounts calls would overwrite each other's cache (x_fetch
+    # _load_cached drops accounts it was not given) - then turned into
+    # articles before gate 0.
+    x_news = [s for s in sources if s["method"] == "x"]
+    sources = [s for s in sources if s["method"] != "x"]
 
     print(f"[1/7] fetch  ({len(sources)} sources, {window}h window)")
     health, raw = [], []
@@ -141,18 +149,32 @@ def build(
     # stage 6 - attachment matches an English gloss against an English story
     # headline, so it cannot run until the stories have been labelled.
     posts: list[dict] = []
+    news_handles = {s["handle"].lower(): s for s in x_news}
     # DIGEST_X_TRACE=<path>: every raw post, the replies dropped, every
     # translation candidate with its similarity, each post's gloss and the Jev
     # attach scores. For reviewing the X layer; uploaded by CI, never published.
     x_trace: dict = {}
-    if do_x and x_accounts:
-        print(f"       ({len(x_accounts)} X accounts)")
+    if x_news and not do_x:
+        print(f"       x: --no-x, so {len(x_news)} X news source(s) skipped too")
+        health.extend({"id": s["id"], "name": s["name"], "count": 0} for s in x_news)
+    if do_x and (x_accounts or x_news):
+        print(f"       ({len(x_accounts)} X accounts, {len(x_news)} X news sources)")
         try:
             posts = x_fetch.fetch_accounts(
-                x_accounts,
+                x_accounts + [{"handle": s["handle"], "name": s["name"],
+                               "alignment": s["alignment"]} for s in x_news],
                 window,
                 cache_path=ROOT / "cache" / f"x-posts-{country}.json",
             )
+            news_posts = [p for p in posts if p["handle"].lower() in news_handles]
+            posts = [p for p in posts if p["handle"].lower() not in news_handles]
+            for src in x_news:
+                arts = x_fetch.as_articles(
+                    [p for p in news_posts if p["handle"].lower() == src["handle"].lower()],
+                    src)
+                raw.extend(arts)
+                health.append({"id": src["id"], "name": src["name"], "count": len(arts)})
+                print(f"       {src['id']:14s} {len(arts):4d}  (X posts as articles)")
             x_trace["raw"] = [
                 {"id": p["id"], "handle": p["handle"], "lang": p["lang"],
                  "is_reply": p.get("is_reply"), "reply_to": p.get("reply_to"),

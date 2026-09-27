@@ -60,6 +60,17 @@ FALLBACK_DOMAIN = {
     "nessma": "nessma.tv",
     "elhiwar": "elhiwarettounsi.com",
     "attessia": "attessia.tn",
+    # Iraq
+    "shafaq_ar": "shafaq.com",
+    "shafaq_en": "shafaq.com",
+    "n964_ar": "964media.com",
+    "n964_en": "en.964media.com",
+    "alsumaria": "alsumaria.tv",
+    "rudaw_en": "rudaw.net",
+    "rudaw_ar": "rudaw.net",
+    "ina": "ina.iq",
+    "amwaj": "amwaj.media",
+    "alarabiya_iraq": "alarabiya.net",
 }
 
 # Below this, an icon looks worse than a clean lettermark at display size.

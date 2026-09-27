@@ -56,15 +56,25 @@ export function relativeTime(iso: string | null): string {
   return daysAgo(iso, new Date());
 }
 
-/** "Thu 25 Sep" in Maghreb local time, for the date headings in the X section.
- *  Real dates rather than "today": a 48-hour window spans three dates. */
-export function dayLabel(iso: string | null): string {
+/** Each digest's local time. Iraq (UTC+3) is two to three hours ahead of the
+ *  Maghreb, so one fixed zone put late-evening Baghdad posts under the wrong
+ *  date heading. */
+export const TIME_ZONES: Record<string, string> = {
+  morocco: "Africa/Casablanca",
+  algeria: "Africa/Algiers",
+  tunisia: "Africa/Tunis",
+  iraq: "Asia/Baghdad",
+};
+
+/** "Thu 25 Sep" in the country's local time, for the date headings in the X
+ *  section. Real dates rather than "today": a 48-hour window spans three dates. */
+export function dayLabel(iso: string | null, timeZone = "Africa/Casablanca"): string {
   if (!iso) return "Undated";
   return new Date(iso).toLocaleDateString("en-GB", {
     weekday: "short",
     day: "numeric",
     month: "short",
-    timeZone: "Africa/Casablanca",
+    timeZone,
   });
 }
 

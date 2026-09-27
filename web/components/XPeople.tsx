@@ -22,8 +22,11 @@ const PER_PERSON = 5;
 export default function XPeople({
   people,
   showStory,
+  timeZone,
 }: {
   people: XPerson[];
+  /** The country's zone, for the date headings (lib/format TIME_ZONES). */
+  timeZone?: string;
   /** Show which story each post was attached to (X view only). */
   showStory: boolean;
 }) {
@@ -83,7 +86,7 @@ export default function XPeople({
               </span>
             </h3>
             {rows.map(({ post, story }) => {
-              const day = dayLabel(post.published_at);
+              const day = dayLabel(post.published_at, timeZone);
               const heading = day !== lastDay;
               lastDay = day;
               return (
