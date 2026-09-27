@@ -1,8 +1,12 @@
 name: Build daily digest
 
 on:
+  # The MORNING run is started by Vercel Cron (web/vercel.json, 02:00-02:59
+  # UTC) through web/app/api/cron/digest, because GitHub fires its own
+  # schedule hours late (every scheduled run since mid-September started 5-6
+  # hours after 03:30 UTC). This schedule is only the BACKUP: it builds if no
+  # digest has been published yet that day, and otherwise skips.
   schedule:
-    # 03:30 UTC — lands before a 05:00 CET read, covering the prior 36h.
     - cron: "30 3 * * *"
   workflow_dispatch:
     inputs:
@@ -32,7 +36,20 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       countries: ${{ steps.pick.outputs.countries }}
+      skip: ${{ steps.backup.outputs.skip }}
     steps:
+      # Backup schedule only: skip if a digest was already published today
+      # (UTC) - normally by the Vercel-triggered morning run. Published means
+      # a commit touching web/data; candidate builds never commit.
+      - id: backup
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since="$(date -u +%Y-%m-%d)T00:00:00Z"
+          n=$(gh api "repos/${{ github.repository }}/commits?since=$since&path=web/data" --jq 'length')
+          echo "digest commits since $since: $n"
+          if [ "${n:-0}" -gt 0 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
       - id: pick
         # Input goes through the environment, not string interpolation, so a
         # dispatch value cannot be injected into the shell.
@@ -48,6 +65,7 @@ jobs:
 
   build:
     needs: prepare
+    if: needs.prepare.outputs.skip != 'true'
     runs-on: ubuntu-latest
     # Hard ceiling. The pipeline degrades gracefully on its own - unenriched
     # items keep their feed-level data - but a runaway job should never sit in
@@ -182,11 +200,11 @@ jobs:
           retention-days: 30
 
   commit:
-    needs: build
+    needs: [prepare, build]
     # Publish whatever countries succeeded: one failed build must not stop the
     # others shipping (it used to - `needs` alone skips this job on any
     # failure). Skipped entirely for a candidate build (publish=false).
-    if: ${{ always() && !cancelled() && github.event.inputs.publish != 'false' }}
+    if: ${{ always() && !cancelled() && github.event.inputs.publish != 'false' && needs.prepare.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
