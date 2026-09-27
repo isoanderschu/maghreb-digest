@@ -9,6 +9,13 @@ import { NextRequest, NextResponse } from "next/server";
  *  GitHub to start the workflow now. The build itself still runs on GitHub;
  *  this route only presses the button.
  *
+ *  WHEN: 06:00 Berlin time, all year. Vercel Cron schedules in UTC, and on the
+ *  Hobby plan a daily job fires somewhere within its hour. So two jobs are
+ *  scheduled (04:00 and 05:00 UTC) and only the one that lands in the 06:00
+ *  hour in Berlin dispatches: 04:xx UTC in summer (CEST), 05:xx in winter.
+ *  Tonio's call: not earlier (his mother reads later and should get the
+ *  night's news), and never starting at 07:00.
+ *
  *  Configuration, as environment variables on the deployment:
  *    CRON_SECRET            Vercel sends it as "Authorization: Bearer ..." on
  *                           every cron call; anything else is refused, so a
@@ -23,6 +30,13 @@ export async function GET(req: NextRequest) {
   const secret = process.env.CRON_SECRET;
   if (!secret || req.headers.get("authorization") !== `Bearer ${secret}`) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  }
+  const berlinHour = Number(
+    new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", hour: "2-digit", hour12: false })
+      .format(new Date()),
+  );
+  if (berlinHour !== 6 && req.nextUrl.searchParams.get("force") !== "1") {
+    return NextResponse.json({ skipped: true, reason: `Berlin hour is ${berlinHour}, not 6` });
   }
   const token = process.env.GITHUB_DISPATCH_TOKEN;
   if (!token) {
