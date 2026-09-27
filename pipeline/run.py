@@ -36,6 +36,7 @@ from enrich import enrich_all  # noqa: E402
 import browser  # noqa: E402
 import junkgate  # noqa: E402
 import jevmerge  # noqa: E402
+import llm  # noqa: E402
 import fetch as fetch_mod  # noqa: E402
 from fetch import fetch_source  # noqa: E402
 from label import MODEL as LABEL_MODEL  # noqa: E402
@@ -286,10 +287,13 @@ def build(
         else:
             bank = junkgate.load_bank(country)
             t_junk = time.time()
+            memory = ROOT / "cache" / f"junk-{country}.json"
+            junkgate.load_memory(memory)
             def _judge(it: dict) -> None:
                 it["junk"] = junkgate.judge(it, bank, key)
             with ThreadPoolExecutor(junkgate.WORKERS) as pool:
                 list(pool.map(_judge, items))
+            junkgate.save_memory(memory)
             judged = list(items)
             fired = Counter(q for it in items for q in it["junk"]["fired"])
             would = sum(1 for it in items if it["junk"]["fired"])
@@ -793,6 +797,9 @@ def main() -> None:
         f"{s['stories']} stories ({s['visible']} visible), "
         f"{s['articles']} articles, {s['labelled']} labelled"
     )
+    # The spend line for the models billed per token (Jev's line is printed by
+    # the junk gate, X's by x_fetch): Qwen via DeepInfra, Haiku via Anthropic.
+    print(llm.usage_report())
 
 
 if __name__ == "__main__":

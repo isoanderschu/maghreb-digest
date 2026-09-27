@@ -27,6 +27,7 @@ The safety properties, all of them deliberate:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import os
@@ -49,7 +50,37 @@ WORKERS = int(os.getenv("DIGEST_JUNK_WORKERS", "8"))
 MAX_DESC = 320
 
 _lock = threading.Lock()
-_stats = {"calls": 0, "errors": 0, "throttles": 0, "tokens": 0, "seconds": 0.0}
+_stats = {"calls": 0, "errors": 0, "throttles": 0, "tokens": 0, "seconds": 0.0,
+          "remembered": 0}
+
+# MEMORY ACROSS RUNS. The digest covers 48 h but runs daily, so about half of
+# each run's articles were already judged the morning before (Iraq 27/09: 248
+# of 543). A verdict depends only on the exact request - model, rendered state
+# and question texts - so it is keyed on a hash of that request body: any edit
+# to a question, a rescue, the context line or the article's text is a miss
+# and gets asked afresh. Thresholds and `status` are applied after, in
+# judge(), so changing those never needs a re-ask. Persisted by the workflow's
+# pipeline/cache restore, like the label cache. Tonio, 2026-09-27.
+_memory: dict[str, dict] = {}
+_used: set[str] = set()
+
+
+def load_memory(path: Path) -> None:
+    _memory.clear()
+    _used.clear()
+    try:
+        _memory.update(json.loads(path.read_text()))
+    except (OSError, ValueError):
+        pass                      # a cold memory costs money, not correctness
+
+
+def save_memory(path: Path) -> None:
+    """Keep only what this run used: anything older has left the window."""
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({k: _memory[k] for k in _used if k in _memory}))
+    except OSError as exc:  # noqa: BLE001
+        print(f"       junk gate: memory not written: {exc}")
 
 
 def _key() -> str | None:
@@ -131,6 +162,12 @@ def _questions_payload(bank: dict, state_kind: str) -> dict:
 
 def _evaluate(state: str, questions: dict, key: str, tries: int = 6) -> dict | None:
     body = json.dumps({"model": MODEL, "state": state, "questions": questions}).encode()
+    mkey = hashlib.sha256(body).hexdigest()
+    with _lock:
+        _used.add(mkey)
+        if mkey in _memory:
+            _stats["remembered"] += 1
+            return dict(_memory[mkey])
     delay = 2.0
     started = time.time()
     try:
@@ -146,7 +183,10 @@ def _evaluate(state: str, questions: dict, key: str, tries: int = 6) -> dict | N
                 with _lock:
                     _stats["calls"] += 1
                     _stats["tokens"] += data.get("usage", {}).get("inputTokens", 0)
-                return {k: v.get("probability") for k, v in data["answers"].items()}
+                got = {k: v.get("probability") for k, v in data["answers"].items()}
+                with _lock:
+                    _memory[mkey] = got
+                return got
             except urllib.error.HTTPError as exc:
                 if attempt == tries - 1:
                     break
@@ -238,11 +278,12 @@ def bank_id(bank: dict) -> str:
 
 def stats() -> str:
     s = _stats
-    if not s["calls"] and not s["errors"]:
+    if not s["calls"] and not s["errors"] and not s["remembered"]:
         return "junk gate: not used"
     n = s["calls"] + s["errors"]
     return (
         f"junk gate: {s['calls']}/{n} calls ok, {s['errors']} failed, "
         f"{s['throttles']} throttles, {s['tokens']} tokens "
-        f"(${s['tokens'] / 1e6 * 0.042:.4f}), {s['seconds'] / max(n, 1):.1f}s avg"
+        f"(${s['tokens'] / 1e6 * 0.042:.4f}), {s['seconds'] / max(n, 1):.1f}s avg, "
+        f"{s['remembered']} answered from memory"
     )

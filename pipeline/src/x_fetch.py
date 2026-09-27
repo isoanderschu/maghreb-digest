@@ -341,7 +341,14 @@ def fetch_accounts(
         seen = [p["published_at"] for p in cached if p["handle"] == handle]
         start = max(cutoff, max(seen) - timedelta(minutes=30)) if seen else cutoff
         try:
-            raw = _search(f"from:{handle} since_time:{int(start.timestamp())}", key)
+            query = f"from:{handle} since_time:{int(start.timestamp())}"
+            # `skip_replies`: an account whose output is mostly replies to
+            # other people (Iraq's @Thaer350, ~70 a day), which drop_replies
+            # would discard after we had paid for them. Costs the account's
+            # self-reply thread parts, which such accounts rarely write.
+            if account.get("skip_replies"):
+                query += " -filter:replies"
+            raw = _search(query, key)
         except XCreditExhausted as exc:
             # Not per-account: every remaining handle fails the same way.
             print(f"       x: STOPPED - {exc}")

@@ -65,8 +65,13 @@ sources:
     alignment: independent
     sections:
       from_url: true
+      # Foreign-news sections are not fetched (Tonio, 2026-09-27): on the
+      # second candidate build these sections across all outlets gave ~120
+      # articles a day, most removed as `foreign` by the junk gate, and no
+      # top-14 story depended on them (other outlets carried the Iraqi angle).
       # The site's section names carry tatweel (ريـاضة); match them as written.
-      exclude: [ريـاضة, رياضة, منوعـات, منوعات]
+      # bbc-arabic is BBC Arabic copy Shafaq republishes.
+      exclude: [ريـاضة, رياضة, منوعـات, منوعات, المنطقة-والعالم, bbc-arabic]
 
   - id: shafaq_en
     name: Shafaq News (English)
@@ -80,7 +85,11 @@ sources:
     title_strip: '^Shafaq News\.*\s*'
     sections:
       from_url: true
-      exclude: [sport]
+      # Foreign-news sections are not fetched (Tonio, 2026-09-27): on the
+      # second candidate build these sections across all outlets gave ~120
+      # articles a day, most removed as `foreign` by the junk gate, and no
+      # top-14 story depended on them (other outlets carried the Iraqi angle).
+      exclude: [sport, world, middle-east]
 
   # ---- 964: its RSS answers an "access denied" JSON document; the Google
   #      News sitemap works (titles, ~45/day Arabic, ~9/day English). URLs are
@@ -114,8 +123,14 @@ sources:
     sections:
       from_url: true
       skip_segments: [news]
+      # Foreign-news sections are not fetched (Tonio, 2026-09-27): on the
+      # second candidate build these sections across all outlets gave ~120
+      # articles a day, most removed as `foreign` by the junk gate, and no
+      # top-14 story depended on them (other outlets carried the Iraqi angle).
+      # alsumariaspecial: the channel's own features (6 on 27/09, none on beat).
       exclude: [horoscopenews, artculture, entertainment-news, trends-alsumaria,
-                miscellaneous, technology, science, sport, sports]
+                miscellaneous, technology, science, sport, sports, international,
+                alsumariaspecial]
 
   # ---- Rudaw: ONE sitemap for five editions (sorani, kurmanci, english,
   #      arabic, turkish; 45k rows, lastmod only, no titles), so each source
@@ -133,8 +148,12 @@ sources:
     sections:
       from_url: true
       skip_segments: [categories]
+      # Foreign-news sections are not fetched (Tonio, 2026-09-27): on the
+      # second candidate build these sections across all outlets gave ~120
+      # articles a day, most removed as `foreign` by the junk gate, and no
+      # top-14 story depended on them (other outlets carried the Iraqi angle).
       exclude: [sport, culture, multimedia, careers, presenters, reporters,
-                submissions, rudaw-frequencies, weather, lifestyle]
+                submissions, rudaw-frequencies, weather, lifestyle, world, iran]
 
   - id: rudaw_ar
     name: Rudaw
@@ -147,8 +166,13 @@ sources:
     sections:
       from_url: true
       skip_segments: [categories]
+      # Foreign-news sections are not fetched (Tonio, 2026-09-27): on the
+      # second candidate build these sections across all outlets gave ~120
+      # articles a day, most removed as `foreign` by the junk gate, and no
+      # top-14 story depended on them (other outlets carried the Iraqi angle).
       exclude: [sport, culture, multimedia, careers, presenters, reporters,
-                submissions, rudaw-frequencies, weather, lifestyle, health]
+                submissions, rudaw-frequencies, weather, lifestyle, health, world,
+                iran, middleeast]
 
   # ---- Iraqi News Agency (state). The site root, sitemaps and the English
   #      edition answer 403; /rss.xml stopped updating in May 2026;
@@ -179,7 +203,11 @@ sources:
     alignment: state
     sections:
       from_url: true
-      exclude: [sport, art, video, photo-reports, infograph]
+      # Foreign-news sections are not fetched (Tonio, 2026-09-27): on the
+      # second candidate build these sections across all outlets gave ~120
+      # articles a day, most removed as `foreign` by the junk gate, and no
+      # top-14 story depended on them (other outlets carried the Iraqi angle).
+      exclude: [sport, art, video, photo-reports, infograph, international]
 
   # ---- Amwaj.media: regional analysis, ~2 pieces a day but in bursts (none
   #      inside the 48 h window on 27/09), about half on Iran
@@ -236,10 +264,13 @@ x_accounts:
     name: Kurdistan Watch
     alignment: independent
 
-  # ~8/day own posts plus ~70 replies a day (replies are dropped at fetch).
+  # ~8/day own posts plus ~70 replies a day. Replies are dropped at fetch
+  # anyway, so they are not even bought: `skip_replies` asks the API for his
+  # own posts only (his threads' later parts go too - he rarely threads).
   - handle: Thaer350
     name: Thaer al-Bayati
     alignment: independent
+    skip_replies: true
 
   - handle: RubaAlHassani
     name: Ruba Ali Al-Hassani

@@ -85,6 +85,39 @@ TIMEOUT = 180  # DeepInfra cold starts have exceeded 120s
 # vs Qwen" would then compare Qwen with Qwen.
 LAST_ANSWER: dict[str, str] = {}
 
+# What each run actually spends, from the token counts the providers return.
+# Until 2026-09-27 the Qwen and Haiku lines of the cost overview were estimates
+# from prompt sizes; this makes them a number. List prices, $ per million
+# tokens (input, output) - update when a provider reprices.
+PRICES = {
+    "claude-haiku-4-5": (1.00, 5.00),
+    "Qwen/Qwen3-32B": (0.08, 0.28),
+    "Qwen/Qwen3-235B-A22B-Instruct-2507": (0.09, 0.55),
+}
+_usage_lock = threading.Lock()
+USAGE: dict[str, list[int]] = {}      # model -> [calls, input tokens, output tokens]
+
+
+def _record(model: str, tokens_in: int, tokens_out: int) -> None:
+    with _usage_lock:
+        row = USAGE.setdefault(model, [0, 0, 0])
+        row[0] += 1
+        row[1] += int(tokens_in or 0)
+        row[2] += int(tokens_out or 0)
+
+
+def usage_report() -> str:
+    """One line per model: calls, tokens and dollars at list price."""
+    lines, total = [], 0.0
+    for model, (calls, tin, tout) in sorted(USAGE.items()):
+        pin, pout = PRICES.get(model, (0.0, 0.0))
+        usd = tin / 1e6 * pin + tout / 1e6 * pout
+        total += usd
+        price = f"${usd:.4f}" if model in PRICES else "no price on file"
+        lines.append(f"       llm: {model}: {calls} calls, {tin} in / {tout} out, {price}")
+    lines.append(f"       llm: total ${total:.4f}")
+    return "\n".join(lines)
+
 
 def chain() -> list[str]:
     """Providers to try, in order. Unknown names are dropped with a warning."""
@@ -231,6 +264,9 @@ def _anthropic_call(
         output_config={"format": {"type": "json_schema", "schema": schema}},
         messages=[{"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
     )
+    usage = getattr(response, "usage", None)
+    if usage is not None:
+        _record(model or model_for(name), usage.input_tokens, usage.output_tokens)
     text = next(b.text for b in response.content if b.type == "text")
     return json.loads(text)
 
@@ -314,7 +350,10 @@ def _openai_call(
         r = requests.post(url, headers=headers, json=body, timeout=TIMEOUT)
     r.raise_for_status()
 
-    message = r.json()["choices"][0].get("message") or {}
+    data = r.json()
+    usage = data.get("usage") or {}
+    _record(body["model"], usage.get("prompt_tokens"), usage.get("completion_tokens"))
+    message = data["choices"][0].get("message") or {}
     text = message.get("content") or ""
     # Belt and braces: if a model reasons anyway, drop the block rather than
     # feeding it to the JSON parser.
