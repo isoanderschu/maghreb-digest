@@ -480,11 +480,16 @@ countries:
           a state measure or investment against climate risk?
 
   # Iraq (2026-09-27, bridge thread iraq-launch): all 18 applied from the first
-  # build, as for DZ/TN, with the same principle-level overrides. Two differ:
-  # `crime` also names armed factions and attacks (much of Iraq's political
-  # violence is not "election-related"), and the standing rescue names what
-  # the neighbours' wars touch in Iraq - territory, airspace, oil, water and
-  # the armed factions - so a strike on Iraqi soil is never "foreign".
+  # build, as for DZ/TN, with the same principle-level overrides. Where Iraq
+  # differs, from the first build's gate trace (199 removed, ~5 wrongly):
+  # `crime` names armed factions and attacks (much of Iraq's political
+  # violence is not "election-related"), officials as VICTIMS, smuggling that
+  # drains the state (oil, fuel, currency) or is migration, and prosecutions
+  # over speech or religion (a rights question). `promotion` names state
+  # companies and cross-border trade: a state company announcing supply to
+  # Iraq is trade, not an advert. The standing rescue names what the
+  # neighbours' wars touch in Iraq - territory, airspace, oil, water and the
+  # armed factions - so a strike on Iraqi soil is never "foreign".
   # HEAD_OF_STATE names the Prime Minister: Iraq's executive power sits there.
   iraq:
     values:
@@ -531,9 +536,16 @@ countries:
         unless: >-
           Is the person accused a serving or former public official, a
           politician, a journalist, an activist, a lawyer, a member of an armed
-          faction, or a business figure in a case of public interest, or is this
-          about corruption, a protest, an armed attack or assassination,
-          political violence, or a change in the law?
+          faction, or a business figure in a case of public interest; is a public
+          official the victim; or is this about corruption, smuggling of oil,
+          fuel or currency, Iraqi migrants, a prosecution over speech or
+          religion, a protest, an armed attack, political violence, or a change
+          in the law?
+      promotion:
+        unless: >-
+          Is a public institution, a state-owned company, a government, a
+          regulator, public money, trade between countries, or a change of
+          ownership of a major company involved?
       weather:
         unless: >-
           Does this report dam or reservoir levels, a drought, water shortages or

@@ -234,12 +234,26 @@ def _clean(raw: str | None) -> str:
     literally - 46 titles in one live Morocco digest. React escapes on output,
     so an entity left in the data reaches the reader as visible markup.
 
-    Tags are stripped BEFORE unescaping, so an escaped "&lt;script&gt;" cannot
-    become a live tag in the output.
+    Tags are stripped BEFORE unescaping and AGAIN after, so an escaped
+    "&lt;script&gt;" cannot become a live tag in the output.
+
+    Unescaped until stable (at most three passes), then tags stripped again:
+    Shafaq's Arabic pages DOUBLE-escape their meta description ("&amp;#1588;"),
+    so one pass left "&#1588;&#1601;..." - digits and entity syntax instead of
+    Arabic letters. Under character n-grams every Shafaq body then looked
+    alike, and on the first Iraq build (2026-09-27) that chained Trump, the
+    Hajj lottery, a public holiday and a protest week into one story.
     """
     if not raw:
         return ""
-    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw))).strip()
+    text = re.sub(r"<[^>]+>", " ", raw)
+    for _ in range(3):
+        once = html.unescape(text)
+        if once == text:
+            break
+        text = once
+    text = re.sub(r"<[^>]+>", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def _parse_xml(content: bytes):
