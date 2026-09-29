@@ -806,6 +806,7 @@ def triage_clusters(
     country: str | None = None,
     cfg: dict | None = None,
     max_titles: int = 2,
+    merged: bool = False,
 ) -> list[dict | None]:
     """Pass 1: English headline + beat level for EVERY story, from titles only.
 
@@ -820,6 +821,21 @@ def triage_clusters(
     ordinary stories, more for the re-headline of merged ones (run.py).
     """
     system = triage_system(country or "this country", cfg)
+    if merged:
+        # A MERGED story's headline must say what most of its articles report.
+        # The single-story instruction ("translate the first title") named the
+        # 29/09 Iraq story of the day - 24 articles, mostly the Iranian-flight
+        # dispute - after its first title: "Four presidencies stress support
+        # for government and rule of law", and the ranker skipped it as a
+        # routine statement. Tonio: the title should be what most report.
+        old = "- headline_en: translate the first title into natural English"
+        assert old in system
+        system = system.replace(
+            old,
+            "- headline_en: these titles are ONE story from several outlets. Write "
+            "one English headline stating what MOST of them report - the "
+            "development the most titles cover, not simply the first title. Same "
+            "facts as the titles, nothing added")
     results = _run_pass(
         clusters,
         system=system,

@@ -482,7 +482,7 @@ def build(
     trace_path = os.getenv("DIGEST_MERGE_TRACE")
     jev = None
     try:
-        jev = jevmerge.propose(clusters, labels)
+        jev = jevmerge.propose(clusters, labels, extend_bar=cfg.get("merge_lead_bar"))
     except Exception as exc:  # noqa: BLE001 - a failed merge must not break a build
         print(f"       jev merge: ERROR {type(exc).__name__}: {exc}")
     # A confirmed translation pair (transgate.py) is a merge edge whatever the
@@ -532,20 +532,24 @@ def build(
     # ranker. For the same reason Qwen now sees one title per outlet (up to
     # 6), not the first two articles.
     if regrouped:
-        def spread(cluster: list[dict], n: int = 6) -> list[dict]:
-            seen, picked = set(), []
+        def spread(cluster: list[dict], n: int = 10) -> list[dict]:
+            # Round-robin over outlets: every outlet's first article, then
+            # every outlet's second, ... - so "what most report" is judged on
+            # a sample that reflects the story's mix, not on one title each.
+            by: dict[str, list[dict]] = {}
             for a in cluster:
-                src = a.get("source_name") or a.get("source")
-                if src not in seen:
-                    seen.add(src)
-                    picked.append(a)
-            picked += [a for a in cluster if a not in picked]
-            return picked[:n]
+                by.setdefault(a.get("source_name") or a.get("source") or "", []).append(a)
+            picked: list[dict] = []
+            while len(picked) < min(n, len(cluster)):
+                for rows in by.values():
+                    if rows and len(picked) < n:
+                        picked.append(rows.pop(0))
+            return picked
 
         redo = [spread(clusters[i]) for i in regrouped]
         print(f"[5b/7] re-headline {len(redo)} merged story/stories on full membership")
         again = triage_clusters(redo, cache_path=None, country=country, cfg=cfg,
-                                max_titles=6)
+                                max_titles=10, merged=True)
         fixed = 0
         for i, t in zip(regrouped, again):
             if not t:

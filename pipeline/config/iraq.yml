@@ -37,6 +37,12 @@ geography: >-
 
 junk_gate: true
 
+# Merging (src/jevmerge.py): besides the usual >= 0.85 pairs, a story joins a
+# bigger one at >= this score when it matches that story's LEAD directly (no
+# chains). For running stories told in many pieces - the Iranian-flight
+# dispute on 29/09 came out as ~20 stories. Tonio, 2026-09-29 ("Option A").
+merge_lead_bar: 0.80
+
 # Free title filters, before any paid call (quality.country_patterns). Tonio,
 # 2026-09-29: the daily dollar and gold rate reports go - his mother does not
 # follow them (29/09: 27 such titles, e.g. "USD/IQD climbs in Baghdad and

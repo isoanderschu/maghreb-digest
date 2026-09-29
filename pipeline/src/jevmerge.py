@@ -83,7 +83,48 @@ def _embed(texts: list[str]) -> np.ndarray | None:
     return E
 
 
-def propose(clusters: list[list[dict]], labels: list[dict]) -> dict | None:
+def extend_to_leads(
+    comps: list[list[int]], pair: dict[tuple[int, int], float],
+    size: list[int], bar: float,
+) -> tuple[list[list[int]], list[tuple[int, int, float]]]:
+    """Second, looser pass for one running story told in many pieces.
+
+    Tonio, 2026-09-29 ("Option A"): Iraq's Iranian-flight dispute came out as
+    ~20 stories - the ban, the protests, the exemption talks, the resumption -
+    because the pieces score 0.78-0.84 with each other, just under the 0.85
+    bar, and a top 14 drawn from 20 small instalments skipped all of them.
+
+    A story joins a bigger one at >= `bar` only when it matches that story's
+    LEAD (its largest precursor) directly. Never through a chain: plain
+    union-find at 0.80 fused the flight dispute, factional weapons, the US
+    withdrawal and the public holiday into one 37-piece story on 29/09.
+    Components are visited largest first, so a piece goes to the biggest
+    story whose lead it matches. Pairs outside the shortlist have no score and
+    never join. Returns (components, joins as (lead, piece, score))."""
+    order = sorted(range(len(comps)), key=lambda c: -sum(size[a] for a in comps[c]))
+    lead = {c: max(comps[c], key=lambda a: size[a]) for c in range(len(comps))}
+    taken: set[int] = set()
+    out, joins = [], []
+    for c in order:
+        if c in taken:
+            continue
+        taken.add(c)
+        group = list(comps[c])
+        for d in order:
+            if d in taken:
+                continue
+            best = max(((pair.get((min(lead[c], b), max(lead[c], b)), 0.0), b)
+                        for b in comps[d]), default=(0.0, None))
+            if best[0] >= bar:
+                taken.add(d)
+                group += comps[d]
+                joins.append((lead[c], best[1], round(best[0], 3)))
+        out.append(group)
+    return out, joins
+
+
+def propose(clusters: list[list[dict]], labels: list[dict],
+            extend_bar: float | None = None) -> dict | None:
     """Which stories to merge. Returns None if either API is unavailable.
 
     Pair indices are positions in the `mergeable` list (the trace's index
@@ -146,6 +187,11 @@ def propose(clusters: list[list[dict]], labels: list[dict]) -> dict | None:
     comps: dict[int, list[int]] = {}
     for a in range(n):
         comps.setdefault(find(a), []).append(a)
+    joins: list[tuple[int, int, float]] = []
+    if extend_bar:
+        size = [len(clusters[i]) for i in labelled]
+        merged, joins = extend_to_leads(list(comps.values()), pair, size, extend_bar)
+        comps = {k: g for k, g in enumerate(merged)}
     groups = sorted((c for c in comps.values() if len(c) > 1), key=len, reverse=True)
 
     calls = junkgate._stats["calls"] - before["calls"]
@@ -159,6 +205,8 @@ def propose(clusters: list[list[dict]], labels: list[dict]) -> dict | None:
         "directional": {f"{a},{b}": [v, slot] for (a, b), (v, slot) in directional.items()},
         "pairs": {f"{a},{b}": v for (a, b), v in pair.items()},
         "edges": [list(e) for e in edges],
+        "extend_bar": extend_bar,
+        "lead_joins": [list(j) for j in joins],
         "groups": groups,
         "cluster_groups": [[labelled[a] for a in g] for g in groups],
         "stats": {
