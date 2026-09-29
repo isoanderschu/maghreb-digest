@@ -4,7 +4,6 @@ import { useState } from "react";
 import VoiceRow from "@/components/VoiceRow";
 // Type-only, so data.ts's node:fs never reaches the client bundle.
 import type { XPerson } from "@/lib/data";
-import { dayLabel } from "@/lib/format";
 
 /** How many posts each person shows before "Show every post by …", when more
  *  than one person is on screen. With a single person, everything shows. */
@@ -18,15 +17,14 @@ const PER_PERSON = 5;
  *  the selection. With several people on screen each shows its
  *  latest five, with a button for the rest; with one person (only one posted,
  *  or she filtered to one) all of that person's posts show. People are ordered
- *  by their most recent post; within a person, newest first under dates. */
+ *  by their most recent post; within a person, newest first. Each post carries
+ *  its own "8h ago" / "yesterday", so there are no date headings (Tonio,
+ *  2026-09-29: one date signal, not two). */
 export default function XPeople({
   people,
   showStory,
-  timeZone,
 }: {
   people: XPerson[];
-  /** The country's zone, for the date headings (lib/format TIME_ZONES). */
-  timeZone?: string;
   /** Show which story each post was attached to (X view only). */
   showStory: boolean;
 }) {
@@ -92,7 +90,6 @@ export default function XPeople({
         const all = single || expanded;
         const rows = all ? person.rows : person.rows.slice(0, PER_PERSON);
         const rest = person.rows.length - PER_PERSON;
-        let lastDay = "";
         return (
           <section className="xperson" key={person.handle}>
             <h3 className="xperson-head">
@@ -101,17 +98,9 @@ export default function XPeople({
                 {person.rows.length} {person.rows.length === 1 ? "post" : "posts"}
               </span>
             </h3>
-            {rows.map(({ post, story }) => {
-              const day = dayLabel(post.published_at, timeZone);
-              const heading = day !== lastDay;
-              lastDay = day;
-              return (
-                <div key={post.id}>
-                  {heading && <div className="xday">{day}</div>}
-                  <VoiceRow post={post} story={showStory ? story : null} />
-                </div>
-              );
-            })}
+            {rows.map(({ post, story }) => (
+              <VoiceRow key={post.id} post={post} story={showStory ? story : null} />
+            ))}
             {/* A toggle, not a one-way door: with a prolific account (19 more
                 for one Iraq commentator) the expanded list swamps the page. */}
             {!single && rest > 0 && (

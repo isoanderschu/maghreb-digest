@@ -5,7 +5,6 @@ import StoryBlock from "@/components/StoryBlock";
 import ResearchList from "@/components/ResearchList";
 import ViewTabs from "@/components/ViewTabs";
 import XPeople from "@/components/XPeople";
-import { TIME_ZONES } from "@/lib/format";
 import {
   availableCountries,
   getDigest,
@@ -116,13 +115,13 @@ export default async function CountryPage({
           )}
 
           <div className="x-all">
-            <XPeople people={everyone} showStory timeZone={TIME_ZONES[country]} />
+            <XPeople people={everyone} showStory />
           </div>
 
           {unattached.length > 0 && (
             <div className="x-residue">
               <div className="xgroup-label">More commentary</div>
-              <XPeople people={unattached} showStory={false} timeZone={TIME_ZONES[country]} />
+              <XPeople people={unattached} showStory={false} />
             </div>
           )}
         </section>

@@ -10,6 +10,16 @@ import type { Post, PostCopy } from "@/lib/data";
 const ARABIC = /[؀-ۿݐ-ݿ]/;
 const dirOf = (text: string) => (ARABIC.test(text) ? "rtl" : "ltr");
 
+/** "Samir Bennis argues that…" -> "Argues that…". The name already sits on
+ *  the row above, so the gloss starts with the verb. Only an exact leading
+ *  name is cut: a gloss about someone else ("Rachid Sekak argues…" on a
+ *  Maghreb Émergent post) keeps its subject. */
+function verbFirst(gloss: string, name: string): string {
+  if (!gloss.toLowerCase().startsWith(name.toLowerCase() + " ")) return gloss;
+  const rest = gloss.slice(name.length + 1);
+  return rest.charAt(0).toUpperCase() + rest.slice(1);
+}
+
 /** One elite voice on a story.
  *
  *  The English gloss IS the row: "Haddad claims…", "Bennis argues…". It leads
@@ -76,10 +86,7 @@ export default function VoiceRow({
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
-          {post.gloss_en}
-          <span className="voice-expand">
-            {open ? "Hide original post" : "Show original post"}
-          </span>
+          {verbFirst(post.gloss_en!, name)}
         </button>
       )}
 

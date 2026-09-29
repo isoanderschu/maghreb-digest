@@ -512,15 +512,6 @@ a:hover { text-decoration: underline; }
 }
 .voice-gloss:hover { color: var(--link); }
 
-/* The little affordance that says the row opens. Quiet until hover. */
-.voice-expand {
-  margin-left: 7px;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--ink-3);
-  white-space: nowrap;
-}
-.voice-gloss:hover .voice-expand { color: var(--link); }
 
 /* The original wording is the evidence. Hidden until the gloss is clicked, then
    shown in full - no clamp, because the reason to open it is to read all of it.
@@ -572,13 +563,6 @@ a:hover { text-decoration: underline; }
   font-family: var(--sans, inherit);
   font-size: 12px;
   font-weight: 500;
-  color: var(--ink-3);
-}
-.xday {
-  margin: 10px 0 2px;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--ink-3);
 }
 /* The story a post was attached to, in the X view. */
