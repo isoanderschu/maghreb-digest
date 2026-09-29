@@ -39,7 +39,6 @@ export default function VoiceRow({
   // pipeline keeps English > French > Arabic > Spanish and that one is enough.
   const notes: string[] = [];
   if (post.thread_parts > 1) notes.push(`thread of ${post.thread_parts}`);
-  if (post.quoted) notes.push(`quoting @${post.quoted.handle ?? "?"}`);
 
   const name = post.author_name ?? post.handle;
   // With no gloss (triage failed) there is nothing to lead with, so the text
@@ -51,7 +50,6 @@ export default function VoiceRow({
       <div className="voice-meta">
         <Avatar src={post.avatar} name={name} size={20} />
         <span className="src-name">{name}</span>
-        <span className="voice-handle">@{post.handle}</span>
         {post.published_at && (
           <>
             <span className="sep">·</span>
