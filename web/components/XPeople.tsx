@@ -43,6 +43,21 @@ export default function XPeople({
   };
   const single = visible.length === 1;
   const total = people.reduce((n, p) => n + p.rows.length, 0);
+  const expand = (handle: string) => setOpened(new Set(opened).add(handle));
+  /** Back to the latest five. Collapsing a long list from its bottom leaves the
+   *  reader deep inside whoever comes next, so if this person's section now
+   *  starts above the screen, bring its name back into view. */
+  const collapse = (handle: string, button: HTMLElement) => {
+    const next = new Set(opened);
+    next.delete(handle);
+    setOpened(next);
+    const section = button.closest("section");
+    requestAnimationFrame(() => {
+      if (section && section.getBoundingClientRect().top < 0) {
+        section.scrollIntoView({ block: "start" });
+      }
+    });
+  };
 
   return (
     <>
@@ -73,9 +88,10 @@ export default function XPeople({
       )}
 
       {visible.map((person) => {
-        const all = single || opened.has(person.handle);
+        const expanded = opened.has(person.handle);
+        const all = single || expanded;
         const rows = all ? person.rows : person.rows.slice(0, PER_PERSON);
-        const rest = person.rows.length - rows.length;
+        const rest = person.rows.length - PER_PERSON;
         let lastDay = "";
         return (
           <section className="xperson" key={person.handle}>
@@ -96,13 +112,20 @@ export default function XPeople({
                 </div>
               );
             })}
-            {rest > 0 && (
+            {/* A toggle, not a one-way door: with a prolific account (19 more
+                for one Iraq commentator) the expanded list swamps the page. */}
+            {!single && rest > 0 && (
               <button
                 type="button"
                 className="xmore"
-                onClick={() => setOpened(new Set(opened).add(person.handle))}
+                aria-expanded={expanded}
+                onClick={(e) =>
+                  expanded ? collapse(person.handle, e.currentTarget) : expand(person.handle)
+                }
               >
-                Show every post by {person.name} ({rest} more)
+                {expanded
+                  ? `Show only the latest ${PER_PERSON}`
+                  : `Show every post by ${person.name} (${rest} more)`}
               </button>
             )}
           </section>
