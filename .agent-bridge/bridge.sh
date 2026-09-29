@@ -6,7 +6,10 @@ set -euo pipefail
 BRIDGE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$BRIDGE_DIR/.." && pwd)"
 THREADS="$BRIDGE_DIR/threads"
-CODEX="${CODEX_BIN:-/Applications/ChatGPT.app/Contents/Resources/codex}"
+# The ChatGPT app moved the CLI into codex-cli/bin in a 2026-09 update; keep
+# the old path as a fallback for older installs.
+CODEX="${CODEX_BIN:-/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex}"
+[ -x "$CODEX" ] || CODEX="/Applications/ChatGPT.app/Contents/Resources/codex"
 
 die() { echo "bridge: $*" >&2; exit 1; }
 
