@@ -1,0 +1,56 @@
+import SourceMark from "@/components/SourceMark";
+import type { ResearchItem } from "@/lib/data";
+import { daysAgo } from "@/lib/format";
+
+/** The Research section: longer-form analysis (Jeune Afrique) on this country
+ *  from the last 10 days, newest first.
+ *
+ *  Listed on its own and never matched to the day's news stories (Tonio,
+ *  2026-09-29): an analysis filed under a news item reads as a footnote to it.
+ *  Titles and summaries stay in French, as published. */
+export default function ResearchList({
+  items,
+  country,
+  digestDate,
+}: {
+  items: ResearchItem[];
+  country: string;
+  digestDate: string;
+}) {
+  const ref = new Date(`${digestDate}T00:00:00Z`);
+  if (items.length === 0) {
+    return (
+      <p className="empty">
+        No new analysis on {country} from Jeune Afrique in the last 10 days.
+      </p>
+    );
+  }
+  return (
+    <div className="research">
+      {items.map((it) => (
+        <a
+          key={it.id}
+          className="research-item"
+          href={it.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span className="research-meta">
+            <SourceMark sourceName={it.source} size={17} />
+            <span className="src-name">{it.source}</span>
+            {it.type && (
+              <>
+                <span className="sep">·</span>
+                <span className="research-type">{it.type}</span>
+              </>
+            )}
+            <span className="sep">·</span>
+            <time dateTime={it.published_at}>{daysAgo(it.published_at, ref)}</time>
+          </span>
+          <span className="research-title">{it.title}</span>
+          {it.summary && <span className="research-summary">{it.summary}</span>}
+        </a>
+      ))}
+    </div>
+  );
+}

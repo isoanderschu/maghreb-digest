@@ -113,6 +113,21 @@ export type Digest = {
   overview_order?: OverviewEntry[];
   /** Relevant posts that comment on nothing in today's news. */
   voices?: Post[];
+  /** Longer-form analysis (Jeune Afrique), last 10 days, newest first.
+   *  Absent for countries without a research source. */
+  research?: ResearchItem[];
+};
+
+export type ResearchItem = {
+  id: string;
+  source: string;
+  url: string;
+  title: string;
+  summary: string;
+  published_at: string;
+  /** "Analysis", "Explainer", "Background", "Interview", "News (AFP)"... */
+  type: string | null;
+  free: boolean;
 };
 
 export type OverviewEntry = {

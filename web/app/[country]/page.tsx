@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import HeadlineRow from "@/components/HeadlineRow";
 import Shell from "@/components/Shell";
 import StoryBlock from "@/components/StoryBlock";
+import ResearchList from "@/components/ResearchList";
 import ViewTabs from "@/components/ViewTabs";
 import XPeople from "@/components/XPeople";
 import { TIME_ZONES } from "@/lib/format";
@@ -77,7 +78,7 @@ export default async function CountryPage({
       current={country}
       available={available}
     >
-      <ViewTabs>
+      <ViewTabs research={Array.isArray(digest.research)}>
         <section className="v-news">
           <div className="section-head">
             <h2>{digest.display_name} news overview</h2>
@@ -124,6 +125,24 @@ export default async function CountryPage({
             </div>
           )}
         </section>
+
+        {Array.isArray(digest.research) && (
+          <section className="v-research">
+            <div className="section-head">
+              <h2>Research</h2>
+              <span className="note">
+                <span className="count-box">{digest.research.length}</span>{" "}
+                {digest.research.length === 1 ? "article" : "articles"} from Jeune
+                Afrique, last 10 days
+              </span>
+            </div>
+            <ResearchList
+              items={digest.research}
+              country={digest.display_name}
+              digestDate={digest.digest_date}
+            />
+          </section>
+        )}
 
         <section className="v-headlines">
           <div className="section-head">

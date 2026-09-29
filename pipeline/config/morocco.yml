@@ -62,6 +62,14 @@ overview_caps:
 # Morocco only: the bank is worded for Moroccan outlets.
 junk_gate: true
 
+# Research section (pipeline/src/research.py): Jeune Afrique's analysis on
+# this country from the last 10 days, listed on its own - never matched to
+# news stories. No AI: the country page on jeuneafrique.com is the assignment.
+research:
+  - source: jeune_afrique
+    section: maroc
+    days: 10
+
 sources:
   # ---- Hespress: per-section feeds (10-12 items EACH, vs 10 for the mixed
   #      feed) - so this both drops sport and roughly triples relevant volume.

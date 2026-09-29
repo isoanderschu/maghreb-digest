@@ -56,6 +56,7 @@ import overview  # noqa: E402
 import llm  # noqa: E402
 import x_attach  # noqa: E402
 import x_fetch  # noqa: E402
+import research  # noqa: E402
 
 WEB_DATA = ROOT.parent / "web" / "data"
 
@@ -753,6 +754,14 @@ def build(
     # with pipeline/eval_overview.py, so what is measured is what ships.
     order, _ = overview.build_order(stories, cfg)
 
+    # Research: Jeune Afrique's analysis from the last 10 days, listed on its
+    # own (research.py). Independent of everything above; never breaks a build.
+    try:
+        research_items = research.collect(cfg, country, ROOT / "cache")
+    except Exception as exc:  # noqa: BLE001
+        print(f"       research: ERROR {type(exc).__name__}: {exc}")
+        research_items = []
+
     return {
         "country": country,
         "display_name": cfg["display_name"],
@@ -780,6 +789,7 @@ def build(
             "x_posts": len(posts),
             "x_attached": sum(len(v) for v in attachments.values()),
             "x_unattached": len(residue),
+            "research": len(research_items),
         },
         "topics": dict(Counter(s["topic"] for s in stories)),
         "junk_dropped": {k: len(v) for k, v in junk.items()},
@@ -790,6 +800,8 @@ def build(
         # commentary without a subject in the digest, not scoops. (Iraq, where
         # the reader says the outlets are weak, may need the opposite rule.)
         "voices": [x_attach.render_post(p) for p in residue],
+        # Longer-form analysis (Jeune Afrique), newest first. Own section.
+        "research": research_items,
     }
 
 
