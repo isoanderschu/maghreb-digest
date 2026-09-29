@@ -504,8 +504,54 @@ countries:
         Iraq?
     approved: [weather, listing, personal_post, obituary, lifestyle, video_only,
                sport, celebrity, accident, crime, promotion, devotional,
-               reaction, technology, research, feature, notice, foreign]
+               reaction, technology, research, feature, notice, foreign,
+               ceremony, official_routine]
+    # Iraq-only question (junkgate.load_bank `extra_questions`). 29/09: no
+    # question covered congratulations and ceremonies - "PM's office
+    # congratulates Alsumaria on its 22nd anniversary" reached the page six
+    # times. Claude and Codex both labelled these junk.
+    extra_questions:
+      - id: ceremony
+        ask: >-
+          Is this a congratulation, condolence, greeting, commemoration,
+          anniversary, celebration, award ceremony or the unveiling of a
+          monument?
+        unless: >-
+          Does it announce a decision, a sum of money, an appointment or
+          dismissal, a policy, or does anyone dispute it?
+        state: title+description
+      # Tonio, 2026-09-29: routine official statements go. 29/09: 32 stories
+      # (23 from INA) such as "Baghdad mayor: we are rationalising costs",
+      # "Minister stresses improving performance", an ambassador's courtesy
+      # call - 18 of them triaged `central`. What keeps one is a decision.
+      - id: official_routine
+        ask: >-
+          Is this an official's or a ministry's statement, meeting, visit,
+          instruction, inspection or progress report that announces no concrete
+          decision?
+        unless: >-
+          Does it announce a decision, a rule change, a sum of money, an
+          appointment or dismissal, an investigation, a dispute or criticism, a
+          failure, or a change in Iraq's foreign position?
+        state: title+description
     overrides:
+      # 29/09 survivors: the Kurdish areas of Syria, Turkey and Iran (Rudaw
+      # covers them at length) scored 0.40-0.53 here - a Kurdish subject read
+      # as an Iraqi one. Being Kurdish does not make a place Iraqi.
+      foreign:
+        ask: >-
+          Is this about events in another country - including the Kurdish areas
+          of Syria, Turkey and Iran - with no Iraqi institution, citizen,
+          territory or interest involved?
+      # 29/09 survivors: application deadlines, exam dates and lists of
+      # admitted students fired `notice` at 0.85-0.96 and were saved by "affects
+      # people beyond those using that one service" (0.43-0.68) - a deadline
+      # does affect many students. What rescues a notice is a CHANGE.
+      notice:
+        unless: >-
+          Does it announce a new or changed rule, right, entitlement, fee or
+          price, or is it disputed or criticised? A date, a deadline, a schedule,
+          a list of names or an application procedure is not such a change.
       celebrity:
         unless: >-
           Does this involve {HEAD_OF_STATE}, a minister, a government official, an

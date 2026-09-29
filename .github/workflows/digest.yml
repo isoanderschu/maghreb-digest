@@ -63,7 +63,7 @@ jobs:
         # dispatch value cannot be injected into the shell.
         env:
           WANTED: ${{ github.event.inputs.country }}
-          ALL: '["morocco","algeria","tunisia"]'
+          ALL: '["morocco","algeria","tunisia","iraq"]'
         run: |
           if [ -n "$WANTED" ]; then
             printf 'countries=["%s"]\n' "$WANTED" >> "$GITHUB_OUTPUT"
