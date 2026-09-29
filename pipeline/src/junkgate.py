@@ -61,6 +61,16 @@ _stats = {"calls": 0, "errors": 0, "throttles": 0, "tokens": 0, "seconds": 0.0,
 # and gets asked afresh. Thresholds and `status` are applied after, in
 # judge(), so changing those never needs a re-ask. Persisted by the workflow's
 # pipeline/cache restore, like the label cache. Tonio, 2026-09-27.
+# CIRCUIT BREAKER. When Jev refuses outright (29/09: Vercel answered every call
+# with 429 "No access to this model at this time"), each call used to retry
+# for ~60 s; ~600 articles per country at 4 workers would outlast the job's
+# 30-minute ceiling and the country would publish NOTHING. After
+# BREAKER_AFTER calls in a row fail completely, every later call returns
+# "no answer" at once - which the gate already treats as "keep" and the
+# merge as "don't merge" - so the digest ships on time, unfiltered.
+BREAKER_AFTER = int(os.getenv("DIGEST_JEV_BREAKER", "8"))
+breaker = {"consecutive": 0, "open": False, "skipped": 0}
+
 _memory: dict[str, dict] = {}
 _used: set[str] = set()
 _memory_path: list[Path] = []
@@ -178,6 +188,11 @@ def _evaluate(state: str, questions: dict, key: str, tries: int = 6) -> dict | N
         if mkey in _memory:
             _stats["remembered"] += 1
             return dict(_memory[mkey])
+    with _lock:
+        if breaker["open"]:
+            breaker["skipped"] += 1
+            _stats["errors"] += 1
+            return None
     delay = 2.0
     started = time.time()
     try:
@@ -196,6 +211,7 @@ def _evaluate(state: str, questions: dict, key: str, tries: int = 6) -> dict | N
                 got = {k: v.get("probability") for k, v in data["answers"].items()}
                 with _lock:
                     _memory[mkey] = got
+                    breaker["consecutive"] = 0
                 return got
             except urllib.error.HTTPError as exc:
                 if attempt == tries - 1:
@@ -213,6 +229,12 @@ def _evaluate(state: str, questions: dict, key: str, tries: int = 6) -> dict | N
                 time.sleep(2)
         with _lock:
             _stats["errors"] += 1
+            breaker["consecutive"] += 1
+            if breaker["consecutive"] >= BREAKER_AFTER and not breaker["open"]:
+                breaker["open"] = True
+                print(f"       jev: {BREAKER_AFTER} calls in a row failed - Jev treated as "
+                      "DOWN for the rest of this run (nothing filtered or merged by it)",
+                      flush=True)
         return None
     finally:
         with _lock:

@@ -902,6 +902,18 @@ def main() -> None:
         f"{s['stories']} stories ({s['visible']} visible), "
         f"{s['articles']} articles, {s['labelled']} labelled"
     )
+    # Jev health for the workflow's alert job (.github/workflows/digest.yml):
+    # a morning run where Jev failed still publishes, so without this nobody
+    # would know that the page went out unfiltered and unmerged.
+    s_ = junkgate._stats
+    health = {"country": args.country, "calls_ok": s_["calls"], "failed": s_["errors"],
+              "remembered": s_["remembered"], "breaker_open": junkgate.breaker["open"],
+              "skipped_after_breaker": junkgate.breaker["skipped"]}
+    hp = ROOT / "out" / f"jev-health-{args.country}.json"
+    hp.parent.mkdir(parents=True, exist_ok=True)
+    hp.write_text(json.dumps(health))
+    print(f"       jev health: {health}")
+
     # The spend line for the models billed per token (Jev's line is printed by
     # the junk gate, X's by x_fetch): Qwen via DeepInfra, Haiku via Anthropic.
     print(llm.usage_report())

@@ -198,6 +198,16 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
+      # Read by the jev-alert job below.
+      - name: Upload Jev health
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jev-health-${{ matrix.country }}
+          path: pipeline/out/jev-health-${{ matrix.country }}.json
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Upload X trace
         if: always()
         uses: actions/upload-artifact@v4
@@ -257,3 +267,48 @@ jobs:
           done
           echo "::error::could not push the digest after 3 attempts"
           exit 1
+
+  # ALERT WHEN JEV FAILED (Tonio, 2026-09-29). A morning run where Jev was down
+  # still publishes - the junk gate keeps everything, nothing merges - so the
+  # run would look green while the page went out unfiltered. This job turns
+  # the run RED instead, which makes GitHub email the account that triggered
+  # it (Settings -> Notifications -> Actions -> "Only notify for failed
+  # workflows"). It runs after the commit job, so the digest is published
+  # either way; the table on the run page says which country and how badly.
+  jev-alert:
+    needs: [prepare, build, commit]
+    if: always() && needs.prepare.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: jev-health-*
+          path: health
+          merge-multiple: true
+      - name: Check Jev health
+        env:
+          COUNTRIES: ${{ needs.prepare.outputs.countries }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, sys
+          countries = json.loads(os.environ["COUNTRIES"])
+          rows, bad = [], []
+          for c in countries:
+              f = pathlib.Path("health") / f"jev-health-{c}.json"
+              if not f.exists():
+                  rows.append(f"| {c} | - | - | build did not finish |"); bad.append(c); continue
+              h = json.loads(f.read_text())
+              ok, failed = h["calls_ok"], h["failed"]
+              share = failed / max(ok + failed, 1)
+              down = h["breaker_open"] or (failed >= 20 and share > 0.2)
+              state = "JEV DOWN - published unfiltered/unmerged" if h["breaker_open"] else (
+                      "many Jev failures" if down else "ok")
+              rows.append(f"| {c} | {ok} | {failed} ({share:.0%}) | {state} |")
+              if down: bad.append(c)
+          table = "| country | Jev calls ok | failed | status |\n|---|---|---|---|\n" + "\n".join(rows)
+          pathlib.Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(
+              ("## Jev FAILED for: " + ", ".join(bad) if bad else "## Jev ok") + "\n\n" + table + "\n")
+          print(table)
+          sys.exit(1 if bad else 0)
+          PY
+
