@@ -3,7 +3,7 @@ import type { ResearchItem } from "@/lib/data";
 import { daysAgo } from "@/lib/format";
 
 /** The Research section: longer-form analysis (Jeune Afrique) on this country
- *  from the last 10 days, newest first.
+ *  from the last 10 or 15 days (per country), newest first.
  *
  *  Listed on its own and never matched to the day's news stories (Tonio,
  *  2026-09-29): an analysis filed under a news item reads as a footnote to it.
@@ -12,16 +12,18 @@ export default function ResearchList({
   items,
   country,
   digestDate,
+  days,
 }: {
   items: ResearchItem[];
   country: string;
   digestDate: string;
+  days: number;
 }) {
   const ref = new Date(`${digestDate}T00:00:00Z`);
   if (items.length === 0) {
     return (
       <p className="empty">
-        No new analysis on {country} from Jeune Afrique in the last 10 days.
+        No new analysis on {country} from Jeune Afrique in the last {days} days.
       </p>
     );
   }

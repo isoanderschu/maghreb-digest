@@ -36,15 +36,23 @@ export function lettermark(sourceName: string): { text: string; hue: number } {
   return { text, hue: hash };
 }
 
-/** "today" / "yesterday" / "2d ago", by calendar day relative to `ref`.
- *  One wording across the site (Tonio, 2026-09-26). */
+/** "today" / "yesterday" / "2d ago", then the publishing date ("19 Sept"),
+ *  by calendar day relative to `ref`. One wording across the site (Tonio,
+ *  2026-09-29: never "9d ago" - from three days on, show the date). */
 export function daysAgo(iso: string | null, ref: Date): string {
   if (!iso) return "";
+  const when = new Date(iso);
   const day = (d: Date) => Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
-  const days = Math.round((day(ref) - day(new Date(iso))) / 86_400_000);
+  const days = Math.round((day(ref) - day(when)) / 86_400_000);
   if (days <= 0) return "today";
   if (days === 1) return "yesterday";
-  return `${days}d ago`;
+  if (days === 2) return "2d ago";
+  return shortDate(when);
+}
+
+/** "19 Sept" - the date alone, for anything three or more days old. */
+export function shortDate(d: Date): string {
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 }
 
 /** For X posts: hours while under a day ("7h ago"), then day words. */

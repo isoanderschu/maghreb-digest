@@ -33,12 +33,13 @@ geography: >-
 junk_gate: true
 
 # Research section (pipeline/src/research.py): Jeune Afrique's analysis on
-# this country from the last 10 days, listed on its own - never matched to
-# news stories. No AI: the country page on jeuneafrique.com is the assignment.
+# this country, listed on its own - never matched to news stories. No AI: the
+# country page on jeuneafrique.com is the assignment. 15 days, not Morocco's
+# 10: Jeune Afrique publishes far less on Tunisia (Tonio, 2026-09-29).
 research:
   - source: jeune_afrique
     section: tunisie
-    days: 10
+    days: 15
 
 # Probed live 2026-08-19 from a residential IP. As everywhere in this repo, the
 # comment on each source says what was tried and why it is routed the way it is.

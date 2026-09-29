@@ -7,7 +7,7 @@ export {
   relativeTime,
   type Alignment,
 } from "@/lib/format";
-import { type Alignment } from "@/lib/format";
+import { shortDate, type Alignment } from "@/lib/format";
 
 export type Article = {
   source_name: string;
@@ -116,6 +116,9 @@ export type Digest = {
   /** Longer-form analysis (Jeune Afrique), last 10 days, newest first.
    *  Absent for countries without a research source. */
   research?: ResearchItem[];
+  /** How many days back the research section reaches (10 Morocco, 15
+   *  Algeria and Tunisia). */
+  research_days?: number | null;
 };
 
 export type ResearchItem = {
@@ -500,7 +503,8 @@ export function dayLabel(story: Story, digestDate: string): string | null {
   );
   if (days <= 0) return "today";
   if (days === 1) return "yesterday";
-  return `${days}d ago`;
+  if (days === 2) return "2d ago";
+  return shortDate(newest);
 }
 
 /** The stories she can find on the page: everything except those judged

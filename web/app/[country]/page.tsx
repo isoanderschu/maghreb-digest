@@ -13,6 +13,7 @@ import {
   overview,
   visibleStories,
   xPeople,
+  type Digest,
 } from "@/lib/data";
 
 export function generateStaticParams() {
@@ -126,6 +127,16 @@ export default async function CountryPage({
           )}
         </section>
 
+        <AllHeadlines
+          variant="hl-overview"
+          open={false}
+          groups={groups}
+          inScope={inScope}
+          rankedIds={rankedIds}
+          digest={digest}
+          failed={failed}
+        />
+
         {Array.isArray(digest.research) && (
           <section className="v-research">
             <div className="section-head">
@@ -133,68 +144,101 @@ export default async function CountryPage({
               <span className="note">
                 <span className="count-box">{digest.research.length}</span>{" "}
                 {digest.research.length === 1 ? "article" : "articles"} from Jeune
-                Afrique, last 10 days
+                Afrique, last {digest.research_days ?? 10} days
               </span>
             </div>
             <ResearchList
               items={digest.research}
               country={digest.display_name}
               digestDate={digest.digest_date}
+              days={digest.research_days ?? 10}
             />
           </section>
         )}
 
-        <section className="v-headlines">
-          <div className="section-head">
-            <h2>All headlines</h2>
-            <span className="note">
-              <span className="count-box">{inScope}</span> stories by topic
-            </span>
-          </div>
-
-          <details className="sweep" open>
-            <summary>Show all of today&apos;s stories, by topic</summary>
-            <div>
-              {/* Collapsed by default: the count alone answers "was there
-                  anything in the economy today", and opening a section is one
-                  click. */}
-              {groups.map((group) => (
-                <details className="tgroup" key={group.key}>
-                  <summary>
-                    {group.label}
-                    <span className="tgroup-n">{group.stories.length}</span>
-                  </summary>
-                  <div>
-                    {group.stories.map((story) => (
-                      <HeadlineRow
-                        key={story.id}
-                        story={story}
-                        digestDate={digest.digest_date}
-                        ranked={rankedIds.has(story.id)}
-                      />
-                    ))}
-                  </div>
-                </details>
-              ))}
-            </div>
-          </details>
-
-          <div className="health">
-            <div>
-              <strong>Articles collected per source.</strong>{" "}
-              {digest.source_health.map((s) => `${s.name} ${s.count}`).join(" · ")}
-            </div>
-            {failed.length > 0 && (
-              <div className="bad" style={{ marginTop: 6 }}>
-                No articles received today: {failed.map((s) => s.name).join(", ")}
-              </div>
-            )}
-            {digest.stats.labelled === 0 && (
-              <div style={{ marginTop: 6 }}>English headlines unavailable today.</div>
-            )}
-          </div>
-        </section>
+        <AllHeadlines
+          variant="hl-tab"
+          open
+          groups={groups}
+          inScope={inScope}
+          rankedIds={rankedIds}
+          digest={digest}
+          failed={failed}
+        />
       </ViewTabs>
     </Shell>
+  );
+}
+
+/** The All headlines section. Rendered twice: collapsed at the bottom of the
+ *  Overview (above Research), and opened in its own "All headlines" view. */
+function AllHeadlines({
+  variant,
+  open,
+  groups,
+  inScope,
+  rankedIds,
+  digest,
+  failed,
+}: {
+  variant: string;
+  open: boolean;
+  groups: ReturnType<typeof groupedHeadlines>["groups"];
+  inScope: number;
+  rankedIds: Set<string>;
+  digest: Digest;
+  failed: Digest["source_health"];
+}) {
+  return (
+    <section className={`v-headlines ${variant}`}>
+      <div className="section-head">
+        <h2>All headlines</h2>
+        <span className="note">
+          <span className="count-box">{inScope}</span> stories by topic
+        </span>
+      </div>
+
+      <details className="sweep" open={open}>
+        <summary>Show all of today&apos;s stories, by topic</summary>
+        <div>
+          {/* Collapsed by default: the count alone answers "was there
+              anything in the economy today", and opening a section is one
+              click. */}
+          {groups.map((group) => (
+            <details className="tgroup" key={group.key}>
+              <summary>
+                {group.label}
+                <span className="tgroup-n">{group.stories.length}</span>
+              </summary>
+              <div>
+                {group.stories.map((story) => (
+                  <HeadlineRow
+                    key={story.id}
+                    story={story}
+                    digestDate={digest.digest_date}
+                    ranked={rankedIds.has(story.id)}
+                  />
+                ))}
+              </div>
+            </details>
+          ))}
+        </div>
+      </details>
+
+      <div className="health">
+        <div>
+          <strong>Articles collected per source.</strong>{" "}
+          {digest.source_health.map((s) => `${s.name} ${s.count}`).join(" · ")}
+        </div>
+        {failed.length > 0 && (
+          <div className="bad" style={{ marginTop: 6 }}>
+            No articles received today: {failed.map((s) => s.name).join(", ")}
+          </div>
+        )}
+        {digest.stats.labelled === 0 && (
+          <div style={{ marginTop: 6 }}>English headlines unavailable today.</div>
+        )}
+      </div>
+    </section>
   );
 }

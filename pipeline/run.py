@@ -802,6 +802,9 @@ def build(
         "voices": [x_attach.render_post(p) for p in residue],
         # Longer-form analysis (Jeune Afrique), newest first. Own section.
         "research": research_items,
+        # How many days back it reaches, for the page's wording.
+        "research_days": max((int(r.get("days", 10)) for r in cfg.get("research") or []),
+                             default=None),
     }
 
 

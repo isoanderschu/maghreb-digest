@@ -354,7 +354,7 @@ a:hover { text-decoration: underline; }
 /* All three views are in the DOM; only the attribute changes. */
 .viewroot[data-view="overview"] .x-all,
 .viewroot[data-view="overview"] .xcount-all,
-.viewroot[data-view="overview"] .v-headlines { display: none; }
+.viewroot[data-view="overview"] .hl-tab { display: none; }
 .viewroot[data-view="x"] .x-residue,
 .viewroot[data-view="x"] .xcount-overview,
 .viewroot[data-view="x"] .v-news,
@@ -365,7 +365,8 @@ a:hover { text-decoration: underline; }
 .viewroot[data-view="research"] .v-headlines { display: none; }
 .viewroot[data-view="headlines"] .v-news,
 .viewroot[data-view="headlines"] .v-x,
-.viewroot[data-view="headlines"] .v-research { display: none; }
+.viewroot[data-view="headlines"] .v-research,
+.viewroot[data-view="headlines"] .hl-overview { display: none; }
 
 /* ---------- research (Jeune Afrique analysis) ---------- */
 .research-item {
