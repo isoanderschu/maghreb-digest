@@ -348,6 +348,15 @@ def fetch_accounts(
             # self-reply thread parts, which such accounts rarely write.
             if account.get("skip_replies"):
                 query += " -filter:replies"
+            # `topic_terms`: buy only the posts that name the country. For a
+            # prolific regional account (Iraq's @vvanwilgenburg: 84 posts in
+            # 48 h, 54 judged off-topic - Iran, Syria, the UK) the search
+            # itself filters, so the posts we would discard are never paid
+            # for. Measured 29/09: 35 of 84 bought, every one about Iraq or
+            # Kurdistan, 2 relevant posts missed.
+            if account.get("topic_terms"):
+                query += " (" + " OR ".join(
+                    f'"{t}"' if " " in t else t for t in account["topic_terms"]) + ")"
             raw = _search(query, key)
         except XCreditExhausted as exc:
             # Not per-account: every remaining handle fails the same way.

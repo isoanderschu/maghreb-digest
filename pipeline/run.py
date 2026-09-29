@@ -48,7 +48,7 @@ from label import (  # noqa: E402
     triage_clusters,
     triage_posts,
 )
-from quality import partition  # noqa: E402
+from quality import country_patterns, partition  # noqa: E402
 from score import diversify, pick_lead, score_cluster  # noqa: E402
 
 import overview  # noqa: E402
@@ -184,8 +184,10 @@ def build(
     if do_x and (x_accounts or x_news):
         print(f"       ({len(x_accounts)} X accounts, {len(x_news)} X news sources)")
         try:
+            terms = cfg.get("x_topic_terms") or []
             posts = x_fetch.fetch_accounts(
-                x_accounts + [{"handle": s["handle"], "name": s["name"],
+                [{**a, "topic_terms": terms} if a.get("topic_filter") and terms else a
+                 for a in x_accounts] + [{"handle": s["handle"], "name": s["name"],
                                "alignment": s["alignment"]} for s in x_news],
                 window,
                 cache_path=ROOT / "cache" / f"x-posts-{country}.json",
@@ -228,7 +230,8 @@ def build(
     kept, dropped = gate_0(raw, cfg.get("exclude_url_patterns", []))
     # Pre-enrichment pass: cheap, and stops us paying to enrich obvious junk.
     # Items with no title yet (sitemap sources) are deferred to the second pass.
-    kept, junk = partition(kept, pre_enrich=True)
+    title_filters = country_patterns(cfg)
+    kept, junk = partition(kept, pre_enrich=True, extra=title_filters)
     junk_total = sum(len(v) for v in junk.values())
     summary = ", ".join(f"{k} {len(v)}" for k, v in sorted(junk.items()))
     print(
@@ -302,6 +305,17 @@ def build(
     # the same report as that newsroom's Arabic one. The Arabic copy inherits
     # the English one's junk verdict, is forced into its story, and is shown
     # as a link on it (see the module docstring for why it is not deleted).
+    # Country title filters again, now that enrichment has filled the titles
+    # sitemap-only sources lacked (Rudaw) - still before any paid question.
+    if title_filters:
+        items, junk_titles = partition(items, extra=title_filters)
+        for reason, rows in junk_titles.items():
+            junk.setdefault(reason, []).extend(rows)
+        n_t = sum(len(v) for v in junk_titles.values())
+        if n_t:
+            print(f"       country title filters: dropped {n_t} "
+                  f"({', '.join(f'{k} {len(v)}' for k, v in junk_titles.items())})")
+
     translation_trace: list[dict] = []
     if cfg.get("translation_gate") and items:
         tkey = junkgate._key()
@@ -394,7 +408,7 @@ def build(
 
     # Second pass at the junk filter, now that sitemap sources have their
     # og:title.
-    items, junk2 = partition(items)
+    items, junk2 = partition(items, extra=title_filters)
     for reason, rows in junk2.items():
         junk.setdefault(reason, []).extend(rows)
         junk_total += len(rows)

@@ -132,6 +132,10 @@ def load_bank(country: str = "morocco", path: Path | None = None) -> dict:
         return text
 
     bank["context"] = render(bank.get("context", ""))
+    # Questions only one country asks (`countries.<c>.extra_questions`), so a
+    # new question for Iraq neither changes Morocco's frozen bank nor adds a
+    # report-only call to every other country's articles.
+    bank["questions"] = list(bank["questions"]) + list(spec.get("extra_questions") or [])
     d = bank.get("defaults") or {}
     for q in bank["questions"]:
         q.update(overrides.get(q["id"], {}))

@@ -85,7 +85,20 @@ MIN_TITLE_CHARS = 22
 REASONS = ("weather", "market_bulletin", "tv_listing", "index_page", "too_short")
 
 
-def junk_reason(item: dict, pre_enrich: bool = False) -> str | None:
+def country_patterns(cfg: dict | None) -> list[tuple[str, re.Pattern]]:
+    """A country's own title filters (`title_filters` in config/<country>.yml):
+    {reason: regex}. For templates that only one country's outlets produce -
+    Iraq's daily dollar and gold rate reports - so the shared patterns above,
+    tuned on Maghreb feeds, stay untouched. Free, and before any paid call."""
+    out = []
+    for reason, rx in ((cfg or {}).get("title_filters") or {}).items():
+        parts = rx if isinstance(rx, list) else [rx]
+        out.append((reason, re.compile("|".join(f"(?:{r})" for r in parts), re.I | re.S)))
+    return out
+
+
+def junk_reason(item: dict, pre_enrich: bool = False,
+                extra: list[tuple[str, re.Pattern]] | None = None) -> str | None:
     """Why this item is not a news story, or None if it looks like one.
 
     `pre_enrich` guards a real trap: sitemap sources legitimately arrive with an
@@ -98,6 +111,9 @@ def junk_reason(item: dict, pre_enrich: bool = False) -> str | None:
     if not title:
         return None if pre_enrich else "too_short"
 
+    for reason, rx in extra or []:
+        if rx.search(title):
+            return reason
     # Recurring templates from publishers' own feeds, so these are global.
     if WEATHER.search(title):
         return "weather"
@@ -119,13 +135,16 @@ def junk_reason(item: dict, pre_enrich: bool = False) -> str | None:
 
 
 def partition(
-    items: list[dict], pre_enrich: bool = False
+    items: list[dict], pre_enrich: bool = False,
+    extra: list[tuple[str, re.Pattern]] | None = None,
 ) -> tuple[list[dict], dict[str, list[dict]]]:
     """Split into (kept, {reason: dropped}). Nothing is discarded silently."""
     kept: list[dict] = []
     dropped: dict[str, list[dict]] = {r: [] for r in REASONS}
+    for r, _ in extra or []:
+        dropped.setdefault(r, [])
     for it in items:
-        reason = junk_reason(it, pre_enrich=pre_enrich)
+        reason = junk_reason(it, pre_enrich=pre_enrich, extra=extra)
         if reason:
             dropped[reason].append(it)
         else:

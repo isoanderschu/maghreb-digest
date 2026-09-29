@@ -37,6 +37,26 @@ geography: >-
 
 junk_gate: true
 
+# Free title filters, before any paid call (quality.country_patterns). Tonio,
+# 2026-09-29: the daily dollar and gold rate reports go - his mother does not
+# follow them (29/09: 27 such titles, e.g. "USD/IQD climbs in Baghdad and
+# Erbil", "أسعار الذهب تنخفض في الأسواق المحلية ببغداد"). Tested on all 608
+# titles of that day: no real dollar story matched (the customs transfer rule,
+# the dollar shipment, India buying Basra crude). Oil prices are NOT filtered.
+title_filters:
+  market_bulletin:
+    - '(أسعار|سعر)\s+(صرف\s+)?(ال)?(دولار|ذهب)'
+    - 'صرف\s+الدولار'
+    - '(ال)?(دولار|ذهب)\s+(العراق\s+)?(ي?رتفع|ي?نخفض|يستقر|يتراجع|يهبط|يسجل|يعاود|يواصل|يقفز|يصعد|يتجاوز)'
+    - '(ارتفاع|انخفاض|تراجع|استقرار|صعود|هبوط)\s+(جديد\s+|طفيف\s+)?(في\s+|ل|ب)?(أسعار\s+)?(ال)?(دولار|ذهب)'
+    - 'الدولار\s+في\s+(السوق|الأسواق|البورصات|بورصات)'
+    - 'البورصة\s+العراقية|سوق\s+العراق\s+للأوراق'
+    - '\bUSD/IQD\b|\bISX\b|\bgold\s+prices?\b'
+    - '\b(dollar|gold)(\s+prices?|\s+rates?|\s+exchange\s+rates?)?\s+(rises?|falls?|drops?|climbs?|stabili[sz]es|steadies|advances|holds|slips|edges|jumps|surges|declines|hits|exceeds)\b'
+  # Shafaq's "all news" page, indexed like an article.
+  index_page:
+    - '^آخر الأخبار العاجلة|كل الاخبار\s*$'
+
 # Straight translations between a newsroom's editions are removed before the
 # junk gate; the English copy stays and links the Arabic (src/transgate.py,
 # bridge thread iraq-enar-duplicates, Tonio 2026-09-27).
@@ -256,6 +276,14 @@ exclude_url_patterns:
   - horoscope
   - videos
 
+# For accounts with `topic_filter: true`: the search only returns posts that
+# contain one of these words, so off-topic posts are never bought. Tonio,
+# 2026-09-29. Proper names, not topics, so Twitter's word matching is exact.
+x_topic_terms: [Iraq, Iraqi, Iraqis, "Iraq’s", Kurdistan, KRG, KRI, Peshmerga,
+  Baghdad, Erbil, Kirkuk, Najaf, Basra, Mosul, Sulaimani, Sulaymaniyah, Duhok,
+  Koya, Soran, Sinjar, Zaidi, Sudani, Barzani, Talabani, PUK, KDP, PMF, Hashd,
+  "Kataib Hezbollah", Nujaba, Yazidi, Nineveh, Anbar, Diyala]
+
 # Commentary: attached under the stories they discuss, the rest in the X
 # section. Volumes are own posts a day (not replies or reposts), measured
 # 2026-09-27 from each account's last 20 posts. The reader's list; @Hydkm as
@@ -267,6 +295,8 @@ x_accounts:
   - handle: vvanwilgenburg
     name: Wladimir van Wilgenburg
     alignment: independent
+    # Only his posts naming Iraq or Kurdistan are bought (x_topic_terms).
+    topic_filter: true
 
   - handle: KurdistanWatch
     name: Kurdistan Watch
