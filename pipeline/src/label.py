@@ -24,6 +24,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -522,7 +523,23 @@ For each story return:
 and why it matters domestically. If the story's headline already says it, return \
 an empty string rather than padding. Do not editorialise or speculate beyond the \
 sources. Base everything strictly on the supplied text; if the sources are thin, \
-write less rather than inventing detail."""
+write less rather than inventing detail. Never write the classification words \
+central, relevant, marginal or off_beat - they are for you, not the reader."""
+
+
+# The summary prompt carries BEAT_BRIEF, which is written in the label
+# vocabulary, and Qwen3-32B sometimes signs off with it: 8 Tunisian summaries on
+# 29/09 ended ". Central" or ".Off_beat", on the page. The reader never sees
+# labels (Tonio, 2026-09-29), so a trailing label word after a sentence end is
+# cut in code, whatever the prompt says.
+_LABEL_TAIL = re.compile(
+    r"(?<=[.!?])\s*[\(\[]?(central|relevant|marginal|off[_ -]?beat)[\)\]]?\.?\s*$",
+    re.IGNORECASE,
+)
+
+
+def strip_label_words(text: str) -> str:
+    return _LABEL_TAIL.sub("", text or "").rstrip()
 
 SUMMARY_SCHEMA = {
     "type": "object",

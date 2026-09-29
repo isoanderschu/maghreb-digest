@@ -159,6 +159,10 @@ export const COUNTRIES = [
 
 const DATA_DIR = path.join(process.cwd(), "data");
 
+/** A relevance label the summariser appended after the last sentence
+ *  ("… in Tamaghza. Central"). */
+const LABEL_TAIL = /(?<=[.!?])\s*[([]?(central|relevant|marginal|off[_ -]?beat)[)\]]?\.?\s*$/i;
+
 export function getDigest(country: string): Digest | null {
   const file = path.join(DATA_DIR, `${country}.json`);
   if (!fs.existsSync(file)) return null;
@@ -172,6 +176,11 @@ export function getDigest(country: string): Digest | null {
   };
   for (const story of digest.stories) (story.posts ?? []).forEach(attach);
   (digest.voices ?? []).forEach(attach);
+  // Same guard as label.strip_label_words, for JSON built before it existed:
+  // she never sees the pipeline's relevance labels.
+  for (const story of digest.stories) {
+    if (story.summary_en) story.summary_en = story.summary_en.replace(LABEL_TAIL, "").trimEnd();
+  }
   return digest;
 }
 

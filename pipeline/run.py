@@ -44,6 +44,7 @@ from label import (  # noqa: E402
     beat_weight,
     is_excluded,
     provenance,
+    strip_label_words,
     summarise_clusters,
     triage_clusters,
     triage_posts,
@@ -611,7 +612,8 @@ def build(
     )
     for slot, i in enumerate(candidates):
         if summaries[slot]:
-            labels[i]["summary_en"] = summaries[slot].get("summary_en", "")
+            labels[i]["summary_en"] = strip_label_words(
+                summaries[slot].get("summary_en", ""))
     print(f"       summarised {sum(1 for s in summaries if s)} of {len(candidates)} candidates")
 
     # ---- X commentary. Posts are judged per item (unlike articles, where the
