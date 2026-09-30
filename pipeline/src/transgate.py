@@ -43,6 +43,7 @@ request), so a pair judged yesterday is free today.
 """
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 
 import numpy as np
@@ -90,6 +91,59 @@ def link(items: list[dict], spec: dict, key: str | None) -> list[dict]:
     trace: list[dict] = []
     if not key or not spec:
         return trace
+    keep_lang, drop_lang = spec.get("keep", "en"), spec.get("drop", "ar")
+    for room in spec.get("newsrooms", []):
+        keep = [it for it in items if it.get("newsroom") == room and it.get("lang") == keep_lang]
+        other = [it for it in items if it.get("newsroom") == room and it.get("lang") == drop_lang]
+        if not keep or not other:
+            continue
+        ve = jevmerge._embed([_text(it) for it in keep])
+        vo = jevmerge._embed([_text(it) for it in other])
+        if ve is None or vo is None:
+            print(f"       translation gate: {room}: embedding failed, kept both editions")
+            continue
+        ve = ve / np.linalg.norm(ve, axis=1, keepdims=True)
+        vo = vo / np.linalg.norm(vo, axis=1, keepdims=True)
+        sim = ve @ vo.T
+        # Candidates first, then the verdicts through the same worker pool as
+        # the junk gate: one pair at a time made this stage the slowest place
+        # to be when Jev is throttled (30/09: 20 minutes, build timed out).
+        cands = []
+        for i, en in enumerate(keep):
+            j = int(sim[i].argmax())
+            s = float(sim[i, j])
+            if s < SHORTLIST_SIM or int(sim[:, j].argmax()) != i:
+                continue
+            ar = other[j]
+            if not _close_in_time(en, ar):
+                continue
+            state = (
+                "Two articles from the same news outlet.\n"
+                f"A ({LANG_NAME.get(keep_lang, keep_lang)}): {_text(en)}\n"
+                f"B ({LANG_NAME.get(drop_lang, drop_lang)}): {_text(ar)}"
+            )
+            cands.append((en, ar, s, state))
+        with ThreadPoolExecutor(junkgate.WORKERS) as pool:
+            answers = list(pool.map(
+                lambda c: junkgate._evaluate(c[3], QUESTION, key), cands))
+        for (en, ar, s, state), got in zip(cands, answers):
+            p = (got or {}).get("same")
+            drop = p is not None and p >= VERDICT
+            trace.append({
+                "newsroom": room, "sim": round(s, 3), "p": p, "drop": drop,
+                "kept": {"url": en.get("url"), "title": en.get("title")},
+                "other": {"url": ar.get("url"), "title": ar.get("title"),
+                          "published_at": ar["published_at"].isoformat()
+                          if ar.get("published_at") else None},
+                "state": state,
+            })
+            if drop:
+                ar["translation_of"] = en["url_hash"]
+                en.setdefault("translations", []).append({
+                    "url": ar.get("url"), "title": ar.get("title"),
+                    "lang": ar.get("lang"), "published_at": ar.get("published_at"),
+                })
+    return trace
     keep_lang, drop_lang = spec.get("keep", "en"), spec.get("drop", "ar")
     for room in spec.get("newsrooms", []):
         keep = [it for it in items if it.get("newsroom") == room and it.get("lang") == keep_lang]

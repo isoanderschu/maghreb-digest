@@ -68,8 +68,16 @@ _stats = {"calls": 0, "errors": 0, "throttles": 0, "tokens": 0, "seconds": 0.0,
 # BREAKER_AFTER calls in a row fail completely, every later call returns
 # "no answer" at once - which the gate already treats as "keep" and the
 # merge as "don't merge" - so the digest ships on time, unfiltered.
+#
+# 30/09: "8 in a row" was not enough. Vercel's throttle lets an occasional
+# call through, which reset the count, and each failed call still retried for
+# ~60 s: Iraq's translation gate (one pair at a time) sat in those retries for
+# 20 minutes and the build hit its time limit - Iraq published nothing. So the
+# breaker now opens when BREAKER_AFTER of the last BREAKER_WINDOW calls
+# failed, and a failing call gives up after ~6 s (3 tries), not ~60 s.
 BREAKER_AFTER = int(os.getenv("DIGEST_JEV_BREAKER", "8"))
-breaker = {"consecutive": 0, "open": False, "skipped": 0}
+BREAKER_WINDOW = 12
+breaker = {"recent": [], "open": False, "skipped": 0}
 
 _memory: dict[str, dict] = {}
 _used: set[str] = set()
@@ -180,7 +188,7 @@ def _questions_payload(bank: dict, state_kind: str) -> dict:
     return out
 
 
-def _evaluate(state: str, questions: dict, key: str, tries: int = 6) -> dict | None:
+def _evaluate(state: str, questions: dict, key: str, tries: int = 3) -> dict | None:
     body = json.dumps({"model": MODEL, "state": state, "questions": questions}).encode()
     mkey = hashlib.sha256(body).hexdigest()
     with _lock:
@@ -211,7 +219,7 @@ def _evaluate(state: str, questions: dict, key: str, tries: int = 6) -> dict | N
                 got = {k: v.get("probability") for k, v in data["answers"].items()}
                 with _lock:
                     _memory[mkey] = got
-                    breaker["consecutive"] = 0
+                    breaker["recent"] = (breaker["recent"] + [True])[-BREAKER_WINDOW:]
                 return got
             except urllib.error.HTTPError as exc:
                 if attempt == tries - 1:
@@ -220,7 +228,7 @@ def _evaluate(state: str, questions: dict, key: str, tries: int = 6) -> dict | N
                     with _lock:
                         _stats["throttles"] += 1
                     time.sleep(delay)
-                    delay = min(delay * 2, 30)
+                    delay = min(delay * 2, 8)
                 else:
                     time.sleep(2)
             except Exception:
@@ -229,12 +237,12 @@ def _evaluate(state: str, questions: dict, key: str, tries: int = 6) -> dict | N
                 time.sleep(2)
         with _lock:
             _stats["errors"] += 1
-            breaker["consecutive"] += 1
-            if breaker["consecutive"] >= BREAKER_AFTER and not breaker["open"]:
+            breaker["recent"] = (breaker["recent"] + [False])[-BREAKER_WINDOW:]
+            if breaker["recent"].count(False) >= BREAKER_AFTER and not breaker["open"]:
                 breaker["open"] = True
-                print(f"       jev: {BREAKER_AFTER} calls in a row failed - Jev treated as "
-                      "DOWN for the rest of this run (nothing filtered or merged by it)",
-                      flush=True)
+                print(f"       jev: {BREAKER_AFTER} of the last {len(breaker['recent'])} calls "
+                      "failed - Jev treated as DOWN for the rest of this run (nothing "
+                      "filtered or merged by it)", flush=True)
         return None
     finally:
         with _lock:
