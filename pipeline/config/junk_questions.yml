@@ -529,10 +529,22 @@ countries:
           Is this an official's or a ministry's statement, meeting, visit,
           instruction, inspection or progress report that announces no concrete
           decision?
+        # 30/09, first live run: 95 removed, 54 rightly, 13 wrongly - an air
+        # force chief on talks to buy jets, a PM and a party leader on who gets
+        # the empty ministries, an airport saying the announced flights had not
+        # been ordered. None "announces a decision"; each tells the reader
+        # something new. So the rescue lists those kinds of news too. Replayed
+        # on the 95: 7 of the 8 lost events back, 78 still removed, 3 of the 54
+        # right removals return.
         unless: >-
-          Does it announce a decision, a rule change, a sum of money, an
-          appointment or dismissal, an investigation, a dispute or criticism, a
-          failure, or a change in Iraq's foreign position?
+          Does it announce a decision, a rule change or a sum of money; a
+          purchase or contract, signed or under negotiation; an appointment, a
+          dismissal or talks over who fills a government post; a transfer of
+          powers between institutions; an investigation; a stand for or against
+          a pending law; a denial, a correction, or word that something
+          announced has not taken place; a disclosure of what was agreed or
+          said behind closed doors; a dispute or criticism; a failure; or a
+          change in Iraq's foreign position?
         state: title+description
     overrides:
       # 29/09 survivors: the Kurdish areas of Syria, Turkey and Iran (Rudaw
