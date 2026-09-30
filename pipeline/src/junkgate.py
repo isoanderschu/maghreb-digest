@@ -41,6 +41,15 @@ import yaml
 
 ENDPOINT = "https://ai-gateway.vercel.sh/v1/evaluate"
 MODEL = os.getenv("DIGEST_JUNK_MODEL", "typesafe-ai/jev")
+# DIRECT ROUTE. Since 29/09 Vercel's gateway admits about one Jev call per five
+# minutes for this account (30/09 morning: 7 of 337 calls served; Vercel staff
+# call it a "safeguard", community thread 49779, no end date). Tonio,
+# 2026-09-30: pay TypeSafe directly instead. With TYPESAFE_API_KEY set, every
+# Jev call goes to TypeSafe's own API; without it, the gateway as before. Same
+# model, same price; the direct API names a yes/no question "noul" and returns
+# the probability under that name.
+DIRECT_ENDPOINT = "https://api.typesafe.ai/v1/systemone"
+DIRECT_MODEL = os.getenv("DIGEST_JEV_DIRECT_MODEL", "jev-latest")
 # Measured 2026-09-20, before and after buying gateway credits. On the FREE
 # tier a 478-call run took 1109s with 355 throttles (4.6s/call); on the paid
 # tier the same volume runs in ~24s at 8 workers with zero 429s (0.05s/call
@@ -107,16 +116,28 @@ def save_memory(path: Path) -> None:
         print(f"       junk gate: memory not written: {exc}")
 
 
+_env_keys: dict[str, str | None] = {}
+
+
+def _env_key(name: str) -> str | None:
+    if name not in _env_keys:
+        key = os.getenv(name)
+        env = Path(__file__).resolve().parent.parent.parent / ".env"
+        if not key and env.exists():
+            for line in env.read_text().splitlines():
+                if line.startswith(name + "="):
+                    key = line.split("=", 1)[1].strip()
+        _env_keys[name] = key or None
+    return _env_keys[name]
+
+
+def _direct_key() -> str | None:
+    return _env_key("TYPESAFE_API_KEY")
+
+
 def _key() -> str | None:
-    key = os.getenv("AI_GATEWAY_API_KEY")
-    if key:
-        return key
-    env = Path(__file__).resolve().parent.parent.parent / ".env"
-    if env.exists():
-        for line in env.read_text().splitlines():
-            if line.startswith("AI_GATEWAY_API_KEY="):
-                return line.split("=", 1)[1].strip()
-    return None
+    """The key for whichever route _evaluate will take (see DIRECT ROUTE)."""
+    return _direct_key() or _env_key("AI_GATEWAY_API_KEY")
 
 
 def load_bank(country: str = "morocco", path: Path | None = None) -> dict:
@@ -190,7 +211,18 @@ def _questions_payload(bank: dict, state_kind: str) -> dict:
 
 def _evaluate(state: str, questions: dict, key: str, tries: int = 3) -> dict | None:
     body = json.dumps({"model": MODEL, "state": state, "questions": questions}).encode()
+    # Memory is keyed on the gateway-shaped request on either route, so
+    # switching routes does not forget yesterday's verdicts.
     mkey = hashlib.sha256(body).hexdigest()
+    endpoint = ENDPOINT
+    direct = _direct_key()
+    if direct:
+        endpoint, key = DIRECT_ENDPOINT, direct
+        body = json.dumps({
+            "model": DIRECT_MODEL, "state": state,
+            "questions": {k: {**q, "type": "noul"} if q.get("type") == "boolean" else q
+                          for k, q in questions.items()},
+        }).encode()
     with _lock:
         _used.add(mkey)
         if mkey in _memory:
@@ -207,7 +239,7 @@ def _evaluate(state: str, questions: dict, key: str, tries: int = 3) -> dict | N
         for attempt in range(tries):
             try:
                 req = urllib.request.Request(
-                    ENDPOINT, data=body,
+                    endpoint, data=body,
                     headers={"Authorization": f"Bearer {key}",
                              "Content-Type": "application/json"},
                 )
@@ -215,8 +247,10 @@ def _evaluate(state: str, questions: dict, key: str, tries: int = 3) -> dict | N
                     data = json.loads(r.read())
                 with _lock:
                     _stats["calls"] += 1
-                    _stats["tokens"] += data.get("usage", {}).get("inputTokens", 0)
-                got = {k: v.get("probability") for k, v in data["answers"].items()}
+                    usage = data.get("usage", {})
+                    _stats["tokens"] += usage.get("inputTokens") or usage.get("input_tokens") or 0
+                got = {k: v.get("probability", v.get("noul"))
+                       for k, v in data["answers"].items()}
                 with _lock:
                     _memory[mkey] = got
                     breaker["recent"] = (breaker["recent"] + [True])[-BREAKER_WINDOW:]
@@ -325,5 +359,6 @@ def stats() -> str:
         f"junk gate: {s['calls']}/{n} calls ok, {s['errors']} failed, "
         f"{s['throttles']} throttles, {s['tokens']} tokens "
         f"(${s['tokens'] / 1e6 * 0.042:.4f}), {s['seconds'] / max(n, 1):.1f}s avg, "
-        f"{s['remembered']} answered from memory"
+        f"{s['remembered']} answered from memory, "
+        f"via {'TypeSafe direct' if _direct_key() else 'Vercel gateway'}"
     )

@@ -156,6 +156,9 @@ jobs:
           # glosses, attach scores. Artifact only, never published.
           DIGEST_X_TRACE: pipeline/out/x-trace-${{ matrix.country }}.json
           AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+          # Jev straight from TypeSafe while Vercel's gateway throttles the
+          # account (junkgate.py, DIRECT ROUTE). Absent, Jev goes via the gateway.
+          TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           # X commentary layer. Absent, the digest still publishes: run.py logs
           # "x: skipped" and every story simply has no posts attached.
