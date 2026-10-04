@@ -21,8 +21,9 @@ import { NextRequest, NextResponse } from "next/server";
  *
  *  Configuration, as environment variables on the deployment:
  *    CRON_SECRET      as for api/cron/digest
- *    RESEND_API_KEY   sending-only Resend key (pipeline/notify.py)
- *    ALERT_EMAIL_TO   where the alert goes
+ *    RESEND_API_KEY   sending-only Resend key - the one the feedback form uses
+ *                     (web/.env.production), so nothing new to set up
+ *    ALERT_EMAIL_TO   where the alert goes; defaults to the feedback inbox
  *    HEALTHCHECK_URL  the healthchecks.io ping URL (optional)
  *  ?force=1 runs the check outside the 08:00 hour, for testing.
  */
@@ -54,8 +55,9 @@ async function check(origin: string, country: string, today: string): Promise<Ch
 
 async function sendEmail(stale: Check[], today: string, origin: string): Promise<string> {
   const key = process.env.RESEND_API_KEY;
-  const to = process.env.ALERT_EMAIL_TO;
-  if (!key || !to) return "not configured";
+  // Same inbox as the feedback form (api/feedback) unless set otherwise.
+  const to = process.env.ALERT_EMAIL_TO || process.env.FEEDBACK_TO || "tonio.isenschmid@gmail.com";
+  if (!key) return "not configured";
   const lines = stale.map((c) => {
     const why = c.error
       ? `the page did not load (${c.error})`
