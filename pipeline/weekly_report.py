@@ -135,20 +135,70 @@ def runs(since: date, tmp: Path) -> list[dict]:
             "published_at": berlin((commit_job or {}).get("completedAt"))
             if commit_job and commit_job.get("conclusion") == "success" else None,
             "summaries": summaries, "alert": alert,
+            "log_costs": log_costs(rid) if set(b["name"][7:-1] for b in built) - set(summaries)
+            else {},
             "alert_red": bool(alert_job and alert_job.get("conclusion") == "failure"),
         })
     return sorted(out, key=lambda r: r["created"])
 
 
+# COSTS FROM THE LOG, for builds that left no run summary: every run before
+# the summaries existed (4 Oct), and any build that crashed before writing
+# one. The build has always printed its spend lines; these are the same
+# figures, read back from GitHub's log (kept 90 days).
+_NUM = r"\$([0-9.]+(?:e-?[0-9]+)?)"
+_LOG_COST = [
+    ("jev", re.compile(r"junk gate: \d+/\d+ calls ok.*?\(" + _NUM + r"\)")),
+    ("jev", re.compile(r"jev merge: .*? " + _NUM + ",")),
+    ("jev", re.compile(r"x-attach: .*? " + _NUM + ",")),
+    ("ai", re.compile(r"llm: total " + _NUM)),
+]
+_LOG_X = re.compile(r"x: bought .*?balance ([0-9,]+)(?: \(-([0-9,]+) this run\))?")
+
+
+def log_costs(rid: str) -> dict[str, dict]:
+    """country -> {jev, ai, x, credits_after} from one run's log; {} if the
+    log is gone."""
+    try:
+        log = sh("gh", "run", "view", rid, "-R", REPO, "--log")
+    except subprocess.CalledProcessError:
+        return {}
+    out: dict[str, dict] = {}
+    for line in log.splitlines():
+        m = re.match(r"build \((\w+)\)\t", line)
+        if not m:
+            continue
+        row = out.setdefault(m.group(1), {"jev": 0.0, "ai": 0.0, "x": 0.0,
+                                          "credits_after": None})
+        for kind, rx in _LOG_COST:
+            hit = rx.search(line)
+            if hit:
+                row[kind] += float(hit.group(1))
+        hit = _LOG_X.search(line)
+        if hit:
+            row["credits_after"] = int(hit.group(1).replace(",", ""))
+            if hit.group(2):
+                row["x"] += int(hit.group(2).replace(",", "")) / 100_000
+    return out
+
+
 def run_cost(r: dict) -> tuple[float, float, float, bool]:
-    """(jev, ai, x, complete) for one run; complete=False if a built country
-    left no summary."""
+    """(jev, ai, x, complete) for one run: the run summary per country, else
+    the figures from the log; complete=False if a built country has neither."""
     jev = ai = x = 0.0
-    for s in r["summaries"].values():
-        jev += (s.get("jev") or {}).get("usd") or 0
-        ai += s.get("llm_usd") or 0
-        x += (s.get("x") or {}).get("usd") or 0
-    return jev, ai, x, set(r["built"]) <= set(r["summaries"])
+    covered = set()
+    for c in r["built"]:
+        s = r["summaries"].get(c)
+        if s:
+            jev += (s.get("jev") or {}).get("usd") or 0
+            ai += s.get("llm_usd") or 0
+            x += (s.get("x") or {}).get("usd") or 0
+            covered.add(c)
+        elif c in r["log_costs"]:
+            lc = r["log_costs"][c]
+            jev, ai, x = jev + lc["jev"], ai + lc["ai"], x + lc["x"]
+            covered.add(c)
+    return jev, ai, x, set(r["built"]) <= covered
 
 
 def plain(fragment: str) -> str:
@@ -190,7 +240,7 @@ def build(days: int) -> tuple[str, str, str]:
         incomplete_cost |= not complete and bool(rs)
         if not rs:
             cost_cell = "-"
-        elif not any(r["summaries"] for r in rs):
+        elif not any(r["summaries"] or r["log_costs"] for r in rs):
             cost_cell = "?"
         else:
             cost_cell = money(cost_j + cost_a + cost_x) + ("" if complete else "*")
@@ -317,6 +367,10 @@ def build(days: int) -> tuple[str, str, str]:
             if (s.get("x") or {}).get("credits_after") is not None:
                 latest_x = s["x"]["credits_after"]
                 break
+        if latest_x is None:
+            vals = [lc["credits_after"] for lc in r["log_costs"].values()
+                    if lc.get("credits_after") is not None]
+            latest_x = min(vals) if vals else None
         if latest_x is not None:
             break
     jev_failed = sum((s.get("jev") or {}).get("failed", 0)
@@ -325,7 +379,7 @@ def build(days: int) -> tuple[str, str, str]:
         problems.append(f"X (twitterapi.io) credits are low: {latest_x:,} left "
                         f"(about ${latest_x / 100_000:.2f}) - top up soon")
     total = totals["jev"] + totals["ai"] + totals["x"]
-    have_costs = any(r["summaries"] for r in all_runs)
+    have_costs = any(r["summaries"] or r["log_costs"] for r in all_runs)
     m = (lambda v: esc(money(v))) if have_costs else (lambda v: "?")
     cost_rows = [
         ["Jev (TypeSafe)", m(totals["jev"])],
@@ -333,9 +387,11 @@ def build(days: int) -> tuple[str, str, str]:
         ["X posts (twitterapi.io)", m(totals["x"])],
         ["<b>Total</b>", f"<b>{m(total)}</b>"],
     ]
-    cost_note = ("Estimates from token counts and list prices. "
-                 + ("* Some runs this week left no cost record (before 4 Oct, or a crashed "
-                    "build), so the true total is higher. " if incomplete_cost else "")
+    cost_note = ("Estimates from token counts and list prices; for runs before 5 Oct, read "
+                 "from the build logs. X is the drop in the credit balance, which updates "
+                 "with a delay, so single days can show 0. "
+                 + ("* Some runs left no cost record at all (a build that crashed early), "
+                    "so the true total is a little higher. " if incomplete_cost else "")
                  + (f"X credit balance: {latest_x:,} (about ${latest_x / 100_000:.2f})."
                     if latest_x is not None else ""))
 
