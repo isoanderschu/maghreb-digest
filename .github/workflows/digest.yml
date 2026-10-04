@@ -211,6 +211,17 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+      # Every number of this build for the alert job and the Saturday report
+      # (pipeline/run.py RUN SUMMARY, pipeline/weekly_report.py).
+      - name: Upload run summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: run-summary-${{ matrix.country }}
+          path: pipeline/out/run-summary-${{ matrix.country }}.json
+          if-no-files-found: ignore
+          retention-days: 35
+
       - name: Upload X trace
         if: always()
         uses: actions/upload-artifact@v4
@@ -271,54 +282,40 @@ jobs:
           echo "::error::could not push the digest after 3 attempts"
           exit 1
 
-  # ALERT WHEN JEV FAILED (Tonio, 2026-09-29). A morning run where Jev was down
-  # still publishes - the junk gate keeps everything, nothing merges - so the
-  # run would look green while the page went out unfiltered. This job turns
-  # the run RED instead, which makes GitHub email the account that triggered
-  # it (Settings -> Notifications -> Actions -> "Only notify for failed
-  # workflows"). It runs after the commit job, so the digest is published
-  # either way; the table on the run page says which country and how badly.
-  jev-alert:
+  # OUTAGE ALERT (Tonio, 2026-09-29 for Jev; widened 2026-10-04). An email
+  # only when something BIG broke in this run - a country's build did not
+  # finish, Jev was down, or Google News was down - never for one source
+  # (pipeline/notify_run.py says exactly what counts). Sent through Resend
+  # (pipeline/notify.py); if that fails or is not configured, the job turns
+  # the run red so GitHub's own "run failed" email is the fallback. It runs
+  # after the commit job: the digest is published either way. A page that did
+  # not update at all is caught by the freshness check on the live site.
+  alert:
     needs: [prepare, build, commit]
     if: always() && needs.prepare.outputs.skip != 'true'
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          pattern: jev-health-*
-          path: health
+          pattern: run-summary-*
+          path: summaries
           merge-multiple: true
-      - name: Check Jev health
+      - name: Check for outages and email
         env:
           COUNTRIES: ${{ needs.prepare.outputs.countries }}
-        run: |
-          python3 - <<'PY'
-          import json, os, pathlib, sys
-          countries = json.loads(os.environ["COUNTRIES"])
-          rows, bad = [], []
-          for c in countries:
-              f = pathlib.Path("health") / f"jev-health-{c}.json"
-              if not f.exists():
-                  rows.append(f"| {c} | - | - | build did not finish |"); bad.append(c); continue
-              h = json.loads(f.read_text())
-              ok, failed = h["calls_ok"], h["failed"]
-              share = failed / max(ok + failed, 1)
-              down = h["breaker_open"] or (failed >= 20 and share > 0.2)
-              state = "JEV DOWN - published unfiltered/unmerged" if h["breaker_open"] else (
-                      "many Jev failures" if down else "ok")
-              # Sources still failing after the build's retries (intake.py):
-              # the page went out with them short or carried over from the
-              # previous run, so the run turns red here too (Tonio, 2026-10-04).
-              srcs = h.get("degraded_sources") or []
-              if srcs:
-                  state = (state + "; " if state != "ok" else "") + "SOURCES FAILED: " + ", ".join(
-                      f"{d['id']} ({d['carried']} carried over)" for d in srcs)
-              rows.append(f"| {c} | {ok} | {failed} ({share:.0%}) | {state} |")
-              if down or srcs: bad.append(c)
-          table = "| country | Jev calls ok | failed | status |\n|---|---|---|---|\n" + "\n".join(rows)
-          pathlib.Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(
-              ("## Problems in: " + ", ".join(bad) if bad else "## Jev and sources ok") + "\n\n" + table + "\n")
-          print(table)
-          sys.exit(1 if bad else 0)
-          PY
-
+          PUBLISH: ${{ github.event.inputs.publish || 'true' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+        run: >-
+          python3 pipeline/notify_run.py --countries "$COUNTRIES" --dir summaries
+          --run-url "$RUN_URL" --publish "$PUBLISH"
+      - name: Keep the alert result for the weekly report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: alert-result
+          path: alert-result.json
+          if-no-files-found: ignore
+          retention-days: 35

@@ -1,0 +1,49 @@
+name: Weekly report
+
+# The Saturday email on how the digest did this week (pipeline/weekly_report.py).
+# GitHub's schedule fires hours late on this repository (see digest.yml), which
+# does not matter for a weekly mail; a scheduled run that finds the week
+# already sent skips, so a late and a manual run never send twice. Run it by
+# hand with send=false to see the report on the run page without an email.
+on:
+  schedule:
+    - cron: "0 7 * * 6"
+  workflow_dispatch:
+    inputs:
+      send:
+        description: "Send the email (false = only show it on the run page)"
+        required: false
+        default: "true"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The published snapshots of the past week are read from git history.
+          fetch-depth: 0
+      - name: Build and send the report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          SEND: ${{ github.event.inputs.send || 'true' }}
+        run: |
+          if [ "$SEND" = "true" ]; then
+            python3 pipeline/weekly_report.py --send
+          else
+            python3 pipeline/weekly_report.py
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weekly-report
+          path: weekly-report.html
+          if-no-files-found: ignore
+          retention-days: 90

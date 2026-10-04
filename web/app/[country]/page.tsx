@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import HeadlineRow from "@/components/HeadlineRow";
 import Shell from "@/components/Shell";
@@ -17,6 +18,26 @@ import {
 
 export function generateStaticParams() {
   return availableCountries().map((country) => ({ country }));
+}
+
+/** Invisible markers for the freshness check (app/api/cron/freshness): it
+ *  reads the LIVE page, so a run that never happened, a failed deploy or a
+ *  stale build all show up as an old digest-date. */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ country: string }>;
+}): Promise<Metadata> {
+  const { country } = await params;
+  const digest = getDigest(country);
+  if (!digest) return {};
+  return {
+    other: {
+      "digest-date": digest.digest_date,
+      "digest-generated": digest.generated_at,
+      "digest-visible": String(digest.stats?.visible ?? 0),
+    },
+  };
 }
 
 export default async function CountryPage({

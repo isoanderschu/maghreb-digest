@@ -222,9 +222,17 @@ def recover(got: Fetched, window: int, snapshot_path: Path, safe_fetch
         sid = s["id"]
         live, extra = got.items[sid], carried.get(sid, [])
         items.extend(live + extra)
+        fails = fetch.failures(sid)
         health.append({
             "id": sid, "name": s["name"], "count": len(live) + len(extra),
+            # `count` is what the page shows; `fresh` is what today's fetch
+            # actually got (Codex: carried articles must not hide an outage).
+            "fresh": len(live),
             "degraded": sid in degraded,
+            # Which kind of request is still failing: an outage of Google
+            # News shows up as `google_news` at several outlets at once.
+            **({"failure": "google_news" if any(f.get("method") == "gnews" for f in fails)
+                else "site"} if sid in degraded else {}),
             "retried": sid in got.retried,
             "carried": len(extra),
             **({"reason": degraded.get(sid) or first_reasons[sid]}

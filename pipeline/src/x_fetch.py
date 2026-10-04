@@ -289,6 +289,12 @@ def _save_cached(path: Path | None, posts: list[dict]) -> None:
         print(f"       x: cache not written: {exc}")
 
 
+# The last fetch_accounts call's bookkeeping, for the run summary (run.py):
+# posts bought, credit balance before and after, accounts that errored, and
+# whether the credits ran out mid-run.
+LAST_RUN: dict = {}
+
+
 def fetch_accounts(
     accounts: list[dict],
     window_hours: int,
@@ -332,6 +338,7 @@ def fetch_accounts(
 
     opening = _credits(key)
     bought = 0
+    errors, stopped = 0, False
 
     for account in accounts:
         handle = account["handle"]
@@ -362,9 +369,11 @@ def fetch_accounts(
             # Not per-account: every remaining handle fails the same way.
             print(f"       x: STOPPED - {exc}")
             print(f"       x: serving {len(by_id)} cached post(s) still in window")
+            stopped = True
             break
         except Exception as exc:  # noqa: BLE001 - one bad account must not fail the run
             print(f"       x:{handle:18s} ERROR {type(exc).__name__}: {exc}")
+            errors += 1
             continue
 
         bought += len(raw)
@@ -393,6 +402,9 @@ def fetch_accounts(
     # margin, the incremental since_time logic has regressed - that asymmetry
     # is the early-warning signal the 2026-08-19 build day lacked.
     closing = _credits(key)
+    LAST_RUN.update(accounts=len(accounts), bought=bought, errors=errors,
+                    credits_exhausted=stopped, credits_before=opening,
+                    credits_after=closing, posts_in_window=len(out))
     spend = f", balance {closing:,}" if closing is not None else ""
     if opening is not None and closing is not None and opening > closing:
         spend += f" (-{opening - closing:,} this run)"

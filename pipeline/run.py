@@ -848,6 +848,9 @@ def _iso(dt) -> str | None:
     return dt.isoformat() if isinstance(dt, datetime) else None
 
 
+RUN_STARTED = datetime.now(timezone.utc)
+
+
 def main() -> None:
     # Whole-run watchdog. Twice now a stage has run away with a C-level call
     # holding the GIL, so no Python-level timeout could fire and the CI log
@@ -932,6 +935,45 @@ def main() -> None:
     # The spend line for the models billed per token (Jev's line is printed by
     # the junk gate, X's by x_fetch): Qwen via DeepInfra, Haiku via Anthropic.
     print(llm.usage_report())
+
+    # RUN SUMMARY for the weekly report and the outage alerts (Tonio,
+    # 2026-10-04; pipeline/weekly_report.py, pipeline/notify_run.py). One file
+    # per country and run with every number both read. Costs are ESTIMATES:
+    # list prices times tokens; X from the credit balance before and after.
+    # Bookkeeping must never fail a build that has already written its page.
+    try:
+        llm_rows = {}
+        for model, (calls, tin, tout) in sorted(llm.USAGE.items()):
+            pin, pout = llm.PRICES.get(model, (0.0, 0.0))
+            llm_rows[model] = {"calls": calls, "tokens_in": tin, "tokens_out": tout,
+                               "usd": round(tin / 1e6 * pin + tout / 1e6 * pout, 5)}
+        xr = x_fetch.LAST_RUN
+        x_spent = (xr["credits_before"] - xr["credits_after"]
+                   if xr.get("credits_before") is not None and xr.get("credits_after") is not None
+                   else None)
+        summary = {
+            "country": args.country,
+            "digest_date": digest.get("digest_date"),
+            "run_id": os.getenv("GITHUB_RUN_ID"),
+            "run_attempt": os.getenv("GITHUB_RUN_ATTEMPT"),
+            "event": os.getenv("GITHUB_EVENT_NAME"),
+            "started_at": RUN_STARTED.isoformat(),
+            "finished_at": datetime.now(timezone.utc).isoformat(),
+            "sources": digest["source_health"],
+            "stats": s,
+            "jev": {**health, "tokens": s_["tokens"],
+                    "usd": round(s_["tokens"] / 1e6 * 0.042, 5),
+                    "route": "typesafe" if junkgate._direct_key() else "vercel"},
+            "llm": llm_rows,
+            "llm_usd": round(sum(r["usd"] for r in llm_rows.values()), 5),
+            "x": {**xr, "credits_spent": x_spent,
+                  # twitterapi.io: 100,000 credits per US dollar (x_fetch.py header).
+                  "usd": round(x_spent / 100_000, 5) if x_spent is not None else None},
+        }
+        sp = ROOT / "out" / f"run-summary-{args.country}.json"
+        sp.write_text(json.dumps(summary, ensure_ascii=False, indent=1))
+    except Exception as exc:  # noqa: BLE001
+        print(f"       run summary not written: {type(exc).__name__}: {exc}")
 
 
 if __name__ == "__main__":
