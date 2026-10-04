@@ -9,6 +9,7 @@ import hashlib
 import html
 import json
 import re
+import threading
 import time
 from collections import Counter
 import xml.etree.ElementTree as ET
@@ -47,6 +48,46 @@ NS = {
 }
 
 _ADAPTERS: dict[str, callable] = {}
+
+# GOOGLE NEWS FAILURES, recorded where they happen (Codex, bridge thread
+# gnews-blip-resilience). On 04/10 Google News answered nothing for ~5 minutes
+# while Morocco and Algeria fetched: every query failed its 3 tries, and the
+# outlets that depend on it read as empty - indistinguishable from a quiet day.
+# Each failed query is kept here (with its route: primary, fallback or
+# supplement) so intake.py can retry exactly that query later in the run,
+# keeping everything that already succeeded.
+_failed_lock = threading.Lock()
+# The clock a retry deadline (`_deadline` on a retried query) is read against;
+# a module attribute so check_intake.py can run it on pretend time.
+_clock = time.monotonic
+_failed: dict[str, list[dict]] = {}
+
+
+def reset_failures() -> None:
+    with _failed_lock:
+        _failed.clear()
+
+
+def failures(source_id: str) -> list[dict]:
+    with _failed_lock:
+        return list(_failed.get(source_id, []))
+
+
+def pop_failures(source_id: str) -> list[dict]:
+    with _failed_lock:
+        return _failed.pop(source_id, [])
+
+
+def restore_failures(source_id: str, items: list[dict]) -> None:
+    """Put back failures a retry round had no time to ask again."""
+    with _failed_lock:
+        _failed.setdefault(source_id, []).extend(items)
+
+
+def _record_failure(source: dict, reason: str) -> None:
+    with _failed_lock:
+        _failed.setdefault(source.get("id", "?"), []).append(
+            {**source, "_reason": reason})
 
 
 def adapter(name):
@@ -549,7 +590,13 @@ def fetch_gnews(source, window_hours):
     # candidate El Watan and Horizons both fell back here and got 0, while the
     # audit on the same config hours earlier got 10 and 92.
     r = None
+    reason = "no attempt"
     for attempt in range(3):
+        # A retry from intake.py carries its deadline: once it has passed, no
+        # further try starts, so the recovery budget holds inside this loop too.
+        if attempt and source.get("_deadline") and _clock() > source["_deadline"]:
+            reason = f"{reason}; retry budget used up"
+            break
         try:
             r = _SESSION.get(url, headers=HEADERS, timeout=TIMEOUT)
             if r.status_code == 200:
@@ -563,8 +610,16 @@ def fetch_gnews(source, window_hours):
     if r is None:
         print(f"       {source.get('id', '?')}: Google News failed 3 times ({reason})",
               flush=True)
+        _record_failure(source, reason)
         return []
     feed = feedparser.parse(r.content)
+    # An HTTP 200 that is not a feed (an HTML error or consent page) must not
+    # read as a quiet day. A real feed with no entries is fine: it says <rss.
+    if not feed.entries and (feed.bozo or b"<rss" not in r.content[:4096].lower()):
+        print(f"       {source.get('id', '?')}: Google News answered 200 without a feed",
+              flush=True)
+        _record_failure(source, "HTTP 200, not a feed")
+        return []
     out = []
     for e in feed.entries:
         title = _clean(e.get("title"))
@@ -822,63 +877,84 @@ def fetch_source(source: dict, window_hours: int) -> list[dict]:
     if template:
         items = []
         for section in spec.get("include", []):
-            child = {**source, "url": template.format(section=section)}
+            child = {**source, "url": template.format(section=section),
+                     "_route": "primary", "_section": section}
             child.pop("sections", None)
             for it in get_adapter(source["method"])(child, window_hours):
                 it["section"] = section
                 items.append(it)
-    else:
-        items = get_adapter(source["method"])(source, window_hours)
-        # A direct route that works from one network can return nothing from
-        # another: L'Economiste's sitemap answers a residential IP and serves
-        # a Cloudflare challenge to GitHub's runners. `fallback_method` names
-        # a second adapter to try when the primary yields zero items.
-        if not items and source.get("fallback_method"):
-            fb = {**source, "method": source["fallback_method"]}
-            items = get_adapter(fb["method"])(fb, window_hours)
-            if items:
-                print(
-                    f"       {source['id']}: primary {source['method']} empty, "
-                    f"fell back to {fb['method']} ({len(items)} items)",
-                    flush=True,
-                )
-        if not items:
+        return _decorate(source, items, window_hours)
+    items = get_adapter(source["method"])({**source, "_route": "primary"}, window_hours)
+    # A direct route that works from one network can return nothing from
+    # another: L'Economiste's sitemap answers a residential IP and serves
+    # a Cloudflare challenge to GitHub's runners. `fallback_method` names
+    # a second adapter to try when the primary yields zero items.
+    if not items and source.get("fallback_method"):
+        fb = {**source, "method": source["fallback_method"], "_route": "fallback"}
+        items = get_adapter(fb["method"])(fb, window_hours)
+        if items:
             print(
-                f"       {source['id']}: 0 items — {_diagnose(source)}",
+                f"       {source['id']}: primary {source['method']} empty, "
+                f"fell back to {fb['method']} ({len(items)} items)",
                 flush=True,
             )
-        # A second route ALONGSIDE the primary. Some feeds only ever hold the
-        # latest 10 items (WordPress default): audited 2026-09-24 from a runner,
-        # Aujourd'hui le Maroc's feed had 10 inside 48h against 44 in Google
-        # News, Business News 10 against 82. `supplement_method: gnews` adds the
-        # Google News items whose title the primary does not already carry.
-        if source.get("supplement_method"):
-            sup = {**source, "method": source["supplement_method"]}
-            have = {_title_key(it.get("title")) for it in items}
-            extra = [it for it in get_adapter(sup["method"])(sup, window_hours)
-                     if _title_key(it.get("title")) not in have]
-            if extra:
-                print(f"       {source['id']}: +{len(extra)} via {sup['method']} "
-                      f"on top of {len(items)} from {source['method']}", flush=True)
-            items = items + extra
-        # `url_match`: keep only publisher URLs matching this regex. Rudaw has
-        # ONE sitemap for five language editions (45k rows); without this the
-        # Sorani, Kurmanji and Turkish articles would all be enriched and
-        # labelled. Google News links are not publisher URLs yet; they pass.
-        if source.get("url_match"):
-            rx = re.compile(source["url_match"])
-            items = [it for it in items
-                     if it.get("via_gnews") or rx.search(it.get("url") or "")]
-        # `drop_title`: a regular column that is not news, recognisable only by
-        # its title (Amwaj's "Old News:" history reprints).
-        if source.get("drop_title"):
-            rx = re.compile(source["drop_title"])
-            items = [it for it in items if not rx.search(it.get("title") or "")]
-        if spec:
-            items = [it for it in items if _section_allowed(it, spec)]
-        for it in items:
-            it.setdefault("section", _section_of(it, spec))
+    diagnosis = _diagnose(source) if not items else None
+    if diagnosis:
+        print(f"       {source['id']}: 0 items — {diagnosis}", flush=True)
+    # A second route ALONGSIDE the primary. Some feeds only ever hold the
+    # latest 10 items (WordPress default): audited 2026-09-24 from a runner,
+    # Aujourd'hui le Maroc's feed had 10 inside 48h against 44 in Google
+    # News, Business News 10 against 82. `supplement_method: gnews` adds the
+    # Google News items whose title the primary does not already carry.
+    if source.get("supplement_method"):
+        sup = {**source, "method": source["supplement_method"], "_route": "supplement"}
+        have = {_title_key(it.get("title")) for it in items}
+        extra = [it for it in get_adapter(sup["method"])(sup, window_hours)
+                 if _title_key(it.get("title")) not in have]
+        if extra:
+            print(f"       {source['id']}: +{len(extra)} via {sup['method']} "
+                  f"on top of {len(items)} from {source['method']}", flush=True)
+        items = items + extra
+    # A primary that broke outright (403, unreachable, a captcha) with no
+    # second route at all is a failure intake.py retries and reports. Not when
+    # the probe says the feed answered and is simply quiet (Inkyfada), and not
+    # when a fallback or supplement exists: that route reports its own outcome,
+    # and a second route that answered - even with nothing new - means the
+    # outlet was read (INA's RSS is always 403; Google News carries it).
+    if (not items and diagnosis and not source.get("fallback_method")
+            and not source.get("supplement_method") and source["method"] != "gnews"
+            and not diagnosis.startswith("HTTP 200 from")):
+        _record_failure({**source, "_route": "primary"}, diagnosis)
+    items = _filter(source, items)
+    return _decorate(source, items, window_hours)
 
+
+def _filter(source: dict, items: list[dict]) -> list[dict]:
+    """The per-source filters for a non-template source: url_match,
+    drop_title, the section filter, and each item's section."""
+    spec = source.get("sections") or {}
+    # `url_match`: keep only publisher URLs matching this regex. Rudaw has
+    # ONE sitemap for five language editions (45k rows); without this the
+    # Sorani, Kurmanji and Turkish articles would all be enriched and
+    # labelled. Google News links are not publisher URLs yet; they pass.
+    if source.get("url_match"):
+        rx = re.compile(source["url_match"])
+        items = [it for it in items
+                 if it.get("via_gnews") or rx.search(it.get("url") or "")]
+    # `drop_title`: a regular column that is not news, recognisable only by
+    # its title (Amwaj's "Old News:" history reprints).
+    if source.get("drop_title"):
+        rx = re.compile(source["drop_title"])
+        items = [it for it in items if not rx.search(it.get("title") or "")]
+    if spec:
+        items = [it for it in items if _section_allowed(it, spec)]
+    for it in items:
+        it.setdefault("section", _section_of(it, spec))
+    return items
+
+
+def _decorate(source: dict, items: list[dict], window_hours: int) -> list[dict]:
+    """The date gate and the per-item fields every fetched article carries."""
     cutoff = datetime.now(timezone.utc) - timedelta(hours=window_hours)
     now = datetime.now(timezone.utc)
 
@@ -923,3 +999,33 @@ def fetch_source(source: dict, window_hours: int) -> list[dict]:
             it["title_strip"] = source["title_strip"]
         out.append(it)
     return out
+
+
+def finish(source: dict, raw: list[dict], window_hours: int,
+           have_titles: set[str] | None = None) -> list[dict]:
+    """Raw items that did not come through fetch_source - a retried query, or
+    the previous run's snapshot (intake.py) - put through the same filters,
+    date gate and decoration with the CURRENT config, minus titles the source
+    already carries."""
+    have = have_titles or set()
+    items = [it for it in raw if _title_key(it.get("title")) not in have]
+    spec = source.get("sections") or {}
+    if spec.get("feed_template"):
+        # Template sources fetch only the sections listed today; a row from a
+        # section dropped since the snapshot must not come back (Codex).
+        include = set(spec.get("include", []))
+        items = [it for it in items if it.get("section") in include]
+    else:
+        items = _filter(source, items)
+    return _decorate(source, items, window_hours)
+
+
+def retry_failed(failure: dict, window_hours: int) -> list[dict]:
+    """Run one recorded failed query again; raw items, [] if it fails again
+    (which records it again)."""
+    child = {k: v for k, v in failure.items() if k != "_reason"}
+    items = get_adapter(child["method"])(child, window_hours)
+    if child.get("_section"):
+        for it in items:
+            it["section"] = child["_section"]
+    return items

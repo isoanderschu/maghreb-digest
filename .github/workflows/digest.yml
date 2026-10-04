@@ -306,11 +306,18 @@ jobs:
               down = h["breaker_open"] or (failed >= 20 and share > 0.2)
               state = "JEV DOWN - published unfiltered/unmerged" if h["breaker_open"] else (
                       "many Jev failures" if down else "ok")
+              # Sources still failing after the build's retries (intake.py):
+              # the page went out with them short or carried over from the
+              # previous run, so the run turns red here too (Tonio, 2026-10-04).
+              srcs = h.get("degraded_sources") or []
+              if srcs:
+                  state = (state + "; " if state != "ok" else "") + "SOURCES FAILED: " + ", ".join(
+                      f"{d['id']} ({d['carried']} carried over)" for d in srcs)
               rows.append(f"| {c} | {ok} | {failed} ({share:.0%}) | {state} |")
-              if down: bad.append(c)
+              if down or srcs: bad.append(c)
           table = "| country | Jev calls ok | failed | status |\n|---|---|---|---|\n" + "\n".join(rows)
           pathlib.Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(
-              ("## Jev FAILED for: " + ", ".join(bad) if bad else "## Jev ok") + "\n\n" + table + "\n")
+              ("## Problems in: " + ", ".join(bad) if bad else "## Jev and sources ok") + "\n\n" + table + "\n")
           print(table)
           sys.exit(1 if bad else 0)
           PY

@@ -38,6 +38,7 @@ import junkgate  # noqa: E402
 import jevmerge  # noqa: E402
 import transgate  # noqa: E402
 import fetch as fetch_mod  # noqa: E402
+import intake  # noqa: E402
 from fetch import fetch_source  # noqa: E402
 from label import MODEL as LABEL_MODEL  # noqa: E402
 from label import (  # noqa: E402
@@ -160,15 +161,10 @@ def build(
     sources = [s for s in sources if s["method"] != "x"]
 
     print(f"[1/7] fetch  ({len(sources)} sources, {window}h window)")
+    # First pass only; sources it lost are retried after the X fetch below,
+    # which fills the wait (intake.py).
+    fetched = intake.first_pass(sources, window, _safe_fetch)
     health, raw = [], []
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        results = pool.map(lambda s: (s, _safe_fetch(s, window)), sources)
-        for source, items in results:
-            health.append(
-                {"id": source["id"], "name": source["name"], "count": len(items)}
-            )
-            raw.extend(items)
-            print(f"       {source['id']:14s} {len(items):4d}")
 
     # X posts are fetched here alongside the news, but judged and attached in
     # stage 6 - attachment matches an English gloss against an English story
@@ -228,6 +224,13 @@ def build(
             print(f"       x: ERROR {type(exc).__name__}: {exc}")
             posts = []
 
+    # Retry what the first pass lost, then carry over the last run's articles
+    # for anything still failing (intake.py; the 04/10 Google News outage).
+    news_raw, news_health = intake.recover(
+        fetched, window, ROOT / "cache" / f"fetched-{country}.json", _safe_fetch)
+    raw = news_raw + raw
+    health = news_health + health
+
     kept, dropped = gate_0(raw, cfg.get("exclude_url_patterns", []))
     # Pre-enrichment pass: cheap, and stops us paying to enrich obvious junk.
     # Items with no title yet (sitemap sources) are deferred to the second pass.
@@ -250,6 +253,11 @@ def build(
     if do_enrich:
         print(f"[3/7] enrich {len(items)} article pages")
         items = enrich_all(items, deadline_seconds=enrich_deadline)
+        # Now that Google links have resolved: one article reached twice (a
+        # carried-over copy, or two Google links to one page) goes once.
+        items, n_dup = intake.dedupe_resolved(items)
+        if n_dup:
+            print(f"       same resolved URL: dropped {n_dup} duplicate(s)")
     else:
         print("[3/7] enrich skipped (--no-enrich)")
         for it in items:
@@ -910,7 +918,12 @@ def main() -> None:
     s_ = junkgate._stats
     health = {"country": args.country, "calls_ok": s_["calls"], "failed": s_["errors"],
               "remembered": s_["remembered"], "breaker_open": junkgate.breaker["open"],
-              "skipped_after_breaker": junkgate.breaker["skipped"]}
+              "skipped_after_breaker": junkgate.breaker["skipped"],
+              # Sources still failing after retries (intake.py) - published
+              # anyway, carried over where possible, but the alert job says so.
+              "degraded_sources": [
+                  {"id": h["id"], "reason": h.get("reason"), "carried": h.get("carried", 0)}
+                  for h in digest["source_health"] if h.get("degraded")]}
     hp = ROOT / "out" / f"jev-health-{args.country}.json"
     hp.parent.mkdir(parents=True, exist_ok=True)
     hp.write_text(json.dumps(health))
