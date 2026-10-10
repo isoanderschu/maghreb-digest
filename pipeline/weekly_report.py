@@ -441,15 +441,22 @@ def build(days: int) -> tuple[str, str, str]:
 
 
 def already_sent_this_week() -> bool:
-    """A scheduled run skips if another scheduled run already sent this ISO week."""
+    """True if any run of this workflow already SENT the report this ISO week
+    (it leaves a `weekly-sent` artifact). Checked only by automatic runs - the
+    Vercel cron dispatch and GitHub's own late schedule, which both fire on a
+    Saturday - so they never send twice; a manual run always sends."""
     rows = json.loads(sh("gh", "run", "list", "-R", REPO, "--workflow", "weekly-report.yml",
-                         "--limit", "20", "--json", "databaseId,event,createdAt,conclusion"))
+                         "--limit", "20", "--json", "databaseId,createdAt,conclusion"))
     me = os.getenv("GITHUB_RUN_ID")
     week = datetime.now(timezone.utc).isocalendar()[:2]
     for r in rows:
         created = datetime.fromisoformat(r["createdAt"].replace("Z", "+00:00"))
-        if (str(r["databaseId"]) != me and r["event"] == "schedule"
-                and r.get("conclusion") == "success" and created.isocalendar()[:2] == week):
+        if (str(r["databaseId"]) == me or r.get("conclusion") != "success"
+                or created.isocalendar()[:2] != week):
+            continue
+        names = json.loads(sh("gh", "api", f"repos/{REPO}/actions/runs/{r['databaseId']}/artifacts",
+                              "--jq", "[.artifacts[].name]"))
+        if "weekly-sent" in names:
             return True
     return False
 
@@ -460,7 +467,9 @@ def main() -> None:
     ap.add_argument("--out", default="weekly-report.html")
     ap.add_argument("--send", action="store_true")
     args = ap.parse_args()
-    if args.send and os.getenv("GITHUB_EVENT_NAME") == "schedule" and already_sent_this_week():
+    automatic = (os.getenv("GITHUB_EVENT_NAME") == "schedule"
+                 or os.getenv("REPORT_TRIGGER") == "cron")
+    if args.send and automatic and already_sent_this_week():
         print("weekly report already sent this week by a scheduled run - skipping")
         return
     title, html_body, text = build(args.days)
@@ -471,6 +480,9 @@ def main() -> None:
     if args.send:
         ok, detail = notify.send(title, html_body, text)
         print(f"email: {'accepted by Resend ' + detail if ok else 'NOT SENT - ' + detail}")
+        if ok:
+            # The marker the next automatic run looks for (already_sent_this_week).
+            Path("weekly-sent.txt").write_text(f"{title}\n{detail}\n")
         sys.exit(0 if ok else 1)
 
 

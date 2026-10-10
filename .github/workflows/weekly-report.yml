@@ -1,10 +1,12 @@
 name: Weekly report
 
 # The Saturday email on how the digest did this week (pipeline/weekly_report.py).
-# GitHub's schedule fires hours late on this repository (see digest.yml), which
-# does not matter for a weekly mail; a scheduled run that finds the week
-# already sent skips, so a late and a manual run never send twice. Run it by
-# hand with send=false to see the report on the run page without an email.
+# WHEN: Saturday 08:xx Berlin, dispatched by Vercel Cron (web/app/api/cron/
+# weekly) - GitHub's own schedule fires 6-8 hours late here (10/10: the report
+# had not arrived by 12:35), so it is only the backup. Both are automatic and
+# skip if the week's report was already sent (a `weekly-sent` artifact), so
+# they never send twice. Run it by hand to send now (send=false: only show it
+# on the run page).
 on:
   schedule:
     - cron: "0 7 * * 6"
@@ -14,6 +16,10 @@ on:
         description: "Send the email (false = only show it on the run page)"
         required: false
         default: "true"
+      trigger:
+        description: "Who started it: manual (always sends) or cron (skips if already sent)"
+        required: false
+        default: "manual"
 
 permissions:
   contents: read
@@ -34,6 +40,7 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
           SEND: ${{ github.event.inputs.send || 'true' }}
+          REPORT_TRIGGER: ${{ github.event.inputs.trigger || 'schedule' }}
         run: |
           if [ "$SEND" = "true" ]; then
             python3 pipeline/weekly_report.py --send
@@ -47,3 +54,9 @@ jobs:
           path: weekly-report.html
           if-no-files-found: ignore
           retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weekly-sent
+          path: weekly-sent.txt
+          if-no-files-found: ignore
+          retention-days: 35
