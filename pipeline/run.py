@@ -38,6 +38,7 @@ import junkgate  # noqa: E402
 import jevmerge  # noqa: E402
 import transgate  # noqa: E402
 import fetch as fetch_mod  # noqa: E402
+import freshness  # noqa: E402
 import intake  # noqa: E402
 from fetch import fetch_source  # noqa: E402
 from label import MODEL as LABEL_MODEL  # noqa: E402
@@ -780,7 +781,12 @@ def build(
 
     # ---- Overview: the running order the page renders. One function shared
     # with pipeline/eval_overview.py, so what is measured is what ships.
-    order, _ = overview.build_order(stories, cfg)
+    # The previous edition - the last page of an earlier day - for the
+    # freshness rules (src/freshness.py): what she already saw.
+    previous = freshness.previous_edition(
+        WEB_DATA / f"{country}.json", ROOT / "cache" / f"editions-{country}.json",
+        f"{now:%Y-%m-%d}")
+    order, _ = overview.build_order(stories, cfg, previous=previous, now=now)
 
     # Research: Jeune Afrique's analysis from the last 10 days, listed on its
     # own (research.py). Independent of everything above; never breaks a build.
@@ -862,7 +868,10 @@ def main() -> None:
     faulthandler.dump_traceback_later(WATCHDOG_SECONDS, exit=True)
     ap = argparse.ArgumentParser()
     ap.add_argument("country")
-    ap.add_argument("--window", type=int, default=48)
+    # 36 h, not 48 (Tonio, 13/10): at a 06:xx build that keeps the whole
+    # previous day and the evening before, and drops the daytime news of two
+    # days ago, which the previous page already carried (src/freshness.py).
+    ap.add_argument("--window", type=int, default=36)
     ap.add_argument("--no-enrich", action="store_true")
     ap.add_argument(
         "--no-x",

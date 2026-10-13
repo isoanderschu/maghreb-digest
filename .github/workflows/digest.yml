@@ -175,7 +175,7 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: |
           python pipeline/run.py ${{ matrix.country }} \
-            --window 48 --enrich-deadline 300
+            --window 36 --enrich-deadline 300
 
       - name: Upload snapshot
         uses: actions/upload-artifact@v4

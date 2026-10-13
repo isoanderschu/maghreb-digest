@@ -35,7 +35,9 @@ import re
 import unicodedata
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 
+import freshness
 import label
 import llm
 
@@ -404,6 +406,8 @@ def build_order(
     slots: int = OVERVIEW_SLOTS,
     shuffle_seed: int | None = None,
     screen: dict[str, dict] | None = None,
+    previous: dict | None = None,
+    now: datetime | None = None,
 ) -> tuple[list[dict], dict]:
     """The running order the page renders, plus a report for evaluation.
 
@@ -495,10 +499,23 @@ def build_order(
           f" -> {len(candidates)} candidate(s)"
           f"{f' (+{topped_up} relevant)' if topped_up else ''}")
 
+    # 1b. Freshness (freshness.py; Tonio, 13/10): stories she saw on the
+    # previous page with nothing new since, and mostly-old stories few outlets
+    # carry, are not ranked. They return below the fresh ones only if the page
+    # would otherwise stay short.
+    demoted = freshness.demotions(candidates, previous,
+                                  now or datetime.now(timezone.utc), cfg)
+    all_candidates = candidates
+    candidates = [s for s in all_candidates if s["id"] not in demoted]
+    if demoted:
+        reasons = Counter(r.split(",")[0] for r in demoted.values())
+        print(f"       overview: {len(demoted)} kept off the top as not fresh "
+              f"({', '.join(f'{n} {r}' for r, n in reasons.most_common())})")
+
     # 2. Rank.
     system = rank_system(cfg)
-    sids = {s["id"]: f"S{k}" for k, s in enumerate(candidates)}
-    by_sid = {sids[s["id"]]: s for s in candidates}
+    sids = {s["id"]: f"S{k}" for k, s in enumerate(all_candidates)}
+    by_sid = {sids[s["id"]]: s for s in all_candidates}
     rows, raw, notes = rank_by_vote(candidates, sids, system, shuffle_seed)
 
     # 3. Page: model-ranked slots first; if caps leave the page short, ask the
@@ -542,6 +559,13 @@ def build_order(
         fill([r for r in rows if not r["ranked"]], "salience")
         if len(order) > before:
             notes.append(f"{len(order) - before} slot(s) filled by salience, not judged")
+    if len(order) < slots and demoted:
+        before = len(order)
+        fill([{"id": sids[s["id"]], "why": "", "ranked": False}
+              for s in all_candidates if s["id"] in demoted], "not fresh")
+        if len(order) > before:
+            notes.append(f"{len(order) - before} slot(s) filled with stories kept off "
+                         "the top as not fresh - too few fresh ones")
 
     for name in limit:
         n = sum(1 for i in pushed if name in hits[i] and i not in used)
@@ -568,6 +592,8 @@ def build_order(
             for s in candidates
         ],
         "omitted": omitted,
+        "demoted": [{"id": s["id"], "headline": s.get("headline_en"), "reason": demoted[s["id"]]}
+                    for s in all_candidates if s["id"] in demoted],
         "screen": verdicts,
         "rank_config": {**rank_model(), "ballots": int(os.getenv("DIGEST_RANK_BALLOTS", "1")),
                         "screen_model": os.getenv("DIGEST_SCREEN_MODEL") or "chain default",

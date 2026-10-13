@@ -14,7 +14,7 @@ weekly-report-and-alerts):
 - COSTS come from each build's run-summary artifact (run.py) and are
   ESTIMATES: list prices times tokens, X from the credit balance. A run with
   no summary is "unknown", never zero. Spend counts every run, rebuilds too.
-- Stories are not summed over the week: each day's page covers 48 hours, so
+- Stories are not summed over the week: each day's page covers 36 hours (48 before 14 Oct), so
   consecutive days overlap.
 
 Runs in GitHub Actions (weekly-report.yml) with gh and a full git history:
@@ -417,7 +417,7 @@ def build(days: int) -> tuple[str, str, str]:
             ["Country"] + [d.strftime("%a %-d") for d in day_list], story_rows)
             + f'<p style="font-size:12px;color:{MUTED};margin:2px 0">Visible stories / articles, '
               "as the page stood at the end of the day. ↻ = rebuilt that day. Each page covers "
-              "48 hours, so days overlap.</p>"),
+              "36 hours, so days overlap.</p>"),
         notify.section("Problems", notify.bullets(problems)),
         notify.section("Cost this week", notify.table(["", "Estimate"], cost_rows)
                        + f'<p style="font-size:12px;color:{MUTED};margin:2px 0">{cost_note}</p>'),
