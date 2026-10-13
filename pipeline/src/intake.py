@@ -55,7 +55,7 @@ DEADLINE = float(os.getenv("DIGEST_FETCH_RETRY_DEADLINE", "420"))
 # recovery ends by ~10 min after the fetch began.
 HARD_STOP = DEADLINE + 90
 SNAPSHOT_FIELDS = ("url", "title", "summary", "published_at", "image_url", "via_gnews",
-                   "section")
+                   "section", "time_fixed")
 MAX_SUMMARY = 1000
 
 
@@ -100,7 +100,8 @@ def load_snapshot(path: Path) -> dict[str, list[dict]]:
             if any(r.get(k) is not None and not isinstance(r.get(k), str)
                    for k in ("title", "summary", "image_url", "section")):
                 continue
-            if r.get("via_gnews") is not None and not isinstance(r["via_gnews"], bool):
+            if any(r.get(k) is not None and not isinstance(r[k], bool)
+                   for k in ("via_gnews", "time_fixed")):
                 continue
             try:
                 pub = datetime.fromisoformat(r["published_at"])

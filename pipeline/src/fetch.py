@@ -959,9 +959,20 @@ def _decorate(source: dict, items: list[dict], window_hours: int) -> list[dict]:
     now = datetime.now(timezone.utc)
 
     out = []
+    # `time_offset_hours`: a publisher whose clock is mislabelled. Rudaw's
+    # sitemap stamps Erbil local time (UTC+3, no DST) with a "Z": audited
+    # 13/10, an article stamped 23:59Z at 21:27 UTC, its page showing the same
+    # 23:59 - so its articles looked 3 h newer than they were, some in the
+    # future. -3 puts them back on UTC.
+    offset = timedelta(hours=float(source.get("time_offset_hours") or 0))
     for it in items:
         if not it.get("url"):
             continue
+        # Once only: a carried-over article (intake.py) comes through here again.
+        if offset and it.get("published_at") and not it.get("via_gnews") \
+                and not it.get("time_fixed"):
+            it["published_at"] = it["published_at"] + offset
+            it["time_fixed"] = True
         pub = it.get("published_at")
         # Second date gate: `when:1d` has been observed leaking stale items.
         if pub is None or pub < cutoff or pub > now + timedelta(hours=6):

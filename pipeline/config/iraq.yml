@@ -174,6 +174,8 @@ sources:
   - id: rudaw_en
     name: Rudaw (English)
     method: sitemap_news
+    # Sitemap times are Erbil local time marked as UTC (fetch.py).
+    time_offset_hours: -3
     url: https://rudaw.net/sitemap.xml
     url_match: '^https://(www\.)?rudaw\.net/english/categories/[a-z-]+/\d+'
     lang: en
@@ -192,6 +194,8 @@ sources:
   - id: rudaw_ar
     name: Rudaw
     method: sitemap_news
+    # Sitemap times are Erbil local time marked as UTC (fetch.py).
+    time_offset_hours: -3
     url: https://rudaw.net/sitemap.xml
     url_match: '^https://(www\.)?rudaw\.net/arabic/categories/[a-z-]+/\d+'
     lang: ar
