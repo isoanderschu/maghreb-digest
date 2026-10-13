@@ -2,7 +2,7 @@ import Collapse from "@/components/Collapse";
 import SourceMark from "@/components/SourceMark";
 import Thumb from "@/components/Thumb";
 import VoiceRow from "@/components/VoiceRow";
-import { daysAgo } from "@/lib/format";
+import { berlinWhen, daysAgo } from "@/lib/format";
 import {
   dayLabel,
   logoFor,
@@ -15,6 +15,19 @@ import {
  *  Morocco's volume, and one busy story could carry a dozen. Collapsed, never
  *  dropped - every post stays one click away (Tonio, 2026-09-26/27). */
 const POSTS_SHOWN = 5;
+
+/** "Latest report" (Tonio, 2026-10-13; idea from Codex, bridge thread
+ *  freshness-day-behind). The lead is picked for its image and length, not its
+ *  date, so on 13/10 four of the 56 top stories showed a lead 6-15 hours older
+ *  than their newest article - a fresh development sat unseen in the list.
+ *  The newest article is shown right under the lead when it is at least this
+ *  much newer. It says there is newer reporting, not that something new
+ *  happened. */
+const LATEST_GAP_HOURS = 3;
+
+function ts(a: Article): number {
+  return a.published_at ? Date.parse(a.published_at) : NaN;
+}
 
 function isRTL(lang: string) {
   return lang === "ar";
@@ -97,7 +110,15 @@ export default function StoryBlock({
   featured?: boolean;
 }) {
   const lead = story.articles.find((a) => a.is_lead) ?? story.articles[0];
-  const rest = story.articles.filter((a) => a !== lead);
+  const newest = story.articles.reduce<Article | null>(
+    (best, a) => (!Number.isNaN(ts(a)) && (best === null || ts(a) > ts(best)) ? a : best),
+    null,
+  );
+  const latest =
+    newest && newest !== lead && ts(newest) - ts(lead) >= LATEST_GAP_HOURS * 3_600_000
+      ? newest
+      : null;
+  const rest = story.articles.filter((a) => a !== lead && a !== latest);
   const outlets = outletCount(story);
   const since = dayLabel(story, digestDate);
   const posts = story.posts ?? [];
@@ -147,6 +168,14 @@ export default function StoryBlock({
             or push the next story off the screen. */}
         <div className="sources">
           <SourceRow article={lead} digestDate={digestDate} lead />
+          {latest && latest.published_at && (
+            <div className="latest">
+              <div className="latest-label">
+                {`Latest report · ${berlinWhen(latest.published_at, digestDate)}`}
+              </div>
+              <SourceRow article={latest} digestDate={digestDate} />
+            </div>
+          )}
           {rich && rest.slice(0, 3).map((a) => (
             <SourceRow key={a.url} article={a} digestDate={digestDate} />
           ))}

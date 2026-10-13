@@ -64,6 +64,24 @@ export function relativeTime(iso: string | null): string {
   return daysAgo(iso, new Date());
 }
 
+/** "today 05:40" / "yesterday 22:40" / "12 Oct 18:05", all in Berlin time,
+ *  where she reads; the day word is counted from the edition's date (the
+ *  build runs at 06:xx Berlin, so the edition date is the Berlin date). Day
+ *  AND time in one zone - a UTC day word next to a Berlin clock put
+ *  "yesterday 00:30" on an article from 00:30 that same morning. */
+export function berlinWhen(iso: string, digestDate: string): string {
+  const d = new Date(iso);
+  const day = d.toLocaleDateString("en-CA", { timeZone: "Europe/Berlin" });
+  const time = d.toLocaleTimeString("en-GB", {
+    hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin",
+  });
+  const diff = Math.round((Date.parse(`${digestDate}T00:00:00Z`) - Date.parse(`${day}T00:00:00Z`)) / 86_400_000);
+  if (diff <= 0) return `today ${time}`;
+  if (diff === 1) return `yesterday ${time}`;
+  const label = d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Europe/Berlin" });
+  return `${label} ${time}`;
+}
+
 /** "Thu 24 Sep, 10:47" in Maghreb local time. */
 export function dayTimeLabel(iso: string): string {
   return new Date(iso).toLocaleString("en-GB", {

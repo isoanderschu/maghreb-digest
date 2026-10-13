@@ -474,6 +474,15 @@ a:hover { text-decoration: underline; }
   margin-bottom: 4px;
 }
 .voices-loose { border-top: none; margin-top: 0; }
+/* "Latest report" under a story's lead (components/StoryBlock.tsx). */
+.latest { margin: 2px 0 4px; }
+.latest-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 6px 0 1px;
+}
 
 .voice {
   padding: 6px 0;
