@@ -23,9 +23,6 @@ const PARAMS = ["per_page", "page", "_fields"];
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
-// Paris: the shortest way to Algiers, and not the US address range that
-// Horizons refuses.
-export const preferredRegion = "cdg1";
 
 export async function GET(req: NextRequest) {
   const q = req.nextUrl.searchParams;
