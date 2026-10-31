@@ -310,6 +310,11 @@ sources:
     alignment: state
     # Google files some titles as "... - Actualité - El Moudjahid".
     title_strip: '\s+-\s+Actualité\s*$'
+    # Sections from the resolved URL (fetch.late_section_gate), as audited from
+    # a runner on 2026-10-31: 33 links, all resolved.
+    sections:
+      from_url: true
+      exclude: [culture, sports, sport, pdf, videos-forum]
 
   # Le Matin d'Algérie. The only critical outlet in the file. Radio M closed and
   # nothing replaced it, so every Algerian source here reads as neutral or
