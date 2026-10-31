@@ -37,6 +37,13 @@ geography: >-
 
 junk_gate: true
 
+# Research section (pipeline/src/research.py): the studies of the Al-Bayan
+# Center, a Baghdad think tank, on Iraq and on regional questions that bear on
+# it. It moved here from the X list at the reader's request (2026-10-31).
+research:
+  - source: bayan_center
+    days: 15
+
 # Merging (src/jevmerge.py): besides the usual >= 0.85 pairs, a story joins a
 # bigger one at >= this score when it matches that story's LEAD directly (no
 # chains). For running stories told in many pieces - the Iranian-flight
@@ -346,10 +353,6 @@ x_accounts:
 
   - handle: AlmarofMohamed
     name: Mohamed Almaroof
-    alignment: independent
-
-  - handle: BayanCenter
-    name: Al-Bayan Center
     alignment: independent
 
   # Analysts: weekly or less, but the reader's core list.

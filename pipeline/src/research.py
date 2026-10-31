@@ -1,4 +1,7 @@
-"""Research: longer-form analysis from Jeune Afrique, per country, no AI.
+"""Research: longer-form analysis, per country, never matched to news stories.
+
+Two sources: Jeune Afrique (Morocco, Algeria, Tunisia) with no AI, described
+first, and the Al-Bayan Center (Iraq), described above `bayan_center`.
 
 Jeune Afrique is one pan-African magazine (Paris), not one per country, and it
 is mostly analysis rather than news. Scanned 2026-09-28: of the articles on its
@@ -32,6 +35,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import llm
 from fetch import HEADERS
 
 BASE = "https://www.jeuneafrique.com"
@@ -173,10 +177,147 @@ def jeune_afrique(section: str, days: int, cache_path: Path | None) -> list[dict
     return out
 
 
+# AL-BAYAN CENTER: an Iraqi think tank publishing about 29 pieces a month in
+# Arabic (measured 2026-10-31 over 12 months). Tonio wants only its studies and
+# analyses, about 15 a month, and only those in Iraq's context, not just those
+# with Iraq in the title (94 of 175). So:
+#   1. Its own categories separate studies from events, opinion and translations.
+#   2. Qwen, the cheap model, reads each new title and abstract once, translates
+#      the title and says whether the piece concerns Iraq. The answer is cached:
+#      a piece costs one small call in its life. Its robots.txt allows all this.
+# The English site carries about 5 pieces a month, half of them news: not used.
+BAYAN = "https://www.bayancenter.org/wp-json/wp/v2"
+READER = "https://r.jina.ai/"
+BAYAN_BATCH = 6
+BAYAN_ABSTRACT = 1200
+BAYAN_STUDY = {"قسم الأبحاث", "تحليلات", "أوراق السياسات", "أوراق بحثية", "أوراق تقدير موقف",
+               "مكتبة البيان", "تقارير", "إصدارات"}
+BAYAN_NOT = {"اخبار المركز", "نشاطات المركز", "ندوات", "ورش عمل", "مؤتمرات", "مشاركات", "تدريب",
+             "مقالات الرأي", "واحة البيان", "راصد البيان", "ترجمات", "دراسات مترجمة"}
+BAYAN_TYPES = [("أوراق السياسات", "Policy paper"), ("أوراق تقدير موقف", "Position paper"),
+               ("أوراق بحثية", "Research paper"), ("تحليلات", "Analysis"),
+               ("مكتبة البيان", "Book"), ("تقارير", "Report")]
+BAYAN_SYSTEM = """You receive studies from an Iraqi think tank, in Arabic. For each one return:
+- title_en: a faithful English translation of the title. Keep names and figures; add nothing.
+- iraq: true if the study concerns Iraq. That means Iraqi politics, economy, society, law or \
+security, or a regional or international question that the study treats through Iraq's \
+position, interests or consequences for Iraq. false if it is about another country or a \
+global subject and Iraq is absent or mentioned only in passing.
+Judge from the title and the abstract together. Return every id exactly once."""
+BAYAN_SCHEMA = {
+    "type": "object",
+    "properties": {"studies": {"type": "array", "items": {
+        "type": "object",
+        "properties": {"id": {"type": "string"}, "title_en": {"type": "string"},
+                       "iraq": {"type": "boolean"}},
+        "required": ["id", "title_en", "iraq"],
+        "additionalProperties": False,
+    }}},
+    "required": ["studies"],
+    "additionalProperties": False,
+}
+
+
+def _text(fragment: str | None) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment or ""))).strip()
+
+
+def _bayan_json(path: str):
+    """One API answer: direct first, then through the reader that reaches
+    publishers refusing data-centre networks (see fetch._wp_bytes)."""
+    url = f"{BAYAN}/{path}"
+    for full, extra in ((url, {}), (READER + url, {"X-Return-Format": "text"})):
+        for attempt in range(2):
+            try:
+                req = urllib.request.Request(full, headers={**HEADERS, **extra})
+                with urllib.request.urlopen(req, timeout=40) as r:
+                    return json.loads(r.read().decode("utf-8", "replace"))
+            except Exception:  # noqa: BLE001 - research is optional
+                time.sleep(3 * (attempt + 1))
+    return None
+
+
+def _bayan_read(posts: list[dict]) -> dict[str, dict]:
+    """English title and the Iraq verdict for new studies. A study the model
+    failed on stays out of this run and is asked again in the next."""
+    out: dict[str, dict] = {}
+    for i in range(0, len(posts), BAYAN_BATCH):
+        batch = posts[i:i + BAYAN_BATCH]
+        data = llm.complete_json(
+            system=BAYAN_SYSTEM,
+            payload=[{"id": str(p["id"]), "title": _text(p["title"]["rendered"]),
+                      "abstract": _text(p.get("content", {}).get("rendered"))[:BAYAN_ABSTRACT]}
+                     for p in batch],
+            schema=BAYAN_SCHEMA,
+            max_tokens=1200,
+            tag="research",
+        )
+        known = {str(p["id"]) for p in batch}
+        for row in (data or {}).get("studies", []):
+            if row.get("id") in known and (row.get("title_en") or "").strip():
+                out[row["id"]] = {"title_en": row["title_en"].strip(), "iraq": bool(row.get("iraq"))}
+    return out
+
+
+def bayan_center(days: int, cache_path: Path | None) -> list[dict]:
+    """Al-Bayan's studies on Iraq from the last `days` days."""
+    after = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%S")
+    cats = _bayan_json("categories?per_page=100&_fields=id,name")
+    posts = _bayan_json("posts?per_page=50&_fields=id,date_gmt,link,title,excerpt,content,categories"
+                        f"&after={after}")
+    if not isinstance(cats, list) or not isinstance(posts, list):
+        print("       research: bayancenter.org unreachable")
+        return []
+    names = {c["id"]: c["name"] for c in cats}
+    studies = []
+    for p in posts:
+        labels = {names.get(i) for i in p.get("categories") or []}
+        if labels & BAYAN_STUDY and not labels & BAYAN_NOT:
+            studies.append((p, labels))
+
+    cache: dict = {}
+    if cache_path and cache_path.exists():
+        try:
+            cache = json.loads(cache_path.read_text())
+        except ValueError:
+            cache = {}
+    new = [p for p, _ in studies if str(p["id"]) not in cache]
+    cache.update(_bayan_read(new) if new else {})
+
+    out = []
+    for p, labels in studies:
+        read = cache.get(str(p["id"]))
+        if not read or not read["iraq"]:
+            continue
+        out.append({
+            "id": f"bayan-{p['id']}",
+            "source": "Al-Bayan Center",
+            "title": read["title_en"],
+            "summary": _text(p["excerpt"]["rendered"]).removesuffix("[…]").strip()[:320],
+            "published_at": p["date_gmt"] + "+00:00",
+            "url": p["link"],
+            "type": next((label for key, label in BAYAN_TYPES if key in labels), "Study"),
+            "free": True,
+        })
+    out.sort(key=lambda r: r["published_at"], reverse=True)
+
+    if cache_path:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        live = {str(p["id"]) for p in posts}
+        cache_path.write_text(json.dumps(
+            {k: v for k, v in cache.items() if k in live}, ensure_ascii=False))
+    print(f"       research: Al-Bayan: {len(posts)} posts, {len(studies)} studies, "
+          f"{len(new)} read by the model, {len(out)} on Iraq in the last {days} days")
+    return out
+
+
 def collect(cfg: dict, country: str, cache_dir: Path) -> list[dict]:
     items: list[dict] = []
     for src in cfg.get("research") or []:
         if src.get("source") == "jeune_afrique":
             items += jeune_afrique(src["section"], int(src.get("days", 10)),
                                    cache_dir / f"research-ja-{country}.json")
+        elif src.get("source") == "bayan_center":
+            items += bayan_center(int(src.get("days", 15)),
+                                  cache_dir / f"research-bayan-{country}.json")
     return items

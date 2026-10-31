@@ -14,7 +14,7 @@ import { useState } from "react";
 const VIEWS = [
   { key: "overview", label: "Overview", hint: "The day's main stories, with commentary from X" },
   { key: "x", label: "X / Twitter", hint: "Every post from the followed accounts" },
-  { key: "research", label: "Research", hint: "Analysis from Jeune Afrique" },
+  { key: "research", label: "Research", hint: "Longer-form analysis" },
   { key: "headlines", label: "All headlines", hint: "All of today's stories, by topic" },
 ] as const;
 

@@ -163,8 +163,9 @@ export default async function CountryPage({
               <h2>Research</h2>
               <span className="note">
                 <span className="count-box">{digest.research.length}</span>{" "}
-                {digest.research.length === 1 ? "article" : "articles"} from Jeune
-                Afrique, last {digest.research_days ?? 10} days
+                {digest.research.length === 1 ? "article" : "articles"}
+                {digest.research[0] ? ` from ${digest.research[0].source}` : ""}, last{" "}
+                {digest.research_days ?? 10} days
               </span>
             </div>
             <ResearchList
