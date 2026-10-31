@@ -22,7 +22,7 @@ const PATHS = new Set(["posts", "categories"]);
 const PARAMS = ["per_page", "page", "_fields"];
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 30;
+export const runtime = "edge";
 
 export async function GET(req: NextRequest) {
   const q = req.nextUrl.searchParams;
