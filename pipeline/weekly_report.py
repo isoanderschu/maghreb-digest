@@ -14,6 +14,12 @@ weekly-report-and-alerts):
 - COSTS come from each build's run-summary artifact (run.py) and are
   ESTIMATES: list prices times tokens, X from the credit balance. A run with
   no summary is "unknown", never zero. Spend counts every run, rebuilds too.
+- CREDIT LEFT (Tonio, 2026-10-31): X and DeepInfra report their balance. TypeSafe
+  and Anthropic do not (no endpoint; Anthropic's Admin API is closed to
+  individual accounts), so those two count down from the dashboard balance in
+  config/credits.json. Each report leaves what it arrived at in a
+  `credits-state` artifact for the next one. Runway is the balance at this
+  week's spending.
 - Stories are not summed over the week: each day's page covers 36 hours (48 before 14 Oct), so
   consecutive days overlap.
 
@@ -31,6 +37,7 @@ import statistics
 import subprocess
 import sys
 import tempfile
+import urllib.request
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -46,6 +53,10 @@ NAMES = {"morocco": "Morocco", "algeria": "Algeria", "tunisia": "Tunisia", "iraq
 BERLIN = ZoneInfo("Europe/Berlin")
 ROOT = Path(__file__).resolve().parent.parent
 LOW_X_CREDITS = 150_000  # x_fetch.LOW_CREDITS
+HAIKU = "claude-haiku-4-5"
+LOW_RUNWAY_DAYS = 21
+CREDITS = ROOT / "pipeline" / "config" / "credits.json"
+CREDIT_STATE = "credits-state.json"
 
 
 def sh(*args: str) -> str:
@@ -201,6 +212,66 @@ def run_cost(r: dict) -> tuple[float, float, float, bool]:
     return jev, ai, x, set(r["built"]) <= covered
 
 
+def haiku_cost(r: dict) -> float:
+    """The part of a run's AI cost that went to Anthropic."""
+    return sum(((s.get("llm") or {}).get(HAIKU) or {}).get("usd") or 0
+               for s in r["summaries"].values())
+
+
+def deepinfra_left() -> float | None:
+    """DeepInfra's balance: Stripe keeps credit as a negative number, and
+    `recent` is the usage not yet taken off it. Checked 31/10 against the
+    dashboard: -2.75 and 0.94 there, $1.81 shown."""
+    key = os.getenv("DEEPINFRA_API_KEY")
+    if not key:
+        return None
+    req = urllib.request.Request("https://api.deepinfra.com/payment/checklist",
+                                 headers={"Authorization": f"Bearer {key}"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            d = json.load(r)
+        return -float(d["stripe_balance"]) - float(d["recent"])
+    except Exception as exc:  # noqa: BLE001 - a missing figure must not stop the report
+        print(f"deepinfra balance: {type(exc).__name__}: {exc}")
+        return None
+
+
+def credit_anchors() -> dict[str, dict]:
+    """provider -> {usd, as_of}: the newest of the last report's figure and the
+    dashboard figure in config/credits.json, so a top-up entered there wins."""
+    anchors = json.loads(CREDITS.read_text())
+    saved: dict = {}
+    rows = json.loads(sh("gh", "run", "list", "-R", REPO, "--workflow", "weekly-report.yml",
+                         "--limit", "10", "--json", "databaseId,conclusion"))
+    for r in rows:
+        if r.get("conclusion") != "success":
+            continue
+        with tempfile.TemporaryDirectory() as t:
+            try:
+                sh("gh", "run", "download", str(r["databaseId"]), "-R", REPO, "-D", t,
+                   "-n", "credits-state")
+            except subprocess.CalledProcessError:
+                continue
+            saved = json.loads((Path(t) / CREDIT_STATE).read_text())
+        break
+    out = {}
+    for name in ("typesafe", "anthropic"):
+        a, b = anchors[name], saved.get(name)
+        newer = b and datetime.fromisoformat(b["as_of"]) > datetime.fromisoformat(a["as_of"])
+        out[name] = b if newer else a
+    return out
+
+
+def runway(left: float | None, weekly: float, today: date) -> tuple[str, int | None]:
+    """How long a balance lasts at this week's spending: (text, days)."""
+    if left is None:
+        return "?", None
+    if weekly <= 0:
+        return "no spending this week", None
+    days = int(left / (weekly / 7))
+    return f"{days} days (about {(today + timedelta(days=days)).strftime('%-d %b')})", days
+
+
 def plain(fragment: str) -> str:
     """An HTML fragment as plain text, for the text/plain part."""
     return html.unescape(re.sub(r"<[^>]+>", "", fragment))
@@ -216,15 +287,17 @@ def build(days: int) -> tuple[str, str, str]:
     today = datetime.now(BERLIN).date()
     day_list = [today - timedelta(days=i) for i in range(days - 1, -1, -1)]
     since = day_list[0] - timedelta(days=1)
+    anchors = credit_anchors()
+    earliest = min(datetime.fromisoformat(a["as_of"]).date() for a in anchors.values())
     with tempfile.TemporaryDirectory() as t:
         snaps = snapshots(since)
-        all_runs = runs(since, Path(t))
+        all_runs = runs(min(since, earliest), Path(t))
     by_day: dict[date, list[dict]] = defaultdict(list)
     for r in all_runs:
         by_day[r["created"].date()].append(r)
 
     problems: list[str] = []
-    mornings, totals = [], {"jev": 0.0, "ai": 0.0, "x": 0.0}
+    mornings, totals = [], {"jev": 0.0, "ai": 0.0, "x": 0.0, "haiku": 0.0}
     incomplete_cost = False
     alerts_sent = 0
     for d in day_list:
@@ -235,6 +308,7 @@ def build(days: int) -> tuple[str, str, str]:
         for r in rs:
             j, a, x, ok = run_cost(r)
             cost_j, cost_a, cost_x = cost_j + j, cost_a + a, cost_x + x
+            totals["haiku"] += haiku_cost(r)
             complete &= ok
         totals["jev"] += cost_j; totals["ai"] += cost_a; totals["x"] += cost_x
         incomplete_cost |= not complete and bool(rs)
@@ -363,10 +437,9 @@ def build(days: int) -> tuple[str, str, str]:
     # Credits and spend.
     latest_x = None
     for r in reversed(all_runs):
-        for s in r["summaries"].values():
-            if (s.get("x") or {}).get("credits_after") is not None:
-                latest_x = s["x"]["credits_after"]
-                break
+        vals = [s["x"]["credits_after"] for s in r["summaries"].values()
+                if (s.get("x") or {}).get("credits_after") is not None]
+        latest_x = min(vals) if vals else None
         if latest_x is None:
             vals = [lc["credits_after"] for lc in r["log_costs"].values()
                     if lc.get("credits_after") is not None]
@@ -378,22 +451,56 @@ def build(days: int) -> tuple[str, str, str]:
     if latest_x is not None and latest_x < LOW_X_CREDITS:
         problems.append(f"X (twitterapi.io) credits are low: {latest_x:,} left "
                         f"(about ${latest_x / 100_000:.2f}) - top up soon")
+    # X: each run's own before/after misses most of the drop, because the
+    # balance updates late (10.3¢ against a real 25¢, 25-31 Oct). The week's
+    # figure is the fall in the balance across the whole week.
+    readings = sorted(
+        (s["started_at"], v)
+        for r in all_runs if r["created"].date() >= day_list[0]
+        for s in r["summaries"].values()
+        for v in ((s.get("x") or {}).get("credits_before"), (s.get("x") or {}).get("credits_after"))
+        if v is not None and s.get("started_at"))
+    if len(readings) > 1:
+        totals["x"] = max(totals["x"], (readings[0][1] - readings[-1][1]) / 100_000)
+
+    # What is left at TypeSafe and Anthropic: the last known balance minus every
+    # run since that moment.
+    now = datetime.now(timezone.utc)
+    left = {}
+    for name, cost in (("typesafe", lambda r: run_cost(r)[0]), ("anthropic", haiku_cost)):
+        since_anchor = datetime.fromisoformat(anchors[name]["as_of"])
+        left[name] = anchors[name]["usd"] - sum(cost(r) for r in all_runs
+                                                if r["created"] >= since_anchor)
+    Path(CREDIT_STATE).write_text(json.dumps(
+        {name: {"usd": round(v, 5), "as_of": now.isoformat()} for name, v in left.items()}))
+    qwen_week = totals["ai"] - totals["haiku"]
+    balances = [
+        ("Jev (TypeSafe)", totals["jev"], left["typesafe"]),
+        ("Qwen (DeepInfra)", qwen_week, deepinfra_left()),
+        ("Haiku (Anthropic)", totals["haiku"], left["anthropic"]),
+        ("X posts (twitterapi.io)", totals["x"],
+         latest_x / 100_000 if latest_x is not None else None),
+    ]
+
     total = totals["jev"] + totals["ai"] + totals["x"]
     have_costs = any(r["summaries"] or r["log_costs"] for r in all_runs)
     m = (lambda v: esc(money(v))) if have_costs else (lambda v: "?")
-    cost_rows = [
-        ["Jev (TypeSafe)", m(totals["jev"])],
-        ["AI headlines and summaries (Qwen, Haiku)", m(totals["ai"])],
-        ["X posts (twitterapi.io)", m(totals["x"])],
-        ["<b>Total</b>", f"<b>{m(total)}</b>"],
-    ]
-    cost_note = ("Estimates from token counts and list prices; for runs before 5 Oct, read "
-                 "from the build logs. X is the drop in the credit balance, which updates "
-                 "with a delay, so single days can show 0. "
+    cost_rows = []
+    for name, weekly, usd in balances:
+        text, days = runway(usd, weekly, today)
+        cost_rows.append([esc(name), m(weekly), f"${usd:.2f}" if usd is not None else "?",
+                          color(esc(text), BAD, True)
+                          if days is not None and days < LOW_RUNWAY_DAYS else esc(text)])
+        if days is not None and days < LOW_RUNWAY_DAYS:
+            problems.append(f"{esc(name)}: credit runs out in about {days} days "
+                            f"(${usd:.2f} left) - top up soon")
+    cost_rows.append(["<b>Total</b>", f"<b>{m(total)}</b>", "", ""])
+    cost_note = ("Estimates from token counts and list prices. Credit left: X and DeepInfra "
+                 "report it; Jev and Haiku count down from the dashboard balance in "
+                 "pipeline/config/credits.json, so put a top-up there. Runway is the balance "
+                 "at this week's spending. "
                  + ("* Some runs left no cost record at all (a build that crashed early), "
-                    "so the true total is a little higher. " if incomplete_cost else "")
-                 + (f"X credit balance: {latest_x:,} (about ${latest_x / 100_000:.2f})."
-                    if latest_x is not None else ""))
+                    "so the true total is a little higher. " if incomplete_cost else ""))
 
     live_from = {c: min((day for (cc, day) in snaps if cc == c), default="9999") for c in COUNTRIES}
     published_days = sum(1 for d in day_list
@@ -419,7 +526,8 @@ def build(days: int) -> tuple[str, str, str]:
               "as the page stood at the end of the day. ↻ = rebuilt that day. Each page covers "
               "36 hours, so days overlap.</p>"),
         notify.section("Problems", notify.bullets(problems)),
-        notify.section("Cost this week", notify.table(["", "Estimate"], cost_rows)
+        notify.section("Cost and credit", notify.table(
+            ["", "This week", "Credit left", "Runway"], cost_rows)
                        + f'<p style="font-size:12px;color:{MUTED};margin:2px 0">{cost_note}</p>'),
         notify.section("Sources (articles fetched per day)", "".join(source_sections)
                        + f'<p style="font-size:12px;color:{MUTED};margin:2px 0">'

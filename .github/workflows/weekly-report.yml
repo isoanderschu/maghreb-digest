@@ -39,6 +39,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          DEEPINFRA_API_KEY: ${{ secrets.DEEPINFRA_API_KEY }}
           SEND: ${{ github.event.inputs.send || 'true' }}
           REPORT_TRIGGER: ${{ github.event.inputs.trigger || 'schedule' }}
         run: |
@@ -52,6 +53,12 @@ jobs:
         with:
           name: weekly-report
           path: weekly-report.html
+          if-no-files-found: ignore
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: credits-state
+          path: credits-state.json
           if-no-files-found: ignore
           retention-days: 90
       - uses: actions/upload-artifact@v4

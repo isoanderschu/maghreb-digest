@@ -1,0 +1,5 @@
+{
+  "_note": "Credit left at the two providers with no balance API, read off their dashboards. weekly_report.py counts down from here. After a top-up, put the new balance and the time here.",
+  "typesafe": {"usd": 1.86, "as_of": "2026-10-31T12:00:00+01:00"},
+  "anthropic": {"usd": 4.53, "as_of": "2026-10-31T12:00:00+01:00"}
+}
