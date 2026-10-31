@@ -23,6 +23,9 @@ const PARAMS = ["per_page", "page", "_fields"];
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
+// Paris: the shortest way to Algiers, and not the US address range that
+// Horizons refuses.
+export const preferredRegion = "cdg1";
 
 export async function GET(req: NextRequest) {
   const q = req.nextUrl.searchParams;
@@ -50,7 +53,8 @@ export async function GET(req: NextRequest) {
       },
     });
   } catch (exc) {
-    const reason = exc instanceof Error ? exc.name : "fetch failed";
+    const cause = exc instanceof Error ? (exc.cause as { code?: string } | undefined) : undefined;
+    const reason = cause?.code ?? (exc instanceof Error ? exc.name : "fetch failed");
     console.error(`wp-relay ${base}: ${reason}`);
     return NextResponse.json({ error: reason }, { status: 502 });
   }
