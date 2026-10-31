@@ -378,6 +378,8 @@ def fetch_rss(source, window_hours):
 _WP_FIELDS = "date_gmt,link,title,excerpt,categories,yoast_head_json"
 _wp_category_cache: dict[str, dict[int, str]] = {}
 READER_TIMEOUT = 40
+READER_TRIES = 3
+READER_PAUSE = 8     # seconds, doubled for the third try
 
 
 def _wp_bytes(source: dict, url: str) -> bytes | None:
@@ -391,13 +393,23 @@ def _wp_bytes(source: dict, url: str) -> bytes | None:
     reader = source.get("reader")
     if not reader:
         return _get_bytes(source, url)
-    try:
-        r = _SESSION.get(reader + url, timeout=READER_TIMEOUT,
-                         headers={**HEADERS, "X-Return-Format": "text", "X-No-Cache": "true"})
-        r.raise_for_status()
-        return r.content
-    except Exception:  # noqa: BLE001 - reported by _diagnose when nothing comes back
-        return None
+    # Retried, and only a JSON list counts: on the 2026-10-31 13:37 build the
+    # reader failed the posts request within 3 s, then answered the very next
+    # one normally. The reason is printed, because that run left none.
+    reason = "no attempt"
+    for attempt in range(READER_TRIES):
+        if attempt:
+            time.sleep(READER_PAUSE * attempt)
+        try:
+            r = _SESSION.get(reader + url, timeout=READER_TIMEOUT,
+                             headers={**HEADERS, "X-Return-Format": "text", "X-No-Cache": "true"})
+            if r.status_code == 200 and r.content.lstrip()[:1] == b"[":
+                return r.content
+            reason = f"HTTP {r.status_code}: {r.text[:120]!r}"
+        except Exception as exc:  # noqa: BLE001 - reported below
+            reason = type(exc).__name__
+    print(f"       {source.get('id', '?')}: reader failed {READER_TRIES} times ({reason})", flush=True)
+    return None
 
 
 def _wp_categories(base: str, source: dict | None = None) -> dict[int, str]:
@@ -944,9 +956,11 @@ def fetch_source(source: dict, window_hours: int) -> list[dict]:
     # when a fallback or supplement exists: that route reports its own outcome,
     # and a second route that answered - even with nothing new - means the
     # outlet was read (INA's RSS is always 403; Google News carries it).
+    # A reader source is never "quiet": the reader answers a probe even when the
+    # read itself failed, and that looked like a calm day on 31/10.
     if (not items and diagnosis and not source.get("fallback_method")
             and not source.get("supplement_method") and source["method"] != "gnews"
-            and not diagnosis.startswith("HTTP 200 from")):
+            and (source.get("reader") or not diagnosis.startswith("HTTP 200 from"))):
         _record_failure({**source, "_route": "primary"}, diagnosis)
     items = _filter(source, items)
     return _decorate(source, items, window_hours)
