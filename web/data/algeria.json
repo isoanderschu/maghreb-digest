@@ -2,7 +2,7 @@
   "country": "algeria",
   "display_name": "Algeria",
   "country_code": "DZ",
-  "generated_at": "2026-10-31T13:39:03.203260+00:00",
+  "generated_at": "2026-10-31T13:46:03.908559+00:00",
   "digest_date": "2026-10-31",
   "window_hours": 36,
   "provenance": {
@@ -18,7 +18,34 @@
       "member_ids": [
         "al-20261031-001"
       ],
-      "why": "133,780 housing units distribution begins: major public service rollout.",
+      "why": "Large housing distribution program begins nationwide",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "al-20261031-005",
+      "member_ids": [
+        "al-20261031-005"
+      ],
+      "why": "Water desalination contracts signed to address scarcity",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "al-20261031-019",
+      "member_ids": [
+        "al-20261031-019"
+      ],
+      "why": "56 road projects operational, 39 launched across provinces",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "al-20261031-064",
+      "member_ids": [
+        "al-20261031-064"
+      ],
+      "why": "Penal Code reform commission established by justice ministry",
       "source": "ranked"
     },
     {
@@ -27,16 +54,7 @@
       "member_ids": [
         "al-20261031-003"
       ],
-      "why": "Water desalination contracts signed: infrastructure and essential service expans",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "al-20261031-036",
-      "member_ids": [
-        "al-20261031-036"
-      ],
-      "why": "Penal Code modification commission established: institutional law change underwa",
+      "why": "",
       "source": "ranked"
     },
     {
@@ -44,87 +62,6 @@
       "lead_id": "al-20261031-000",
       "member_ids": [
         "al-20261031-000"
-      ],
-      "why": "Russia vetoes US Western Sahara resolution: Algeria's foreign position shifts.",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "al-20261031-051",
-      "member_ids": [
-        "al-20261031-051"
-      ],
-      "why": "56 road projects opened, 39 launched: nationwide infrastructure deployment.",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "al-20261031-047",
-      "member_ids": [
-        "al-20261031-047"
-      ],
-      "why": "",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "al-20261031-006",
-      "member_ids": [
-        "al-20261031-006"
-      ],
-      "why": "",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "al-20261031-012",
-      "member_ids": [
-        "al-20261031-012"
-      ],
-      "why": "",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "al-20261031-035",
-      "member_ids": [
-        "al-20261031-035"
-      ],
-      "why": "",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "al-20261031-014",
-      "member_ids": [
-        "al-20261031-014"
-      ],
-      "why": "",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "al-20261031-011",
-      "member_ids": [
-        "al-20261031-011"
-      ],
-      "why": "",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "al-20261031-054",
-      "member_ids": [
-        "al-20261031-054"
-      ],
-      "why": "",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "al-20261031-044",
-      "member_ids": [
-        "al-20261031-044"
       ],
       "why": "",
       "source": "ranked"
@@ -137,47 +74,110 @@
       ],
       "why": "",
       "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "al-20261031-074",
+      "member_ids": [
+        "al-20261031-074"
+      ],
+      "why": "",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "al-20261031-016",
+      "member_ids": [
+        "al-20261031-016"
+      ],
+      "why": "",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "al-20261031-041",
+      "member_ids": [
+        "al-20261031-041"
+      ],
+      "why": "",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "al-20261031-017",
+      "member_ids": [
+        "al-20261031-017"
+      ],
+      "why": "",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "al-20261031-078",
+      "member_ids": [
+        "al-20261031-078"
+      ],
+      "why": "",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "al-20261031-015",
+      "member_ids": [
+        "al-20261031-015"
+      ],
+      "why": "",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "al-20261031-063",
+      "member_ids": [
+        "al-20261031-063"
+      ],
+      "why": "",
+      "source": "ranked"
     }
   ],
   "stats": {
-    "articles": 94,
-    "stories": 66,
-    "visible": 52,
+    "articles": 139,
+    "stories": 94,
+    "visible": 77,
     "corroboration_only": 0,
     "dropped_gate0": 7,
-    "dropped_junk": 64,
-    "labelled": 66,
+    "dropped_junk": 86,
+    "labelled": 94,
     "x_posts": 1,
     "x_attached": 0,
     "x_unattached": 1,
     "research": 12
   },
   "topics": {
-    "politics": 32,
-    "economy, business and finance": 18,
-    "environment": 2,
-    "health": 2,
-    "crime, law and justice": 2,
-    "education": 4,
+    "politics": 51,
+    "economy, business and finance": 22,
+    "health": 5,
+    "education": 6,
+    "crime, law and justice": 1,
+    "society": 4,
     "science and technology": 1,
-    "society": 2,
-    "sport": 1,
-    "arts, culture, entertainment and media": 2
+    "arts, culture, entertainment and media": 3,
+    "sport": 1
   },
   "junk_dropped": {
     "too_short": 2,
     "jev:lifestyle": 2,
-    "jev:foreign": 21,
-    "jev:technology": 5,
-    "jev:reaction": 6,
-    "jev:celebrity": 4,
-    "jev:feature": 1,
-    "jev:weather": 6,
+    "jev:foreign": 29,
+    "jev:technology": 6,
+    "jev:reaction": 7,
+    "jev:celebrity": 6,
+    "jev:feature": 3,
+    "jev:weather": 8,
     "jev:promotion": 1,
-    "jev:crime": 12,
-    "jev:notice": 2,
-    "jev:listing": 1,
-    "jev:obituary": 1
+    "jev:crime": 15,
+    "jev:research": 1,
+    "jev:obituary": 2,
+    "jev:listing": 2,
+    "jev:notice": 2
   },
   "source_health": [
     {
@@ -246,8 +246,8 @@
     {
       "id": "horizons",
       "name": "Horizons",
-      "count": 0,
-      "fresh": 0,
+      "count": 66,
+      "fresh": 66,
       "degraded": false,
       "retried": false,
       "carried": 0
@@ -255,8 +255,8 @@
     {
       "id": "elmoudjahid",
       "name": "El Moudjahid",
-      "count": 49,
-      "fresh": 49,
+      "count": 50,
+      "fresh": 50,
       "degraded": false,
       "retried": false,
       "carried": 0
@@ -283,8 +283,8 @@
   "stories": [
     {
       "id": "al-20261031-000",
-      "headline_en": "Russia casts veto against US resolution on Western Sahara at UN Security Council",
-      "summary_en": "Russia vetoes US resolution on Western Sahara at UN Security Council, impacting geopolitical dynamics.",
+      "headline_en": "Russia vetoes US draft resolution on Western Sahara at UN Security Council",
+      "summary_en": "Russia's veto blocks US-backed UN Security Council resolution on Western Sahara, shifting geopolitical dynamics.",
       "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
@@ -292,17 +292,18 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-30T19:59:00+00:00",
-      "salience": 0.9241,
+      "salience": 0.9587,
       "components": {
-        "attention_mass": 0.8329,
-        "alignment_entropy": 0.65,
-        "recency": 0.9549,
+        "attention_mass": 0.9217,
+        "alignment_entropy": 0.7248,
+        "recency": 0.9502,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
         "critical",
-        "independent"
+        "independent",
+        "state"
       ],
       "image_url": "https://lematindalgerie.com/wp-content/uploads/2026/10/yabiladi.206280_73977d47df985856eaae2297444dcd1320261030231418_565-e1793399664863.webp",
       "articles": [
@@ -325,6 +326,16 @@
           "lang": "fr",
           "published_at": "2026-10-30T22:38:12+00:00",
           "is_lead": true
+        },
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Sahara occidental à l’ONU: L’Algérie salue la Russie pour son veto",
+          "url": "https://www.horizons.dz/2026/10/sahara-occidental-a-lonu-lalgerie-salue-la-russie-pour-son-veto/",
+          "lang": "fr",
+          "published_at": "2026-10-30T22:32:49+00:00",
+          "is_lead": false
         },
         {
           "source_name": "Algérie Eco",
@@ -367,6 +378,16 @@
           "is_lead": false
         },
         {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Sahara occidental: un veto russe fait échouer un projet de résolution à l’ONU",
+          "url": "https://www.horizons.dz/2026/10/sahara-occidental-un-veto-russe-fait-echouer-un-projet-de-resolution-a-lonu/",
+          "lang": "fr",
+          "published_at": "2026-10-30T20:05:28+00:00",
+          "is_lead": false
+        },
+        {
           "source_name": "El Khabar FR",
           "newsroom": "elkhabar",
           "alignment": "independent",
@@ -381,8 +402,8 @@
     },
     {
       "id": "al-20261031-001",
-      "headline_en": "Distribution of 133,780 housing units begins nationwide on Sunday",
-      "summary_en": "The Ministry of Housing announced the distribution of 133,780 housing units and assistance starting November 1, as part of the 72nd anniversary commemorations.",
+      "headline_en": "Distribution of 133,780 housing units to begin across the country",
+      "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
       "labelled": true,
@@ -390,11 +411,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-31T09:30:00+00:00",
-      "salience": 0.8294,
+      "salience": 0.877,
       "components": {
-        "attention_mass": 0.6092,
-        "alignment_entropy": 0.8113,
-        "recency": 0.9288,
+        "attention_mass": 0.7304,
+        "alignment_entropy": 0.971,
+        "recency": 0.9243,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -413,6 +434,16 @@
           "lang": "fr",
           "published_at": "2026-10-31T11:52:44+00:00",
           "is_lead": true
+        },
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Distribution plus de 133.000 logements le 1er novembre",
+          "url": "https://www.horizons.dz/2026/10/distribution-plus-de-133-000-logements-le-1er-novembre/",
+          "lang": "fr",
+          "published_at": "2026-10-31T10:42:08+00:00",
+          "is_lead": false
         },
         {
           "source_name": "El Moudjahid",
@@ -458,21 +489,21 @@
       "posts": []
     },
     {
-      "id": "al-20261031-011",
-      "headline_en": "President Tebboune emphasizes stability and protection of Algeria’s national interests on 72nd anniversary of Revolution of 1 November",
-      "summary_en": "President Tebboune emphasized the importance of safeguarding Algeria’s national interests and security in a message marking the 72nd anniversary of the Revolution of 1 November.",
+      "id": "al-20261031-003",
+      "headline_en": "Local elections campaign to begin on November 5; ANIE warns against offensive rhetoric",
+      "summary_en": "Local election campaign begins November 5; ANIE warns against offensive rhetoric.",
       "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-10-31T11:47:12+00:00",
-      "salience": 0.6949,
+      "first_published": "2026-10-30T19:22:42+00:00",
+      "salience": 0.8108,
       "components": {
-        "attention_mass": 0.2696,
+        "attention_mass": 0.6092,
         "alignment_entropy": 1.0,
-        "recency": 0.9354,
+        "recency": 0.8358,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -480,35 +511,55 @@
         "independent",
         "state"
       ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/تبوننننن.png",
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/10/طوارئ-قصوى-في-مقرّات-الأحزاب-لاستباق-غلق-الترشح-للمحليات-scaled.jpg",
       "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Local elections campaign kick off november 5",
+          "url": "https://www.horizons.dz/language/en/2026/10/local-elections-campaign-kick-off-november-5/",
+          "lang": "fr",
+          "published_at": "2026-10-31T09:27:42+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "La campagne électorale des locales débutera ce jeudi 5 novembre : L’ANIE met en garde contre les «discours offensants",
+          "url": "https://elwatan.dz/la-campagne-electorale-des-locales-debutera-ce-jeudi-5-novembre-lanie-met-en-garde-contre-les-discours-offensants/",
+          "lang": "fr",
+          "published_at": "2026-10-31T09:04:33+00:00",
+          "is_lead": false
+        },
         {
           "source_name": "El Moudjahid",
           "newsroom": "elmoudjahid",
           "alignment": "state",
-          "title": "Message du Président de la République, Monsieur Abdelmadjid Tebboune, à l’occasion du 72ᵉ anniversaire du déclenchement de la glorieuse Révolution de libération nationale (1er novembre 1954 – 2026)",
-          "url": "https://www.elmoudjahid.dz/fr/actualite/message-du-president-de-la-republique-monsieur-abdelmadjid-tebboune-a-l-occasion-du-72%E1%B5%89-anniversaire-du-declenchement-de-la-glorieuse-revolution-de-liberation-nationale-1er-novembre-1954-2026-261283",
+          "title": "La campagne électorale débute le 5 novembre prochain",
+          "url": "https://www.elmoudjahid.dz/fr/actualite/la-campagne-electorale-debutera-le-5-novembre-prochain-261259",
           "lang": "fr",
-          "published_at": "2026-10-31T12:02:54+00:00",
+          "published_at": "2026-10-31T05:33:43+00:00",
           "is_lead": false
         },
         {
           "source_name": "Echorouk",
           "newsroom": "echorouk",
           "alignment": "independent",
-          "title": "في ذكرى الفاتح نوفمبر.. الرئيس تبون يؤكد أولوية الاستقرار وحماية المصالح العليا للجزائر",
-          "url": "https://www.echoroukonline.com/%d9%81%d9%8a-%d8%b0%d9%83%d8%b1%d9%89-%d8%a7%d9%84%d9%81%d8%a7%d8%aa%d8%ad-%d9%86%d9%88%d9%81%d9%85%d8%a8%d8%b1-%d8%a7%d9%84%d8%b1%d8%a6%d9%8a%d8%b3-%d8%aa%d8%a8%d9%88%d9%86-%d9%8a%d8%a4%d9%83",
+          "title": "الأحزاب تستعدّ لكشف قوائمها مع العدّ التنازلي لحملة المحليات!",
+          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d8%a3%d8%ad%d8%b2%d8%a7%d8%a8-%d8%aa%d8%b3%d8%aa%d8%b9%d8%af%d9%91-%d9%84%d9%83%d8%b4%d9%81-%d9%82%d9%88%d8%a7%d8%a6%d9%85%d9%87%d8%a7-%d9%85%d8%b9-%d8%a7%d9%84%d8%b9%d8%af",
           "lang": "ar",
-          "published_at": "2026-10-31T11:47:12+00:00",
+          "published_at": "2026-10-30T19:22:42+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20261031-014",
-      "headline_en": "Training of 250 officials to monitor consumer prices in Algeria",
-      "summary_en": "250 officials trained in new mechanism to monitor consumer prices, signaling government focus on market control.",
+      "id": "al-20261031-015",
+      "headline_en": "Training 250 officials to monitor consumer goods prices in Algeria",
+      "summary_en": "250 officials trained in new consumer price monitoring mechanism.",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
       "labelled": true,
@@ -516,19 +567,30 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-31T08:59:26+00:00",
-      "salience": 0.6803,
+      "salience": 0.7611,
       "components": {
-        "attention_mass": 0.2696,
-        "alignment_entropy": -0.0,
-        "recency": 0.8625,
+        "attention_mass": 0.4608,
+        "alignment_entropy": 0.9183,
+        "recency": 0.884,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
-        "independent"
+        "independent",
+        "state"
       ],
       "image_url": "https://www.elkhabar.com/storage/images/article/faddef1ed15dd6ecc8e12805b169f23f.webp",
       "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "تكوين 250 إطارًا حول الآلية الجديدة لمتابعة أسعار المواد الاستهلاكية",
+          "url": "https://www.horizons.dz/language/ar/2026/10/%d8%aa%d9%83%d9%88%d9%8a%d9%86-250-%d8%a5%d8%b7%d8%a7%d8%b1%d9%8b%d8%a7-%d9%85%d9%86-%d9%85%d8%ae%d8%aa%d9%84%d9%81-%d9%88%d9%84%d8%a7%d9%8a%d8%a7%d8%aa-%d8%a7%d9%84%d9%88%d8%b7%d9%86-%d8%ad%d9%88/",
+          "lang": "ar",
+          "published_at": "2026-10-31T10:48:28+00:00",
+          "is_lead": false
+        },
         {
           "source_name": "El Khabar",
           "newsroom": "elkhabar",
@@ -553,21 +615,175 @@
       "posts": []
     },
     {
-      "id": "al-20261031-003",
-      "headline_en": "ADE and ADC sign water desalination and distribution contracts",
+      "id": "al-20261031-002",
+      "headline_en": "President Tebboune delivers message on 72nd anniversary of the Revolution of National Liberation",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-31T11:47:12+00:00",
+      "salience": 0.7741,
+      "components": {
+        "attention_mass": 0.4608,
+        "alignment_entropy": 0.9183,
+        "recency": 0.9486,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent",
+        "state"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/08/تبوننننن.png",
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "72e anniversaire de la Révolution: Tebboune appelle à la prise de conscience des intérêts de l’Algérie",
+          "url": "https://www.horizons.dz/2026/10/72e-anniversaire-de-la-revolution-tebboune-appelle-a-la-prise-de-conscience-des-interets-de-lalgerie/",
+          "lang": "fr",
+          "published_at": "2026-10-31T12:30:06+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "El Moudjahid",
+          "newsroom": "elmoudjahid",
+          "alignment": "state",
+          "title": "Message du Président de la République, Monsieur Abdelmadjid Tebboune, à l’occasion du 72ᵉ anniversaire du déclenchement de la glorieuse Révolution de libération nationale (1er novembre 1954 – 2026)",
+          "url": "https://www.elmoudjahid.dz/fr/actualite/message-du-president-de-la-republique-monsieur-abdelmadjid-tebboune-a-l-occasion-du-72%E1%B5%89-anniversaire-du-declenchement-de-la-glorieuse-revolution-de-liberation-nationale-1er-novembre-1954-2026-261283",
+          "lang": "fr",
+          "published_at": "2026-10-31T12:02:54+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "في ذكرى الفاتح نوفمبر.. الرئيس تبون يؤكد أولوية الاستقرار وحماية المصالح العليا للجزائر",
+          "url": "https://www.echoroukonline.com/%d9%81%d9%8a-%d8%b0%d9%83%d8%b1%d9%89-%d8%a7%d9%84%d9%81%d8%a7%d8%aa%d8%ad-%d9%86%d9%88%d9%81%d9%85%d8%a8%d8%b1-%d8%a7%d9%84%d8%b1%d8%a6%d9%8a%d8%b3-%d8%aa%d8%a8%d9%88%d9%86-%d9%8a%d8%a4%d9%83",
+          "lang": "ar",
+          "published_at": "2026-10-31T11:47:12+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-020",
+      "headline_en": "Moroccan occupation fails in a conspiracy to circumvent the right of the Sahrawi people to self-determination",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-31T11:25:07+00:00",
+      "salience": 0.6991,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": 1.0,
+        "recency": 0.9562,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent",
+        "state"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/10/الاحتلال-المغربي.webp",
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "الاحتلال المغربي يفشل في مؤامرة الالتفاف على حق الشعب الصحراوي في تقرير المصير",
+          "url": "https://www.horizons.dz/language/ar/2026/10/%d8%a7%d9%84%d8%a7%d8%ad%d8%aa%d9%84%d8%a7%d9%84-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8%d9%8a-%d9%8a%d9%81%d8%b4%d9%84-%d9%81%d9%8a-%d9%85%d8%a4%d8%a7%d9%85%d8%b1%d8%a9-%d8%a7%d9%84%d8%a7%d9%84%d8%aa/",
+          "lang": "ar",
+          "published_at": "2026-10-31T12:41:30+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "الاحتلال المغربي يفشل في مؤامرة الالتفاف على حق الشعب الصحراوي في تقرير المصير",
+          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d8%a7%d8%ad%d8%aa%d9%84%d8%a7%d9%84-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8%d9%8a-%d9%8a%d9%81%d8%b4%d9%84-%d9%81%d9%8a-%d9%85%d8%a4%d8%a7%d9%85%d8%b1%d8%a9-%d8%a7%d9%84%d8%a7%d9%84%d8%aa",
+          "lang": "ar",
+          "published_at": "2026-10-31T11:25:07+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-019",
+      "headline_en": "Algeria puts 56 road projects into operation and launches 39 others across 24 provinces",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-31T10:01:33+00:00",
+      "salience": 0.6826,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": 1.0,
+        "recency": 0.8737,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent",
+        "state"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/10/الجزائر-تضع-حيز-الخدمة-56-مشروعا-للطرق-وتطلق-39-آخر-عبر-24-ولاية.jpg",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "الجزائر تضع حيز الخدمة 56 مشروعا للطرق وتطلق 39 آخر عبر 24 ولاية",
+          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1-%d8%aa%d8%b6%d8%b9-%d8%ad%d9%8a%d8%b2-%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a9-56-%d9%85%d8%b4%d8%b1%d9%88%d8%b9%d8%a7-%d9%84%d9%84%d8%b7%d8%b1%d9%82-%d9%88",
+          "lang": "ar",
+          "published_at": "2026-10-31T10:31:41+00:00",
+          "is_lead": true
+        },
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "وضع حيز الخدمة وإطلاق 95 مشروعاً للطرق عبر 24 ولاية",
+          "url": "https://www.horizons.dz/language/ar/2026/10/%d9%88%d8%b6%d8%b9-%d8%ad%d9%8a%d8%b2-%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a9-%d9%88%d8%a5%d8%b7%d9%84%d8%a7%d9%82-95-%d9%85%d8%b4%d8%b1%d9%88%d8%b9%d8%a7%d9%8b-%d9%84%d9%84%d8%b7%d8%b1%d9%82-%d8%b9/",
+          "lang": "ar",
+          "published_at": "2026-10-31T10:01:33+00:00",
+          "is_lead": false
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-005",
+      "headline_en": "ADE and ADC sign water desalination contracts to boost water security",
       "summary_en": "The Algerian Water Company and the desalination subsidiary Sonatrach signed contracts to strengthen collaboration in water production and distribution.",
-      "topic": "environment",
+      "topic": "economy, business and finance",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-10-30T06:50:33+00:00",
-      "salience": 0.6976,
+      "salience": 0.6971,
       "components": {
         "attention_mass": 0.4608,
         "alignment_entropy": 0.9183,
-        "recency": 0.5664,
+        "recency": 0.5637,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -611,55 +827,7 @@
       "posts": []
     },
     {
-      "id": "al-20261031-012",
-      "headline_en": "Western Sahara: Algeria draws a parallel with Palestine at the UN",
-      "summary_en": "Russia’s veto of US resolution on Western Sahara reaffirms Algeria’s diplomatic stance and ties to Palestine.",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-10-31T00:52:24+00:00",
-      "salience": 0.6915,
-      "components": {
-        "attention_mass": 0.2696,
-        "alignment_entropy": 1.0,
-        "recency": 0.9181,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent",
-        "state"
-      ],
-      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/10/Amar-Bendjama.jpg",
-      "articles": [
-        {
-          "source_name": "TSA Algérie",
-          "newsroom": "tsa",
-          "alignment": "independent",
-          "title": "Sahara occidental : à l’ONU, l’Algérie fait le parallèle avec la Palestine",
-          "url": "https://www.tsa-algerie.com/sahara-occidental-a-lonu-lalgerie-fait-le-parallele-avec-la-palestine/",
-          "lang": "fr",
-          "published_at": "2026-10-31T11:36:03+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "El Moudjahid",
-          "newsroom": "elmoudjahid",
-          "alignment": "state",
-          "title": "La solidité des liens avec la Palestine réaffirmée",
-          "url": "https://www.elmoudjahid.dz/fr/actualite/la-solidite-des-liens-avec-la-palestine-reaffirmee-261256",
-          "lang": "fr",
-          "published_at": "2026-10-31T00:52:24+00:00",
-          "is_lead": false
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20261031-009",
+      "id": "al-20261031-010",
       "headline_en": "Sonatrach raises LPG prices for November",
       "summary_en": "Sonatrach raises LPG prices for November, increasing by $155 per tonne for propane and $300 for butane.",
       "topic": "economy, business and finance",
@@ -669,11 +837,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-30T17:57:24+00:00",
-      "salience": 0.6569,
+      "salience": 0.6562,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.7452,
+        "recency": 0.7416,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -706,8 +874,8 @@
       "posts": []
     },
     {
-      "id": "al-20261031-010",
-      "headline_en": "Algerian Lina Ferhat appointed vice-president of technical committee at African Medicines Agency",
+      "id": "al-20261031-013",
+      "headline_en": "Algerian Lina Ferhat appointed vice-president of medical devices technical committee at African Medicines Agency",
       "summary_en": "Algerian expert Lina Ferhat named vice-president of medical devices committee at African Medicines Agency.",
       "topic": "health",
       "beat_relevance": "central",
@@ -716,11 +884,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-10-30T07:10:08+00:00",
-      "salience": 0.6233,
+      "salience": 0.6228,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.5774,
+        "recency": 0.5746,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -754,58 +922,85 @@
       "posts": []
     },
     {
-      "id": "al-20261031-002",
-      "headline_en": "Local elections campaign begins on November 5; ANIE warns against offensive rhetoric",
-      "summary_en": "Local elections campaign begins November 5; ANIE warns against offensive political discourse.",
+      "id": "al-20261031-017",
+      "headline_en": "Western Sahara: Algeria draws a parallel with Palestine at the UN",
+      "summary_en": "Russia’s veto of US resolution on Western Sahara reaffirms Algeria’s diplomatic stance and ties to Palestine.",
       "topic": "politics",
-      "beat_relevance": "relevant",
+      "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-10-30T19:22:42+00:00",
-      "salience": 0.6296,
+      "first_published": "2026-10-31T00:52:24+00:00",
+      "salience": 0.6906,
       "components": {
-        "attention_mass": 0.4608,
-        "alignment_entropy": 0.9183,
-        "recency": 0.8264,
+        "attention_mass": 0.2696,
+        "alignment_entropy": 1.0,
+        "recency": 0.9137,
         "burst": 0.0,
-        "beat_affinity": 0.7
+        "beat_affinity": 1.0
       },
       "alignments": [
         "independent",
         "state"
       ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/10/طوارئ-قصوى-في-مقرّات-الأحزاب-لاستباق-غلق-الترشح-للمحليات-scaled.jpg",
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/10/Amar-Bendjama.jpg",
       "articles": [
         {
-          "source_name": "El Watan",
-          "newsroom": "elwatan",
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
           "alignment": "independent",
-          "title": "La campagne électorale des locales débutera ce jeudi 5 novembre : L’ANIE met en garde contre les «discours offensants",
-          "url": "https://elwatan.dz/la-campagne-electorale-des-locales-debutera-ce-jeudi-5-novembre-lanie-met-en-garde-contre-les-discours-offensants/",
+          "title": "Sahara occidental : à l’ONU, l’Algérie fait le parallèle avec la Palestine",
+          "url": "https://www.tsa-algerie.com/sahara-occidental-a-lonu-lalgerie-fait-le-parallele-avec-la-palestine/",
           "lang": "fr",
-          "published_at": "2026-10-31T09:04:33+00:00",
-          "is_lead": false
+          "published_at": "2026-10-31T11:36:03+00:00",
+          "is_lead": true
         },
         {
           "source_name": "El Moudjahid",
           "newsroom": "elmoudjahid",
           "alignment": "state",
-          "title": "La campagne électorale débute le 5 novembre prochain",
-          "url": "https://www.elmoudjahid.dz/fr/actualite/la-campagne-electorale-debutera-le-5-novembre-prochain-261259",
+          "title": "La solidité des liens avec la Palestine réaffirmée",
+          "url": "https://www.elmoudjahid.dz/fr/actualite/la-solidite-des-liens-avec-la-palestine-reaffirmee-261256",
           "lang": "fr",
-          "published_at": "2026-10-31T05:33:43+00:00",
+          "published_at": "2026-10-31T00:52:24+00:00",
           "is_lead": false
-        },
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-064",
+      "headline_en": "Modification of the Penal Code: Boudjemaâ sets up a specialized commission",
+      "summary_en": "Boudjemaâ establishes a specialized commission for amending the Penal Code.",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-31T10:14:17+00:00",
+      "salience": 0.5726,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8632,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
         {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "الأحزاب تستعدّ لكشف قوائمها مع العدّ التنازلي لحملة المحليات!",
-          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d8%a3%d8%ad%d8%b2%d8%a7%d8%a8-%d8%aa%d8%b3%d8%aa%d8%b9%d8%af%d9%91-%d9%84%d9%83%d8%b4%d9%81-%d9%82%d9%88%d8%a7%d8%a6%d9%85%d9%87%d8%a7-%d9%85%d8%b9-%d8%a7%d9%84%d8%b9%d8%af",
-          "lang": "ar",
-          "published_at": "2026-10-30T19:22:42+00:00",
+          "source_name": "El Moudjahid",
+          "newsroom": "elmoudjahid",
+          "alignment": "state",
+          "title": "Modification du Code Pénal : Boudjemaâ installe une commission spécialisée",
+          "url": "https://www.elmoudjahid.dz/fr/info-en-continu/modification-du-code-penal-boudjemaa-installe-une-commission-specialisee-33511",
+          "lang": "fr",
+          "published_at": "2026-10-31T10:14:17+00:00",
           "is_lead": true
         }
       ],
@@ -813,7 +1008,7 @@
     },
     {
       "id": "al-20261031-004",
-      "headline_en": "Moroccan authorities expel two international human rights observers from occupied Western Sahara",
+      "headline_en": "Morocco expels two international human rights activists",
       "summary_en": "Moroccan authorities expel two international human rights observers from occupied Western Sahara, including one with dual US-Norwegian nationality.",
       "topic": "politics",
       "beat_relevance": "central",
@@ -822,11 +1017,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-30T17:21:00+00:00",
-      "salience": 0.5944,
+      "salience": 0.594,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.4329,
+        "recency": 0.4308,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -859,83 +1054,9 @@
       "posts": []
     },
     {
-      "id": "al-20261031-036",
-      "headline_en": "Modification of the Penal Code: Boudjemaâ sets up a specialized commission",
-      "summary_en": "Boudjemaâ establishes a specialized commission for amending the Penal Code.",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-10-31T10:14:17+00:00",
-      "salience": 0.5735,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.8674,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "El Moudjahid",
-          "newsroom": "elmoudjahid",
-          "alignment": "state",
-          "title": "Modification du Code Pénal : Boudjemaâ installe une commission spécialisée",
-          "url": "https://www.elmoudjahid.dz/fr/info-en-continu/modification-du-code-penal-boudjemaa-installe-une-commission-specialisee-33511",
-          "lang": "fr",
-          "published_at": "2026-10-31T10:14:17+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20261031-051",
-      "headline_en": "Algeria puts 56 road projects into service and launches 39 others in 24 provinces",
-      "summary_en": "Algeria inaugurates 56 road projects and launches 39 others across 24 wilayas.",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-10-31T10:31:41+00:00",
-      "salience": 0.5756,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.878,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/10/الجزائر-تضع-حيز-الخدمة-56-مشروعا-للطرق-وتطلق-39-آخر-عبر-24-ولاية.jpg",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "الجزائر تضع حيز الخدمة 56 مشروعا للطرق وتطلق 39 آخر عبر 24 ولاية",
-          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1-%d8%aa%d8%b6%d8%b9-%d8%ad%d9%8a%d8%b2-%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a9-56-%d9%85%d8%b4%d8%b1%d9%88%d8%b9%d8%a7-%d9%84%d9%84%d8%b7%d8%b1%d9%82-%d9%88",
-          "lang": "ar",
-          "published_at": "2026-10-31T10:31:41+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20261031-007",
-      "headline_en": "Third generation threatens return to military option",
-      "summary_en": "A new generation in the Sahrawi refugee camps in Aousserd raises the military option again.",
+      "id": "al-20261031-008",
+      "headline_en": "Third generation hints at a return to armed struggle",
+      "summary_en": "",
       "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
@@ -943,11 +1064,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-31T09:26:00+00:00",
-      "salience": 0.5678,
+      "salience": 0.567,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8388,
+        "recency": 0.8348,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -970,44 +1091,7 @@
       "posts": []
     },
     {
-      "id": "al-20261031-050",
-      "headline_en": "The Moroccan occupation fails in a conspiracy to circumvent the Sahrawi people's right to self-determination",
-      "summary_en": "A Polisario representative accused Morocco of failing in its attempts to undermine the Sahrawi people's right to self-determination.",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-10-31T11:25:07+00:00",
-      "salience": 0.5822,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.9112,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/10/الاحتلال-المغربي.webp",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "الاحتلال المغربي يفشل في مؤامرة الالتفاف على حق الشعب الصحراوي في تقرير المصير",
-          "url": "https://www.echoroukonline.com/%d8%a7%d9%84%d8%a7%d8%ad%d8%aa%d9%84%d8%a7%d9%84-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8%d9%8a-%d9%8a%d9%81%d8%b4%d9%84-%d9%81%d9%8a-%d9%85%d8%a4%d8%a7%d9%85%d8%b1%d8%a9-%d8%a7%d9%84%d8%a7%d9%84%d8%aa",
-          "lang": "ar",
-          "published_at": "2026-10-31T11:25:07+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20261031-048",
+      "id": "al-20261031-075",
       "headline_en": "This is what was in the message of General Said Chengriha on the occasion of 1 November",
       "summary_en": "General Shankari highlighted new forms of challenges facing Algeria in a message commemorating the Revolution anniversary.",
       "topic": "politics",
@@ -1017,11 +1101,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-31T12:45:29+00:00",
-      "salience": 0.5927,
+      "salience": 0.5918,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9635,
+        "recency": 0.9588,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1044,7 +1128,103 @@
       "posts": []
     },
     {
-      "id": "al-20261031-042",
+      "id": "al-20261031-011",
+      "headline_en": "Interior minister oversees installation of new wali in Tlemcen",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-31T07:44:55+00:00",
+      "salience": 0.5597,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": 1.0,
+        "recency": 0.8591,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent",
+        "state"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/10/مراد-1.png",
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Merad à Tlemcen pour installer le nouveau wali",
+          "url": "https://www.horizons.dz/2026/10/merad-a-tlemcen-pour-installer-le-nouveau-wali/",
+          "lang": "fr",
+          "published_at": "2026-10-31T10:07:25+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "وزير الداخلية يشرف على تنصيب والي تلمسان",
+          "url": "https://www.echoroukonline.com/%d9%88%d8%b2%d9%8a%d8%b1-%d8%a7%d9%84%d8%af%d8%a7%d8%ae%d9%84%d9%8a%d8%a9-%d9%8a%d8%b4%d8%b1%d9%81-%d8%b9%d9%84%d9%89-%d8%aa%d9%86%d8%b5%d9%8a%d8%a8-%d9%88%d8%a7%d9%84%d9%8a-%d8%aa%d9%84%d9%85%d8%b3",
+          "lang": "ar",
+          "published_at": "2026-10-31T07:44:55+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-016",
+      "headline_en": "Western Sahara: hours before the vote, Russia presents a competing project against Washington",
+      "summary_en": "Russia introduces rival UN Security Council proposal on Western Sahara amid rising tensions over MINURSO's future.",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-30T15:25:27+00:00",
+      "salience": 0.6012,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": 1.0,
+        "recency": 0.4668,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "critical",
+        "independent"
+      ],
+      "image_url": "https://lematindalgerie.com/wp-content/uploads/2025/10/thumbs_b_c_1d3419ab964c485895d21abd294f5285.jpg",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "Sahara occidental : à quelques heures du vote, la Russie présente un projet concurrent face à Washington",
+          "url": "https://www.tsa-algerie.com/sahara-occidental-a-quelques-heures-du-vote-la-russie-presente-un-projet-concurrent-face-a-washington/",
+          "lang": "fr",
+          "published_at": "2026-10-30T19:29:06+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "Le Matin d'Algérie",
+          "newsroom": "lematin",
+          "alignment": "critical",
+          "title": "Sahara occidental : la pression monte à quelques heures du vote à l’ONU sur l’avenir de la Minurso",
+          "url": "https://lematindalgerie.com/sahara-occidental-la-pression-monte-a-quelques-heures-du-vote-a-lonu-sur-lavenir-de-la-minurso/",
+          "lang": "fr",
+          "published_at": "2026-10-30T15:25:27+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-069",
       "headline_en": "Bouslimani calls for objective media coverage",
       "summary_en": "",
       "topic": "politics",
@@ -1054,11 +1234,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-31T00:08:11+00:00",
-      "salience": 0.5139,
+      "salience": 0.5133,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5694,
+        "recency": 0.5667,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1081,9 +1261,9 @@
       "posts": []
     },
     {
-      "id": "al-20261031-046",
+      "id": "al-20261031-073",
       "headline_en": "Western Sahara: the Sahrawi right resists the power report",
-      "summary_en": "Algeria firmly defends the Sahrawi people's right to self-determination after the UN Security Council failed to renew MINURSO's mandate.",
+      "summary_en": "",
       "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
@@ -1091,11 +1271,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-31T09:11:01+00:00",
-      "salience": 0.566,
+      "salience": 0.5652,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8302,
+        "recency": 0.8261,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1118,7 +1298,7 @@
       "posts": []
     },
     {
-      "id": "al-20261031-035",
+      "id": "al-20261031-063",
       "headline_en": "Allegations of overflight of territory by Algerian military aircraft: Polish armed forces deny it",
       "summary_en": "",
       "topic": "politics",
@@ -1128,11 +1308,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-31T00:28:14+00:00",
-      "salience": 0.5155,
+      "salience": 0.5149,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5774,
+        "recency": 0.5746,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1155,7 +1335,44 @@
       "posts": []
     },
     {
-      "id": "al-20261031-054",
+      "id": "al-20261031-051",
+      "headline_en": "Education, higher education, health... The state's commitments",
+      "summary_en": "",
+      "topic": "education",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-30T21:32:10+00:00",
+      "salience": 0.5017,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.5085,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Éducation, enseignement supérieur, santé… Les engagements de l’État",
+          "url": "https://www.horizons.dz/2026/10/education-enseignement-superieur-sante-les-engagements-de-letat/",
+          "lang": "fr",
+          "published_at": "2026-10-30T21:32:10+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-078",
       "headline_en": "What did Ben Jaamoum say before the Security Council regarding Western Sahara?",
       "summary_en": "",
       "topic": "politics",
@@ -1165,11 +1382,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-31T07:23:02+00:00",
-      "salience": 0.554,
+      "salience": 0.5533,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7702,
+        "recency": 0.7664,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1192,7 +1409,7 @@
       "posts": []
     },
     {
-      "id": "al-20261031-056",
+      "id": "al-20261031-080",
       "headline_en": "Ruling in a case of embezzlement dating back 30 years in Annaba",
       "summary_en": "",
       "topic": "crime, law and justice",
@@ -1202,11 +1419,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-30T18:40:44+00:00",
-      "salience": 0.4907,
+      "salience": 0.4903,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4536,
+        "recency": 0.4514,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1229,44 +1446,7 @@
       "posts": []
     },
     {
-      "id": "al-20261031-006",
-      "headline_en": "Three European countries seek to increase imports of Algerian gas",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-10-30T17:42:01+00:00",
-      "salience": 0.4871,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4355,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/10/aaa.jpg",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "Three European Countries Move to Increase Imports of Algerian Gas",
-          "url": "https://www.echoroukonline.com/three-european-countries-move-to-increase-imports-of-algerian-gas",
-          "lang": "fr",
-          "published_at": "2026-10-30T17:42:01+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20261031-047",
+      "id": "al-20261031-074",
       "headline_en": "Niger: First Algerian military convoy arrives in Arlit, according to Reuters",
       "summary_en": "",
       "topic": "politics",
@@ -1276,11 +1456,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-30T19:45:19+00:00",
-      "salience": 0.4949,
+      "salience": 0.4944,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4744,
+        "recency": 0.4721,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1303,7 +1483,128 @@
       "posts": []
     },
     {
-      "id": "al-20261031-034",
+      "id": "al-20261031-007",
+      "headline_en": "Three European countries seek to increase imports of Algerian gas",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-30T17:42:01+00:00",
+      "salience": 0.4867,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4334,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/10/aaa.jpg",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "Three European Countries Move to Increase Imports of Algerian Gas",
+          "url": "https://www.echoroukonline.com/three-european-countries-move-to-increase-imports-of-algerian-gas",
+          "lang": "fr",
+          "published_at": "2026-10-30T17:42:01+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-014",
+      "headline_en": "Ministry of Sports organizes training day on anti-corruption and prevention",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-10-30T13:09:10+00:00",
+      "salience": 0.4913,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": -0.0,
+        "recency": 0.5176,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "El Moudjahid",
+          "newsroom": "elmoudjahid",
+          "alignment": "state",
+          "title": "Prévention et lutte contre la corruption : Le ministère des Sports organise une journée de formation",
+          "url": "https://www.elmoudjahid.dz/fr/info-en-continu/prevention-et-lutte-contre-la-corruption-le-ministere-des-sports-organise-une-journee-de-formation-33513",
+          "lang": "fr",
+          "published_at": "2026-10-30T21:57:44+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "وزارة الرياضة تنظم يوما تكوينيا لتعزيز آليات الوقاية من الفساد ومكافحته",
+          "url": "https://www.horizons.dz/language/ar/2026/10/%d9%88%d8%b2%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d8%b1%d9%8a%d8%a7%d8%b6%d8%a9-%d8%aa%d9%86%d8%b8%d9%85-%d9%8a%d9%88%d9%85%d8%a7-%d8%aa%d9%83%d9%88%d9%8a%d9%86%d9%8a%d8%a7-%d9%84%d8%aa%d8%b9%d8%b2%d9%8a/",
+          "lang": "ar",
+          "published_at": "2026-10-30T13:09:10+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-091",
+      "headline_en": "Road accidents: 16 people died in the past two days",
+      "summary_en": "",
+      "topic": "society",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-31T11:47:22+00:00",
+      "salience": 0.4642,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9209,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "حوادث المرور: وفاة 16شخصا خلال اليومين الماضيين",
+          "url": "https://www.horizons.dz/language/ar/2026/10/%d8%ad%d9%88%d8%a7%d8%af%d8%ab-%d8%a7%d9%84%d9%85%d8%b1%d9%88%d8%b1-%d9%88%d9%81%d8%a7%d8%a9-16%d8%b4%d8%ae%d8%b5%d8%a7-%d8%ae%d9%84%d8%a7%d9%84-%d8%a7%d9%84%d9%8a%d9%88%d9%85%d9%8a%d9%86-%d8%a7/",
+          "lang": "ar",
+          "published_at": "2026-10-31T11:47:22+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-062",
       "headline_en": "Constantine: More than 5,500 young people involved in the national Sanaâ program",
       "summary_en": "",
       "topic": "education",
@@ -1313,11 +1614,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-31T12:08:31+00:00",
-      "salience": 0.4678,
+      "salience": 0.4669,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9391,
+        "recency": 0.9345,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -1340,81 +1641,118 @@
       "posts": []
     },
     {
-      "id": "al-20261031-026",
-      "headline_en": "Morocco and the Emirati-Israeli axis in Libya: what are the implications for Algeria?",
-      "summary_en": "",
+      "id": "al-20261031-041",
+      "headline_en": "Western Sahara: Algeria raises its tone at the UN",
+      "summary_en": "Algeria condemns imposition of solutions on Western Sahara, reaffirms Sahrawi right to self-determination.",
       "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-10-30T10:00:24+00:00",
-      "salience": 0.4632,
+      "day_n": 1,
+      "first_published": "2026-10-31T10:48:45+00:00",
+      "salience": 0.5768,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3161,
+        "recency": 0.8841,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
-        "independent"
+        "state"
       ],
-      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/10/IMG_1834.jpeg",
+      "image_url": null,
       "articles": [
         {
-          "source_name": "TSA Algérie",
-          "newsroom": "tsa",
-          "alignment": "independent",
-          "title": "Le Maroc et l’axe émirati-israélien en Libye : quels enjeux pour l’Algérie ?",
-          "url": "https://www.tsa-algerie.com/le-maroc-et-laxe-emirati-israelien-en-libye-quels-enjeux-pour-lalgerie/",
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Sahara occidental: L’Algérie hausse le ton à l’ONU",
+          "url": "https://www.horizons.dz/2026/10/sahara-occidental-lalgerie-hausse-le-ton-a-lonu/",
           "lang": "fr",
-          "published_at": "2026-10-30T10:00:24+00:00",
+          "published_at": "2026-10-31T10:48:45+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20261031-064",
-      "headline_en": "Kortel discusses with Saudi «Safooala» Group ways to expand its investments in Algeria",
+      "id": "al-20261031-039",
+      "headline_en": "Didouche Mourad: The fiery soul of the November 1st Revolution",
       "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
+      "topic": "politics",
+      "beat_relevance": "relevant",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-10-30T07:47:44+00:00",
-      "salience": 0.4576,
+      "day_n": 1,
+      "first_published": "2026-10-31T12:57:29+00:00",
+      "salience": 0.4734,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2882,
+        "recency": 0.9668,
         "burst": 0.0,
-        "beat_affinity": 1.0
+        "beat_affinity": 0.7
       },
       "alignments": [
-        "independent"
+        "state"
       ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/10/كورتل-يبحث-مع-مجموعة-صافولا-السعودية-سبل-توسيع-استثماراتها-في-الجزائر.jpg",
+      "image_url": null,
       "articles": [
         {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "كورتل يبحث مع مجموعة “صافولا” السعودية سبل توسيع استثماراتها في الجزائر",
-          "url": "https://www.echoroukonline.com/%d9%83%d9%88%d8%b1%d8%aa%d9%84-%d9%8a%d8%a8%d8%ad%d8%ab-%d9%85%d8%b9-%d9%85%d8%ac%d9%85%d9%88%d8%b9%d8%a9-%d8%b5%d8%a7%d9%81%d9%88%d9%84%d8%a7-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a%d8%a9",
-          "lang": "ar",
-          "published_at": "2026-10-30T07:47:44+00:00",
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Didouche Mourad: the Fiery soul of the November 1st Revolution",
+          "url": "https://www.horizons.dz/language/en/2026/10/didouche-mourad-the-fiery-soul-of-the-november-1st-revolution/",
+          "lang": "fr",
+          "published_at": "2026-10-31T12:57:29+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20261031-065",
+      "id": "al-20261031-037",
+      "headline_en": "November 1, 1954: 72 years later, Algeria bets on a sovereign economy",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-31T13:21:16+00:00",
+      "salience": 0.4766,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9829,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "1er Novembre 1954: 72 ans après, l’Algérie parie sur une économie souveraine",
+          "url": "https://www.horizons.dz/2026/10/1er-novembre-1954-72-ans-apres-lalgerie-parie-sur-une-economie-souveraine/",
+          "lang": "fr",
+          "published_at": "2026-10-31T13:21:16+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-089",
       "headline_en": "Madaoui seeks to mobilize 362 real estate units to support tourism investment in Algeria",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -1424,11 +1762,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-10-30T07:30:07+00:00",
-      "salience": 0.4569,
+      "salience": 0.4567,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2847,
+        "recency": 0.2833,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1451,169 +1789,132 @@
       "posts": []
     },
     {
-      "id": "al-20261031-053",
-      "headline_en": "An Algerian judge at the Arab League Administrative Court",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-10-31T07:30:13+00:00",
-      "salience": 0.4348,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.774,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/10/قاض-جزائري.png",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "قاضٍ جزائري بالمحكمة الإدارية للجامعة العربية",
-          "url": "https://www.echoroukonline.com/%d9%82%d8%a7%d8%b6%d9%8d-%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1%d9%8a-%d8%a8%d8%a7%d9%84%d9%85%d8%ad%d9%83%d9%85%d8%a9-%d8%a7%d9%84%d8%a5%d8%af%d8%a7%d8%b1%d9%8a%d8%a9-%d9%84%d9%84%d8%ac%d8%a7%d9%85%d8%b9",
-          "lang": "ar",
-          "published_at": "2026-10-31T07:30:13+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20261031-018",
-      "headline_en": "Meat and cattle for slaughter: Imports maintained",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-10-31T09:08:49+00:00",
-      "salience": 0.4458,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.8289,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "El Watan",
-          "newsroom": "elwatan",
-          "alignment": "independent",
-          "title": "Viandes et bovins dédiés à l’abattage : Les importations maintenues",
-          "url": "https://elwatan.dz/viandes-et-bovins-dedies-a-labattage-les-importations-maintenues/",
-          "lang": "fr",
-          "published_at": "2026-10-31T09:08:49+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20261031-052",
-      "headline_en": "The Interior Minister oversees the appointment of the governor of Tlemcen",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-10-31T07:44:55+00:00",
-      "salience": 0.4364,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.782,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/10/مراد-1.png",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "وزير الداخلية يشرف على تنصيب والي تلمسان",
-          "url": "https://www.echoroukonline.com/%d9%88%d8%b2%d9%8a%d8%b1-%d8%a7%d9%84%d8%af%d8%a7%d8%ae%d9%84%d9%8a%d8%a9-%d9%8a%d8%b4%d8%b1%d9%81-%d8%b9%d9%84%d9%89-%d8%aa%d9%86%d8%b5%d9%8a%d8%a8-%d9%88%d8%a7%d9%84%d9%8a-%d8%aa%d9%84%d9%85%d8%b3",
-          "lang": "ar",
-          "published_at": "2026-10-31T07:44:55+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20261031-044",
-      "headline_en": "Western Sahara: pressure rises hours before the UN vote on the future of Minurso",
+      "id": "al-20261031-031",
+      "headline_en": "Morocco and the Emirati-Israeli axis in Libya: what are the implications for Algeria?",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-10-30T15:25:27+00:00",
-      "salience": 0.4792,
+      "day_n": 2,
+      "first_published": "2026-10-30T10:00:24+00:00",
+      "salience": 0.4629,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3961,
+        "recency": 0.3145,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
-        "critical"
+        "independent"
       ],
-      "image_url": "https://lematindalgerie.com/wp-content/uploads/2025/10/thumbs_b_c_1d3419ab964c485895d21abd294f5285.jpg",
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/10/IMG_1834.jpeg",
       "articles": [
         {
-          "source_name": "Le Matin d'Algérie",
-          "newsroom": "lematin",
-          "alignment": "critical",
-          "title": "Sahara occidental : la pression monte à quelques heures du vote à l’ONU sur l’avenir de la Minurso",
-          "url": "https://lematindalgerie.com/sahara-occidental-la-pression-monte-a-quelques-heures-du-vote-a-lonu-sur-lavenir-de-la-minurso/",
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "Le Maroc et l’axe émirati-israélien en Libye : quels enjeux pour l’Algérie ?",
+          "url": "https://www.tsa-algerie.com/le-maroc-et-laxe-emirati-israelien-en-libye-quels-enjeux-pour-lalgerie/",
           "lang": "fr",
-          "published_at": "2026-10-30T15:25:27+00:00",
+          "published_at": "2026-10-30T10:00:24+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20261031-005",
-      "headline_en": "Water distribution disrupted in several districts of Algiers",
+      "id": "al-20261031-088",
+      "headline_en": "Kortel discusses with Saudi «Safooala» Group ways to expand its investments in Algeria",
       "summary_en": "",
-      "topic": "environment",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-10-30T07:47:44+00:00",
+      "salience": 0.4574,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2868,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/10/كورتل-يبحث-مع-مجموعة-صافولا-السعودية-سبل-توسيع-استثماراتها-في-الجزائر.jpg",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "كورتل يبحث مع مجموعة “صافولا” السعودية سبل توسيع استثماراتها في الجزائر",
+          "url": "https://www.echoroukonline.com/%d9%83%d9%88%d8%b1%d8%aa%d9%84-%d9%8a%d8%a8%d8%ad%d8%ab-%d9%85%d8%b9-%d9%85%d8%ac%d9%85%d9%88%d8%b9%d8%a9-%d8%b5%d8%a7%d9%81%d9%88%d9%84%d8%a7-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a%d8%a9",
+          "lang": "ar",
+          "published_at": "2026-10-30T07:47:44+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-090",
+      "headline_en": "Boufedal congratulates the Algerian people on the occasion of the anniversary of the Glorious Liberation Revolution",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-31T13:12:31+00:00",
+      "salience": 0.4754,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.977,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "بوفدش تهنئ الشعب الجزائري بمناسبة ذكرى ثورة التحرير المجيدة",
+          "url": "https://www.horizons.dz/language/ar/2026/10/%d8%a8%d9%88%d9%81%d8%af%d8%b4-%d8%aa%d9%87%d9%86%d8%a6-%d8%a7%d9%84%d8%b4%d8%b9%d8%a8-%d8%a7%d9%84%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1%d9%8a-%d8%a8%d9%85%d9%86%d8%a7%d8%b3%d8%a8%d8%a9-%d8%b0%d9%83%d8%b1/",
+          "lang": "ar",
+          "published_at": "2026-10-31T13:12:31+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-006",
+      "headline_en": "Water supply disruptions reported in several neighborhoods of Algiers",
+      "summary_en": "",
+      "topic": "economy, business and finance",
       "beat_relevance": "relevant",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-10-30T09:54:21+00:00",
-      "salience": 0.4623,
+      "salience": 0.4619,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.3722,
+        "recency": 0.3704,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -1646,7 +1947,44 @@
       "posts": []
     },
     {
-      "id": "al-20261031-063",
+      "id": "al-20261031-024",
+      "headline_en": "Meat and cattle for slaughter: Imports maintained",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-31T09:08:49+00:00",
+      "salience": 0.445,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8249,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Viandes et bovins dédiés à l’abattage : Les importations maintenues",
+          "url": "https://elwatan.dz/viandes-et-bovins-dedies-a-labattage-les-importations-maintenues/",
+          "lang": "fr",
+          "published_at": "2026-10-31T09:08:49+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-087",
       "headline_en": "Algeria establishes a working group to expand the use of treated water in agriculture and industry",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -1656,11 +1994,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-10-30T08:16:48+00:00",
-      "salience": 0.4588,
+      "salience": 0.4585,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2941,
+        "recency": 0.2927,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1683,81 +2021,7 @@
       "posts": []
     },
     {
-      "id": "al-20261031-017",
-      "headline_en": "Relizane: CNAS participates in the campaign against cancer",
-      "summary_en": "",
-      "topic": "health",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-10-31T09:03:41+00:00",
-      "salience": 0.4452,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.8259,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "El Watan",
-          "newsroom": "elwatan",
-          "alignment": "independent",
-          "title": "Relizane : La CNAS s’implique dans la campagne de lutte contre le cancer",
-          "url": "https://elwatan.dz/relizane-la-cnas-simplique-dans-la-campagne-de-lutte-contre-le-cancer/",
-          "lang": "fr",
-          "published_at": "2026-10-31T09:03:41+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20261031-029",
-      "headline_en": "Western Sahara: towards the abstention of Russia, China and Pakistan?",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-10-30T06:55:53+00:00",
-      "salience": 0.4556,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.278,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/10/IMG_1789.jpeg",
-      "articles": [
-        {
-          "source_name": "TSA Algérie",
-          "newsroom": "tsa",
-          "alignment": "independent",
-          "title": "Sahara occidental : Vers l’abstention de la Russie, de la Chine et du Pakistan ?",
-          "url": "https://www.tsa-algerie.com/sahara-occidental-vers-labstention-de-la-russie-de-la-chine-et-du-pakistan/",
-          "lang": "fr",
-          "published_at": "2026-10-30T06:55:53+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20261031-027",
+      "id": "al-20261031-032",
       "headline_en": "Western Sahara: at the Russia-Africa summit, Tebboune reiterates the demand for self-determination",
       "summary_en": "",
       "topic": "politics",
@@ -1767,11 +2031,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-10-30T08:51:00+00:00",
-      "salience": 0.4602,
+      "salience": 0.4599,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3012,
+        "recency": 0.2997,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1794,7 +2058,155 @@
       "posts": []
     },
     {
-      "id": "al-20261031-032",
+      "id": "al-20261031-034",
+      "headline_en": "Western Sahara: towards the abstention of Russia, China and Pakistan?",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-10-30T06:55:53+00:00",
+      "salience": 0.4553,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2767,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/10/IMG_1789.jpeg",
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "Sahara occidental : Vers l’abstention de la Russie, de la Chine et du Pakistan ?",
+          "url": "https://www.tsa-algerie.com/sahara-occidental-vers-labstention-de-la-russie-de-la-chine-et-du-pakistan/",
+          "lang": "fr",
+          "published_at": "2026-10-30T06:55:53+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-023",
+      "headline_en": "Relizane: CNAS participates in the campaign against cancer",
+      "summary_en": "",
+      "topic": "health",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-31T09:03:41+00:00",
+      "salience": 0.4444,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8219,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "El Watan",
+          "newsroom": "elwatan",
+          "alignment": "independent",
+          "title": "Relizane : La CNAS s’implique dans la campagne de lutte contre le cancer",
+          "url": "https://elwatan.dz/relizane-la-cnas-simplique-dans-la-campagne-de-lutte-contre-le-cancer/",
+          "lang": "fr",
+          "published_at": "2026-10-31T09:03:41+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-092",
+      "headline_en": "Ben Jaafar: Self-determination remains a key reference for resolving the Western Sahara dispute",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-31T08:29:25+00:00",
+      "salience": 0.4405,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8026,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "بن جامع: تقرير المصير يظل مرجعا أساسيا لتسوية النزاع في الصحراء الغربية",
+          "url": "https://www.horizons.dz/language/ar/2026/10/%d8%a8%d9%86-%d8%ac%d8%a7%d9%85%d8%b9-%d8%aa%d9%82%d8%b1%d9%8a%d8%b1-%d8%a7%d9%84%d9%85%d8%b5%d9%8a%d8%b1-%d9%8a%d8%b8%d9%84-%d9%85%d8%b1%d8%ac%d8%b9%d8%a7-%d8%a3%d8%b3%d8%a7%d8%b3%d9%8a%d8%a7-%d9%84/",
+          "lang": "ar",
+          "published_at": "2026-10-31T08:29:25+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-077",
+      "headline_en": "An Algerian judge at the Arab League Administrative Court",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-31T07:30:13+00:00",
+      "salience": 0.4341,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7703,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/10/قاض-جزائري.png",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "قاضٍ جزائري بالمحكمة الإدارية للجامعة العربية",
+          "url": "https://www.echoroukonline.com/%d9%82%d8%a7%d8%b6%d9%8d-%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1%d9%8a-%d8%a8%d8%a7%d9%84%d9%85%d8%ad%d9%83%d9%85%d8%a9-%d8%a7%d9%84%d8%a5%d8%af%d8%a7%d8%b1%d9%8a%d8%a9-%d9%84%d9%84%d8%ac%d8%a7%d9%85%d8%b9",
+          "lang": "ar",
+          "published_at": "2026-10-31T07:30:13+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-060",
       "headline_en": "Attaf receives letters of credence from the new ambassador of the Kingdom of the Netherlands",
       "summary_en": "",
       "topic": "politics",
@@ -1804,11 +2216,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-31T00:52:24+00:00",
-      "salience": 0.3974,
+      "salience": 0.3969,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5872,
+        "recency": 0.5843,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -1831,82 +2243,8 @@
       "posts": []
     },
     {
-      "id": "al-20261031-055",
-      "headline_en": "Consumer protection considers digitizing regulation as a contribution to controlling the market",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-10-30T19:24:20+00:00",
-      "salience": 0.3735,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4676,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/10/حماية-المستهلك-تعتبِر-رقمنة-الرقابة-مساهمةً-في-ضبط-السوق.png",
-      "articles": [
-        {
-          "source_name": "Echorouk",
-          "newsroom": "echorouk",
-          "alignment": "independent",
-          "title": "حماية المستهلك تعتبِر رقمنة الرقابة مساهمةً في ضبط السوق",
-          "url": "https://www.echoroukonline.com/%d8%ad%d9%85%d8%a7%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d9%87%d9%84%d9%83-%d8%aa%d8%b9%d8%aa%d8%a8%d9%90%d8%b1-%d8%b1%d9%82%d9%85%d9%86%d8%a9-%d8%a7%d9%84%d8%b1%d9%82%d8%a7%d8%a8%d8%a9-%d9%85",
-          "lang": "ar",
-          "published_at": "2026-10-30T19:24:20+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20261031-025",
-      "headline_en": "Nour. Noureddine Melikechi at SILA 2026: the untold story of the Algerian physicist at NASA",
-      "summary_en": "",
-      "topic": "science and technology",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-10-30T18:10:59+00:00",
-      "salience": 0.3689,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4443,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "TSA Algérie",
-          "newsroom": "tsa",
-          "alignment": "independent",
-          "title": "« Nour. Noureddine Melikechi » au SILA 2026 : le récit inédit du physicien algérien de la Nasa",
-          "url": "https://www.tsa-algerie.com/nour-noureddine-melikechi-au-sila-2026-le-recit-inedit-du-physicien-algerien-de-la-nasa/",
-          "lang": "fr",
-          "published_at": "2026-10-30T18:10:59+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "al-20261031-037",
-      "headline_en": "Prevention and fight against corruption: Ministry of Sports organizes a training day",
+      "id": "al-20261031-043",
+      "headline_en": "Torture centers in Bejaia",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "relevant",
@@ -1914,12 +2252,12 @@
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-10-30T21:57:44+00:00",
-      "salience": 0.384,
+      "first_published": "2026-10-31T00:35:49+00:00",
+      "salience": 0.3955,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5201,
+        "recency": 0.5777,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -1929,34 +2267,293 @@
       "image_url": null,
       "articles": [
         {
-          "source_name": "El Moudjahid",
-          "newsroom": "elmoudjahid",
+          "source_name": "Horizons",
+          "newsroom": "horizons",
           "alignment": "state",
-          "title": "Prévention et lutte contre la corruption : Le ministère des Sports organise une journée de formation",
-          "url": "https://www.elmoudjahid.dz/fr/info-en-continu/prevention-et-lutte-contre-la-corruption-le-ministere-des-sports-organise-une-journee-de-formation-33513",
+          "title": "Les sinistres centres de torture à Bejaïa",
+          "url": "https://www.horizons.dz/2026/10/les-sinistres-centres-de-torture-a-bejaia/",
           "lang": "fr",
-          "published_at": "2026-10-30T21:57:44+00:00",
+          "published_at": "2026-10-31T00:35:49+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20261031-008",
+      "id": "al-20261031-044",
+      "headline_en": "Coudiat Prison: When the walls of Constantine tell history",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-31T00:25:39+00:00",
+      "salience": 0.3947,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.5736,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Prison du Coudiat: Quand les murs de Constantine racontent l’Histoire",
+          "url": "https://www.horizons.dz/2026/10/prison-du-coudiat-quand-les-murs-de-constantine-racontent-lhistoire/",
+          "lang": "fr",
+          "published_at": "2026-10-31T00:25:39+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-046",
+      "headline_en": "Prolongation of popular resistance",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-30T23:44:26+00:00",
+      "salience": 0.3915,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.5574,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Prolongement des résistances populaires",
+          "url": "https://www.horizons.dz/2026/10/prolongement-des-resistances-populaires/",
+          "lang": "fr",
+          "published_at": "2026-10-30T23:44:26+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-047",
+      "headline_en": "Precursors of the Revolution: History accelerated",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-30T23:14:37+00:00",
+      "salience": 0.3892,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.546,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Prémices de la Révolution: L’Histoire s’était accélérée",
+          "url": "https://www.horizons.dz/2026/10/premices-de-la-revolution-lhistoire-setait-acceleree/",
+          "lang": "fr",
+          "published_at": "2026-10-30T23:14:37+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-048",
+      "headline_en": "Armed struggle: The night that upset the colonial order",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-30T22:56:19+00:00",
+      "salience": 0.3878,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.5391,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Déclenchement de la lutte armée: La nuit qui bouscula l’ordre colonial",
+          "url": "https://www.horizons.dz/2026/10/declenchement-de-la-lutte-armee-la-nuit-qui-bouscula-lordre-colonial/",
+          "lang": "fr",
+          "published_at": "2026-10-30T22:56:19+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-049",
+      "headline_en": "The 6 historical leaders: The triggers of the Revolution",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-30T22:42:41+00:00",
+      "salience": 0.3868,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.534,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Les 6 chefs Historiques: Les déclencheurs de la Révolution",
+          "url": "https://www.horizons.dz/2026/10/les-6-chefs-historiques-les-declencheurs-de-la-revolution/",
+          "lang": "fr",
+          "published_at": "2026-10-30T22:42:41+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-052",
+      "headline_en": "November 1, 1954: The foundation of all constructions",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-30T20:26:53+00:00",
+      "salience": 0.3772,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4859,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "1e novembre 1954: Le socle de toutes les constructions",
+          "url": "https://www.horizons.dz/2026/10/1e-novembre-1954-le-socle-de-toutes-les-constructions/",
+          "lang": "fr",
+          "published_at": "2026-10-30T20:26:53+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-053",
+      "headline_en": "Commemoration of November 1st: Launch of the youth gathering",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-30T20:18:36+00:00",
+      "salience": 0.3766,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4832,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Commémoration du 1er Novembre: Lancement du rassemblement de la jeunesse",
+          "url": "https://www.horizons.dz/2026/10/commemoration-du-1er-novembre-lancement-du-rassemblement-de-la-jeunesse/",
+          "lang": "fr",
+          "published_at": "2026-10-30T20:18:36+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-009",
       "headline_en": "Security and technical mobilization to secure a mosque in Constantine",
       "summary_en": "",
-      "topic": "crime, law and justice",
+      "topic": "politics",
       "beat_relevance": "relevant",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-30T19:32:00+00:00",
-      "salience": 0.374,
+      "salience": 0.3736,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4701,
+        "recency": 0.4678,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -1979,7 +2576,81 @@
       "posts": []
     },
     {
-      "id": "al-20261031-057",
+      "id": "al-20261031-079",
+      "headline_en": "Consumer protection considers digitizing regulation as a contribution to controlling the market",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-30T19:24:20+00:00",
+      "salience": 0.3731,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4653,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://www.echoroukonline.com/wp-content/uploads/2026/10/حماية-المستهلك-تعتبِر-رقمنة-الرقابة-مساهمةً-في-ضبط-السوق.png",
+      "articles": [
+        {
+          "source_name": "Echorouk",
+          "newsroom": "echorouk",
+          "alignment": "independent",
+          "title": "حماية المستهلك تعتبِر رقمنة الرقابة مساهمةً في ضبط السوق",
+          "url": "https://www.echoroukonline.com/%d8%ad%d9%85%d8%a7%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d9%87%d9%84%d9%83-%d8%aa%d8%b9%d8%aa%d8%a8%d9%90%d8%b1-%d8%b1%d9%82%d9%85%d9%86%d8%a9-%d8%a7%d9%84%d8%b1%d9%82%d8%a7%d8%a8%d8%a9-%d9%85",
+          "lang": "ar",
+          "published_at": "2026-10-30T19:24:20+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-054",
+      "headline_en": "Post-independence social policy: A promise fulfilled",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-30T19:12:54+00:00",
+      "salience": 0.3723,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4616,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Politique sociale post-indépendance: Une promesse honorée",
+          "url": "https://www.horizons.dz/2026/10/politique-sociale-post-independance-une-promesse-honoree/",
+          "lang": "fr",
+          "published_at": "2026-10-30T19:12:54+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-081",
       "headline_en": "Opening of Baraki market in the capital postponed after a year of its inauguration",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -1989,11 +2660,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-30T18:11:19+00:00",
-      "salience": 0.3689,
+      "salience": 0.3685,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4444,
+        "recency": 0.4423,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2016,7 +2687,44 @@
       "posts": []
     },
     {
-      "id": "al-20261031-060",
+      "id": "al-20261031-030",
+      "headline_en": "Nour. Noureddine Melikechi at SILA 2026: the untold story of the Algerian physicist at NASA",
+      "summary_en": "",
+      "topic": "science and technology",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-30T18:10:59+00:00",
+      "salience": 0.3684,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4422,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "TSA Algérie",
+          "newsroom": "tsa",
+          "alignment": "independent",
+          "title": "« Nour. Noureddine Melikechi » au SILA 2026 : le récit inédit du physicien algérien de la Nasa",
+          "url": "https://www.tsa-algerie.com/nour-noureddine-melikechi-au-sila-2026-le-recit-inedit-du-physicien-algerien-de-la-nasa/",
+          "lang": "fr",
+          "published_at": "2026-10-30T18:10:59+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-084",
       "headline_en": "The Algerian University and the building of scientific sovereignty",
       "summary_en": "",
       "topic": "education",
@@ -2026,11 +2734,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-30T16:06:13+00:00",
-      "salience": 0.3615,
+      "salience": 0.3611,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4075,
+        "recency": 0.4055,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2053,7 +2761,118 @@
       "posts": []
     },
     {
-      "id": "al-20261031-031",
+      "id": "al-20261031-012",
+      "headline_en": "Minister of Health meets with independent medical biologists' union",
+      "summary_en": "",
+      "topic": "health",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-30T16:04:14+00:00",
+      "salience": 0.361,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4049,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Le ministre reçoit le Syndicat autonome des biologistes",
+          "url": "https://www.horizons.dz/2026/10/le-ministre-recoit-le-syndicat-autonome-des-biologistes/",
+          "lang": "fr",
+          "published_at": "2026-10-30T16:04:14+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-093",
+      "headline_en": "By decree of the President of the Republic, creation of the International Philharmonic Orchestra of Algeria",
+      "summary_en": "",
+      "topic": "arts, culture, entertainment and media",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-30T15:28:34+00:00",
+      "salience": 0.359,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.395,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "بقرار من رئيس الجمهورية إنشاء الاوركسترا الفيلهارمونية الدولية للجزائر",
+          "url": "https://www.horizons.dz/language/ar/2026/10/%d8%a8%d9%82%d8%b1%d8%a7%d8%b1-%d9%85%d9%86-%d8%b1%d8%a6%d9%8a%d8%b3-%d8%a7%d9%84%d8%ac%d9%85%d9%87%d9%88%d8%b1%d9%8a%d8%a9-%d8%a5%d9%86%d8%b4%d8%a7%d8%a1-%d8%a7%d9%84%d8%a7%d9%88%d8%b1%d9%83%d8%b3/",
+          "lang": "ar",
+          "published_at": "2026-10-30T15:28:34+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-057",
+      "headline_en": "53,000 doses of flu vaccine in Tizi Ouzou",
+      "summary_en": "",
+      "topic": "health",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-10-30T13:34:42+00:00",
+      "salience": 0.353,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.365,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "53.000 doses de vaccin antigrippal à Tizi Ouzou",
+          "url": "https://www.horizons.dz/2026/10/53-000-doses-de-vaccin-antigrippal-a-tizi-ouzou/",
+          "lang": "fr",
+          "published_at": "2026-10-30T13:34:42+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-036",
       "headline_en": "CAGEX and BEA sign an insurance contract relating to factoring operations",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2063,11 +2882,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-10-30T11:05:06+00:00",
-      "salience": 0.3461,
+      "salience": 0.3458,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3306,
+        "recency": 0.329,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2090,7 +2909,44 @@
       "posts": []
     },
     {
-      "id": "al-20261031-028",
+      "id": "al-20261031-059",
+      "headline_en": "Health Minister Meets Midwives’ Union to Discuss Professional Concerns",
+      "summary_en": "",
+      "topic": "health",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-10-30T09:54:33+00:00",
+      "salience": 0.3426,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3132,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Health Minister Meets Midwives’ Union to Discuss Professional Concerns",
+          "url": "https://www.horizons.dz/language/en/2026/10/health-minister-meets-midwives-union-to-discuss-professional-concerns/",
+          "lang": "fr",
+          "published_at": "2026-10-30T09:54:33+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-033",
       "headline_en": "Geely Coolray, the new Chinese star on Algerian roads, sparks controversy",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2100,11 +2956,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-10-30T07:50:14+00:00",
-      "salience": 0.3377,
+      "salience": 0.3375,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2887,
+        "recency": 0.2873,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2127,7 +2983,44 @@
       "posts": []
     },
     {
-      "id": "al-20261031-049",
+      "id": "al-20261031-038",
+      "headline_en": "Schoolchildren snacks: Fruit bags at 100 DA",
+      "summary_en": "",
+      "topic": "education",
+      "beat_relevance": "marginal",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-31T13:10:24+00:00",
+      "salience": 0.3351,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9755,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Goûter des écoliers: Des sachets de fruits à 100 DA",
+          "url": "https://www.horizons.dz/2026/10/gouter-des-ecoliers-des-sachets-de-fruits-a-100-da/",
+          "lang": "fr",
+          "published_at": "2026-10-31T13:10:24+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-076",
       "headline_en": "Sidi Bel Abbes: 12 injured in bus veering off and crashing into a wall",
       "summary_en": "",
       "topic": "society",
@@ -2137,11 +3030,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-31T12:24:11+00:00",
-      "salience": 0.3299,
+      "salience": 0.3289,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9493,
+        "recency": 0.9447,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2164,7 +3057,7 @@
       "posts": []
     },
     {
-      "id": "al-20261031-013",
+      "id": "al-20261031-018",
       "headline_en": "Road accidents: 3 deaths and 259 injured in 24 hours",
       "summary_en": "",
       "topic": "society",
@@ -2174,11 +3067,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-31T04:21:10+00:00",
-      "salience": 0.3219,
+      "salience": 0.321,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9094,
+        "recency": 0.905,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2211,7 +3104,7 @@
       "posts": []
     },
     {
-      "id": "al-20261031-016",
+      "id": "al-20261031-022",
       "headline_en": "Presentation of several new publications: The Amazigh book in SILA",
       "summary_en": "",
       "topic": "education",
@@ -2221,11 +3114,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-31T09:10:29+00:00",
-      "salience": 0.306,
+      "salience": 0.3052,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8299,
+        "recency": 0.8258,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2248,7 +3141,7 @@
       "posts": []
     },
     {
-      "id": "al-20261031-019",
+      "id": "al-20261031-025",
       "headline_en": "FAF Board meeting: CNCG organizes a series of meetings with clubs",
       "summary_en": "",
       "topic": "sport",
@@ -2258,11 +3151,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-31T09:00:00+00:00",
-      "salience": 0.3048,
+      "salience": 0.304,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8238,
+        "recency": 0.8198,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2285,7 +3178,7 @@
       "posts": []
     },
     {
-      "id": "al-20261031-033",
+      "id": "al-20261031-061",
       "headline_en": "El Moudjahid Memory Forum: Conference on the student movement and diplomacy",
       "summary_en": "",
       "topic": "education",
@@ -2295,11 +3188,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-31T07:31:45+00:00",
-      "salience": 0.295,
+      "salience": 0.2942,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7749,
+        "recency": 0.7711,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2322,7 +3215,44 @@
       "posts": []
     },
     {
-      "id": "al-20261031-040",
+      "id": "al-20261031-042",
+      "headline_en": "Ighil Imoula, a land steeped in history",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "marginal",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-31T00:48:00+00:00",
+      "salience": 0.2565,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.5826,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Ighil Imoula, une terre chargée d’Histoire",
+          "url": "https://www.horizons.dz/2026/10/ighil-imoula-une-terre-chargee-dhistoire/",
+          "lang": "fr",
+          "published_at": "2026-10-31T00:48:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-067",
       "headline_en": "Constantine: Start of the 5th International Agriculture Fair",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2332,11 +3262,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-31T00:32:14+00:00",
-      "salience": 0.2558,
+      "salience": 0.2552,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.579,
+        "recency": 0.5762,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2359,7 +3289,81 @@
       "posts": []
     },
     {
-      "id": "al-20261031-058",
+      "id": "al-20261031-045",
+      "headline_en": "The struggle of yesterday, the compass of today",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "marginal",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-31T00:11:30+00:00",
+      "salience": 0.2536,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.568,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Le combat d’hier, la boussole d’aujourd’hui",
+          "url": "https://www.horizons.dz/2026/10/le-combat-dhier-la-boussole-daujourdhui/",
+          "lang": "fr",
+          "published_at": "2026-10-31T00:11:30+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-050",
+      "headline_en": "Preserve the achievements",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "marginal",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-10-30T21:47:47+00:00",
+      "salience": 0.2428,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.514,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Préserver les acquis",
+          "url": "https://www.horizons.dz/2026/10/preserver-les-acquis/",
+          "lang": "fr",
+          "published_at": "2026-10-30T21:47:47+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-082",
       "headline_en": "The entity",
       "summary_en": "",
       "topic": "arts, culture, entertainment and media",
@@ -2369,11 +3373,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-30T17:52:42+00:00",
-      "salience": 0.2277,
+      "salience": 0.2273,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4387,
+        "recency": 0.4366,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2396,7 +3400,7 @@
       "posts": []
     },
     {
-      "id": "al-20261031-059",
+      "id": "al-20261031-083",
       "headline_en": "New award for «Al-Shorouq» in the first edition of the «Front for National Liberation» film contest",
       "summary_en": "",
       "topic": "arts, culture, entertainment and media",
@@ -2406,11 +3410,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-10-30T17:01:31+00:00",
-      "salience": 0.2247,
+      "salience": 0.2243,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4234,
+        "recency": 0.4214,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -2433,7 +3437,81 @@
       "posts": []
     },
     {
-      "id": "al-20261031-021",
+      "id": "al-20261031-058",
+      "headline_en": "In the trash bins, treasure hunters scavenge for goods",
+      "summary_en": "",
+      "topic": "society",
+      "beat_relevance": "marginal",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-10-30T13:07:30+00:00",
+      "salience": 0.2116,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3582,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Dans les bacs à ordures, la chasse aux trésors des récupérateurs",
+          "url": "https://www.horizons.dz/2026/10/dans-les-bacs-a-ordures-la-chasse-aux-tresors-des-recuperateurs/",
+          "lang": "fr",
+          "published_at": "2026-10-30T13:07:30+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-040",
+      "headline_en": "The Polisario Front maintains its positions",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "off_beat",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": true,
+      "day_n": 1,
+      "first_published": "2026-10-31T12:07:14+00:00",
+      "salience": 0.1867,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9337,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Le Front Polisario maintient ses positions",
+          "url": "https://www.horizons.dz/2026/10/horizons-dz-monde-le-front-polisario-maintient-ses-positions/",
+          "lang": "fr",
+          "published_at": "2026-10-31T12:07:14+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-027",
       "headline_en": "Security Council: behind the support for the US text, deep reservations about the Moroccan position",
       "summary_en": "",
       "topic": "politics",
@@ -2443,11 +3521,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-10-31T11:17:29+00:00",
-      "salience": 0.1813,
+      "salience": 0.1804,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9064,
+        "recency": 0.902,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2470,7 +3548,7 @@
       "posts": []
     },
     {
-      "id": "al-20261031-041",
+      "id": "al-20261031-068",
       "headline_en": "UN: Housing, an essential lever for promoting sustainable development",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2480,11 +3558,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-10-31T09:12:07+00:00",
-      "salience": 0.1662,
+      "salience": 0.1654,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8308,
+        "recency": 0.8268,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2507,7 +3585,7 @@
       "posts": []
     },
     {
-      "id": "al-20261031-020",
+      "id": "al-20261031-026",
       "headline_en": "Middle East crisis: Fourth monthly rise for oil",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2517,11 +3595,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-10-31T09:10:29+00:00",
-      "salience": 0.166,
+      "salience": 0.1652,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8299,
+        "recency": 0.8258,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2544,7 +3622,7 @@
       "posts": []
     },
     {
-      "id": "al-20261031-030",
+      "id": "al-20261031-035",
       "headline_en": "Chaotic West or the salary of 'its' violence",
       "summary_en": "",
       "topic": "politics",
@@ -2554,11 +3632,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-10-31T08:00:00+00:00",
-      "salience": 0.158,
+      "salience": 0.1573,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7902,
+        "recency": 0.7864,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2581,7 +3659,7 @@
       "posts": []
     },
     {
-      "id": "al-20261031-022",
+      "id": "al-20261031-028",
       "headline_en": "Western Sahara: Rabat declares the end of the UN dossier, without being able to remove the UN",
       "summary_en": "",
       "topic": "politics",
@@ -2591,11 +3669,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-10-31T07:30:38+00:00",
-      "salience": 0.1549,
+      "salience": 0.1541,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7743,
+        "recency": 0.7705,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2618,7 +3696,7 @@
       "posts": []
     },
     {
-      "id": "al-20261031-023",
+      "id": "al-20261031-029",
       "headline_en": "Residence titles in France: what is changing for foreign workers",
       "summary_en": "",
       "topic": "politics",
@@ -2628,11 +3706,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-10-31T06:55:14+00:00",
-      "salience": 0.1511,
+      "salience": 0.1504,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7555,
+        "recency": 0.7518,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2655,7 +3733,7 @@
       "posts": []
     },
     {
-      "id": "al-20261031-039",
+      "id": "al-20261031-066",
       "headline_en": "Western Sahara: The hidden face of 'occupation tourism' in Dakhla",
       "summary_en": "",
       "topic": "politics",
@@ -2665,11 +3743,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-10-31T02:54:47+00:00",
-      "salience": 0.1279,
+      "salience": 0.1272,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6393,
+        "recency": 0.6362,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2692,7 +3770,7 @@
       "posts": []
     },
     {
-      "id": "al-20261031-038",
+      "id": "al-20261031-065",
       "headline_en": "Fair representation on the Security Council: AU reiterates Africa's common claim",
       "summary_en": "",
       "topic": "politics",
@@ -2702,11 +3780,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-10-31T00:28:12+00:00",
-      "salience": 0.1155,
+      "salience": 0.1149,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5774,
+        "recency": 0.5746,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2729,7 +3807,7 @@
       "posts": []
     },
     {
-      "id": "al-20261031-043",
+      "id": "al-20261031-071",
       "headline_en": "Closure of the 3rd Russia-Africa Summit Thursday in Moscow: An action plan to deepen the partnership",
       "summary_en": "",
       "topic": "politics",
@@ -2739,11 +3817,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-10-31T00:28:15+00:00",
-      "salience": 0.1155,
+      "salience": 0.1149,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5774,
+        "recency": 0.5746,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2766,8 +3844,8 @@
       "posts": []
     },
     {
-      "id": "al-20261031-024",
-      "headline_en": "Western Sahara: hours before the vote, Russia presents a competing proposal against Washington",
+      "id": "al-20261031-070",
+      "headline_en": "National Day of the Palestinian Woman: 12,500 women martyred",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "off_beat",
@@ -2775,35 +3853,35 @@
       "corroboration_only": false,
       "excluded": true,
       "day_n": 1,
-      "first_published": "2026-10-30T19:29:06+00:00",
-      "salience": 0.0938,
+      "first_published": "2026-10-30T20:57:33+00:00",
+      "salience": 0.0993,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4691,
+        "recency": 0.4964,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
       "alignments": [
-        "independent"
+        "state"
       ],
-      "image_url": "https://www.tsa-algerie.com/wp-content/uploads/2026/10/IMG_2537-3.png",
+      "image_url": null,
       "articles": [
         {
-          "source_name": "TSA Algérie",
-          "newsroom": "tsa",
-          "alignment": "independent",
-          "title": "Sahara occidental : à quelques heures du vote, la Russie présente un projet concurrent face à Washington",
-          "url": "https://www.tsa-algerie.com/sahara-occidental-a-quelques-heures-du-vote-la-russie-presente-un-projet-concurrent-face-a-washington/",
+          "source_name": "El Moudjahid",
+          "newsroom": "elmoudjahid",
+          "alignment": "state",
+          "title": "Journée nationale de la femme palestinienne : 12 500 femmes tombées en martyres",
+          "url": "https://www.elmoudjahid.dz/fr/monde/journee-nationale-de-la-femme-palestinienne-12-500-femmes-tombees-en-martyres-261044",
           "lang": "fr",
-          "published_at": "2026-10-30T19:29:06+00:00",
+          "published_at": "2026-10-30T20:57:33+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "al-20261031-015",
+      "id": "al-20261031-021",
       "headline_en": "In the face of major crisis risks: why several countries are calling to build emergency reserves",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2813,11 +3891,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-10-30T17:45:12+00:00",
-      "salience": 0.0873,
+      "salience": 0.0869,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4365,
+        "recency": 0.4343,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2840,7 +3918,7 @@
       "posts": []
     },
     {
-      "id": "al-20261031-061",
+      "id": "al-20261031-085",
       "headline_en": "Islamists in Marrakech and the Algeria issue",
       "summary_en": "",
       "topic": "politics",
@@ -2850,11 +3928,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-10-30T15:53:31+00:00",
-      "salience": 0.0808,
+      "salience": 0.0804,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4039,
+        "recency": 0.4019,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2877,7 +3955,7 @@
       "posts": []
     },
     {
-      "id": "al-20261031-045",
+      "id": "al-20261031-072",
       "headline_en": "Israeli elections: the Palestinian vote faces Netanyahu's suffocation",
       "summary_en": "",
       "topic": "politics",
@@ -2887,11 +3965,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-10-30T15:19:07+00:00",
-      "salience": 0.0789,
+      "salience": 0.0785,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3944,
+        "recency": 0.3924,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2914,7 +3992,81 @@
       "posts": []
     },
     {
-      "id": "al-20261031-062",
+      "id": "al-20261031-055",
+      "headline_en": "Brent above $117",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "off_beat",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": true,
+      "day_n": 1,
+      "first_published": "2026-10-30T14:05:24+00:00",
+      "salience": 0.0746,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3729,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Le Brent à plus de 117 dollars",
+          "url": "https://www.horizons.dz/2026/10/le-brent-a-plus-de-117-dollars/",
+          "lang": "fr",
+          "published_at": "2026-10-30T14:05:24+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-056",
+      "headline_en": "Sahrawi refugee camps rally for self-determination ahead of UN vote",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "off_beat",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": true,
+      "day_n": 1,
+      "first_published": "2026-10-30T13:50:00+00:00",
+      "salience": 0.0738,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3689,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Horizons",
+          "newsroom": "horizons",
+          "alignment": "state",
+          "title": "Sahrawi refugee camps rally for self-determination ahead of un vote",
+          "url": "https://www.horizons.dz/language/en/2026/10/sahrawi-refugee-camps-rally-for-self-determination-ahead-of-un-vote/",
+          "lang": "fr",
+          "published_at": "2026-10-30T13:50:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "al-20261031-086",
       "headline_en": "Oil rises and gold falls amid rising tensions and inflation fears",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2924,11 +4076,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-10-30T11:05:26+00:00",
-      "salience": 0.0661,
+      "salience": 0.0658,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3307,
+        "recency": 0.329,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -2967,7 +4119,7 @@
         "likes": 5,
         "reposts": 0,
         "replies": 2,
-        "views": 1884
+        "views": 1888
       },
       "thread_parts": 1,
       "parts": [],
