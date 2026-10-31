@@ -377,6 +377,27 @@ def fetch_rss(source, window_hours):
 
 _WP_FIELDS = "date_gmt,link,title,excerpt,categories,yoast_head_json"
 _wp_category_cache: dict[str, dict[int, str]] = {}
+READER_TIMEOUT = 40
+
+
+def _wp_bytes(source: dict, url: str) -> bytes | None:
+    """A WordPress API response, through the source's `reader` if it has one.
+
+    Horizons resets connections from data-centre networks: GitHub's runners,
+    and Vercel's US, Paris and edge functions when a relay was tried on
+    2026-10-31. The Jina reader (r.jina.ai, no key needed) reaches it and hands
+    back the API's JSON unchanged.
+    """
+    reader = source.get("reader")
+    if not reader:
+        return _get_bytes(source, url)
+    try:
+        r = _SESSION.get(reader + url, timeout=READER_TIMEOUT,
+                         headers={**HEADERS, "X-Return-Format": "text", "X-No-Cache": "true"})
+        r.raise_for_status()
+        return r.content
+    except Exception:  # noqa: BLE001 - reported by _diagnose when nothing comes back
+        return None
 
 
 def _wp_categories(base: str, source: dict | None = None) -> dict[int, str]:
@@ -390,7 +411,7 @@ def _wp_categories(base: str, source: dict | None = None) -> dict[int, str]:
     if base in _wp_category_cache:
         return _wp_category_cache[base]
     mapping: dict[int, str] = {}
-    raw = _get_bytes(source or {}, f"{base}/wp-json/wp/v2/categories?per_page=100&_fields=id,name")
+    raw = _wp_bytes(source or {}, f"{base}/wp-json/wp/v2/categories?per_page=100&_fields=id,name")
     if raw is not None:
         try:
             for row in json.loads(raw):
@@ -431,9 +452,9 @@ def fetch_wordpress_api(source, window_hours):
             f"{base}/wp-json/wp/v2/posts?per_page={per_page}"
             f"{paging}&_fields={_WP_FIELDS}"
         )
-        # _get_bytes, not _get: a `browser: true` source gets a Chromium retry
-        # when the API answers a scripted client with a block or a challenge.
-        raw = _get_bytes(source, url)
+        # Not _get: a `browser: true` source gets a Chromium retry when the API
+        # answers a scripted client with a block or a challenge.
+        raw = _wp_bytes(source, url)
         if raw is None:
             break
         try:
@@ -627,6 +648,8 @@ def fetch_gnews(source, window_hours):
         publisher = (e.get("source") or {}).get("title")
         if publisher and title.endswith(f" - {publisher}"):
             title = title[: -len(publisher) - 3]
+        if source.get("title_strip"):
+            title = re.sub(source["title_strip"], "", title).strip()
         out.append(
             {
                 "url": e.get("link"),
@@ -817,7 +840,7 @@ def _diagnose(source: dict) -> str:
     # Probe the endpoint the adapter actually calls, not the site root - the
     # whole point is to learn what the runner sees.
     if source["method"] == "wordpress_api":
-        url = f"{url.rstrip('/')}/wp-json/wp/v2/posts?per_page=1&_fields=link"
+        url = f"{source.get('reader', '')}{url.rstrip('/')}/wp-json/wp/v2/posts?per_page=1&_fields=link"
     try:
         r = _SESSION.get(url, headers=HEADERS, timeout=TIMEOUT)
     except Exception as exc:  # noqa: BLE001 - this IS the diagnostic

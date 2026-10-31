@@ -49,6 +49,11 @@ research:
     section: algerie
     days: 15
 
+# El Moudjahid's section pages reach Google News like articles.
+title_filters:
+  index_page:
+    - 'Toute l.actualité'
+
 # Same design as morocco.yml: relevance is handled at INTAKE wherever the outlet
 # exposes structure, never by filtering text afterwards.
 #
@@ -243,14 +248,14 @@ sources:
     name: Horizons
     method: wordpress_api
     url: https://www.horizons.dz
-    # 2026-09-24 audit: the API times out from a runner (0 items), Chromium
-    # included, and so do the article pages. Google News carries ~90 in 48h,
-    # title-only; the section list below then applies to the resolved URLs
-    # (fetch.late_section_gate).
-    fallback_method: gnews
-    query: site:horizons.dz
-    hl: fr
-    gl: DZ
+    # Reachable only through the reader: the site resets connections from
+    # GitHub's runners and from Vercel (tested 2026-10-31), and so do its
+    # article pages. NO Google News fallback, on purpose: Google dates Horizons
+    # by re-crawl, and on 31/10 that put 70 of 75 old articles on the page, 12
+    # of the top 14 stories among them. If the reader fails the outlet reads as
+    # failed, the alert says so, and no old news goes out.
+    reader: https://r.jina.ai/
+    enrich: resolve_only
     # >100 items inside 48h, and section filtering runs AFTER the fetch - so a
     # cap here silently discards relevant older articles to make room for sport
     # and culture that are then thrown away. Raised so the 48h window, not the
@@ -288,6 +293,23 @@ sources:
       protect: [nation, économie, economie, société, societe, monde, santé,
                 "législatives 2026", dossiers,
                 الوطن, اقتصاد, المجتمع, العالم, صحة, "تشريعيات 2026"]
+
+  # El Moudjahid, public daily, the reader's request (2026-10-31). Cloudflare
+  # challenges every path, robots.txt included, so Google News is the only
+  # route: title-only, about 50 items in 36 h, mostly French. Unlike Horizons
+  # its Google dates are honest: Tonio opened three articles of the night's
+  # batch and all three matched.
+  - id: elmoudjahid
+    name: El Moudjahid
+    method: gnews
+    url: https://www.elmoudjahid.dz
+    query: site:elmoudjahid.dz
+    hl: fr
+    gl: DZ
+    lang: fr
+    alignment: state
+    # Google files some titles as "... - Actualité - El Moudjahid".
+    title_strip: '\s+-\s+Actualité\s*$'
 
   # Le Matin d'Algérie. The only critical outlet in the file. Radio M closed and
   # nothing replaced it, so every Algerian source here reads as neutral or
