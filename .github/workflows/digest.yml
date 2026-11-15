@@ -156,8 +156,9 @@ jobs:
           # glosses, attach scores. Artifact only, never published.
           DIGEST_X_TRACE: pipeline/out/x-trace-${{ matrix.country }}.json
           AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
-          # Jev straight from TypeSafe while Vercel's gateway throttles the
-          # account (junkgate.py, DIRECT ROUTE). Absent, Jev goes via the gateway.
+          # Which route Jev takes (junkgate.py, DIRECT ROUTE): repo variable
+          # DIGEST_JEV_ROUTE = "vercel" (default, unset) or "typesafe".
+          DIGEST_JEV_ROUTE: ${{ vars.DIGEST_JEV_ROUTE }}
           TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           # X commentary layer. Absent, the digest still publishes: run.py logs

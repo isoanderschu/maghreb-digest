@@ -40,6 +40,9 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
           DEEPINFRA_API_KEY: ${{ secrets.DEEPINFRA_API_KEY }}
+          # Jev's balance on Vercel; ignored when DIGEST_JEV_ROUTE is "typesafe".
+          AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+          DIGEST_JEV_ROUTE: ${{ vars.DIGEST_JEV_ROUTE }}
           SEND: ${{ github.event.inputs.send || 'true' }}
           REPORT_TRIGGER: ${{ github.event.inputs.trigger || 'schedule' }}
         run: |

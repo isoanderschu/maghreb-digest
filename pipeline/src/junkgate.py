@@ -48,6 +48,12 @@ MODEL = os.getenv("DIGEST_JUNK_MODEL", "typesafe-ai/jev")
 # Jev call goes to TypeSafe's own API; without it, the gateway as before. Same
 # model, same price; the direct API names a yes/no question "noul" and returns
 # the probability under that name.
+#
+# 2026-11-15: back to Vercel (Tonio: TypeSafe credit nearly gone, ~$14 left on
+# Vercel, and the gateway serves Jev again). The route is now chosen by
+# DIGEST_JEV_ROUTE: "vercel" (default) or "typesafe". The workflow reads it
+# from the repo variable of the same name, so switching back needs no code.
+ROUTE = os.getenv("DIGEST_JEV_ROUTE", "").strip().lower() or "vercel"
 DIRECT_ENDPOINT = "https://api.typesafe.ai/v1/systemone"
 DIRECT_MODEL = os.getenv("DIGEST_JEV_DIRECT_MODEL", "jev-latest")
 # Measured 2026-09-20, before and after buying gateway credits. On the FREE
@@ -132,7 +138,8 @@ def _env_key(name: str) -> str | None:
 
 
 def _direct_key() -> str | None:
-    return _env_key("TYPESAFE_API_KEY")
+    """The TypeSafe key, but only when DIGEST_JEV_ROUTE=typesafe."""
+    return _env_key("TYPESAFE_API_KEY") if ROUTE == "typesafe" else None
 
 
 def _key() -> str | None:

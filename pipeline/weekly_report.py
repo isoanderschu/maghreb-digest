@@ -218,6 +218,25 @@ def haiku_cost(r: dict) -> float:
                for s in r["summaries"].values())
 
 
+JEV_ON_TYPESAFE = os.getenv("DIGEST_JEV_ROUTE", "").strip().lower() == "typesafe"
+
+
+def vercel_left() -> float | None:
+    """Vercel AI Gateway's balance (GET /v1/credits). Jev goes through Vercel
+    again since 15/11 unless the repo variable DIGEST_JEV_ROUTE is "typesafe"."""
+    key = os.getenv("AI_GATEWAY_API_KEY")
+    if not key:
+        return None
+    req = urllib.request.Request("https://ai-gateway.vercel.sh/v1/credits",
+                                 headers={"Authorization": f"Bearer {key}"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return float(json.load(r)["balance"])
+    except Exception as exc:  # noqa: BLE001 - a missing figure must not stop the report
+        print(f"vercel balance: {type(exc).__name__}: {exc}")
+        return None
+
+
 def deepinfra_left() -> float | None:
     """DeepInfra's balance: Stripe keeps credit as a negative number, and
     `recent` is the usage not yet taken off it. Checked 31/10 against the
@@ -475,7 +494,8 @@ def build(days: int) -> tuple[str, str, str]:
         {name: {"usd": round(v, 5), "as_of": now.isoformat()} for name, v in left.items()}))
     qwen_week = totals["ai"] - totals["haiku"]
     balances = [
-        ("Jev (TypeSafe)", totals["jev"], left["typesafe"]),
+        (("Jev (TypeSafe)", totals["jev"], left["typesafe"]) if JEV_ON_TYPESAFE
+         else ("Jev (Vercel)", totals["jev"], vercel_left())),
         ("Qwen (DeepInfra)", qwen_week, deepinfra_left()),
         ("Haiku (Anthropic)", totals["haiku"], left["anthropic"]),
         ("X posts (twitterapi.io)", totals["x"],
@@ -495,8 +515,10 @@ def build(days: int) -> tuple[str, str, str]:
             problems.append(f"{esc(name)}: credit runs out in about {days} days "
                             f"(${usd:.2f} left) - top up soon")
     cost_rows.append(["<b>Total</b>", f"<b>{m(total)}</b>", "", ""])
-    cost_note = ("Estimates from token counts and list prices. Credit left: X and DeepInfra "
-                 "report it; Jev and Haiku count down from the dashboard balance in "
+    cost_note = ("Estimates from token counts and list prices. Credit left: X, DeepInfra "
+                 + ("" if JEV_ON_TYPESAFE else "and Vercel (Jev) ")
+                 + "report it; " + ("Jev and Haiku count" if JEV_ON_TYPESAFE else "Haiku counts")
+                 + " down from the dashboard balance in "
                  "pipeline/config/credits.json, so put a top-up there. Runway is the balance "
                  "at this week's spending. "
                  + ("* Some runs left no cost record at all (a build that crashed early), "
