@@ -43,9 +43,12 @@ import fetch
 API = "https://api.twitterapi.io/twitter/tweet/advanced_search"
 # Balance, in credits (100,000 = $1; a post costs ~15). Free to read. Used only
 # to PRINT spend per run - the one number that turns "why did we burn $0.10 in
-# a day" from archaeology into a grep. Measured 2026-08-21: an empty search
-# consumed 0 credits, and the balance updates lazily, so per-run deltas are
-# indicative rather than exact - which is fine for a smoke alarm.
+# a day" from archaeology into a grep. The balance updates lazily, so per-run
+# deltas are indicative rather than exact - which is fine for a smoke alarm.
+# Pricing (twitterapi.io/pricing, checked 2026-11-21): every search call costs
+# at least 15 credits, an EMPTY one too (on 2026-08-21 an empty search still
+# measured 0); non-200 answers are not billed. A lagging balance can make a
+# paid call look free.
 INFO = "https://api.twitterapi.io/oapi/my/info"
 LOW_CREDITS = 5_000     # ~$0.05 ~= 4 months of measured volume; warn below this
 MAX_PAGES = 10          # 20 posts/page; 200 posts per account per run is ample
