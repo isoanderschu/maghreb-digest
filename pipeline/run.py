@@ -183,10 +183,14 @@ def build(
         print(f"       ({len(x_accounts)} X accounts, {len(x_news)} X news sources)")
         try:
             terms = cfg.get("x_topic_terms") or []
+            # News sources first: they make stories, and if the X fetch stops
+            # early (x_fetch.X_BUDGET_S / OUTAGE_STREAK) commentary is what
+            # should go missing.
             posts = x_fetch.fetch_accounts(
-                [{**a, "topic_terms": terms} if a.get("topic_filter") and terms else a
-                 for a in x_accounts] + [{"handle": s["handle"], "name": s["name"],
-                               "alignment": s["alignment"]} for s in x_news],
+                [{"handle": s["handle"], "name": s["name"], "alignment": s["alignment"]}
+                 for s in x_news]
+                + [{**a, "topic_terms": terms} if a.get("topic_filter") and terms else a
+                   for a in x_accounts],
                 window,
                 cache_path=ROOT / "cache" / f"x-posts-{country}.json",
             )

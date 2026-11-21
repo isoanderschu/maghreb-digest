@@ -77,6 +77,13 @@ def assess(countries: list[str], folder: Path) -> tuple[list[dict], list[str], l
         for x in down:
             minor.append(f"{name}: {x['name']} still failing after retries "
                          f"({x.get('carried', 0)} articles carried over from the last run)")
+        xr = s.get("x") or {}
+        if xr.get("outage"):
+            minor.append(f"{name}: X fetching stopped early ({xr['outage']}); "
+                         f"of {xr.get('accounts', '?')} accounts, "
+                         f"{xr.get('errors', 0)} failed and {xr.get('skipped', 0)} "
+                         f"were not asked or not completed; "
+                         f"{xr.get('posts_in_window', 0)} posts available in the window")
         st = s.get("stats") or {}
         rows.append([name, str(st.get("visible", "-")), f"{ok}/{ok + failed}",
                      ", ".join(x["name"] for x in down) or "ok"])
