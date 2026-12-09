@@ -21,8 +21,7 @@ import { NextRequest, NextResponse } from "next/server";
  *
  *  Configuration, as environment variables on the deployment:
  *    CRON_SECRET      as for api/cron/digest
- *    RESEND_API_KEY   sending-only Resend key - the one the feedback form uses
- *                     (web/.env.production), so nothing new to set up
+ *    RESEND_API_KEY   sending-only Resend key (set in Vercel Environment Variables)
  *    ALERT_EMAIL_TO   where the alert goes; defaults to the feedback inbox
  *    HEALTHCHECK_URL  the healthchecks.io ping URL (optional)
  *  ?force=1 runs the check outside the 08:00 hour, for testing.

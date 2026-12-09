@@ -105,7 +105,9 @@ export default function FeedbackForm({
       setError(
         data.error === "too_large"
           ? "The screenshots are too large together. Remove one and retry."
-          : "Could not send. Please try again in a moment.",
+          : data.error === "rate_limited"
+            ? "Too many feedback messages sent recently. Please wait a bit and try again."
+            : "Could not send. Please try again in a moment.",
       );
     } catch {
       setStatus("error");

@@ -18,6 +18,74 @@ import { NextRequest, NextResponse } from "next/server";
 const TO = process.env.FEEDBACK_TO || "tonio.isenschmid@gmail.com";
 const FROM = process.env.FEEDBACK_FROM || "Digest feedback <onboarding@resend.dev>";
 const MAX_TOTAL_BYTES = 8_000_000;
+const MAX_NOTE_CHARS = 20_000;
+
+/** Generous sliding-window rate limits (per warm serverless instance).
+ *  High enough that a real reader never hits them, low enough to stop automated
+ *  spam bursts from draining Resend quota. Override with env vars if needed. */
+const PER_IP_WINDOW_MS = 60 * 60 * 1000; // 1 hour
+const PER_IP_LIMIT = Number(process.env.FEEDBACK_RATE_LIMIT_PER_HOUR) || 30;
+const GLOBAL_WINDOW_MS = 24 * 60 * 60 * 1000; // 24 hours
+const GLOBAL_LIMIT = Number(process.env.FEEDBACK_RATE_LIMIT_PER_DAY) || 100;
+const MAX_TRACKED_IPS = 1000;
+
+const ipHits = new Map<string, number[]>();
+let globalHits: number[] = [];
+
+function clientIp(request: NextRequest): string {
+  // Prefer Vercel's own header (cannot be spoofed by the caller on Vercel).
+  const vercelIp = request.headers.get("x-vercel-forwarded-for");
+  if (vercelIp) return vercelIp.split(",")[0].trim();
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) return forwarded.split(",")[0].trim();
+  return request.headers.get("x-real-ip")?.trim() || "unknown";
+}
+
+function checkRateLimit(ip: string, now = Date.now()): { ok: true } | { ok: false; retryAfterSec: number } {
+  const globalCutoff = now - GLOBAL_WINDOW_MS;
+  globalHits = globalHits.filter((t) => t > globalCutoff);
+  if (globalHits.length >= GLOBAL_LIMIT) {
+    const retryAfterSec = Math.max(1, Math.ceil((globalHits[0] + GLOBAL_WINDOW_MS - now) / 1000));
+    return { ok: false, retryAfterSec };
+  }
+
+  const ipCutoff = now - PER_IP_WINDOW_MS;
+  if (ipHits.size >= MAX_TRACKED_IPS && !ipHits.has(ip)) {
+    for (const [k, hits] of ipHits) {
+      const fresh = hits.filter((t) => t > ipCutoff);
+      if (fresh.length === 0) ipHits.delete(k);
+      else ipHits.set(k, fresh);
+    }
+    if (ipHits.size >= MAX_TRACKED_IPS) {
+      const oldestKey = ipHits.keys().next().value;
+      if (oldestKey !== undefined) ipHits.delete(oldestKey);
+    }
+  }
+
+  const hits = (ipHits.get(ip) || []).filter((t) => t > ipCutoff);
+  if (hits.length >= PER_IP_LIMIT) {
+    ipHits.set(ip, hits);
+    const retryAfterSec = Math.max(1, Math.ceil((hits[0] + PER_IP_WINDOW_MS - now) / 1000));
+    return { ok: false, retryAfterSec };
+  }
+
+  hits.push(now);
+  ipHits.set(ip, hits);
+  globalHits.push(now);
+  return { ok: true };
+}
+
+function isSameOrigin(request: NextRequest): boolean {
+  const origin = request.headers.get("origin");
+  if (!origin) return true;
+  const host = request.headers.get("x-forwarded-host") || request.headers.get("host");
+  if (!host) return true;
+  try {
+    return new URL(origin).host === host;
+  } catch {
+    return false;
+  }
+}
 
 type Attachment = { filename: string; content: string };
 
@@ -58,11 +126,26 @@ function noteToHtml(note: string): string {
 }
 
 export async function POST(request: NextRequest) {
+  if (!isSameOrigin(request)) {
+    return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  }
+
   const key = process.env.RESEND_API_KEY;
   if (!key) {
     return NextResponse.json(
       { error: "email_not_configured" },
       { status: 503 },
+    );
+  }
+
+  const limit = checkRateLimit(clientIp(request));
+  if (!limit.ok) {
+    return NextResponse.json(
+      { error: "rate_limited" },
+      {
+        status: 429,
+        headers: { "Retry-After": String(limit.retryAfterSec) },
+      },
     );
   }
 
@@ -73,18 +156,22 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "bad_request" }, { status: 400 });
   }
 
-  const note = (body.note || "").trim();
+  const note = (typeof body.note === "string" ? body.note : "").trim().slice(0, MAX_NOTE_CHARS);
   const images = Array.isArray(body.images) ? body.images.slice(0, 6) : [];
   if (!note && images.length === 0) {
     return NextResponse.json({ error: "empty" }, { status: 400 });
   }
 
-  const total = images.reduce((n, a) => n + (a.content?.length || 0), 0);
+  const total = images.reduce((n, a) => n + (typeof a?.content === "string" ? a.content.length : 0), 0);
   if (total > MAX_TOTAL_BYTES) {
     return NextResponse.json({ error: "too_large" }, { status: 413 });
   }
 
-  const where = body.page ? ` (from ${body.page})` : "";
+  const safePage =
+    typeof body.page === "string"
+      ? body.page.replace(/[\r\n\t]+/g, " ").trim().slice(0, 120)
+      : "";
+  const where = safePage ? ` (from ${safePage})` : "";
   const html =
     `<div style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.5">` +
     `<p style="color:#666;font-size:12px">Digest feedback${escapeHtml(where)}</p>` +
@@ -108,8 +195,11 @@ export async function POST(request: NextRequest) {
         html,
         text: note || "(screenshot only)",
         attachments: images.map((a, i) => ({
-          filename: a.filename || `screenshot-${i + 1}.png`,
-          content: a.content,
+          filename:
+            (typeof a?.filename === "string"
+              ? a.filename.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 80)
+              : "") || `screenshot-${i + 1}.png`,
+          content: typeof a?.content === "string" ? a.content : "",
         })),
       }),
       signal: AbortSignal.timeout(15000),
