@@ -173,6 +173,11 @@ this point ([`jevmerge.py`](pipeline/src/jevmerge.py)):
    story?", with five written rules. For example, later updates and reactions
    join the event, and live blogs never join anything.
 3. Pairs that score 0.85 or more are merged.
+4. Iraq only: a running story told in many small pieces (a flight ban, the
+   protests, the talks, the resumption) scores just under 0.85 between its
+   pieces. There, a story also joins a bigger one at 0.80, but only when it
+   matches that story's largest part directly, never through a chain of
+   pairs.
 
 Confirmed translation pairs from step 4 are always merged. If the merge API is
 down, nothing else merges and the build continues.
@@ -220,6 +225,11 @@ The front page holds 14 stories ([`overview.py`](pipeline/src/overview.py)):
    written description of the reader's interests and orders them. On quiet
    days, `relevant` stories top up the list.
 3. **Caps**: per-country limits apply, such as at most two Ceuta stories.
+
+Before ranking, Qwen3-32B also sorts each candidate into formats such as
+"routine figure", "market quote" or "proposal only". These verdicts are only
+recorded in the build report for now: on two hand-marked days, removing them
+would have cut 5 of 16 stories the reader needed to see.
 
 ### 14. Publish
 
