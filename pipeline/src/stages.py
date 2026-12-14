@@ -552,8 +552,9 @@ def merge(run: Run, clusters: list[list[dict]], labels: list[dict]
     Merge Arabic and French precursors of one story using the English
     headlines just produced: bge-m3 embeddings shortlist 10 neighbours per
     story, one packed Jev call per story judges them, pairs >= 0.85 merge
-    (pipeline/src/jevmerge.py). Qwen no longer judges merges. If either API
-    is unavailable nothing merges and the digest still builds.
+    (pipeline/src/jevmerge.py). If either API is unavailable no headlines
+    merge, confirmed translation pairs are still joined, and the digest
+    still builds.
     """
     # DIGEST_MERGE_TRACE=<path>: write every Jev score, neighbour list and
     # group to a JSON file (CI uploads it as an artifact, never published).

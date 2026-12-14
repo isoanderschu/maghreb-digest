@@ -34,6 +34,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import threading
 import zlib
 from datetime import datetime as _real_datetime, timedelta
 from pathlib import Path
@@ -120,8 +121,12 @@ def _install(case: dict, calls: dict) -> None:
     import research
     import x_fetch
 
+    lock = threading.Lock()
+
     def count(kind: str) -> None:
-        calls[kind] = calls.get(kind, 0) + 1
+        # Fetch and Jev run in worker threads.
+        with lock:
+            calls[kind] = calls.get(kind, 0) + 1
 
     def no_network(*_a, **_k):
         raise RuntimeError("check_build: unexpected network access")
@@ -302,7 +307,11 @@ def main() -> int:
         return 0
 
     failed = 0
-    for path in sorted(CASES.glob("*.case.json")):
+    cases = sorted(CASES.glob("*.case.json"))
+    if not cases:
+        print(f"FAIL: no cases in {CASES}")
+        return 1
+    for path in cases:
         name = path.name.removesuffix(".case.json")
         proc = subprocess.run([sys.executable, "-B", __file__, "--case", name],
                               capture_output=True, text=True)
@@ -312,9 +321,13 @@ def main() -> int:
             continue
         got = proc.stdout.split("@@RESULT@@\n", 1)[1]
         want_path = CASES / f"{name}.expected.json"
-        if args.update or not want_path.exists():
+        if args.update:
             want_path.write_text(got + "\n")
             print(f"recorded {name}")
+            continue
+        if not want_path.exists():
+            print(f"FAIL {name}: no {want_path.name}; record it with --update")
+            failed += 1
             continue
         want = want_path.read_text().rstrip("\n")
         if got == want:

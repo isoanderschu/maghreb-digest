@@ -57,9 +57,10 @@ counters = {"calls": 0, "errors": 0, "throttles": 0, "tokens": 0, "seconds": 0.0
 # country would publish NOTHING. So the breaker opens when BREAKER_AFTER of the
 # last BREAKER_WINDOW calls failed completely - a window, not a streak, because
 # a throttle that lets an occasional call through resets a streak forever.
-# From then on every call returns "no answer" at once, which the gate treats as
-# "keep" and the merge as "don't merge", so the digest ships on time,
-# unfiltered. A failing call gives up after 3 tries (~6 s).
+# From then on every call not answered from memory returns "no answer" at
+# once, which the gate treats as "keep" and the merge as "don't merge", so the
+# digest ships on time, unfiltered. A failing call gives up after 3 tries
+# (each request times out at 90 s, with a 2-4 s pause between tries).
 BREAKER_AFTER = int(os.getenv("DIGEST_JEV_BREAKER", "8"))
 BREAKER_WINDOW = 12
 breaker = {"recent": [], "open": False, "skipped": 0}

@@ -1063,8 +1063,9 @@ def is_excluded(label: dict) -> bool:
 
 def provenance(country: str | None = None, cfg: dict | None = None) -> dict:
     """What produced this digest's labels, stamped into the JSON so a specific
-    day is reproducible after the fact: a past digest can be tied to the exact
-    models and prompts that made it.
+    day can be traced after the fact: the configured model chain and
+    fingerprints of the triage and summary prompts. The re-headline variant
+    of the triage prompt for merged stories is not fingerprinted.
 
     The triage prompt is now rendered per country, so its fingerprint differs
     between digests by design - Morocco carries an enclave rule Tunisia does

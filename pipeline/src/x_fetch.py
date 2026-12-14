@@ -54,10 +54,10 @@ LOW_CREDITS = 5_000     # ~$0.05 ~= 4 months of measured volume; warn below this
 MAX_PAGES = 10          # 20 posts/page; 200 posts per account per run is ample
 RATE_SLEEP = 1.2        # the API 429s readily; one call every ~1.2s is accepted
 
-# Outage handling. When twitterapi.io times out or answers 503 for a whole
-# morning build, each account costs ~154 s (5 attempts x 30 s
-# timeout), one account after another: Iraq's 20 handles ran the build into
-# its 25-minute watchdog before any story was made. A healthy search answers in
+# Outage handling. twitterapi.io has timed out or answered 503 for a whole
+# morning build. With 5 attempts x 30 s timeout per account, one account after
+# another, Iraq's 20 handles ran the build into its 25-minute watchdog before
+# any story was made. A healthy search answers in
 # 1-3 s (70 s for Iraq's 20 accounts), so:
 #   - a call waits at most TIMEOUT and is tried OUTAGE_ATTEMPTS times when the
 #     service is unreachable (timeout, connection error, 5xx); 429 keeps its

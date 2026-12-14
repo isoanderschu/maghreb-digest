@@ -423,11 +423,12 @@ def build_order(
     def by_salience(xs: list[dict]) -> list[dict]:
         return sorted(xs, key=lambda s: -(s.get("salience") or 0))
 
-    # Only an explicit `central` verdict is a page candidate. Counting
-    # unlabelled stories as central fails because a failed triage row keeps
-    # its untranslated original headline: one brought "hospital access road
-    # reopened" onto the page. They stay
-    # in All headlines and are counted in the report so a triage outage shows.
+    # Only an explicit verdict makes a page candidate: `central` first, and
+    # `relevant` to top up a quiet day (below). Counting unlabelled stories as
+    # central fails because a failed triage row keeps its untranslated
+    # original headline: one brought "hospital access road reopened" onto the
+    # page. They stay in All headlines and are counted in the report so a
+    # triage outage shows.
     central = by_salience([s for s in visible if s.get("beat_relevance") == "central"])
     unlabelled = [s for s in visible if not s.get("labelled") or not s.get("beat_relevance")]
     if unlabelled:
