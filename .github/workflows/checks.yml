@@ -1,0 +1,43 @@
+name: Checks
+
+# Offline tests: no network, no API keys, no spend. They run on every change
+# to the pipeline, and not on the daily digest commits, which only touch
+# web/data.
+on:
+  push:
+    paths:
+      - "pipeline/**"
+      - ".github/workflows/checks.yml"
+  pull_request:
+    paths:
+      - "pipeline/**"
+      - ".github/workflows/checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Fetch retries and carry-over
+        run: python3 pipeline/check_intake.py
+
+      - name: X fetch outage stop
+        run: python3 pipeline/check_x_outage.py
+
+      - name: Whole build, same input, same page
+        run: python3 pipeline/check_build.py

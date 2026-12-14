@@ -1,0 +1,144 @@
+{
+ "_about": "Synthetic Iraqi day for check_build.py: a confirmed translation pair (shared [T1] tag), junk removed by Jev, an X news source, and the embedding API failing for English headlines, so the merge step is unavailable and only the forced translation edge joins stories.",
+ "country": "iraq",
+ "now": "2026-12-14T05:30:00+00:00",
+ "fail_embed_when_input_contains": "[E",
+ "articles": {
+  "shafaq_en": [
+   {
+    "url": "https://shafaq.com/en/Iraq/Parliament-votes-on-the-2027-budget-draft",
+    "title": "Parliament votes on the 2027 budget draft [T1]",
+    "summary": "Lawmakers began voting on the federal budget for 2027.",
+    "hours_ago": 5
+   },
+   {
+    "url": "https://shafaq.com/en/Economy/Oil-exports-through-Ceyhan-resume",
+    "title": "Oil exports through Ceyhan resume",
+    "summary": "Kurdistan oil flows to Turkey restarted after a two-week halt.",
+    "hours_ago": 7
+   }
+  ],
+  "shafaq_ar": [
+   {
+    "url": "https://shafaq.com/ar/سیاسة/البرلمان-يصوت-على-مسودة-موازنة-2027",
+    "title": "البرلمان يصوت على مسودة موازنة 2027 [T1]",
+    "summary": "بدأ النواب التصويت على الموازنة الاتحادية لعام 2027.",
+    "hours_ago": 5
+   }
+  ],
+  "n964_en": [
+   {
+    "url": "https://964media.com/en/600001/",
+    "title": "Baghdad mayor: we are rationalising costs <official_routine>",
+    "summary": "The mayor said the municipality is reviewing spending.",
+    "hours_ago": 6
+   }
+  ],
+  "alsumaria": [
+   {
+    "url": "https://www.alsumaria.tv/news/politics/500001/",
+    "title": "مجلس النواب يناقش الموازنة",
+    "summary": "ناقش مجلس النواب مشروع قانون الموازنة.",
+    "hours_ago": 4
+   }
+  ],
+  "rudaw_en": [
+   {
+    "url": "https://www.rudaw.net/english/kurdistan/131220261",
+    "title": "KRG salaries delayed again as Baghdad and Erbil trade blame",
+    "summary": "Public employees in the Kurdistan Region have not been paid for November.",
+    "hours_ago": 8
+   }
+  ],
+  "rudaw_ar": [
+   {
+    "url": "https://www.rudaw.net/arabic/kurdistan/131220262",
+    "title": "تأخر رواتب موظفي الإقليم مجددا",
+    "summary": "لم يتسلم موظفو إقليم كوردستان رواتب تشرين الثاني.",
+    "hours_ago": 8
+   }
+  ],
+  "ina": [
+   {
+    "url": "https://www.ina.iq/250001--.html",
+    "title": "رئيس الوزراء يستقبل سفير اليابان <official_routine>",
+    "summary": "استقبل رئيس الوزراء السفير الياباني.",
+    "hours_ago": 3
+   }
+  ],
+  "amwaj": [
+   {
+    "url": "https://amwaj.media/article/iraq-balancing-act-washington-tehran",
+    "title": "Analysis: Iraq's balancing act between Washington and Tehran",
+    "summary": "Baghdad is trying to keep both partners on side.",
+    "hours_ago": 10
+   }
+  ]
+ },
+ "english": {
+  "Parliament votes on the 2027 budget draft [T1]": {
+   "en": "Parliament votes on the 2027 budget draft [E1]",
+   "level": "central",
+   "topic": "politics"
+  },
+  "البرلمان يصوت على مسودة موازنة 2027 [T1]": {
+   "en": "Parliament votes on 2027 budget draft [E1]",
+   "level": "central",
+   "topic": "politics"
+  },
+  "مجلس النواب يناقش الموازنة": {
+   "en": "House discusses the budget [E1]",
+   "level": "central",
+   "topic": "politics"
+  },
+  "Oil exports through Ceyhan resume": {
+   "en": "Oil exports through Ceyhan resume [E3]",
+   "level": "central",
+   "topic": "economy, business and finance"
+  },
+  "KRG salaries delayed again as Baghdad and Erbil trade blame": {
+   "en": "KRG salaries delayed again [E2]",
+   "level": "central",
+   "topic": "economy, business and finance"
+  },
+  "تأخر رواتب موظفي الإقليم مجددا": {
+   "en": "Region's salaries delayed again [E2]",
+   "level": "central",
+   "topic": "economy, business and finance"
+  },
+  "Analysis: Iraq's balancing act between Washington and Tehran": {
+   "en": "Iraq balances between Washington and Tehran",
+   "level": "relevant",
+   "topic": "politics"
+  },
+  "عاجل | البرلمان العراقي يقر الموازنة الاتحادية لعام 2027 بعد جلسة استمرت ساعات": {
+   "en": "Iraqi parliament passes the 2027 budget [E1]",
+   "level": "central",
+   "topic": "politics"
+  }
+ },
+ "posts": [
+  {
+   "id": "2001",
+   "handle": "AlArabiya_Iraq",
+   "lang": "ar",
+   "hours_ago": 2,
+   "twitterUrl": "https://x.com/AlArabiya_Iraq/status/2001",
+   "text": "عاجل | البرلمان العراقي يقر الموازنة الاتحادية لعام 2027 بعد جلسة استمرت ساعات"
+  },
+  {
+   "id": "2002",
+   "handle": "vvanwilgenburg",
+   "lang": "en",
+   "hours_ago": 3,
+   "twitterUrl": "https://x.com/vvanwilgenburg/status/2002",
+   "text": "Kurdistan Region civil servants are again waiting for their November salaries while Baghdad and Erbil argue."
+  }
+ ],
+ "post_triage": {
+  "Kurdistan Region civil servants": {
+   "gloss": "Van Wilgenburg notes KRG salaries are delayed again [E2]",
+   "level": "relevant"
+  }
+ }
+}

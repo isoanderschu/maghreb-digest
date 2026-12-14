@@ -1,0 +1,441 @@
+{
+ "calls": {
+  "embed": 3,
+  "fetch": 8,
+  "jev": 33,
+  "llm:rank": 1,
+  "llm:screen": 1,
+  "llm:summaries": 1,
+  "llm:triage": 2,
+  "llm:x-triage": 1,
+  "x_fetch": 1
+ },
+ "jev_health": {
+  "breaker_open": false,
+  "calls": 33,
+  "errors": 0,
+  "remembered": 0
+ },
+ "snapshot": {
+  "country": "morocco",
+  "country_code": "MA",
+  "digest_date": "2026-12-14",
+  "display_name": "Morocco",
+  "generated_at": "2026-12-14T05:30:00+00:00",
+  "junk_dropped": {
+   "jev:sport": 1,
+   "market_bulletin": 1
+  },
+  "overview_order": [
+   {
+    "label": "",
+    "lead_id": "mo-20261214-001",
+    "member_ids": [
+     "mo-20261214-001"
+    ],
+    "source": "ranked",
+    "why": ""
+   },
+   {
+    "label": "",
+    "lead_id": "mo-20261214-000",
+    "member_ids": [
+     "mo-20261214-000"
+    ],
+    "source": "ranked",
+    "why": ""
+   },
+   {
+    "label": "",
+    "lead_id": "mo-20261214-002",
+    "member_ids": [
+     "mo-20261214-002"
+    ],
+    "source": "not fresh",
+    "why": ""
+   }
+  ],
+  "provenance": {
+   "gazetteer": "5f960a54",
+   "llm": "deepinfra:Qwen/Qwen3-32B -> anthropic:claude-haiku-4-5",
+   "summary_prompt": "8f05b978",
+   "triage_prompt": "c38b5c35"
+  },
+  "research": [],
+  "research_days": 10,
+  "source_health": [
+   {
+    "carried": 0,
+    "count": 1,
+    "degraded": false,
+    "fresh": 1,
+    "id": "hespress_ar",
+    "name": "Hespress",
+    "retried": false
+   },
+   {
+    "carried": 0,
+    "count": 2,
+    "degraded": false,
+    "fresh": 2,
+    "id": "hespress_fr",
+    "name": "Hespress FR",
+    "retried": false
+   },
+   {
+    "carried": 0,
+    "count": 2,
+    "degraded": false,
+    "fresh": 2,
+    "id": "telquel",
+    "name": "TelQuel",
+    "retried": false
+   },
+   {
+    "carried": 0,
+    "count": 3,
+    "degraded": false,
+    "fresh": 3,
+    "id": "aujourdhui",
+    "name": "Aujourd'hui le Maroc",
+    "retried": false
+   },
+   {
+    "carried": 0,
+    "count": 0,
+    "degraded": false,
+    "fresh": 0,
+    "id": "yabiladi",
+    "name": "Yabiladi",
+    "retried": false
+   },
+   {
+    "carried": 0,
+    "count": 3,
+    "degraded": false,
+    "fresh": 3,
+    "id": "le360",
+    "name": "Le360",
+    "retried": false
+   },
+   {
+    "carried": 0,
+    "count": 1,
+    "degraded": false,
+    "fresh": 1,
+    "id": "leconomiste",
+    "name": "L'Économiste",
+    "retried": false
+   },
+   {
+    "carried": 0,
+    "count": 1,
+    "degraded": false,
+    "fresh": 1,
+    "id": "snrt",
+    "name": "SNRT News",
+    "retried": false
+   }
+  ],
+  "stats": {
+   "articles": 10,
+   "corroboration_only": 0,
+   "dropped_gate0": 1,
+   "dropped_junk": 2,
+   "labelled": 5,
+   "research": 0,
+   "stories": 5,
+   "visible": 4,
+   "x_attached": 1,
+   "x_posts": 3,
+   "x_unattached": 1
+  },
+  "stories": [
+   {
+    "alignments": [
+     "independent",
+     "state"
+    ],
+    "articles": [
+     {
+      "alignment": "state",
+      "is_lead": false,
+      "lang": "ar",
+      "newsroom": "snrt",
+      "published_at": "2026-12-13T23:30:00+00:00",
+      "source_name": "SNRT News",
+      "title": "مجلس النواب يصادق على قانون الإضراب",
+      "url": "https://snrtnews.com/ar/article/900001"
+     },
+     {
+      "alignment": "independent",
+      "is_lead": false,
+      "lang": "fr",
+      "newsroom": "aujourdhui",
+      "published_at": "2026-12-13T22:30:00+00:00",
+      "source_name": "Aujourd'hui le Maroc",
+      "title": "Loi sur la grève : les syndicats dénoncent un vote expéditif",
+      "url": "https://aujourdhui.ma/actualite/loi-greve-syndicats-vote-expeditif"
+     },
+     {
+      "alignment": "independent",
+      "is_lead": true,
+      "lang": "fr",
+      "newsroom": "telquel",
+      "published_at": "2026-12-13T21:30:00+00:00",
+      "source_name": "TelQuel",
+      "title": "La Chambre des représentants adopte la loi sur la grève",
+      "url": "https://telquel.ma/2026/12/13/la-chambre-adopte-la-loi-sur-la-greve_1900001"
+     }
+    ],
+    "beat_relevance": "central",
+    "components": {
+     "alignment_entropy": 0.9183,
+     "attention_mass": 0.4608,
+     "beat_affinity": 1.0,
+     "burst": 0.0,
+     "recency": 0.7788
+    },
+    "corroboration_only": false,
+    "day_n": 1,
+    "excluded": false,
+    "first_published": "2026-12-13T21:30:00+00:00",
+    "headline_en": "House passes the strike law [E2] (all outlets)",
+    "id": "mo-20261214-001",
+    "image_url": null,
+    "labelled": true,
+    "posts": [],
+    "salience": 0.7401,
+    "summary_en": "Summary of مجلس النواب يصادق على قانون الإضراب",
+    "topic": "labour"
+   },
+   {
+    "alignments": [
+     "independent",
+     "palace_close"
+    ],
+    "articles": [
+     {
+      "alignment": "palace_close",
+      "is_lead": false,
+      "lang": "fr",
+      "newsroom": "le360",
+      "published_at": "2026-12-14T02:30:00+00:00",
+      "source_name": "Le360",
+      "title": "Sécheresse : le gouvernement annonce un plan d'urgence pour l'eau potable",
+      "url": "https://fr.le360.ma/politique/secheresse-plan-urgence-eau-potable_ABC123/"
+     },
+     {
+      "alignment": "independent",
+      "is_lead": true,
+      "lang": "fr",
+      "newsroom": "hespress",
+      "published_at": "2026-12-14T00:30:00+00:00",
+      "source_name": "Hespress FR",
+      "title": "Barrages : le taux de remplissage tombe à 28 % après un automne sec",
+      "url": "https://fr.hespress.com/412001-barrages-remplissage.html"
+     }
+    ],
+    "beat_relevance": "central",
+    "components": {
+     "alignment_entropy": 1.0,
+     "attention_mass": 0.2696,
+     "beat_affinity": 1.0,
+     "burst": 0.0,
+     "recency": 0.8825
+    },
+    "corroboration_only": false,
+    "day_n": 1,
+    "excluded": false,
+    "first_published": "2026-12-14T00:30:00+00:00",
+    "headline_en": "Dam filling rate drops to 28 percent [E1] (all outlets)",
+    "id": "mo-20261214-000",
+    "image_url": "https://example.org/dam.jpg",
+    "labelled": true,
+    "posts": [
+     {
+      "alignment": "palace_close",
+      "author_name": "Lahcen Haddad",
+      "beat_relevance": "relevant",
+      "engagement": {
+       "likes": 40,
+       "replies": 0,
+       "reposts": 0,
+       "views": 0
+      },
+      "gloss_en": "Haddad says dam levels at 28% demand a national water plan [E1]",
+      "handle": "Lahcenhaddad",
+      "id": "1001",
+      "lang": "fr",
+      "parts": [],
+      "published_at": "2026-12-14T03:30:00+00:00",
+      "quoted": null,
+      "reply_to": null,
+      "text": "Le niveau des barrages à 28 % exige un vrai plan national de l'eau, pas des mesures de dernière minute.",
+      "thread_parts": 1,
+      "url": "https://x.com/Lahcenhaddad/status/1001",
+      "variants": []
+     }
+    ],
+    "salience": 0.6843,
+    "summary_en": "Summary of Barrages : le taux de remplissage tombe à 28 % après un automne sec",
+    "topic": "environment"
+   },
+   {
+    "alignments": [
+     "independent",
+     "palace_close"
+    ],
+    "articles": [
+     {
+      "alignment": "palace_close",
+      "is_lead": true,
+      "lang": "fr",
+      "newsroom": "le360",
+      "published_at": "2026-12-12T23:30:00+00:00",
+      "source_name": "Le360",
+      "title": "Réforme du code de la famille : le texte transmis au Parlement",
+      "url": "https://fr.le360.ma/politique/code-famille-transmis-parlement_DEF456/"
+     },
+     {
+      "alignment": "independent",
+      "is_lead": false,
+      "lang": "fr",
+      "newsroom": "telquel",
+      "published_at": "2026-12-12T21:30:00+00:00",
+      "source_name": "TelQuel",
+      "title": "Code de la famille : ce que contient le projet transmis au Parlement",
+      "url": "https://telquel.ma/2026/12/12/code-famille-projet-parlement_1899001"
+     }
+    ],
+    "beat_relevance": "central",
+    "components": {
+     "alignment_entropy": 1.0,
+     "attention_mass": 0.2696,
+     "beat_affinity": 1.0,
+     "burst": 0.0,
+     "recency": 0.2865
+    },
+    "corroboration_only": false,
+    "day_n": 2,
+    "excluded": false,
+    "first_published": "2026-12-12T21:30:00+00:00",
+    "headline_en": "What the family code bill contains [E4]",
+    "id": "mo-20261214-002",
+    "image_url": null,
+    "labelled": true,
+    "posts": [],
+    "salience": 0.5651,
+    "summary_en": "Summary of Code de la famille : ce que contient le projet transmis au Parlement",
+    "topic": "politics"
+   },
+   {
+    "alignments": [
+     "independent"
+    ],
+    "articles": [
+     {
+      "alignment": "independent",
+      "is_lead": true,
+      "lang": "fr",
+      "newsroom": "aujourdhui",
+      "published_at": "2026-12-13T20:30:00+00:00",
+      "source_name": "Aujourd'hui le Maroc",
+      "title": "Des citoyens saluent le nouvel horaire <reaction:rescue>",
+      "url": "https://aujourdhui.ma/societe/citoyens-saluent-nouvel-horaire"
+     }
+    ],
+    "beat_relevance": "marginal",
+    "components": {
+     "alignment_entropy": 0.0,
+     "attention_mass": 0.0,
+     "beat_affinity": 0.35,
+     "burst": 0.0,
+     "recency": 0.6873
+    },
+    "corroboration_only": false,
+    "day_n": 1,
+    "excluded": false,
+    "first_published": "2026-12-13T20:30:00+00:00",
+    "headline_en": "Citizens welcome the new clock",
+    "id": "mo-20261214-004",
+    "image_url": null,
+    "labelled": true,
+    "posts": [],
+    "salience": 0.2775,
+    "summary_en": "Summary of Des citoyens saluent le nouvel horaire <reaction:rescue>",
+    "topic": "society"
+   },
+   {
+    "alignments": [
+     "independent"
+    ],
+    "articles": [
+     {
+      "alignment": "independent",
+      "is_lead": true,
+      "lang": "fr",
+      "newsroom": "aujourdhui",
+      "published_at": "2026-12-14T01:30:00+00:00",
+      "source_name": "Aujourd'hui le Maroc",
+      "title": "Ukraine : nouvelle frappe sur Kharkiv",
+      "url": "https://aujourdhui.ma/monde/ukraine-nouvelle-frappe-kharkiv"
+     }
+    ],
+    "beat_relevance": "off_beat",
+    "components": {
+     "alignment_entropy": 0.0,
+     "attention_mass": 0.0,
+     "beat_affinity": 0.0,
+     "burst": 0.0,
+     "recency": 0.8465
+    },
+    "corroboration_only": false,
+    "day_n": 1,
+    "excluded": true,
+    "first_published": "2026-12-14T01:30:00+00:00",
+    "headline_en": "New strike on Kharkiv",
+    "id": "mo-20261214-003",
+    "image_url": null,
+    "labelled": true,
+    "posts": [],
+    "salience": 0.1693,
+    "summary_en": "",
+    "topic": "conflict, war and peace"
+   }
+  ],
+  "topics": {
+   "conflict, war and peace": 1,
+   "environment": 1,
+   "labour": 1,
+   "politics": 1,
+   "society": 1
+  },
+  "voices": [
+   {
+    "alignment": "palace_close",
+    "author_name": "Samir Bennis",
+    "beat_relevance": "relevant",
+    "engagement": {
+     "likes": 90,
+     "replies": 0,
+     "reposts": 0,
+     "views": 0
+    },
+    "gloss_en": "Bennis argues the UN resolution confirms autonomy as the basis for a settlement",
+    "handle": "SamirBennis",
+    "id": "1002",
+    "lang": "en",
+    "parts": [],
+    "published_at": "2026-12-14T02:30:00+00:00",
+    "quoted": null,
+    "reply_to": null,
+    "text": "The latest UN resolution once again confirms that autonomy is the only realistic basis for a settlement.",
+    "thread_parts": 1,
+    "url": "https://x.com/SamirBennis/status/1002",
+    "variants": []
+   }
+  ],
+  "window_hours": 36
+ }
+}

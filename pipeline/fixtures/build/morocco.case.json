@@ -1,0 +1,232 @@
+{
+ "_about": "Synthetic Moroccan day for check_build.py. Tags drive the fakes: <question> makes Jev flag an article, <question:rescue> also rescues it, [E<n>] marks the event an English headline or gloss reports.",
+ "country": "morocco",
+ "now": "2026-12-14T05:30:00+00:00",
+ "articles": {
+  "hespress_fr": [
+   {
+    "url": "https://fr.hespress.com/412001-barrages-remplissage.html",
+    "title": "Barrages : le taux de remplissage tombe à 28 % après un automne sec",
+    "summary": "Le taux de remplissage des barrages recule encore selon le ministère de l'Équipement et de l'Eau.",
+    "hours_ago": 5,
+    "image_url": "https://example.org/dam.jpg"
+   },
+   {
+    "url": "https://fr.hespress.com/412050-botola-raja-wydad.html",
+    "title": "Botola : le Raja s'impose face au Wydad <sport>",
+    "summary": "Le derby a tourné à l'avantage du Raja.",
+    "hours_ago": 6
+   }
+  ],
+  "hespress_ar": [
+   {
+    "url": "https://www.hespress.com/1855101.html",
+    "title": "نسبة ملء السدود تتراجع إلى 28 في المائة",
+    "summary": "تراجع جديد في نسبة ملء السدود حسب وزارة التجهيز والماء.",
+    "hours_ago": 5
+   }
+  ],
+  "le360": [
+   {
+    "url": "https://fr.le360.ma/politique/secheresse-plan-urgence-eau-potable_ABC123/",
+    "title": "Sécheresse : le gouvernement annonce un plan d'urgence pour l'eau potable",
+    "summary": "Le chef du gouvernement a présidé une réunion consacrée à l'approvisionnement en eau potable.",
+    "hours_ago": 3
+   },
+   {
+    "url": "https://sport.le360.ma/football/coupe-arabe-lions-qualifies_XYZ/",
+    "title": "Coupe arabe : les Lions qualifiés pour les demi-finales",
+    "summary": "Victoire nette des Lions.",
+    "hours_ago": 4
+   },
+   {
+    "url": "https://fr.le360.ma/politique/code-famille-transmis-parlement_DEF456/",
+    "title": "Réforme du code de la famille : le texte transmis au Parlement",
+    "summary": "Le projet de réforme de la Moudawana a été transmis à la Chambre des représentants.",
+    "hours_ago": 30
+   }
+  ],
+  "telquel": [
+   {
+    "url": "https://telquel.ma/2026/12/13/la-chambre-adopte-la-loi-sur-la-greve_1900001",
+    "title": "La Chambre des représentants adopte la loi sur la grève",
+    "summary": "Le projet de loi organique sur le droit de grève a été adopté en deuxième lecture.",
+    "hours_ago": 8
+   },
+   {
+    "url": "https://telquel.ma/2026/12/12/code-famille-projet-parlement_1899001",
+    "title": "Code de la famille : ce que contient le projet transmis au Parlement",
+    "summary": "Tutelle, polygamie, héritage : les points clés du texte.",
+    "hours_ago": 32
+   }
+  ],
+  "aujourdhui": [
+   {
+    "url": "https://aujourdhui.ma/actualite/loi-greve-syndicats-vote-expeditif",
+    "title": "Loi sur la grève : les syndicats dénoncent un vote expéditif",
+    "summary": "Les centrales syndicales contestent la procédure.",
+    "hours_ago": 7
+   },
+   {
+    "url": "https://aujourdhui.ma/monde/ukraine-nouvelle-frappe-kharkiv",
+    "title": "Ukraine : nouvelle frappe sur Kharkiv",
+    "summary": "Une frappe a visé des infrastructures énergétiques.",
+    "hours_ago": 4
+   },
+   {
+    "url": "https://aujourdhui.ma/societe/citoyens-saluent-nouvel-horaire",
+    "title": "Des citoyens saluent le nouvel horaire <reaction:rescue>",
+    "summary": "Des habitants de Rabat se disent satisfaits du nouvel horaire légal.",
+    "hours_ago": 9
+   }
+  ],
+  "leconomiste": [
+   {
+    "url": "https://www.leconomiste.com/article/1030001-bourse-masi-legere-hausse",
+    "title": "Bourse de Casablanca : le MASI termine en légère hausse",
+    "summary": "Le principal indice a gagné 0,3 %.",
+    "hours_ago": 9
+   }
+  ],
+  "snrt": [
+   {
+    "url": "https://snrtnews.com/ar/article/900001",
+    "title": "مجلس النواب يصادق على قانون الإضراب",
+    "summary": "صادق مجلس النواب على مشروع القانون التنظيمي للإضراب.",
+    "hours_ago": 6
+   }
+  ]
+ },
+ "english": {
+  "Barrages : le taux de remplissage tombe à 28 % après un automne sec": {
+   "en": "Dam levels fall to 28% after a dry autumn [E1]",
+   "level": "central",
+   "topic": "environment"
+  },
+  "نسبة ملء السدود تتراجع إلى 28 في المائة": {
+   "en": "Dam filling rate drops to 28 percent [E1]",
+   "level": "central",
+   "topic": "environment"
+  },
+  "Sécheresse : le gouvernement annonce un plan d'urgence pour l'eau potable": {
+   "en": "Government announces emergency drinking-water plan [E1]",
+   "level": "central",
+   "topic": "politics"
+  },
+  "La Chambre des représentants adopte la loi sur la grève": {
+   "en": "House of Representatives adopts the strike law [E2]",
+   "level": "central",
+   "topic": "labour"
+  },
+  "Loi sur la grève : les syndicats dénoncent un vote expéditif": {
+   "en": "Unions denounce a rushed strike-law vote [E2]",
+   "level": "central",
+   "topic": "labour"
+  },
+  "مجلس النواب يصادق على قانون الإضراب": {
+   "en": "House passes the strike law [E2]",
+   "level": "central",
+   "topic": "labour"
+  },
+  "Réforme du code de la famille : le texte transmis au Parlement": {
+   "en": "Family code reform sent to Parliament [E4]",
+   "level": "central",
+   "topic": "politics"
+  },
+  "Code de la famille : ce que contient le projet transmis au Parlement": {
+   "en": "What the family code bill contains [E4]",
+   "level": "central",
+   "topic": "politics"
+  },
+  "Ukraine : nouvelle frappe sur Kharkiv": {
+   "en": "New strike on Kharkiv",
+   "level": "off_beat",
+   "topic": "conflict, war and peace"
+  },
+  "Des citoyens saluent le nouvel horaire <reaction:rescue>": {
+   "en": "Citizens welcome the new clock",
+   "level": "marginal",
+   "topic": "society"
+  },
+  "Bourse de Casablanca : le MASI termine en légère hausse": {
+   "en": "Casablanca stock index ends slightly higher",
+   "level": "marginal",
+   "topic": "economy, business and finance"
+  }
+ },
+ "posts": [
+  {
+   "id": "1001",
+   "handle": "Lahcenhaddad",
+   "lang": "fr",
+   "hours_ago": 2,
+   "twitterUrl": "https://x.com/Lahcenhaddad/status/1001",
+   "text": "Le niveau des barrages à 28 % exige un vrai plan national de l'eau, pas des mesures de dernière minute.",
+   "likeCount": 40
+  },
+  {
+   "id": "1002",
+   "handle": "SamirBennis",
+   "lang": "en",
+   "hours_ago": 3,
+   "twitterUrl": "https://x.com/SamirBennis/status/1002",
+   "text": "The latest UN resolution once again confirms that autonomy is the only realistic basis for a settlement.",
+   "likeCount": 90
+  },
+  {
+   "id": "1003",
+   "handle": "OmarRADI",
+   "lang": "fr",
+   "hours_ago": 4,
+   "twitterUrl": "https://x.com/OmarRADI/status/1003",
+   "text": "Merci pour votre message, je vous réponds dès que possible sur ce point précis.",
+   "isReply": true,
+   "inReplyToUsername": "someone_else"
+  },
+  {
+   "id": "1004",
+   "handle": "Massinissa1973",
+   "lang": "fr",
+   "hours_ago": 5,
+   "twitterUrl": "https://x.com/Massinissa1973/status/1004",
+   "text": "Belle journée à la plage avec la famille, le soleil était au rendez-vous ce week-end.",
+   "likeCount": 3
+  }
+ ],
+ "post_triage": {
+  "Le niveau des barrages": {
+   "gloss": "Haddad says dam levels at 28% demand a national water plan [E1]",
+   "level": "relevant"
+  },
+  "The latest UN resolution": {
+   "gloss": "Bennis argues the UN resolution confirms autonomy as the basis for a settlement",
+   "level": "relevant"
+  },
+  "Belle journée à la plage": {
+   "gloss": "A personal post about a day at the beach",
+   "level": "off_beat"
+  }
+ },
+ "previous": {
+  "digest_date": "2026-12-13",
+  "generated_at": "2026-12-13T05:30:00+00:00",
+  "overview_order": [
+   {
+    "lead_id": "ma-prev-000"
+   }
+  ],
+  "stories": [
+   {
+    "id": "ma-prev-000",
+    "articles": [
+     {
+      "url": "https://fr.le360.ma/politique/code-famille-transmis-parlement_DEF456/"
+     },
+     {
+      "url": "https://telquel.ma/2026/12/12/code-famille-projet-parlement_1899001"
+     }
+    ]
+   }
+  ]
+ }
+}

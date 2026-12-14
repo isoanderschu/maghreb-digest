@@ -1,0 +1,467 @@
+{
+ "calls": {
+  "embed": 13,
+  "embed_failed": 8,
+  "fetch": 9,
+  "jev": 19,
+  "llm:rank": 1,
+  "llm:screen": 2,
+  "llm:summaries": 1,
+  "llm:triage": 2,
+  "llm:x-triage": 1,
+  "x_fetch": 1
+ },
+ "jev_health": {
+  "breaker_open": false,
+  "calls": 19,
+  "errors": 0,
+  "remembered": 0
+ },
+ "snapshot": {
+  "country": "iraq",
+  "country_code": "IQ",
+  "digest_date": "2026-12-14",
+  "display_name": "Iraq",
+  "generated_at": "2026-12-14T05:30:00+00:00",
+  "junk_dropped": {
+   "jev:official_routine": 2
+  },
+  "overview_order": [
+   {
+    "label": "",
+    "lead_id": "ir-20261214-000",
+    "member_ids": [
+     "ir-20261214-000"
+    ],
+    "source": "ranked",
+    "why": ""
+   },
+   {
+    "label": "",
+    "lead_id": "ir-20261214-001",
+    "member_ids": [
+     "ir-20261214-001"
+    ],
+    "source": "ranked",
+    "why": ""
+   },
+   {
+    "label": "",
+    "lead_id": "ir-20261214-003",
+    "member_ids": [
+     "ir-20261214-003"
+    ],
+    "source": "ranked",
+    "why": ""
+   },
+   {
+    "label": "",
+    "lead_id": "ir-20261214-002",
+    "member_ids": [
+     "ir-20261214-002"
+    ],
+    "source": "ranked",
+    "why": ""
+   },
+   {
+    "label": "",
+    "lead_id": "ir-20261214-004",
+    "member_ids": [
+     "ir-20261214-004"
+    ],
+    "source": "ranked",
+    "why": ""
+   },
+   {
+    "label": "",
+    "lead_id": "ir-20261214-005",
+    "member_ids": [
+     "ir-20261214-005"
+    ],
+    "source": "ranked",
+    "why": ""
+   }
+  ],
+  "provenance": {
+   "gazetteer": "5f960a54",
+   "llm": "deepinfra:Qwen/Qwen3-32B -> anthropic:claude-haiku-4-5",
+   "summary_prompt": "b79b5aae",
+   "triage_prompt": "426cd559"
+  },
+  "research": [],
+  "research_days": 15,
+  "source_health": [
+   {
+    "carried": 0,
+    "count": 1,
+    "degraded": false,
+    "fresh": 1,
+    "id": "shafaq_ar",
+    "name": "Shafaq News",
+    "retried": false
+   },
+   {
+    "carried": 0,
+    "count": 2,
+    "degraded": false,
+    "fresh": 2,
+    "id": "shafaq_en",
+    "name": "Shafaq News (English)",
+    "retried": false
+   },
+   {
+    "carried": 0,
+    "count": 0,
+    "degraded": false,
+    "fresh": 0,
+    "id": "n964_ar",
+    "name": "964",
+    "retried": false
+   },
+   {
+    "carried": 0,
+    "count": 1,
+    "degraded": false,
+    "fresh": 1,
+    "id": "n964_en",
+    "name": "964 (English)",
+    "retried": false
+   },
+   {
+    "carried": 0,
+    "count": 1,
+    "degraded": false,
+    "fresh": 1,
+    "id": "alsumaria",
+    "name": "Alsumaria",
+    "retried": false
+   },
+   {
+    "carried": 0,
+    "count": 1,
+    "degraded": false,
+    "fresh": 1,
+    "id": "rudaw_en",
+    "name": "Rudaw (English)",
+    "retried": false
+   },
+   {
+    "carried": 0,
+    "count": 1,
+    "degraded": false,
+    "fresh": 1,
+    "id": "rudaw_ar",
+    "name": "Rudaw",
+    "retried": false
+   },
+   {
+    "carried": 0,
+    "count": 1,
+    "degraded": false,
+    "fresh": 1,
+    "id": "ina",
+    "name": "Iraqi News Agency",
+    "retried": false
+   },
+   {
+    "carried": 0,
+    "count": 1,
+    "degraded": false,
+    "fresh": 1,
+    "id": "amwaj",
+    "name": "Amwaj.media",
+    "retried": false
+   },
+   {
+    "count": 1,
+    "id": "alarabiya_iraq",
+    "name": "Al Arabiya (Iraq)"
+   }
+  ],
+  "stats": {
+   "articles": 8,
+   "corroboration_only": 0,
+   "dropped_gate0": 0,
+   "dropped_junk": 2,
+   "labelled": 6,
+   "research": 0,
+   "stories": 6,
+   "visible": 6,
+   "x_attached": 0,
+   "x_posts": 1,
+   "x_unattached": 1
+  },
+  "stories": [
+   {
+    "alignments": [
+     "foreign",
+     "independent"
+    ],
+    "articles": [
+     {
+      "alignment": "foreign",
+      "is_lead": false,
+      "lang": "ar",
+      "newsroom": "alarabiya",
+      "published_at": "2026-12-14T03:30:00+00:00",
+      "source_name": "Al Arabiya (Iraq)",
+      "title": "عاجل | البرلمان العراقي يقر الموازنة الاتحادية لعام 2027 بعد جلسة استمرت ساعات",
+      "url": "https://x.com/AlArabiya_Iraq/status/2001"
+     },
+     {
+      "alignment": "independent",
+      "is_lead": true,
+      "lang": "en",
+      "newsroom": "shafaq",
+      "published_at": "2026-12-14T00:30:00+00:00",
+      "source_name": "Shafaq News (English)",
+      "title": "Parliament votes on the 2027 budget draft [T1]",
+      "translations": [
+       {
+        "lang": "ar",
+        "title": "البرلمان يصوت على مسودة موازنة 2027 [T1]",
+        "url": "https://shafaq.com/ar/سیاسة/البرلمان-يصوت-على-مسودة-موازنة-2027"
+       }
+      ],
+      "url": "https://shafaq.com/en/Iraq/Parliament-votes-on-the-2027-budget-draft"
+     }
+    ],
+    "beat_relevance": "central",
+    "components": {
+     "alignment_entropy": 1.0,
+     "attention_mass": 0.2696,
+     "beat_affinity": 1.0,
+     "burst": 0.0,
+     "recency": 0.92
+    },
+    "corroboration_only": false,
+    "day_n": 1,
+    "excluded": false,
+    "first_published": "2026-12-14T00:30:00+00:00",
+    "headline_en": "Parliament votes on 2027 budget draft [E1] (all outlets)",
+    "id": "ir-20261214-000",
+    "image_url": null,
+    "labelled": true,
+    "posts": [],
+    "salience": 0.6918,
+    "summary_en": "Summary of عاجل | البرلمان العراقي يقر الموازنة الاتحادية لعام 2027 بعد جلسة استمرت ساعات",
+    "topic": "politics"
+   },
+   {
+    "alignments": [
+     "independent"
+    ],
+    "articles": [
+     {
+      "alignment": "independent",
+      "is_lead": true,
+      "lang": "en",
+      "newsroom": "shafaq",
+      "published_at": "2026-12-13T22:30:00+00:00",
+      "source_name": "Shafaq News (English)",
+      "title": "Oil exports through Ceyhan resume",
+      "url": "https://shafaq.com/en/Economy/Oil-exports-through-Ceyhan-resume"
+     }
+    ],
+    "beat_relevance": "central",
+    "components": {
+     "alignment_entropy": 0.0,
+     "attention_mass": 0.0,
+     "beat_affinity": 1.0,
+     "burst": 0.0,
+     "recency": 0.747
+    },
+    "corroboration_only": false,
+    "day_n": 1,
+    "excluded": false,
+    "first_published": "2026-12-13T22:30:00+00:00",
+    "headline_en": "Oil exports through Ceyhan resume [E3]",
+    "id": "ir-20261214-003",
+    "image_url": null,
+    "labelled": true,
+    "posts": [],
+    "salience": 0.5494,
+    "summary_en": "Summary of Oil exports through Ceyhan resume",
+    "topic": "economy, business and finance"
+   },
+   {
+    "alignments": [
+     "independent"
+    ],
+    "articles": [
+     {
+      "alignment": "independent",
+      "is_lead": true,
+      "lang": "ar",
+      "newsroom": "rudaw",
+      "published_at": "2026-12-13T18:30:00+00:00",
+      "source_name": "Rudaw",
+      "title": "تأخر رواتب موظفي الإقليم مجددا",
+      "url": "https://www.rudaw.net/arabic/kurdistan/131220262"
+     }
+    ],
+    "beat_relevance": "central",
+    "components": {
+     "alignment_entropy": 0.0,
+     "attention_mass": 0.0,
+     "beat_affinity": 1.0,
+     "burst": 0.0,
+     "recency": 0.6323
+    },
+    "corroboration_only": false,
+    "day_n": 1,
+    "excluded": false,
+    "first_published": "2026-12-13T18:30:00+00:00",
+    "headline_en": "Region's salaries delayed again [E2]",
+    "id": "ir-20261214-002",
+    "image_url": null,
+    "labelled": true,
+    "posts": [],
+    "salience": 0.5265,
+    "summary_en": "Summary of تأخر رواتب موظفي الإقليم مجددا",
+    "topic": "economy, business and finance"
+   },
+   {
+    "alignments": [
+     "independent"
+    ],
+    "articles": [
+     {
+      "alignment": "independent",
+      "is_lead": true,
+      "lang": "ar",
+      "newsroom": "alsumaria",
+      "published_at": "2026-12-14T01:30:00+00:00",
+      "source_name": "Alsumaria",
+      "title": "مجلس النواب يناقش الموازنة",
+      "url": "https://www.alsumaria.tv/news/politics/500001/"
+     }
+    ],
+    "beat_relevance": "central",
+    "components": {
+     "alignment_entropy": 0.0,
+     "attention_mass": 0.0,
+     "beat_affinity": 1.0,
+     "burst": 0.0,
+     "recency": 0.8465
+    },
+    "corroboration_only": false,
+    "day_n": 1,
+    "excluded": false,
+    "first_published": "2026-12-14T01:30:00+00:00",
+    "headline_en": "House discusses the budget [E1]",
+    "id": "ir-20261214-001",
+    "image_url": null,
+    "labelled": true,
+    "posts": [],
+    "salience": 0.5693,
+    "summary_en": "Summary of مجلس النواب يناقش الموازنة",
+    "topic": "politics"
+   },
+   {
+    "alignments": [
+     "independent"
+    ],
+    "articles": [
+     {
+      "alignment": "independent",
+      "is_lead": true,
+      "lang": "en",
+      "newsroom": "amwaj",
+      "published_at": "2026-12-13T19:30:00+00:00",
+      "source_name": "Amwaj.media",
+      "title": "Analysis: Iraq's balancing act between Washington and Tehran",
+      "url": "https://amwaj.media/article/iraq-balancing-act-washington-tehran"
+     }
+    ],
+    "beat_relevance": "relevant",
+    "components": {
+     "alignment_entropy": 0.0,
+     "attention_mass": 0.0,
+     "beat_affinity": 0.7,
+     "burst": 0.0,
+     "recency": 0.6592
+    },
+    "corroboration_only": false,
+    "day_n": 1,
+    "excluded": false,
+    "first_published": "2026-12-13T19:30:00+00:00",
+    "headline_en": "Iraq balances between Washington and Tehran",
+    "id": "ir-20261214-005",
+    "image_url": null,
+    "labelled": true,
+    "posts": [],
+    "salience": 0.4118,
+    "summary_en": "Summary of Analysis: Iraq's balancing act between Washington and Tehran",
+    "topic": "politics"
+   },
+   {
+    "alignments": [
+     "independent"
+    ],
+    "articles": [
+     {
+      "alignment": "independent",
+      "is_lead": true,
+      "lang": "en",
+      "newsroom": "rudaw",
+      "published_at": "2026-12-13T18:30:00+00:00",
+      "source_name": "Rudaw (English)",
+      "title": "KRG salaries delayed again as Baghdad and Erbil trade blame",
+      "url": "https://www.rudaw.net/english/kurdistan/131220261"
+     }
+    ],
+    "beat_relevance": "central",
+    "components": {
+     "alignment_entropy": 0.0,
+     "attention_mass": 0.0,
+     "beat_affinity": 1.0,
+     "burst": 0.0,
+     "recency": 0.6323
+    },
+    "corroboration_only": false,
+    "day_n": 1,
+    "excluded": false,
+    "first_published": "2026-12-13T18:30:00+00:00",
+    "headline_en": "KRG salaries delayed again [E2]",
+    "id": "ir-20261214-004",
+    "image_url": null,
+    "labelled": true,
+    "posts": [],
+    "salience": 0.5265,
+    "summary_en": "Summary of KRG salaries delayed again as Baghdad and Erbil trade blame",
+    "topic": "economy, business and finance"
+   }
+  ],
+  "topics": {
+   "economy, business and finance": 3,
+   "politics": 3
+  },
+  "voices": [
+   {
+    "alignment": "independent",
+    "author_name": "Wladimir van Wilgenburg",
+    "beat_relevance": "relevant",
+    "engagement": {
+     "likes": 0,
+     "replies": 0,
+     "reposts": 0,
+     "views": 0
+    },
+    "gloss_en": "Van Wilgenburg notes KRG salaries are delayed again [E2]",
+    "handle": "vvanwilgenburg",
+    "id": "2002",
+    "lang": "en",
+    "parts": [],
+    "published_at": "2026-12-14T02:30:00+00:00",
+    "quoted": null,
+    "reply_to": null,
+    "text": "Kurdistan Region civil servants are again waiting for their November salaries while Baghdad and Erbil argue.",
+    "thread_parts": 1,
+    "url": "https://x.com/vvanwilgenburg/status/2002",
+    "variants": []
+   }
+  ],
+  "window_hours": 36
+ }
+}
