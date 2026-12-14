@@ -177,7 +177,7 @@ def fetch(run: Run, do_x: bool) -> Fetched:
     first = intake.first_pass(run.sources, run.window, run.fetch)
     posts, x_articles, x_health, x_trace = _fetch_x(run, do_x)
     # Retry what the first pass lost, then carry over the last run's articles
-    # for anything still failing (intake.py; the 04/10 Google News outage).
+    # for anything still failing (intake.py).
     news, news_health = intake.recover(first, run.window, run.cache_file("fetched"), run.fetch)
     return Fetched(news + x_articles, news_health + x_health, posts, x_trace)
 
@@ -302,9 +302,9 @@ def enrich_articles(run: Run, items: list[dict], removed: Removed,
     # nothing on them - the publisher's own path, which is the only thing these
     # patterns can read, did not exist yet. Enrichment has now replaced the URL
     # with the resolved one, so the same patterns finally see something.
-    # Measured on 2026-09-20: gate 0 dropped 3 of 366 articles, while 13
-    # Yabiladi forum, album, profile and prayer-time pages went through to the
-    # published digest with their category sitting in plain sight in the URL.
+    # Without it, 13 Yabiladi forum, album, profile and prayer-time pages of
+    # one day reached the published digest with their category in plain sight
+    # in the URL.
     items, dropped_late = gate_0(items, run.url_patterns)
     if dropped_late:
         removed.url.extend(dropped_late)
@@ -344,7 +344,7 @@ def link_translations(run: Run, items: list[dict], removed: Removed) -> None:
     """The translation gate (src/transgate.py): a newsroom's straight
     translations are paired before the junk gate, so it pays for one copy.
 
-    Iraq's Shafaq, 964 and Rudaw: 64 of 121 English articles on 27/09 were
+    Iraq's Shafaq, 964 and Rudaw: 64 of 121 English articles in one run were
     the same report as that newsroom's Arabic one. The Arabic copy inherits
     the English one's junk verdict, is forced into its story, and is shown
     as a link on it (see the module docstring for why it is not deleted).
@@ -378,11 +378,10 @@ def junk_gate(run: Run, items: list[dict], removed: Removed) -> list[dict]:
     title all keep the article.
     """
     junk_mode = (os.getenv("DIGEST_JUNK_MODE") or "approved").strip().lower()
-    # Opt-in per country via `junk_gate: true` in its config. Until 2026-09-26
-    # the bank was worded for Morocco only, and running it elsewhere produced
-    # nonsense: `foreign` flagged 79 of 246 Algerian and 134 of 323 Tunisian
-    # articles, because their domestic news read as foreign from a Moroccan
-    # frame. The bank is now rendered per country (junkgate.load_bank).
+    # Opt-in per country via `junk_gate: true` in its config, and the bank is
+    # rendered per country (junkgate.load_bank): worded from a Moroccan frame,
+    # `foreign` flagged 79 of 246 Algerian and 134 of 323 Tunisian articles,
+    # because their domestic news read as foreign.
     if junk_mode == "off" or not run.cfg.get("junk_gate") or not items:
         return items
     key = jev.api_key()
@@ -566,7 +565,7 @@ def merge(run: Run, clusters: list[list[dict]], labels: list[dict]
         print(f"       jev merge: ERROR {type(exc).__name__}: {exc}")
     # A confirmed translation pair (transgate.py) is a merge edge whatever the
     # headlines score: without it 11 of 64 translation pairs were published as
-    # two stories on 27/09 (Jev 0.66-0.84 on the English headlines).
+    # two stories in one run (Jev 0.66-0.84 on the English headlines).
     where = {a["url_hash"]: k for k, c in enumerate(clusters) for a in c}
     translation_edges = [[where[a["url_hash"]], where[a["translation_of"]]]
                          for c in clusters for a in c
@@ -626,11 +625,11 @@ def reheadline(run: Run, clusters: list[list[dict]], labels: list[dict],
     Jijelli (video)".
 
     Qwen rewrites the HEADLINE and topic only. Relevance stays the highest of
-    the parts (set by apply_groups) and never goes down: on 24/09 the
-    re-label judged the 10-part election-results story from two titles,
-    called it "relevant", and the day's biggest story never reached the
-    ranker. For the same reason Qwen now sees one title per outlet (up to
-    6), not the first two articles.
+    the parts (set by apply_groups) and never goes down: a re-label that
+    judged a 10-part election-results story from two titles called it
+    "relevant", and the day's biggest story never reached the ranker. For
+    the same reason Qwen sees a spread of titles across outlets, not the
+    first two articles.
     """
     if not regrouped:
         return labels
@@ -721,7 +720,7 @@ def x_commentary(run: Run, fetched: Fetched, clusters: list[list[dict]],
     filter) and then attached to the story they comment on. Attachment
     compares each post (English gloss + original text) with the stories'
     English headlines: embeddings shortlist, Jev decides (x_attach.py). Qwen
-    writes the gloss and relevance; it no longer picks the story.
+    writes the gloss and relevance, not the story.
     """
     print("[6/7] x commentary")
     posts, x_trace = fetched.posts, fetched.x_trace

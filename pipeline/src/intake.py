@@ -1,8 +1,8 @@
 """The fetch stage, made to survive a short outage at a source.
 
-On 04/10 Google News answered nothing for about five minutes while Morocco
-and Algeria fetched (04:20 UTC); Tunisia and Iraq, five minutes later, were
-fine. Eight outlets that depend on Google News - as their only route, as the
+Google News can answer nothing for a few minutes. When that happened while
+Morocco and Algeria fetched, Tunisia and Iraq, five minutes later, were
+fine, but eight outlets that depend on Google News - as their only route, as the
 fallback for a blocked site, or as the supplement to a short feed - came back
 empty or short, and both pages went out at half size. One bad minute must
 not ruin the day. Three layers:
@@ -40,8 +40,8 @@ from urllib.parse import urlsplit
 
 import fetch
 
-# Seconds after the fetch began at which a retry round starts. 04/10's outage
-# lasted under 5 minutes; two rounds cover it with room to spare. A round is
+# Seconds after the fetch began at which a retry round starts. The Google
+# News outage described above lasted under 5 minutes; two rounds cover it with room to spare. A round is
 # skipped once DEADLINE has passed, so requests inside a round cannot push
 # the build far past it: the job has a 30-minute ceiling, the slowest country
 # builds in ~13, and the run's watchdog fires at 25.

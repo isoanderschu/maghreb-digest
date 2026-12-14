@@ -49,8 +49,8 @@ NS = {
 
 _ADAPTERS: dict[str, callable] = {}
 
-# GOOGLE NEWS FAILURES, recorded where they happen. On 04/10 Google News answered nothing for ~5 minutes
-# while Morocco and Algeria fetched: every query failed its 3 tries, and the
+# GOOGLE NEWS FAILURES, recorded where they happen. When Google News answers
+# nothing for a few minutes, every query fails its 3 tries, and the
 # outlets that depend on it read as empty - indistinguishable from a quiet day.
 # Each failed query is kept here (with its route: primary, fallback or
 # supplement) so intake.py can retry exactly that query later in the run,

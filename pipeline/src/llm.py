@@ -85,10 +85,9 @@ TIMEOUT = 180  # DeepInfra cold starts have exceeded 120s
 # vs Qwen" would then compare Qwen with Qwen.
 LAST_ANSWER: dict[str, str] = {}
 
-# What each run actually spends, from the token counts the providers return.
-# Until 2026-09-27 the Qwen and Haiku lines of the cost overview were estimates
-# from prompt sizes; this makes them a number. List prices, $ per million
-# tokens (input, output) - update when a provider reprices.
+# What each run actually spends, from the token counts the providers return,
+# at list prices: $ per million tokens (input, output). Update when a provider
+# reprices.
 PRICES = {
     "claude-haiku-4-5": (1.00, 5.00),
     "Qwen/Qwen3-32B": (0.08, 0.28),

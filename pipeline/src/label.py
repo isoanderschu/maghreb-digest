@@ -280,11 +280,11 @@ def beat_brief(country: str | None, cfg: dict | None = None) -> str:
 # country" cost real errors - Tunisian domestic stories came out central in
 # Morocco's digest, because the only country visible in the headline was
 # Tunisia.
-# HER INTERESTS, written once and used by BOTH triage and the overview ranker.
-# Until 15/09/2026 they lived only inside the triage prompt, and the ranker that
-# chooses the top 14 was given a generic "political scientist" brief - so the
-# step that decides the page had never been told that prices, campaign stops,
-# local news and quotes do not belong at the top. Keep these the single source.
+# THE READER'S INTERESTS, written once and used by BOTH triage and the overview
+# ranker, so the step that decides the page knows that prices, campaign stops,
+# local news and quotes do not belong at the top. With a generic "political
+# scientist" brief the ranker put exactly those there. Keep this the single
+# source.
 EDITORIAL_SCOPE = """In scope: decisions by the government, parties or the head of state; laws, \
 courts and prosecutions; elections; protest, strike and dissent; censorship or \
 detention of journalists, critics and public figures; corruption and public \
@@ -437,8 +437,9 @@ def editorial_brief(country: str, cfg: dict | None = None) -> str:
     cfg = cfg or {}
     name = cfg.get("display_name") or (country or "this country").capitalize()
     # The country's own standing context (Western Sahara, the enclaves) lives in
-    # config `geography`. Triage read it; the ranker never did, and on 15/09 it
-    # left a Polisario accreditation out of the top 14 in six of nine ballots.
+    # config `geography`, and both triage and the ranker read it: without it the
+    # ranker left a Polisario accreditation out of the top 14 in six of nine
+    # ballots.
     geo = (cfg.get("geography") or "").strip()
     text = (
         "The reader is a political scientist in Germany who follows {COUNTRY}. "
@@ -527,8 +528,8 @@ central, relevant, marginal or off_beat - they are for you, not the reader."""
 
 
 # The summary prompt carries BEAT_BRIEF, which is written in the label
-# vocabulary, and Qwen3-32B sometimes signs off with it: 8 Tunisian summaries on
-# 29/09 ended ". Central" or ".Off_beat", on the page. The reader never sees
+# vocabulary, and Qwen3-32B sometimes signs off with it: 8 Tunisian summaries
+# in one run ended ". Central" or ".Off_beat", on the page. The reader never sees
 # labels, so a trailing label word after a sentence end is
 # cut in code, whatever the prompt says.
 _LABEL_TAIL = re.compile(
@@ -1062,9 +1063,8 @@ def is_excluded(label: dict) -> bool:
 
 def provenance(country: str | None = None, cfg: dict | None = None) -> dict:
     """What produced this digest's labels, stamped into the JSON so a specific
-    day is reproducible after the fact. The published snapshot used to record
-    nothing about the model or prompts, so a past digest could not be tied to
-    the exact configuration that made it.
+    day is reproducible after the fact: a past digest can be tied to the exact
+    models and prompts that made it.
 
     The triage prompt is now rendered per country, so its fingerprint differs
     between digests by design - Morocco carries an enclave rule Tunisia does

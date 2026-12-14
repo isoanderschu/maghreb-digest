@@ -47,9 +47,9 @@ RANK_PREFER = ["anthropic"]
 RANK_MODEL = "claude-haiku-4-5"
 
 OVERVIEW_SLOTS = 14
-# A token ceiling for the one ranking call, not an editorial cut. It was 30, and
-# cutting the shortlist to its top 30 by salience - mostly outlet attention -
-# dropped four of seven agreed must-reads on 15/09/2026 before any judgement.
+# A token ceiling for the one ranking call, not an editorial cut: cutting the
+# shortlist to its top 30 by salience - mostly outlet attention - dropped four
+# of seven agreed must-reads before any judgement.
 MAX_CANDIDATES = 120
 MAX_WHY = 5
 
@@ -423,10 +423,10 @@ def build_order(
     def by_salience(xs: list[dict]) -> list[dict]:
         return sorted(xs, key=lambda s: -(s.get("salience") or 0))
 
-    # Only an explicit `central` verdict is a page candidate. Unlabelled stories
-    # used to count as central ("unknown is not a negative judgement"), but a
-    # failed triage row also keeps its untranslated original headline, and on
-    # 27/08 one brought "hospital access road reopened" onto the page. They stay
+    # Only an explicit `central` verdict is a page candidate. Counting
+    # unlabelled stories as central fails because a failed triage row keeps
+    # its untranslated original headline: one brought "hospital access road
+    # reopened" onto the page. They stay
     # in All headlines and are counted in the report so a triage outage shows.
     central = by_salience([s for s in visible if s.get("beat_relevance") == "central"])
     unlabelled = [s for s in visible if not s.get("labelled") or not s.get("beat_relevance")]

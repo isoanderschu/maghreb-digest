@@ -14,10 +14,10 @@ So X is not a second newsroom. Posts attach to the story they comment on, and
 the residue - relevant posts matching no story - goes in the X section.
 
 NO CAPS: every relevant post is shown, so the reader never
-has to go to X. Until then per-author and per-story caps hid most of them
-(26/09: 19 of 27 relevant posts hidden). What made showing everything
+has to go to X. Per-author and per-story caps hid most of them (19 of 27
+relevant posts on one day). What made showing everything
 reasonable is upstream: replies to other people are dropped at fetch
-(x_fetch.drop_replies - 46 of 91 raw posts on 24/09, all Haddad's), which
+(x_fetch.drop_replies - 46 of 91 raw posts on one day), which
 leaves ~13 posts a day. The web page groups them by person.
 """
 from __future__ import annotations
@@ -34,10 +34,10 @@ import jev
 from cluster import is_live_blog
 
 # WHICH STORY A POST COMMENTS ON: embeddings shortlist, Jev decides - the same
-# design as story merging (jevmerge.py), for the same reason. Until 2026-09-24
-# a word-overlap shortlist of 3 went to Qwen ("which one, or none"). On the
-# 24/09 posts that was 9 right, 9 wrong, 2 loose out of 20 attachments, and the
-# worst misses were the shortlist's fault: Haddad's "PAM wins with 97 seats"
+# design as story merging (jevmerge.py), for the same reason. A word-overlap
+# shortlist of 3 sent to Qwen ("which one, or none") got 9 right, 9 wrong and
+# 2 loose out of 20 attachments, and the worst misses were the shortlist's
+# fault: Haddad's "PAM wins with 97 seats"
 # post was offered Bensaid's prediction and two regional results, never the
 # PAM story itself. A one-sentence gloss and a news headline share too little
 # vocabulary for word overlap.

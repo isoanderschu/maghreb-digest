@@ -43,7 +43,7 @@ DEADLINE_SECONDS = 150.0
 
 # Hard per-item bounds. These exist because a wall-clock deadline checked
 # BETWEEN items cannot stop a single item that blocks forever, and two ways of
-# doing that were caught in a faulthandler dump after the 2026-08-11 cron burned
+# doing that were caught in a faulthandler dump of a cron run that spent
 # 29.5 minutes on 317 articles and was killed by the job timeout:
 #
 #   1. Body extraction (trafilatura). Removed outright - see enrich_item.
@@ -88,9 +88,8 @@ def _meta(html: str, *names: str) -> str | None:
     entire page for every `<meta` occurrence, and each expansion retries the
     tail - classic catastrophic backtracking, O(n^2) per tag. On a 400 kB page
     with a few dozen meta tags it burns CPU effectively forever, at 100% of a
-    core, holding the GIL and starving every other thread. That is what killed
-    the 2026-08-11 cron: 29.5 minutes, no output, job cancelled. It is also why
-    two other suspects looked guilty in stack dumps - they were merely the
+    core, holding the GIL and starving every other thread, until the job is
+    cancelled with no output. It is also why two other suspects looked guilty in stack dumps - they were merely the
     threads that happened to be sampled while this one hogged the interpreter.
 
     Tag-at-a-time matching is linear and cannot backtrack across the document.
@@ -373,9 +372,8 @@ def enrich_item(item: dict) -> dict:
     # It was the cause of every runaway this pipeline has had. A faulthandler
     # dump caught a worker wedged in trafilatura.main_extractor._extract - pure
     # CPU holding the GIL, which starves every other thread in the process, so
-    # the run crawls and no Python-level timeout can fire. That is what killed
-    # the 2026-08-11 cron at the 30-minute ceiling with no output, and it is not
-    # fixable from outside: a size cap does not help (a 36-page timing sample
+    # the run crawls and no Python-level timeout can fire. It is not fixable
+    # from outside: a size cap does not help (a 36-page timing sample
     # showed median 0.03s, so the pathological case is not about size), and
     # moving it to a child process only moved the starvation one level down.
     #
@@ -416,9 +414,8 @@ def _enrich_in_threads(
     for item in items:
         url = item.get("url") or ""
         # Google News items are keyed by their PUBLISHER, not by news.google.com.
-        # Keyed by host they all landed in one host's three slices: on the
-        # 2026-09-24 Tunisia audit 330 items from five outlets queued behind
-        # each other, the 300s deadline expired, and 277 kept title-only data.
+        # Keyed by host they all landed in one host's three slices: in a
+        # Tunisia audit 330 items from five outlets queued behind each other, the 300s deadline expired, and 277 kept title-only data.
         # The slow part is the publisher's page (often through Chromium), so
         # politeness belongs to the publisher anyway.
         key = f"gnews:{item.get('source_id')}" if "news.google." in url else _host_of(url)
@@ -475,8 +472,7 @@ def enrich_all(
 
     Workers are DAEMON threads: a ThreadPoolExecutor's threads are non-daemon and
     concurrent.futures joins them atexit, so one stuck thread keeps the process
-    alive - which is how the 2026-08-11 cron burned 29.5 minutes and got killed
-    with no output at all. Daemon threads can be abandoned; run.py additionally
+    alive until the job is killed, with no output at all. Daemon threads can be abandoned; run.py additionally
     arms a faulthandler watchdog so a future hang dumps every stack and fails
     fast instead of silently.
 

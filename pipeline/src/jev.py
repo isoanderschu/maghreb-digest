@@ -20,22 +20,17 @@ from pathlib import Path
 
 ENDPOINT = "https://ai-gateway.vercel.sh/v1/evaluate"
 MODEL = os.getenv("DIGEST_JUNK_MODEL", "typesafe-ai/jev")
-# DIRECT ROUTE. Since 29/09 Vercel's gateway admits about one Jev call per five
-# minutes for this account (30/09 morning: 7 of 337 calls served; Vercel staff
-# call it a "safeguard", community thread 49779, no end date). The fix was
-# to pay TypeSafe directly instead. With TYPESAFE_API_KEY set, every
-# Jev call goes to TypeSafe's own API; without it, the gateway as before. Same
-# model, same price; the direct API names a yes/no question "noul" and returns
-# the probability under that name.
-#
-# 2026-11-15: back to Vercel (TypeSafe credit nearly gone, credit left on
-# Vercel, and the gateway serves Jev again). The route is now chosen by
-# DIGEST_JEV_ROUTE: "vercel" (default) or "typesafe". The workflow reads it
-# from the repo variable of the same name, so switching back needs no code.
+# ROUTE. The same model at the same price is served two ways: Vercel's AI
+# Gateway and TypeSafe's own API. DIGEST_JEV_ROUTE picks one, "vercel"
+# (default) or "typesafe"; the workflow reads it from the repo variable of the
+# same name, so switching needs no code change. The direct route exists
+# because the gateway has throttled this account for days at a time (one
+# morning it served 7 of 337 calls). The direct API names a yes/no question
+# "noul" and returns the probability under that name.
 ROUTE = os.getenv("DIGEST_JEV_ROUTE", "").strip().lower() or "vercel"
 DIRECT_ENDPOINT = "https://api.typesafe.ai/v1/systemone"
 DIRECT_MODEL = os.getenv("DIGEST_JEV_DIRECT_MODEL", "jev-latest")
-# Measured 2026-09-20, before and after buying gateway credits. On the FREE
+# Measured on both gateway tiers. On the FREE
 # tier a 478-call run took 1109s with 355 throttles (4.6s/call); on the paid
 # tier the same volume runs in ~24s at 8 workers with zero 429s (0.05s/call
 # effective). The free tier rate-limits per model; the paid tier does not.
@@ -48,28 +43,23 @@ _lock = threading.Lock()
 counters = {"calls": 0, "errors": 0, "throttles": 0, "tokens": 0, "seconds": 0.0,
           "remembered": 0}
 
-# MEMORY ACROSS RUNS. The digest covers 48 h but runs daily, so about half of
-# each run's articles were already judged the morning before (Iraq 27/09: 248
-# of 543). A verdict depends only on the exact request - model, rendered state
+# MEMORY ACROSS RUNS. The digest covers 36 h but runs daily, so a large share
+# of each run's articles were already judged the morning before (248 of 543 on
+# one Iraq run). A verdict depends only on the exact request - model, rendered state
 # and question texts - so it is keyed on a hash of that request body: any edit
 # to a question, a rescue, the context line or the article's text is a miss
 # and gets asked afresh. Thresholds and `status` are applied after, in
 # junkgate.judge(), so changing those never needs a re-ask. Persisted by the workflow's
 # pipeline/cache restore, like the label cache.
-# CIRCUIT BREAKER. When Jev refuses outright (29/09: Vercel answered every call
-# with 429 "No access to this model at this time"), each call used to retry
-# for ~60 s; ~600 articles per country at 4 workers would outlast the job's
-# 30-minute ceiling and the country would publish NOTHING. After
-# BREAKER_AFTER calls in a row fail completely, every later call returns
-# "no answer" at once - which the gate already treats as "keep" and the
-# merge as "don't merge" - so the digest ships on time, unfiltered.
-#
-# 30/09: "8 in a row" was not enough. Vercel's throttle lets an occasional
-# call through, which reset the count, and each failed call still retried for
-# ~60 s: Iraq's translation gate (one pair at a time) sat in those retries for
-# 20 minutes and the build hit its time limit - Iraq published nothing. So the
-# breaker now opens when BREAKER_AFTER of the last BREAKER_WINDOW calls
-# failed, and a failing call gives up after ~6 s (3 tries), not ~60 s.
+# CIRCUIT BREAKER. When Jev refuses outright (the gateway has answered every
+# call with 429 "No access to this model at this time"), retrying each of ~600
+# articles per country would outlast the job's 30-minute ceiling and the
+# country would publish NOTHING. So the breaker opens when BREAKER_AFTER of the
+# last BREAKER_WINDOW calls failed completely - a window, not a streak, because
+# a throttle that lets an occasional call through resets a streak forever.
+# From then on every call returns "no answer" at once, which the gate treats as
+# "keep" and the merge as "don't merge", so the digest ships on time,
+# unfiltered. A failing call gives up after 3 tries (~6 s).
 BREAKER_AFTER = int(os.getenv("DIGEST_JEV_BREAKER", "8"))
 BREAKER_WINDOW = 12
 breaker = {"recent": [], "open": False, "skipped": 0}

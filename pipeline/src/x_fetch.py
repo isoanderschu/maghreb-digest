@@ -54,12 +54,11 @@ LOW_CREDITS = 5_000     # ~$0.05 ~= 4 months of measured volume; warn below this
 MAX_PAGES = 10          # 20 posts/page; 200 posts per account per run is ample
 RATE_SLEEP = 1.2        # the API 429s readily; one call every ~1.2s is accepted
 
-# Outage handling. On 21/11/2026 twitterapi.io timed out or answered 503 for
-# the whole morning build. Each account then cost ~154 s (5 attempts x 30 s
-# timeout), one account after another, and Iraq's 20 handles ran the build
-# into its 25-minute watchdog before any story was made; the other countries
-# lost 10-15 minutes each and published. A healthy search answers in 1-3 s
-# (Iraq's 20 accounts took 70 s on 20/11), so:
+# Outage handling. When twitterapi.io times out or answers 503 for a whole
+# morning build, each account costs ~154 s (5 attempts x 30 s
+# timeout), one account after another: Iraq's 20 handles ran the build into
+# its 25-minute watchdog before any story was made. A healthy search answers in
+# 1-3 s (70 s for Iraq's 20 accounts), so:
 #   - a call waits at most TIMEOUT and is tried OUTAGE_ATTEMPTS times when the
 #     service is unreachable (timeout, connection error, 5xx); 429 keeps its
 #     own longer backoff, since that is the API working as designed;
@@ -70,7 +69,7 @@ RATE_SLEEP = 1.2        # the API 429s readily; one call every ~1.2s is accepted
 #     successes keep resetting the streak. It is checked before every request,
 #     retry sleep and page (a slow paginated account otherwise ran 412 s
 #     on its own).
-# Worst case is now ~2 minutes for an outage and X_BUDGET_S for anything else.
+# Worst case is ~2 minutes for an outage and X_BUDGET_S for anything else.
 # The budget is BEST EFFORT: urllib's timeout bounds each blocking socket
 # operation, not a whole response, so a server dripping a body slowly can
 # still overrun it. Nothing here can cancel that read; the
@@ -267,8 +266,8 @@ _MENTION_RE = re.compile(r"[@#]\w+")
 # 30-mention headers with four words attached.
 MIN_PROSE_CHARS = 25
 
-# Version of the normalised post. 2 (2026-09-26): reply_to_id stored, quotes up
-# to 1500 characters instead of 280.
+# Version of the normalised post. Version 2 stores reply_to_id and keeps quotes
+# up to 1500 characters.
 SCHEMA = 2
 
 
@@ -516,7 +515,7 @@ def fetch_accounts(
     # API, ~15 credits each, before repost filtering); everything else in the
     # window came from cache. If bought regularly exceeds fresh by a wide
     # margin, the incremental since_time logic has regressed - that asymmetry
-    # is the early-warning signal the 2026-08-19 build day lacked.
+    # is the early warning that posts are being bought twice.
     # In an outage the balance call would only add one more timeout.
     closing = None if outage else _credits(key, deadline)
     LAST_RUN.update(accounts=len(accounts), bought=bought, errors=errors,

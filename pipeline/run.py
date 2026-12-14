@@ -47,14 +47,11 @@ def _load_dotenv() -> None:
         name, _, value = line.partition("=")
         os.environ.setdefault(name.strip(), value.strip().strip("'\""))
 
-# Well inside the workflow's 30-minute job ceiling, so we die with a usable
-# stack dump rather than being cancelled with none.
-# 25 minutes: still under the workflow's 30-minute ceiling, so the stack dump
-# fires before GitHub kills the job silently. It was 15. On 2026-09-23 the
-# first production run of the junk gate (+~2 min) on an election-day intake
-# (465 articles) hit a DeepInfra hang in merge revalidation; one hung call
-# costs up to TIMEOUT=180s per attempt before falling through to Haiku, and
-# the watchdog killed the run with those calls still inside that budget.
+# Whole-run watchdog (see main()). 25 minutes stays under the workflow's
+# 30-minute job ceiling, so the stack dump fires before GitHub cancels the job
+# with no output. It needs the room: one hung DeepInfra call may use its full
+# 180 s timeout before falling back to Haiku, and an election-day intake of 465
+# articles with such a hang ran past 15 minutes.
 WATCHDOG_SECONDS = 1500.0
 
 
