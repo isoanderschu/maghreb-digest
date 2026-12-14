@@ -556,8 +556,8 @@ def build(days: int) -> tuple[str, str, str]:
                          "⚠ = still failing after the build's retries.</p>"),
     ]
     html_body = notify.page(title, intro, sections,
-                            f'Site: <a href="https://mama-news-project.vercel.app">'
-                            f'mama-news-project.vercel.app</a> · Runs: '
+                            f'Site: <a href="https://maghreb-and-iraq-news-digest.vercel.app">'
+                            f'maghreb-and-iraq-news-digest.vercel.app</a> · Runs: '
                             f'<a href="https://github.com/{REPO}/actions/workflows/digest.yml">'
                             f'GitHub Actions</a>')
     text = (f"{title}\n\n"

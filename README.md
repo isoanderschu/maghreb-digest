@@ -7,7 +7,7 @@ which articles report the same event, and publishes one English page per
 country with the 14 stories that matter most for her work. Every story links
 to the original articles.
 
-Live: **https://mama-news-project.vercel.app**
+Live: **https://maghreb-and-iraq-news-digest.vercel.app**
 
 The morning run of 14 December 2026:
 
