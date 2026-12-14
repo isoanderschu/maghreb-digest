@@ -25,7 +25,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
-import jevmerge, junkgate, x_attach  # noqa: E402
+import embed, jev, x_attach  # noqa: E402
 
 FIX = json.loads((ROOT / "fixtures" / "xattach-2026-09-24.json").read_text())
 H = FIX["stories"]
@@ -53,16 +53,16 @@ def run(name: str) -> dict:
     src, rules, q = VARIANTS[name]
     texts = [p["gloss_en"] if src == "gloss" else p["gloss_en"] + " " + p["text"][:500]
              for p in POSTS]
-    E = jevmerge._embed(texts + [H[i] for i in STORIES])
+    E = embed.embed(texts + [H[i] for i in STORIES])
     sim = E[: len(POSTS)] @ E[len(POSTS):].T
-    key = junkgate._key()
+    key = jev.api_key()
 
     def ask(pi: int):
         cands = [STORIES[int(j)] for j in np.argsort(-sim[pi])[:10]]
         state = x_attach._post_state(POSTS[pi], [H[i] for i in cands], rules)
         qs = {f"s{c + 1}": {"type": "boolean", "instructions": q.format(k=c + 1)}
               for c in range(len(cands))}
-        got = junkgate._evaluate(state, qs, key) or {}
+        got = jev.evaluate(state, qs, key) or {}
         return POSTS[pi]["id"], [(i, got.get(f"s{c + 1}") or 0.0) for c, i in enumerate(cands)]
 
     with ThreadPoolExecutor(8) as ex:

@@ -70,12 +70,12 @@ def _feed_via_browser(url: str) -> str:
 def _page_probe(urls: list[str]) -> str:
     plain = brw = sec = 0
     for u in urls:
-        h = enrich._fetch_html(u)
-        if h and not enrich._is_challenge(h):
+        h = enrich.fetch_html(u)
+        if h and not enrich.is_challenge(h):
             plain += 1
         else:
             h = browser.fetch(u) if browser.available() else None
-            if h and not browser._is_challenge(h[:4000]):
+            if h and not browser.is_challenge(h[:4000]):
                 brw += 1
         if h and ('"articleSection"' in h or 'article:section' in h):
             sec += 1
@@ -100,7 +100,7 @@ def audit(country: str, window: int) -> list[dict]:
         prim = {k: v for k, v in s.items() if k != "fallback_method"}
         items, err = _count(prim, window)
         row["primary"] = len(items)
-        row["primary_note"] = err or (None if items else F._diagnose(prim))
+        row["primary_note"] = err or (None if items else F.diagnose(prim))
 
         if s.get("fallback_method"):
             fb = {**prim, "method": s["fallback_method"]}

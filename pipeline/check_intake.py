@@ -118,7 +118,7 @@ def check(name: str, ok: bool, detail: str = "") -> None:
 def run(session: FakeSession, snapshot: Path, sources=None, started_ago: float = 0.0,
         flip_after_first_pass: str | None = None):
     sources = sources or SOURCES
-    fetch._SESSION = session
+    fetch.SESSION = session
 
     def safe(s, w):
         try:
@@ -236,7 +236,7 @@ def main() -> None:
                 supplement_method="gnews",
                 query=[f"site:ina{i}.example" for i in range(6)])]
     s = FakeSession(clock); s.google = "down"
-    fetch._SESSION = s
+    fetch.SESSION = s
     got = intake.first_pass(many, 48, lambda so, w: fetch.fetch_source(so, w))
     got.started = clock.t - 419           # recovery begins just before the deadline
     clock.hard_stop_at = got.started + intake.HARD_STOP

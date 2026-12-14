@@ -29,8 +29,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
-import jevmerge
-import junkgate
+import embed
+import jev
 from cluster import is_live_blog
 
 # WHICH STORY A POST COMMENTS ON: embeddings shortlist, Jev decides - the same
@@ -113,17 +113,17 @@ def score_posts(
     ]
     if not live or not stories:
         return None
-    key = junkgate._key()
+    key = jev.api_key()
     if not key:
         return None
     t0 = time.time()
-    E = jevmerge._embed([p["gloss_en"] + " " + (p.get("text") or "")[:1500] for p in live]
+    E = embed.embed([p["gloss_en"] + " " + (p.get("text") or "")[:1500] for p in live]
                         + [labels[i]["headline_en"] for i in stories])
     if E is None:
         return None
     sim = E[: len(live)] @ E[len(live):].T
     k = min(ATTACH_K, len(stories))
-    before = dict(junkgate._stats)
+    before = dict(jev.counters)
     lock = threading.Lock()
     scores: dict[str, list[list]] = {}
 
@@ -132,24 +132,24 @@ def score_posts(
         qs = {f"s{c + 1}": {"type": "boolean",
                             "instructions": ATTACH_QUESTION.format(k=c + 1)}
               for c in range(len(cands))}
-        got = junkgate._evaluate(
+        got = jev.evaluate(
             _post_state(live[pi], [labels[i]["headline_en"] for i in cands]), qs, key)
         if got is None:
             return            # unknown, not "no": the post simply stays unattached
         with lock:
             scores[live[pi]["id"]] = [[i, got.get(f"s{c + 1}")] for c, i in enumerate(cands)]
 
-    with ThreadPoolExecutor(junkgate.WORKERS) as pool:
+    with ThreadPoolExecutor(jev.WORKERS) as pool:
         list(pool.map(ask, range(len(live))))
-    tokens = junkgate._stats["tokens"] - before["tokens"]
+    used = jev.usage_since(before)
     return {
         "threshold": ATTACH_THRESHOLD,
         "scores": scores,
         "stats": {
             "posts": len(live),
-            "calls": junkgate._stats["calls"] - before["calls"],
-            "failed": junkgate._stats["errors"] - before["errors"],
-            "cost_usd": round(tokens / 1e6 * 0.042, 5),
+            "calls": used["calls"],
+            "failed": used["failed"],
+            "cost_usd": used["cost_usd"],
             "seconds": round(time.time() - t0, 1),
         },
     }

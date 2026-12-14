@@ -32,20 +32,17 @@ shows a story twice, a wrong one invents a connection.
 """
 from __future__ import annotations
 
-import json
 import os
 import threading
 import time
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
-import junkgate
+import embed
+import jev
 from cluster import mergeable
 
-EMBED_MODEL = os.getenv("DIGEST_JEV_MERGE_EMBED", "BAAI/bge-m3")
-EMBED_URL = "https://api.deepinfra.com/v1/openai/embeddings"
 K = int(os.getenv("DIGEST_JEV_MERGE_K", "10"))
 THRESHOLD = float(os.getenv("DIGEST_JEV_MERGE_THRESHOLD", "0.85"))
 
@@ -57,30 +54,6 @@ RULES = (
     "institution or a place is NOT enough. A live blog covering many developments is never "
     "the same story as anything."
 )
-
-
-def _embed(texts: list[str]) -> np.ndarray | None:
-    key = os.getenv("DEEPINFRA_API_KEY")
-    if not key:
-        return None
-    vecs: list = []
-    for start in range(0, len(texts), 64):
-        body = json.dumps({"model": EMBED_MODEL, "input": texts[start:start + 64]}).encode()
-        for attempt in range(4):
-            try:
-                req = urllib.request.Request(EMBED_URL, data=body, headers={
-                    "Authorization": f"Bearer {key}", "Content-Type": "application/json"})
-                with urllib.request.urlopen(req, timeout=120) as r:
-                    data = json.loads(r.read())
-                vecs += [e["embedding"] for e in sorted(data["data"], key=lambda e: e["index"])]
-                break
-            except Exception:
-                if attempt == 3:
-                    return None
-                time.sleep(2 * (attempt + 1))
-    E = np.array(vecs, dtype=float)
-    E /= np.linalg.norm(E, axis=1, keepdims=True)
-    return E
 
 
 def extend_to_leads(
@@ -134,12 +107,12 @@ def propose(clusters: list[list[dict]], labels: list[dict],
     labelled = mergeable(clusters, labels)
     if len(labelled) < 2:
         return None
-    key = junkgate._key()
+    key = jev.api_key()
     if not key:
         return None
     heads = [labels[i]["headline_en"] for i in labelled]
     t0 = time.time()
-    E = _embed(heads)
+    E = embed.embed(heads)
     if E is None:
         return None
     sim = E @ E.T
@@ -147,7 +120,7 @@ def propose(clusters: list[list[dict]], labels: list[dict],
     k = min(K, n - 1)
     neighbours = {a: [int(b) for b in np.argsort(-sim[a]) if b != a][:k] for a in range(n)}
 
-    before = dict(junkgate._stats)
+    before = dict(jev.counters)
     lock = threading.Lock()
     directional: dict[tuple[int, int], tuple[float | None, int]] = {}
 
@@ -158,12 +131,12 @@ def propose(clusters: list[list[dict]], labels: list[dict],
         qs = {f"c{c + 1}": {"type": "boolean",
                             "instructions": f"Does Candidate {c + 1} report the same story as MAIN?"}
               for c in range(len(cands))}
-        got = junkgate._evaluate(state, qs, key) or {}
+        got = jev.evaluate(state, qs, key) or {}
         with lock:
             for c, b in enumerate(cands):
                 directional[(a, b)] = (got.get(f"c{c + 1}"), c + 1)
 
-    with ThreadPoolExecutor(junkgate.WORKERS) as pool:
+    with ThreadPoolExecutor(jev.WORKERS) as pool:
         list(pool.map(ask, range(n)))
 
     pair: dict[tuple[int, int], float] = {}
@@ -194,12 +167,11 @@ def propose(clusters: list[list[dict]], labels: list[dict],
         comps = {k: g for k, g in enumerate(merged)}
     groups = sorted((c for c in comps.values() if len(c) > 1), key=len, reverse=True)
 
-    calls = junkgate._stats["calls"] - before["calls"]
-    tokens = junkgate._stats["tokens"] - before["tokens"]
+    used = jev.usage_since(before)
     return {
         "threshold": THRESHOLD,
         "k": k,
-        "embed_model": EMBED_MODEL,
+        "embed_model": embed.MODEL,
         "headlines": heads,
         "neighbours": {str(a): v for a, v in neighbours.items()},
         "directional": {f"{a},{b}": [v, slot] for (a, b), (v, slot) in directional.items()},
@@ -211,10 +183,7 @@ def propose(clusters: list[list[dict]], labels: list[dict],
         "cluster_groups": [[labelled[a] for a in g] for g in groups],
         "stats": {
             "stories": n,
-            "calls": calls,
-            "failed": junkgate._stats["errors"] - before["errors"],
-            "tokens": tokens,
-            "cost_usd": round(tokens / 1e6 * 0.042, 5),
+            **used,
             "seconds": round(time.time() - t0, 1),
         },
     }

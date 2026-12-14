@@ -48,8 +48,8 @@ from datetime import timedelta
 
 import numpy as np
 
-import jevmerge
-import junkgate
+import embed
+import jev
 
 SHORTLIST_SIM = 0.50
 MAX_HOURS = 24
@@ -97,8 +97,8 @@ def link(items: list[dict], spec: dict, key: str | None) -> list[dict]:
         other = [it for it in items if it.get("newsroom") == room and it.get("lang") == drop_lang]
         if not keep or not other:
             continue
-        ve = jevmerge._embed([_text(it) for it in keep])
-        vo = jevmerge._embed([_text(it) for it in other])
+        ve = embed.embed([_text(it) for it in keep])
+        vo = embed.embed([_text(it) for it in other])
         if ve is None or vo is None:
             print(f"       translation gate: {room}: embedding failed, kept both editions")
             continue
@@ -123,9 +123,9 @@ def link(items: list[dict], spec: dict, key: str | None) -> list[dict]:
                 f"B ({LANG_NAME.get(drop_lang, drop_lang)}): {_text(ar)}"
             )
             cands.append((en, ar, s, state))
-        with ThreadPoolExecutor(junkgate.WORKERS) as pool:
+        with ThreadPoolExecutor(jev.WORKERS) as pool:
             answers = list(pool.map(
-                lambda c: junkgate._evaluate(c[3], QUESTION, key), cands))
+                lambda c: jev.evaluate(c[3], QUESTION, key), cands))
         for (en, ar, s, state), got in zip(cands, answers):
             p = (got or {}).get("same")
             drop = p is not None and p >= VERDICT

@@ -23,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
+import jev  # noqa: E402
 import junkgate  # noqa: E402
 
 
@@ -46,7 +47,7 @@ def main() -> None:
     labels = {x["title"]: x["label"] for x in json.loads(Path(sys.argv[2]).read_text())}
     country = trace["country"]
     bank = junkgate.load_bank(country)
-    key = junkgate._key()
+    key = jev.api_key()
     exact = approx = 0
     rows = [r for r in trace["junk"] if r.get("fired")]
     table = []
@@ -61,8 +62,8 @@ def main() -> None:
                 exact += 1
             else:
                 approx += 1
-                state = junkgate._state_for(r, q["state"], bank["context"])
-            got = junkgate._evaluate(state, {"u": {"type": "boolean",
+                state = junkgate.state_for(r, q["state"], bank["context"])
+            got = jev.evaluate(state, {"u": {"type": "boolean",
                                                    "instructions": q["unless"].strip()}}, key)
             if got and got.get("u") is not None:
                 probs[q["id"] + "__unless"] = got["u"]
@@ -87,7 +88,7 @@ def main() -> None:
     for lab, b, a, qs, r in table:
         if lab == "drop" and b and not a:
             print(f"   {r['title'][:100]}")
-    print(f"\n{junkgate.stats()}")
+    print(f"\n{jev.summary()}")
 
 
 if __name__ == "__main__":

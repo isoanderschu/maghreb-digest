@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
+import jev  # noqa: E402
 import junkgate  # noqa: E402
 import run as pipeline  # noqa: E402
 from enrich import enrich_all  # noqa: E402
@@ -77,7 +78,7 @@ def main() -> None:
         now = json.loads(json.dumps(junkgate.load_bank("morocco"), sort_keys=True))
         sys.exit(0 if now == frozen else "Morocco junk bank drifted from its frozen copy")
 
-    key = junkgate._key()
+    key = jev.api_key()
     if not key:
         sys.exit("no AI_GATEWAY_API_KEY (env or repo-root .env)")
     bank = junkgate.load_bank(args.country)
@@ -91,9 +92,9 @@ def main() -> None:
     t0 = time.time()
     def judge(it):
         it["_junk"] = junkgate.judge(it, bank, key)
-    with ThreadPoolExecutor(junkgate.WORKERS) as pool:
+    with ThreadPoolExecutor(jev.WORKERS) as pool:
         list(pool.map(judge, items))
-    print(f"\n{junkgate.stats()}  ({time.time() - t0:.0f}s wall)")
+    print(f"\n{jev.summary()}  ({time.time() - t0:.0f}s wall)")
 
     rows = [
         {"url": it.get("url"), "source": it.get("source_name"),

@@ -166,7 +166,7 @@ def _key() -> str | None:
 def _clean(raw: str | None) -> str:
     """Unescape entities and collapse whitespace, keeping newlines as spaces.
 
-    Same reasoning as fetch._clean: React escapes on output, so an entity left
+    Same reasoning as fetch.clean_text: React escapes on output, so an entity left
     in the data reaches the reader as visible markup.
     """
     if not raw:
@@ -644,8 +644,8 @@ def _order(p: dict) -> tuple:
 
 def _embed_texts(texts: list[str]):
     try:
-        import jevmerge  # noqa: PLC0415 - bge-m3 via DeepInfra, shared with merging
-        return jevmerge._embed(texts) if texts else None
+        import embed  # noqa: PLC0415 - bge-m3 via DeepInfra, shared with merging
+        return embed.embed(texts) if texts else None
     except Exception:  # noqa: BLE001
         return None
 

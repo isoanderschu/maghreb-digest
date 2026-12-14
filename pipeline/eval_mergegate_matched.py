@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
-import cluster, junkgate  # noqa: E402
+import cluster, jev  # noqa: E402
 
 FIX = ROOT / "fixtures"
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("matched.json")
@@ -27,7 +27,7 @@ RULES = (
     "institution or a place is NOT enough. A live blog covering many developments is never "
     "the same story as anything."
 )
-GK = junkgate._key()
+GK = jev.api_key()
 DK = next(l.split("=", 1)[1].strip() for l in open(ROOT.parent / ".env") if l.startswith("DEEPINFRA_API_KEY="))
 
 d = json.loads((FIX / "merge-2026-09-23.scored.json").read_text())
@@ -60,14 +60,14 @@ def packed(i, cands):
     qs = {f"c{c + 1}": {"type": "boolean",
                         "instructions": f"Does Candidate {c + 1} report the same story as MAIN?"}
           for c in range(len(cands))}
-    got = junkgate._evaluate(state, qs, GK) or {}
+    got = jev.evaluate(state, qs, GK) or {}
     return {(i, j): (got.get(f"c{c + 1}"), c + 1) for c, j in enumerate(cands)}
 
 
 def pairwise(ij):
     i, j = ij
     state = RULES + "\n\nMAIN: " + S[i]["en"] + "\nCandidate 1: " + S[j]["en"]
-    got = junkgate._evaluate(state, {"c1": {"type": "boolean",
+    got = jev.evaluate(state, {"c1": {"type": "boolean",
         "instructions": "Does Candidate 1 report the same story as MAIN?"}}, GK) or {}
     return ij, got.get("c1")
 
@@ -95,7 +95,7 @@ sample = [ij for ij in dirs if tuple(sorted(ij)) in labels or (A1[ij][0] or 0) >
 rest = [ij for ij in dirs if ij not in set(sample)]; rng.shuffle(rest); sample += rest[:150]
 with ThreadPoolExecutor(8) as ex:
     C = dict(ex.map(pairwise, sample))
-print(f"{junkgate.stats()}  ({time.time() - t0:.0f}s)")
+print(f"{jev.summary()}  ({time.time() - t0:.0f}s)")
 
 OUT.write_text(json.dumps({
     "rules": RULES, "K": K, "live_excluded": sorted(live), "neighbours": {str(k): v for k, v in nbrs.items()},

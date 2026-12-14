@@ -151,12 +151,12 @@ def _retry(source: dict, got: Fetched, window: int, safe_fetch) -> None:
             return
         raw = fetch.retry_failed({**f, "_deadline": got.started + HARD_STOP}, window)
         if raw:
-            have = {fetch._title_key(it.get("title")) for it in got.items[sid]}
+            have = {fetch.title_key(it.get("title")) for it in got.items[sid]}
             got.items[sid].extend(fetch.finish(source, raw, window, have))
         elif f.get("_route") == "primary" and f.get("method") != "gnews":
             # A site's own feed, empty again: failed again, or now reachable
             # and quiet? Google News records its own; ask the probe here.
-            why = fetch._diagnose(source)
+            why = fetch.diagnose(source)
             if not why.startswith("HTTP 200 from"):
                 fetch.restore_failures(sid, [{**f, "_reason": why}])
 
@@ -189,10 +189,10 @@ def recover(got: Fetched, window: int, snapshot_path: Path, safe_fetch
 
     carried: dict[str, list[dict]] = {}
     for sid in degraded:
-        have = {fetch._title_key(it.get("title")) for it in got.items[sid]}
+        have = {fetch.title_key(it.get("title")) for it in got.items[sid]}
         live = {it["url_hash"] for it in got.items[sid]}
         extra = [it for it in _expected(by_id[sid], snapshot, window)
-                 if fetch._title_key(it.get("title")) not in have
+                 if fetch.title_key(it.get("title")) not in have
                  and it["url_hash"] not in live]
         for it in extra:
             it["carried_over"] = True

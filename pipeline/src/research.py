@@ -224,7 +224,7 @@ def _text(fragment: str | None) -> str:
 
 def _bayan_json(path: str):
     """One API answer: direct first, then through the reader that reaches
-    publishers refusing data-centre networks (see fetch._wp_bytes)."""
+    publishers refusing data-centre networks (see fetch.wp_bytes)."""
     url = f"{BAYAN}/{path}"
     for full, extra in ((url, {}), (READER + url, {"X-Return-Format": "text"})):
         for attempt in range(2):

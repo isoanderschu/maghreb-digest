@@ -31,8 +31,8 @@ HEADERS = {"User-Agent": UA, "Accept-Language": "fr,ar,en;q=0.8"}
 # single retry bounds the worst case at ~25s per URL instead of an open wait.
 TIMEOUT = 12
 
-_SESSION = requests.Session()
-_SESSION.mount(
+SESSION = requests.Session()
+SESSION.mount(
     "https://",
     requests.adapters.HTTPAdapter(
         max_retries=requests.adapters.Retry(
@@ -219,12 +219,12 @@ def _repair_chain(host: str) -> str | None:
         return None
 
 
-def _get(url: str, **kw) -> requests.Response | None:
+def get_url(url: str, **kw) -> requests.Response | None:
     host = urlparse(url).netloc
     if host in _ca_bundles:
         kw.setdefault("verify", _ca_bundles[host])
     try:
-        r = _SESSION.get(url, headers=HEADERS, timeout=TIMEOUT, **kw)
+        r = SESSION.get(url, headers=HEADERS, timeout=TIMEOUT, **kw)
         r.raise_for_status()
         return r
     except requests.exceptions.SSLError:
@@ -232,7 +232,7 @@ def _get(url: str, **kw) -> requests.Response | None:
         if not bundle:
             return None
         try:
-            r = _SESSION.get(
+            r = SESSION.get(
                 url, headers=HEADERS, timeout=TIMEOUT, **{**kw, "verify": bundle}
             )
             r.raise_for_status()
@@ -266,7 +266,7 @@ def _parse_dt(value) -> datetime | None:
         return None
 
 
-def _clean(raw: str | None) -> str:
+def clean_text(raw: str | None) -> str:
     """Strip tags, unescape entities, collapse whitespace.
 
     Unescaping matters: feeds and REST APIs both deliver escaped titles, and
@@ -325,8 +325,8 @@ def _get_bytes(source: dict, url: str) -> bytes | None:
     returns None when Chromium is unavailable, so a machine without it behaves
     exactly as before and falls through to `fallback_method`.
     """
-    r = _get(url)
-    if r is not None and not browser._is_challenge(r.text[:4000]):
+    r = get_url(url)
+    if r is not None and not browser.is_challenge(r.text[:4000]):
         return r.content
     if source.get("browser"):
         return browser.fetch_bytes(url)
@@ -346,8 +346,8 @@ def fetch_rss(source, window_hours):
         )
         body = ""
         if e.get("content"):
-            body = _clean(e["content"][0].get("value"))
-        summary = _clean(e.get("summary"))
+            body = clean_text(e["content"][0].get("value"))
+        summary = clean_text(e.get("summary"))
         image = None
         for key in ("media_content", "media_thumbnail"):
             if e.get(key):
@@ -360,7 +360,7 @@ def fetch_rss(source, window_hours):
         out.append(
             {
                 "url": e.get("link"),
-                "title": _clean(e.get("title")),
+                "title": clean_text(e.get("title")),
                 "summary": body or summary,
                 "published_at": published,
                 "image_url": image,
@@ -381,7 +381,7 @@ READER_TRIES = 3
 READER_PAUSE = 8     # seconds, doubled for the third try
 
 
-def _wp_bytes(source: dict, url: str) -> bytes | None:
+def wp_bytes(source: dict, url: str) -> bytes | None:
     """A WordPress API response, through the source's `reader` if it has one.
 
     Horizons resets connections from data-centre networks: GitHub's runners,
@@ -400,7 +400,7 @@ def _wp_bytes(source: dict, url: str) -> bytes | None:
         if attempt:
             time.sleep(READER_PAUSE * attempt)
         try:
-            r = _SESSION.get(reader + url, timeout=READER_TIMEOUT,
+            r = SESSION.get(reader + url, timeout=READER_TIMEOUT,
                              headers={**HEADERS, "X-Return-Format": "text", "X-No-Cache": "true"})
             if r.status_code == 200 and r.content.lstrip()[:1] == b"[":
                 return r.content
@@ -422,11 +422,11 @@ def _wp_categories(base: str, source: dict | None = None) -> dict[int, str]:
     if base in _wp_category_cache:
         return _wp_category_cache[base]
     mapping: dict[int, str] = {}
-    raw = _wp_bytes(source or {}, f"{base}/wp-json/wp/v2/categories?per_page=100&_fields=id,name")
+    raw = wp_bytes(source or {}, f"{base}/wp-json/wp/v2/categories?per_page=100&_fields=id,name")
     if raw is not None:
         try:
             for row in json.loads(raw):
-                mapping[int(row["id"])] = _clean(row.get("name") or "")
+                mapping[int(row["id"])] = clean_text(row.get("name") or "")
         except Exception:  # noqa: BLE001 - no taxonomy just means no section data
             mapping = {}
     _wp_category_cache[base] = mapping
@@ -463,9 +463,9 @@ def fetch_wordpress_api(source, window_hours):
             f"{base}/wp-json/wp/v2/posts?per_page={per_page}"
             f"{paging}&_fields={_WP_FIELDS}"
         )
-        # Not _get: a `browser: true` source gets a Chromium retry when the API
+        # Not get_url: a `browser: true` source gets a Chromium retry when the API
         # answers a scripted client with a block or a challenge.
-        raw = _wp_bytes(source, url)
+        raw = wp_bytes(source, url)
         if raw is None:
             break
         try:
@@ -495,8 +495,8 @@ def fetch_wordpress_api(source, window_hours):
         out.append(
             {
                 "url": p.get("link"),
-                "title": _clean((p.get("title") or {}).get("rendered")),
-                "summary": _clean((p.get("excerpt") or {}).get("rendered")),
+                "title": clean_text((p.get("title") or {}).get("rendered")),
+                "summary": clean_text((p.get("excerpt") or {}).get("rendered")),
                 # date_gmt has no timezone suffix but is UTC by definition.
                 "published_at": _parse_dt((p.get("date_gmt") or "") + "+00:00"),
                 "image_url": image,
@@ -534,7 +534,7 @@ def fetch_sitemap_news(source, window_hours):
             continue
         news = url_el.find("news:news", NS)
         if news is not None:
-            title = _clean(news.findtext("news:title", namespaces=NS))
+            title = clean_text(news.findtext("news:title", namespaces=NS))
             pub = _parse_dt(news.findtext("news:publication_date", namespaces=NS))
         else:
             title = ""
@@ -630,7 +630,7 @@ def fetch_gnews(source, window_hours):
             reason = f"{reason}; retry budget used up"
             break
         try:
-            r = _SESSION.get(url, headers=HEADERS, timeout=TIMEOUT)
+            r = SESSION.get(url, headers=HEADERS, timeout=TIMEOUT)
             if r.status_code == 200:
                 break
             reason = f"HTTP {r.status_code}"
@@ -654,7 +654,7 @@ def fetch_gnews(source, window_hours):
         return []
     out = []
     for e in feed.entries:
-        title = _clean(e.get("title"))
+        title = clean_text(e.get("title"))
         # Google appends " - Publisher" to titles; strip it.
         publisher = (e.get("source") or {}).get("title")
         if publisher and title.endswith(f" - {publisher}"):
@@ -813,7 +813,7 @@ def _lang_of(item: dict, source: dict) -> str:
     return source.get("latin_lang", "fr") if default == "ar" else default
 
 
-def _diagnose(source: dict) -> str:
+def diagnose(source: dict) -> str:
     """Say WHY a source returned nothing, in one line.
 
     Adapters swallow failures and return [] so one bad publisher cannot break a
@@ -838,7 +838,7 @@ def _diagnose(source: dict) -> str:
             "https://news.google.com/rss/search"
             f"?q={requests.utils.quote(query)}&hl={hl}&gl={gl}&ceid={gl}:{hl}"
         )
-        r = _get(url)
+        r = get_url(url)
         if r is None:
             return f"Google News unreachable for {source['query']}"
         n = len(feedparser.parse(r.content).entries)
@@ -853,7 +853,7 @@ def _diagnose(source: dict) -> str:
     if source["method"] == "wordpress_api":
         url = f"{source.get('reader', '')}{url.rstrip('/')}/wp-json/wp/v2/posts?per_page=1&_fields=link"
     try:
-        r = _SESSION.get(url, headers=HEADERS, timeout=TIMEOUT)
+        r = SESSION.get(url, headers=HEADERS, timeout=TIMEOUT)
     except Exception as exc:  # noqa: BLE001 - this IS the diagnostic
         return f"{url[:60]} unreachable: {type(exc).__name__}"
     if r.status_code != 200:
@@ -873,7 +873,7 @@ def _diagnose(source: dict) -> str:
     )
 
 
-def _title_key(title: str | None) -> str:
+def title_key(title: str | None) -> str:
     return re.sub(r"\W+", " ", (title or "").lower()).strip()
 
 
@@ -932,7 +932,7 @@ def fetch_source(source: dict, window_hours: int) -> list[dict]:
                 f"fell back to {fb['method']} ({len(items)} items)",
                 flush=True,
             )
-    diagnosis = _diagnose(source) if not items else None
+    diagnosis = diagnose(source) if not items else None
     if diagnosis:
         print(f"       {source['id']}: 0 items — {diagnosis}", flush=True)
     # A second route ALONGSIDE the primary. Some feeds only ever hold the
@@ -942,9 +942,9 @@ def fetch_source(source: dict, window_hours: int) -> list[dict]:
     # Google News items whose title the primary does not already carry.
     if source.get("supplement_method"):
         sup = {**source, "method": source["supplement_method"], "_route": "supplement"}
-        have = {_title_key(it.get("title")) for it in items}
+        have = {title_key(it.get("title")) for it in items}
         extra = [it for it in get_adapter(sup["method"])(sup, window_hours)
-                 if _title_key(it.get("title")) not in have]
+                 if title_key(it.get("title")) not in have]
         if extra:
             print(f"       {source['id']}: +{len(extra)} via {sup['method']} "
                   f"on top of {len(items)} from {source['method']}", flush=True)
@@ -1055,7 +1055,7 @@ def finish(source: dict, raw: list[dict], window_hours: int,
     date gate and decoration with the CURRENT config, minus titles the source
     already carries."""
     have = have_titles or set()
-    items = [it for it in raw if _title_key(it.get("title")) not in have]
+    items = [it for it in raw if title_key(it.get("title")) not in have]
     spec = source.get("sections") or {}
     if spec.get("feed_template"):
         # Template sources fetch only the sections listed today; a row from a

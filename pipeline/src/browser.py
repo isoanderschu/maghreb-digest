@@ -94,7 +94,7 @@ _rt: dict = {"pw": None, "browser": None, "ctx": None, "pages": [], "sem": None}
 _cleared: set[str] = set()
 
 
-def _is_challenge(html: str) -> bool:
+def is_challenge(html: str) -> bool:
     low = html.lower()
     return any(marker in low for marker in _CHALLENGE)
 
@@ -200,7 +200,7 @@ class _Page:
 async def _settle(page) -> str | None:
     """The DOM once the interstitial has gone, or None if it never does."""
     html = await page.content()
-    if not _is_challenge(html):
+    if not is_challenge(html):
         return html
     with _lock:
         _state["challenged"] += 1
@@ -208,7 +208,7 @@ async def _settle(page) -> str | None:
     while time.time() < deadline:
         await asyncio.sleep(CHALLENGE_POLL_S)
         html = await page.content()
-        if not _is_challenge(html):
+        if not is_challenge(html):
             return html
     return None
 
@@ -246,7 +246,7 @@ async def _fetch_bytes(url: str) -> bytes | None:
             _state["failed"] += 1
         return None
     body = await resp.body()
-    if _is_challenge(body[:4000].decode("utf-8", "replace")):
+    if is_challenge(body[:4000].decode("utf-8", "replace")):
         with _lock:
             _state["failed"] += 1
         return None

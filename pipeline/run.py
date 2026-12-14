@@ -34,6 +34,7 @@ from cluster import (  # noqa: E402
 )
 from enrich import enrich_all  # noqa: E402
 import browser  # noqa: E402
+import jev  # noqa: E402
 import junkgate  # noqa: E402
 import jevmerge  # noqa: E402
 import transgate  # noqa: E402
@@ -331,11 +332,11 @@ def build(
 
     translation_trace: list[dict] = []
     if cfg.get("translation_gate") and items:
-        tkey = junkgate._key()
+        tkey = jev.api_key()
         memory = ROOT / "cache" / f"junk-{country}.json"
-        junkgate.load_memory(memory)
+        jev.load_memory(memory)
         translation_trace = transgate.link(items, cfg["translation_gate"], tkey)
-        junkgate.save_memory(memory)
+        jev.save_memory(memory)
         print(f"       translation gate: {len(translation_trace)} candidate pair(s), "
               f"{sum(t['drop'] for t in translation_trace)} Arabic copies ride on "
               f"their English one (not junk-gated)")
@@ -348,25 +349,25 @@ def build(
     # frame. The bank is now rendered per country (junkgate.load_bank).
     judged: list[dict] = []
     if junk_mode != "off" and cfg.get("junk_gate") and items:
-        key = junkgate._key()
+        key = jev.api_key()
         if not key:
             print("       junk gate: skipped (no AI_GATEWAY_API_KEY)")
         else:
             bank = junkgate.load_bank(country)
             t_junk = time.time()
             memory = ROOT / "cache" / f"junk-{country}.json"
-            junkgate.load_memory(memory)
+            jev.load_memory(memory)
             def _judge(it: dict) -> None:
                 it["junk"] = junkgate.judge(it, bank, key)
             # A confirmed translation is not asked about: it follows its
             # English copy (transgate.py).
             judged = [it for it in items if not it.get("translation_of")]
-            with ThreadPoolExecutor(junkgate.WORKERS) as pool:
+            with ThreadPoolExecutor(jev.WORKERS) as pool:
                 list(pool.map(_judge, judged))
-            junkgate.save_memory(memory)
+            jev.save_memory(memory)
             fired = Counter(q for it in judged for q in it["junk"]["fired"])
             would = sum(1 for it in judged if it["junk"]["fired"])
-            print(f"       {junkgate.stats()} in {time.time() - t_junk:.0f}s")
+            print(f"       {jev.summary()} in {time.time() - t_junk:.0f}s")
             if fired:
                 detail = ", ".join(f"{q} {n}" for q, n in fired.most_common())
                 print(f"       junk gate: {would} of {len(judged)} matched ({detail})")
@@ -412,7 +413,7 @@ def build(
             "section_removed": [_row(it) for it in section_removed],
             "translations": translation_trace,
             "junk_bank": junkgate.bank_id(bank) if judged else None,
-            "junk_model": junkgate.MODEL,
+            "junk_model": jev.MODEL,
             "junk": [_row(it) | {k: it["junk"].get(k)
                                  for k in ("probs", "states", "fired", "would_drop", "drop")}
                      for it in judged],
@@ -493,9 +494,9 @@ def build(
     # DIGEST_MERGE_TRACE=<path>: write every Jev score, neighbour list and
     # group to a JSON file (CI uploads it as an artifact, never published).
     trace_path = os.getenv("DIGEST_MERGE_TRACE")
-    jev = None
+    merge = None
     try:
-        jev = jevmerge.propose(clusters, labels, extend_bar=cfg.get("merge_lead_bar"))
+        merge = jevmerge.propose(clusters, labels, extend_bar=cfg.get("merge_lead_bar"))
     except Exception as exc:  # noqa: BLE001 - a failed merge must not break a build
         print(f"       jev merge: ERROR {type(exc).__name__}: {exc}")
     # A confirmed translation pair (transgate.py) is a merge edge whatever the
@@ -510,20 +511,20 @@ def build(
     if translation_edges:
         print(f"       translation pairs: {len(translation_edges)} split across "
               f"stories, joined")
-    if jev:
-        st_ = jev["stats"]
-        sizes = [len(g) for g in jev["groups"]]
+    if merge:
+        st_ = merge["stats"]
+        sizes = [len(g) for g in merge["groups"]]
         print(f"       jev merge: {st_['stories']} stories, {st_['calls']} calls, "
               f"{st_['failed']} failed, ${st_['cost_usd']}, {st_['seconds']}s -> "
-              f"{len(jev['edges'])} pair(s) >= {jev['threshold']} into {len(sizes)} "
+              f"{len(merge['edges'])} pair(s) >= {merge['threshold']} into {len(sizes)} "
               f"stories (largest {sizes[:5]})")
         clusters, labels, merges, regrouped = apply_groups(
-            clusters, labels, _union(jev["cluster_groups"] + translation_edges))
+            clusters, labels, _union(merge["cluster_groups"] + translation_edges))
         if trace_path:
             Path(trace_path).parent.mkdir(parents=True, exist_ok=True)
             Path(trace_path).write_text(json.dumps(
                 {"country": country, "generated_at": datetime.now(timezone.utc).isoformat(),
-                 "jev": jev}, ensure_ascii=False))
+                 "jev": merge}, ensure_ascii=False))
             print(f"       merge trace -> {trace_path}")
     else:
         print("       jev merge: unavailable, nothing merged")
@@ -930,10 +931,10 @@ def main() -> None:
     # Jev health for the workflow's alert job (.github/workflows/digest.yml):
     # a morning run where Jev failed still publishes, so without this nobody
     # would know that the page went out unfiltered and unmerged.
-    s_ = junkgate._stats
+    s_ = jev.counters
     health = {"country": args.country, "calls_ok": s_["calls"], "failed": s_["errors"],
-              "remembered": s_["remembered"], "breaker_open": junkgate.breaker["open"],
-              "skipped_after_breaker": junkgate.breaker["skipped"],
+              "remembered": s_["remembered"], "breaker_open": jev.breaker["open"],
+              "skipped_after_breaker": jev.breaker["skipped"],
               # Sources still failing after retries (intake.py) - published
               # anyway, carried over where possible, but the alert job says so.
               "degraded_sources": [
@@ -974,8 +975,8 @@ def main() -> None:
             "sources": digest["source_health"],
             "stats": s,
             "jev": {**health, "tokens": s_["tokens"],
-                    "usd": round(s_["tokens"] / 1e6 * 0.042, 5),
-                    "route": "typesafe" if junkgate._direct_key() else "vercel"},
+                    "usd": jev.cost_usd(s_["tokens"]),
+                    "route": "typesafe" if jev.direct_api_key() else "vercel"},
             "llm": llm_rows,
             "llm_usd": round(sum(r["usd"] for r in llm_rows.values()), 5),
             "x": {**xr, "credits_spent": x_spent,

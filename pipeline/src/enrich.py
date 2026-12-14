@@ -20,7 +20,7 @@ from urllib.parse import urlparse
 
 import requests
 
-from fetch import HEADERS, TIMEOUT, _SESSION, _clean, _get
+from fetch import HEADERS, SESSION, TIMEOUT, clean_text, get_url
 
 # Politeness is achieved by PARTITIONING work per host, not by locking.
 #
@@ -107,7 +107,7 @@ def _meta(html: str, *names: str) -> str | None:
             else:
                 key = value.strip().lower()
         if key and content and key in wanted and key not in found:
-            cleaned = _clean(content)
+            cleaned = clean_text(content)
             if cleaned and cleaned.strip():
                 found[key] = cleaned
     for name in wanted:                     # caller's order is a preference order
@@ -168,7 +168,7 @@ def resolve_gnews_url(gnews_url: str) -> str | None:
     st["attempts"] += 1
     try:
         blob = gnews_url.split("/articles/")[1].split("?")[0]
-        r = _get(gnews_url)
+        r = get_url(gnews_url)
         if r is None:
             return None
         sig = re.search(r'data-n-a-sg="([^"]+)"', r.text)
@@ -203,14 +203,14 @@ def resolve_gnews_url(gnews_url: str) -> str | None:
             st["enabled"] = False
 
 
-def _is_challenge(html: str) -> bool:
+def is_challenge(html: str) -> bool:
     """A Cloudflare interstitial, not the page. Checked before the browser
     fallback so a 200 carrying a stub does not count as success - several of
     these hosts answer 200 with "Un instant..." rather than 403."""
-    return browser._is_challenge(html[:4000])
+    return browser.is_challenge(html[:4000])
 
 
-def _fetch_html(url: str, use_browser: bool = False) -> str | None:
+def fetch_html(url: str, use_browser: bool = False) -> str | None:
     """Fetch a page with a TOTAL byte and time bound. None on any failure.
 
     Tries `requests` first, then falls back to `urllib` on failure. This is not
@@ -223,10 +223,10 @@ def _fetch_html(url: str, use_browser: bool = False) -> str | None:
     The fallback recovers those without a heavier scraping dependency.
     """
     html = _fetch_requests(url)
-    if html is not None and not _is_challenge(html):
+    if html is not None and not is_challenge(html):
         return html
     alt = _fetch_urllib(url)
-    if alt is not None and not _is_challenge(alt):
+    if alt is not None and not is_challenge(alt):
         return alt
     # Both plain clients were refused or handed back an interstitial. A source
     # marked `browser: true` gets one more try with a real engine, which is the
@@ -250,7 +250,7 @@ def _fetch_requests(url: str) -> str | None:
     """
     r = None
     try:
-        r = _SESSION.get(
+        r = SESSION.get(
             url, headers=HEADERS, timeout=TIMEOUT, stream=True, allow_redirects=True
         )
         r.raise_for_status()
@@ -322,7 +322,7 @@ def enrich_item(item: dict) -> dict:
         item.setdefault("body", item.get("summary", ""))
         return item
 
-    html = _fetch_html(url, use_browser=bool(item.get("browser")))
+    html = fetch_html(url, use_browser=bool(item.get("browser")))
     if html is None:
         return item
     ld = _jsonld(html)
@@ -343,8 +343,8 @@ def enrich_item(item: dict) -> dict:
     if not item.get("title"):
         item["title"] = (
             _meta(html, "og:title", "twitter:title")
-            or _clean(ld.get("headline"))
-            or _clean((re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S) or [None, ""])[1])
+            or clean_text(ld.get("headline"))
+            or clean_text((re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S) or [None, ""])[1])
         )
         # Per-source masthead suffix on og:title, e.g. El Khabar's
         # "... - الوطن : الخبر" / "... - Nation : El Khabar" (config title_strip).
@@ -353,7 +353,7 @@ def enrich_item(item: dict) -> dict:
     if not item.get("summary"):
         item["summary"] = (
             _meta(html, "og:description", "twitter:description", "description")
-            or _clean(ld.get("description"))
+            or clean_text(ld.get("description"))
             or ""
         )
     if not item.get("image_url"):
@@ -465,7 +465,7 @@ def enrich_all(
       2. Per-host slices with a deadline checked between items fixed that, but a
          SINGLE item could still block forever: `requests` timeouts are per
          socket operation, so a server trickling bytes never trips them. That is
-         what the streaming bound in _fetch_html is for, and it is the fix that
+         what the streaming bound in fetch_html is for, and it is the fix that
          actually mattered - measured per-item cost across all hosts is now
          0.05-8.4s, ~54s of real work for a full day's articles.
       3. Running the whole stage in a killable child process. Abandoned: the

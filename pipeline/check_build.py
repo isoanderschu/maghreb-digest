@@ -113,8 +113,8 @@ def _install(case: dict, calls: dict) -> None:
 
     import run
     import fetch
-    import jevmerge
-    import junkgate
+    import embed
+    import jev
     import llm
     import research
     import x_fetch
@@ -133,7 +133,7 @@ def _install(case: dict, calls: dict) -> None:
     def urlopen(req, timeout=None):
         url = getattr(req, "full_url", req)
         body = json.loads(req.data)
-        if url == jevmerge.EMBED_URL:
+        if url == embed.URL:
             count("embed")
             texts = body["input"]
             if fail_embed and any(fail_embed in t for t in texts):
@@ -141,7 +141,7 @@ def _install(case: dict, calls: dict) -> None:
                 raise urllib.error.HTTPError(url, 503, "down", {}, None)
             return _Response({"data": [{"index": i, "embedding": _vector(t)}
                                        for i, t in enumerate(texts)]})
-        if url in (junkgate.ENDPOINT, junkgate.DIRECT_ENDPOINT):
+        if url in (jev.ENDPOINT, jev.DIRECT_ENDPOINT):
             count("jev")
             return _Response({"answers": _jev_answer(body["state"], body["questions"]),
                               "usage": {"inputTokens": 100}})
@@ -280,9 +280,9 @@ def run_case(name: str) -> dict:
 
     digest = run.build(case["country"], case.get("window", 36), True, "medium",
                        case.get("label_budget", 16), 150.0, do_x=True)
-    import junkgate
-    health = {k: junkgate._stats[k] for k in ("calls", "errors", "remembered")}
-    health["breaker_open"] = junkgate.breaker["open"]
+    import jev
+    health = {k: jev.counters[k] for k in ("calls", "errors", "remembered")}
+    health["breaker_open"] = jev.breaker["open"]
     return {"snapshot": digest, "jev_health": health, "calls": dict(sorted(calls.items()))}
 
 

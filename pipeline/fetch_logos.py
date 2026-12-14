@@ -20,7 +20,7 @@ from urllib.parse import urljoin, urlparse
 import yaml
 
 sys.path.insert(0, str(Path(__file__).parent / "src"))
-from fetch import _get  # noqa: E402
+from fetch import get_url  # noqa: E402
 
 ROOT = Path(__file__).parent
 LOGO_DIR = ROOT.parent / "web" / "public" / "logos"
@@ -128,17 +128,17 @@ def _save(source_id: str, data: bytes, url: str) -> str | None:
 
 def fetch_one(source_id: str, domain: str) -> str | None:
     for scheme in ("https://www.", "https://"):
-        home = _get(f"{scheme}{domain.removeprefix('www.')}/")
+        home = get_url(f"{scheme}{domain.removeprefix('www.')}/")
         if home is None:
             continue
         for _size, url in _candidates(home.text, home.url):
-            r = _get(url)
+            r = get_url(url)
             if r is not None and r.content:
                 name = _save(source_id, r.content, url)
                 if name:
                     return name
         # Declared nothing usable: try the conventional location.
-        r = _get(urljoin(home.url, "/favicon.ico"))
+        r = get_url(urljoin(home.url, "/favicon.ico"))
         if r is not None and r.content:
             name = _save(source_id, r.content, "/favicon.ico")
             if name:
@@ -146,7 +146,7 @@ def fetch_one(source_id: str, domain: str) -> str | None:
 
     # Site unreachable (Cloudflare). Take the icon from Google's cache once,
     # at build time, so the reader still never talks to a third party.
-    r = _get(f"https://www.google.com/s2/favicons?sz=128&domain={domain}")
+    r = get_url(f"https://www.google.com/s2/favicons?sz=128&domain={domain}")
     if r is not None and len(r.content) > 100:
         return _save(source_id, r.content, "icon.png")
     return None
@@ -158,11 +158,11 @@ def best_icon(source_id: str, domain: str) -> tuple[str, int] | None:
 
     for scheme in ("https://www.", "https://"):
         base = f"{scheme}{domain.removeprefix('www.')}/"
-        home = _get(base)
+        home = get_url(base)
         urls = [u for _s, u in _candidates(home.text, home.url)] if home else []
         urls += [urljoin(base, p) for p in EXTRA_PATHS]
         for url in urls:
-            r = _get(url)
+            r = get_url(url)
             if r is None or not r.content:
                 continue
             size = _png_size(r.content)
@@ -174,7 +174,7 @@ def best_icon(source_id: str, domain: str) -> tuple[str, int] | None:
 
     # Site unreachable (Cloudflare): take it from Google's cache once, at BUILD
     # time, so the reader's browser still only ever talks to us.
-    r = _get(f"https://www.google.com/s2/favicons?sz=256&domain={domain}")
+    r = get_url(f"https://www.google.com/s2/favicons?sz=256&domain={domain}")
     if r is not None and len(r.content) > 100:
         size = _png_size(r.content)
         px = size[0] if size else 0
