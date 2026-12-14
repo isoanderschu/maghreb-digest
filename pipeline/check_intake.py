@@ -2,8 +2,7 @@
 (src/intake.py). No network and no paid calls: every HTTP request is answered
 by a fake session. Run: python3 pipeline/check_intake.py
 
-Covers the 04/10 Google News outage and the five cases Codex raised in bridge
-thread gnews-blip-resilience (turn 004).
+Covers the 04/10 Google News outage and the edge cases found in review.
 """
 from __future__ import annotations
 
@@ -178,7 +177,7 @@ def main() -> None:
     check("HTML 200 counts as a failure", h["gonly"]["degraded"]
           and "not a feed" in h["gonly"].get("reason", ""), str(h["gonly"]))
 
-    print("Codex 1: the time budget is elapsed time")
+    print("1: the time budget is elapsed time")
     snap.write_text(good)
     s = FakeSession(); s.google = "down"
     t = time.monotonic()
@@ -186,7 +185,7 @@ def main() -> None:
     check("no retry round once the deadline has passed", not h["gonly"]["retried"]
           and h["gonly"]["degraded"], str(h["gonly"]))
 
-    print("Codex 2: a valid empty answer is not a failure, whatever the snapshot holds")
+    print("2: a valid empty answer is not a failure, whatever the snapshot holds")
     snap.write_text(json.dumps({"sources": {"quiet": [{
         "url": "https://quiet.example/old", "title": "older story",
         "published_at": (NOW - timedelta(hours=20)).isoformat()}]}}))
@@ -194,7 +193,7 @@ def main() -> None:
     check("quiet source with in-window snapshot rows stays green",
           not h["quiet"]["degraded"] and h["quiet"]["carried"] == 0, str(h["quiet"]))
 
-    print("Codex 3: a template section dropped since the snapshot stays out")
+    print("3: a template section dropped since the snapshot stays out")
     tpl = src("tpl", method="rss", url="https://blocked.example/tpl",
               sections={"feed_template": "https://blocked.example/{section}",
                         "include": ["politics"]})
@@ -206,7 +205,7 @@ def main() -> None:
     check("only today's sections replay", [it["section"] for it in kept] == ["politics"],
           str([it["section"] for it in kept]))
 
-    print("Codex 4: a damaged snapshot means no carry-over, not a crash")
+    print("4: a damaged snapshot means no carry-over, not a crash")
     for bad in ("[]", '{"sources": {"t": 42}}', '{"sources": {"t": [1, {"url": 3}]}}', "{"):
         snap.write_text(bad)
         try:
@@ -214,7 +213,7 @@ def main() -> None:
         except Exception as exc:  # noqa: BLE001
             check(f"snapshot {bad[:24]!r}", False, repr(exc))
 
-    print("Codex 5: resolved-URL dedupe keeps case-distinct paths")
+    print("5: resolved-URL dedupe keeps case-distinct paths")
     out, n = intake.dedupe_resolved([
         {"url": "https://Site.example/ArticleA"}, {"url": "https://site.example/articlea"},
         {"url": "https://www.site.example/ArticleA/", "carried_over": True},
@@ -226,7 +225,7 @@ def main() -> None:
         {"url": "https://x.example/a", "carried_over": True}, {"url": "https://x.example/a"}])
     check("live copy wins over carried", n == 1 and not out[0].get("carried_over"))
 
-    print("Codex 6.1: no request starts after HARD_STOP, even for a six-query source")
+    print("6.1: no request starts after HARD_STOP, even for a six-query source")
     clock = FakeClock(per_request=24)
     real_time = intake.time
     intake.time = clock
@@ -249,14 +248,14 @@ def main() -> None:
     fetch._clock = time.monotonic
     intake.RETRY_AT, intake.DEADLINE, intake.HARD_STOP = [1.0, 2.0], 60.0, 90.0
 
-    print("Codex 6.2: blocked feed + Google News answering empty is a quiet day")
+    print("6.2: blocked feed + Google News answering empty is a quiet day")
     snap.write_text(good)
     s = FakeSession(); s.google = "empty"
     items, h = run(s, snap)
     check("ina_like stays green on a valid empty answer", not h["ina_like"]["degraded"],
           str(h["ina_like"]))
 
-    print("Codex 6.3: a snapshot row with a wrong field type is skipped, not fatal")
+    print("6.3: a snapshot row with a wrong field type is skipped, not fatal")
     snap.write_text(json.dumps({"sources": {"gonly": [
         {"url": "https://x.example/a", "title": 42,
          "published_at": (NOW - timedelta(hours=3)).isoformat()},

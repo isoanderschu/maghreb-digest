@@ -1,15 +1,15 @@
 """Keep yesterday's news off the top of today's page.
 
-Tonio's mother, 10/10: the page "often seems a day behind on the most
-important news". She reads it at 08:00 and again during the morning. Measured
-on the morning pages of 04-10 Oct (bridge thread freshness-day-behind): about
+Reader feedback, 10/10: the page "often seems a day behind on the most
+important news". It is read at 08:00 and again during the morning. Measured
+on the morning pages of 04-10 Oct: about
 9 of the 14 top stories broke more than 24 h before the build, and ~4.6 of the
 14 had already been in the previous day's top 14 - 2.9 of those with no new
-article since. Together with a 36 h window (was 48; Tonio, 13/10), two hard
-rules, decided by Tonio on 13/10, keep such stories below the fresh ones:
+article since. Together with a 36 h window (was 48), two hard rules keep
+such stories below the fresh ones:
 
 1. NOTHING NEW: a story that was in the previous edition's top 14 and has no
-   article published since that edition was built. She has seen it.
+   article published since that edition was built. The reader has seen it.
 2. TWO DAYS OLD, NOT BIG: a story whose coverage is mostly older than 24 h
    (median article age, so one preview article merged in does not make a
    fresh event "old") carried by fewer than OLD_MIN_OUTLETS newsrooms. On the
@@ -27,7 +27,7 @@ from __future__ import annotations
 
 import json
 import statistics
-from datetime import datetime, timedelta
+from datetime import datetime
 from pathlib import Path
 
 OLD_AFTER_HOURS = 24

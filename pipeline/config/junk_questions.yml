@@ -8,7 +8,7 @@
 #    it would have done and removes nothing. It moves to `exclude` only on its
 #    own evidence, never because a sibling question earned it. The old format
 #    screen let one category's accuracy license the whole set and it deleted 5
-#    of Tonio's 16 must-sees.
+#    of 16 hand-marked must-sees.
 #
 # 2. HARD CASES ARE SPLIT IN TWO, never packed into one adjective. "Is this a
 #    ROUTINE match report" puts the entire editorial judgement on one word the
@@ -30,9 +30,9 @@
 # else is `report`: it records what it would have done and removes nothing.
 # A new question therefore starts in report mode everywhere, Morocco included.
 #
-# Morocco: PRODUCTION since 2026-09-23, at Tonio's call after three days of
+# Morocco: PRODUCTION since 2026-09-23, after three days of
 # report-mode runs in CI (21/09 84 of 210 flagged, 22/09 110/315, 23/09
-# 120/387) and six rounds of him reading survivor and drop lists. All 18
+# 120/387) and six rounds of reading survivor and drop lists by hand. All 18
 # questions approved. Its rendered bank is frozen in
 # fixtures/junk-bank-morocco.frozen.json and checked by eval_junkgate.py
 # --check-frozen, so calibrated Moroccan wording cannot drift.
@@ -123,7 +123,7 @@ questions:
   # a political digest; public money, hosting rights and a scandal are. The
   # rescue now names only those.
   #
-  # Round three added two more things, both from Tonio's reading. "Ancelotti
+  # Round three added two more things, both from reading the survivor lists. "Ancelotti
   # responds to tax evasion accusations" scored 0.53 - just under - because the
   # ask listed players and clubs but not coaches; managers and officials are
   # named now. And "Super League: judiciary opens the door" scored 0.85 with
@@ -173,7 +173,7 @@ questions:
       Does this involve {HEAD_OF_STATE}, a minister, a government
       official, an election candidate, a political party, or a court case?
 
-  # Gravity is the rescue, exactly as Tonio put it: a crash is filler until it
+  # Gravity is the rescue: a crash is filler until it
   # kills people or implicates someone with a duty to prevent it.
   - id: accident
     ask: >-
@@ -223,7 +223,7 @@ questions:
       Does this involve the state, a ministry, public funding, or a dispute
       over religious freedom?
 
-  # Reaction pieces. Tonio has flagged this shape repeatedly - "professionals
+  # Reaction pieces. This shape was flagged repeatedly in review - "professionals
   # complain", "an academic says", "citizens appreciate the new clock" - and it
   # is not caught by any format question, because the format is a normal news
   # article. What makes it filler is that nothing happened: someone was asked
@@ -275,8 +275,8 @@ questions:
   # politicians during an election is the opposite of junk here.
   #
   # The cost of reverting is one surviving World Bank explainer. The cost of
-  # keeping it was anti-corruption coverage. Kept narrow. Note also that Tonio
-  # marked "Prosperity Index 2026: Morocco 76th globally" a MUST-SEE in August,
+  # keeping it was anti-corruption coverage. Kept narrow. Note also that
+  # "Prosperity Index 2026: Morocco 76th globally" was marked a MUST-SEE in August,
   # so any future attempt at this needs to clear that case first.
   - id: research
     ask: >-
@@ -359,8 +359,8 @@ countries:
                sport, celebrity, accident, crime, promotion, devotional,
                reaction, technology, research, feature, notice, foreign]
 
-  # All 18 approved 2026-09-26 at Tonio's call ("apply them, then judge what
-  # went wrong and build proper rescues"). Rescues name the country's own
+  # All 18 approved 2026-09-26: apply them, then judge what went wrong and
+  # build proper rescues. Rescues name the country's own
   # involvement plus its standing cases (config/<country>.yml `geography`),
   # never a whole neighbour alone.
   algeria:
@@ -479,7 +479,7 @@ countries:
           rationing, crop losses, damage that requires a government response, or
           a state measure or investment against climate risk?
 
-  # Iraq (2026-09-27, bridge thread iraq-launch): all 18 applied from the first
+  # Iraq (2026-09-27): all 18 applied from the first
   # build, as for DZ/TN, with the same principle-level overrides. Where Iraq
   # differs, from the first build's gate trace (199 removed, ~5 wrongly):
   # `crime` names armed factions and attacks (much of Iraq's political
@@ -509,7 +509,7 @@ countries:
     # Iraq-only question (junkgate.load_bank `extra_questions`). 29/09: no
     # question covered congratulations and ceremonies - "PM's office
     # congratulates Alsumaria on its 22nd anniversary" reached the page six
-    # times. Claude and Codex both labelled these junk.
+    # times. Labelled as junk in review.
     extra_questions:
       - id: ceremony
         ask: >-
@@ -520,7 +520,7 @@ countries:
           Does it announce a decision, a sum of money, an appointment or
           dismissal, a policy, or does anyone dispute it?
         state: title+description
-      # Tonio, 2026-09-29: routine official statements go. 29/09: 32 stories
+      # Routine official statements go. 29/09: 32 stories
       # (23 from INA) such as "Baghdad mayor: we are rationalising costs",
       # "Minister stresses improving performance", an ambassador's courtesy
       # call - 18 of them triaged `central`. What keeps one is a decision.

@@ -13,7 +13,7 @@ stories, which needs a full build. Only the commentary accounts are redone.
 
 The page is written only if every step completed: no account failed, every
 post was triaged, every eligible post was scored. Otherwise it is left as it
-was (reviewed with Codex, bridge thread x-outage-2111-cause). Caches go to a
+was. Caches go to a
 throwaway folder, never pipeline/cache, so the build's own X cache (which
 also holds the news-source posts) is not touched.
 

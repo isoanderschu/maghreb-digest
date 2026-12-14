@@ -1,7 +1,6 @@
 """The junk gate: Jev, asked a bank of narrow questions, at stage 5.
 
-Where it sits: after enrichment, before clustering. That is Tonio's choice and
-it is the first point where an article has a title, a description and a
+Where it sits: after enrichment, before clustering. That is the first point where an article has a title, a description and a
 publisher section all at once.
 
 What it is NOT: a replacement for triage. Triage runs on clusters and produces
@@ -43,13 +42,13 @@ ENDPOINT = "https://ai-gateway.vercel.sh/v1/evaluate"
 MODEL = os.getenv("DIGEST_JUNK_MODEL", "typesafe-ai/jev")
 # DIRECT ROUTE. Since 29/09 Vercel's gateway admits about one Jev call per five
 # minutes for this account (30/09 morning: 7 of 337 calls served; Vercel staff
-# call it a "safeguard", community thread 49779, no end date). Tonio,
-# 2026-09-30: pay TypeSafe directly instead. With TYPESAFE_API_KEY set, every
+# call it a "safeguard", community thread 49779, no end date). The fix was
+# to pay TypeSafe directly instead. With TYPESAFE_API_KEY set, every
 # Jev call goes to TypeSafe's own API; without it, the gateway as before. Same
 # model, same price; the direct API names a yes/no question "noul" and returns
 # the probability under that name.
 #
-# 2026-11-15: back to Vercel (Tonio: TypeSafe credit nearly gone, ~$14 left on
+# 2026-11-15: back to Vercel (TypeSafe credit nearly gone, credit left on
 # Vercel, and the gateway serves Jev again). The route is now chosen by
 # DIGEST_JEV_ROUTE: "vercel" (default) or "typesafe". The workflow reads it
 # from the repo variable of the same name, so switching back needs no code.
@@ -75,7 +74,7 @@ _stats = {"calls": 0, "errors": 0, "throttles": 0, "tokens": 0, "seconds": 0.0,
 # to a question, a rescue, the context line or the article's text is a miss
 # and gets asked afresh. Thresholds and `status` are applied after, in
 # judge(), so changing those never needs a re-ask. Persisted by the workflow's
-# pipeline/cache restore, like the label cache. Tonio, 2026-09-27.
+# pipeline/cache restore, like the label cache.
 # CIRCUIT BREAKER. When Jev refuses outright (29/09: Vercel answered every call
 # with 429 "No access to this model at this time"), each call used to retry
 # for ~60 s; ~600 articles per country at 4 workers would outlast the job's

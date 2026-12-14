@@ -10,7 +10,7 @@ pieces ("Analyse", "Décryptage", "Récit"); the free ones are AFP wire copy. It
 publishes about one Morocco piece a day, a few a week on Algeria and fewer on
 Tunisia - so a 48-hour news window would lose almost all of it, and these
 pieces stay worth reading for a week or more. They get their own section with
-a 10-day window (Tonio, 2026-09-29) and are NOT matched to news stories.
+a 10-day window and are NOT matched to news stories.
 
 How, with no model:
   1. The country page (jeuneafrique.com/pays/maroc/) IS the country
@@ -178,8 +178,8 @@ def jeune_afrique(section: str, days: int, cache_path: Path | None) -> list[dict
 
 
 # AL-BAYAN CENTER: an Iraqi think tank publishing about 29 pieces a month in
-# Arabic (measured 2026-10-31 over 12 months). Tonio wants only its studies and
-# analyses, about 15 a month, and only those in Iraq's context, not just those
+# Arabic (measured 2026-10-31 over 12 months). Only its studies and
+# analyses are wanted, about 15 a month, and only those in Iraq's context, not just those
 # with Iraq in the title (94 of 175). So:
 #   1. Its own categories separate studies from events, opinion and translations.
 #   2. Qwen, the cheap model, reads each new title and abstract once, translates

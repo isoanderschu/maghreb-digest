@@ -5,16 +5,16 @@ several thresholds, on two days, with no new inference.
     python pipeline/eval_mergegate_threshold.py
 
 Day 1 (23/09, election day): fixtures/merge-2026-09-23.matched.json arm A1,
-  labels = labels-tonio-rules + top90-labels + jev70-labels.
+  labels = labels-rules + top90-labels + jev70-labels.
 Day 2 (24/09 run): fixtures/merge-2026-09-24.trace.json `jev` report,
   labels = merge-2026-09-24.labels.json.
-On both days every pair scoring >= 0.70 is labelled (Claude, blind to score,
-by Tonio's five rules), so edge counts at >= 0.70 are complete. Real merges
+On both days every pair scoring >= 0.70 is labelled (blind to score,
+by the five merge rules), so edge counts at >= 0.70 are complete. Real merges
 below 0.70 are only known where some earlier sample labelled them, so
 "real merges joined" is a lower bound on what is missed, not a full recall.
 
 Labels: M = should merge, N = should not, U = unclear (e.g. polls-closing or
-the vote preview against turnout - Tonio has not ruled).
+the vote preview against turnout - not yet decided).
 
 Per threshold:
   edges           pairs at or above the cutoff (what union-find joins)
@@ -49,7 +49,7 @@ def day1():
     d = json.loads((FIX / "merge-2026-09-23.scored.json").read_text())
     pos = {s["k"]: i for i, s in enumerate(d["stories"])}
     lab = {}
-    for x in json.loads((FIX / "merge-2026-09-23.labels-tonio-rules.json").read_text()):
+    for x in json.loads((FIX / "merge-2026-09-23.labels-rules.json").read_text()):
         lab[tuple(sorted((pos[x["a"]], pos[x["b"]])))] = NORM[x["label"]]
     for f in ("top90-labels", "jev70-labels"):
         for x in json.loads((FIX / f"merge-2026-09-23.{f}.json").read_text()):

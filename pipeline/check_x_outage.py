@@ -168,7 +168,7 @@ check("flaky: time budget stops the fetch", "budget" in (lr["outage"] or "") and
       f"{lr['outage']}, {lr['skipped']} skipped, {clock.t:.0f} s")
 check("flaky: ends within budget + one account", clock.t <= x_fetch.X_BUDGET_S + 2 * x_fetch.TIMEOUT + 5)
 
-# 7b. Codex's case (bridge x-outage-stop, turn 002): ONE account paginates
+# 7b. ONE account paginates
 # slowly forever - each page times out once, then answers in 19 s with a next
 # page. The budget must hold inside the account, not only between accounts.
 def slow_pages(h, n):
@@ -199,7 +199,7 @@ posts, lr, clock, calls = run(lambda h, n: (TimeoutError() if int(h[4:]) % 2 == 
 check("interleaved 4xx resets the streak", not lr["outage"] and lr["errors"] == 5,
       f"{lr['errors']} errors, outage={lr['outage']}")
 
-# 7e. Codex turn 004: the balance endpoint hangs (opening call: 10 s cap),
+# 7e. The balance endpoint hangs (opening call: 10 s cap),
 # 20 searches of 14.4 s end at 298 s, 2 s before the budget. The closing
 # balance call may wait only those 2 s.
 posts, lr, clock, calls = run(lambda h, n: ({"tweets": [], "has_next_page": False}, 14.4),

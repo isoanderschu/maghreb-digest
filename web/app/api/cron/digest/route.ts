@@ -13,8 +13,7 @@ import { NextRequest, NextResponse } from "next/server";
  *  Hobby plan a daily job fires somewhere within its hour. So two jobs are
  *  scheduled (04:00 and 05:00 UTC) and only the one that lands in the 06:00
  *  hour in Berlin dispatches: 04:xx UTC in summer (CEST), 05:xx in winter.
- *  Tonio's call: not earlier (his mother reads later and should get the
- *  night's news), and never starting at 07:00.
+ *  Not earlier (the page is read later and should carry the night's news), and never starting at 07:00.
  *
  *  Configuration, as environment variables on the deployment:
  *    CRON_SECRET            Vercel sends it as "Authorization: Bearer ..." on

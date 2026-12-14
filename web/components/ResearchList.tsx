@@ -5,8 +5,8 @@ import { daysAgo } from "@/lib/format";
 /** The Research section: longer-form analysis on this country
  *  from the last 10 or 15 days (per country), newest first.
  *
- *  Listed on its own and never matched to the day's news stories (Tonio,
- *  2026-09-29): an analysis filed under a news item reads as a footnote to it.
+ *  Listed on its own and never matched to the day's news stories: an
+ *  analysis filed under a news item reads as a footnote to it.
  *  Jeune Afrique stays in French, as published. Al-Bayan's titles are in
  *  English, translated by the build, and its summaries in Arabic as published:
  *  `dir="auto"` lays out whichever script arrives. */

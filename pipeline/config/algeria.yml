@@ -22,9 +22,8 @@ places:
   - Rabat
   - Western Sahara
 
-# Approved by Tonio 2026-09-26, with one correction: Western Sahara belongs
-# here only when Algeria itself is in the story. She reads the Morocco digest
-# too, so a third country recognising Moroccan sovereignty is Moroccan news.
+# Western Sahara belongs here only when Algeria itself is in the story. The
+# reader also reads the Morocco digest, so a third country recognising Moroccan sovereignty is Moroccan news.
 # Read by triage (step 1) and the overview ranker, like Morocco's.
 geography: >-
   GEOGRAPHIC CASES: Western Sahara passes step 1 only when Algeria itself is in
@@ -43,7 +42,7 @@ junk_gate: true
 # Research section (pipeline/src/research.py): Jeune Afrique's analysis on
 # this country, listed on its own - never matched to news stories. No AI: the
 # country page on jeuneafrique.com is the assignment. 15 days, not Morocco's
-# 10: Jeune Afrique publishes far less on Algeria (Tonio, 2026-09-29).
+# 10: Jeune Afrique publishes far less on Algeria.
 research:
   - source: jeune_afrique
     section: algerie
@@ -297,8 +296,8 @@ sources:
   # El Moudjahid, public daily, the reader's request (2026-10-31). Cloudflare
   # challenges every path, robots.txt included, so Google News is the only
   # route: title-only, about 50 items in 36 h, mostly French. Unlike Horizons
-  # its Google dates are honest: Tonio opened three articles of the night's
-  # batch and all three matched.
+  # its Google dates are honest: three articles of one night's batch were
+  # opened by hand and all three matched.
   - id: elmoudjahid
     name: El Moudjahid
     method: gnews

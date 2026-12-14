@@ -294,7 +294,7 @@ def rank_stories(
     payload = [
         {"id": sids[s["id"]], "en": s["headline_en"],
          # Newsrooms, not feeds: Hespress AR+FR or Shafaq AR+EN are one outlet
-         # (Tonio's rule; score.attention_mass already counts this way).
+         # (score.attention_mass already counts this way).
          "outlets": len({a.get("newsroom") or a.get("source_name")
                          for a in s.get("articles") or []}),
          "day_n": s.get("day_n")}
@@ -443,9 +443,9 @@ def build_order(
     def dropped(s: dict) -> bool:
         # DIGEST_SCREEN_MODE=report keeps every verdict (in the report's
         # "screen") but removes nothing. On the 23/08 and 25/08 held-out days
-        # the four drop formats removed 5 of Tonio's 16 must-sees - a royal
+        # the four drop formats removed 5 of 16 hand-marked must-sees - a royal
         # pardon, an underemployment figure, the Mediator's call for reform -
-        # so hard exclusion is suspended until his junk labels show what to cut.
+        # so hard exclusion is suspended until junk labels show what to cut.
         if os.getenv("DIGEST_SCREEN_MODE", "report") == "report":
             return False
         fmt = (verdicts.get(s["id"]) or {}).get("format")
@@ -499,7 +499,7 @@ def build_order(
           f" -> {len(candidates)} candidate(s)"
           f"{f' (+{topped_up} relevant)' if topped_up else ''}")
 
-    # 1b. Freshness (freshness.py; Tonio, 13/10): stories she saw on the
+    # 1b. Freshness (freshness.py): stories the reader saw on the
     # previous page with nothing new since, and mostly-old stories few outlets
     # carry, are not ranked. They return below the fresh ones only if the page
     # would otherwise stay short.

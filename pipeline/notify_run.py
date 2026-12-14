@@ -1,8 +1,7 @@
-"""After the morning build: email Tonio only when something BIG broke.
+"""After the morning build: email the maintainer only when something BIG broke.
 
-Tonio, 2026-10-04: "if one source doesn't run, that's not the problem" - he
-wants an email when the page is broken for his mother today, so he can tell
-her or fix it. Agreed with Codex (bridge thread weekly-report-and-alerts):
+One source not running is not an emergency; a page that is broken for the
+reader today is, so it can be fixed or explained the same morning. So:
 immediate mail only for confirmed outages; everything else goes into the
 Saturday report (weekly_report.py).
 

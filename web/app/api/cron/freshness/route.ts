@@ -2,11 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 
 /** Morning freshness check: is every country page actually showing today?
  *
- *  Tonio, 2026-10-04: an email when the page is broken for his mother today.
+ *  An email when the page is broken for the reader today.
  *  The build's own alert (pipeline/notify_run.py) cannot report a run that
  *  never started, a commit that failed or a deploy that broke - so this route
- *  reads the LIVE pages instead, the way a reader gets them (Codex, bridge
- *  thread weekly-report-and-alerts). Each country page carries an invisible
+ *  reads the LIVE pages instead, the way a reader gets them. Each country page carries an invisible
  *  <meta name="digest-date"> (app/[country]/page.tsx); anything other than
  *  today's date, an error, or zero visible stories is a miss.
  *
@@ -17,7 +16,7 @@ import { NextRequest, NextResponse } from "next/server";
  *
  *  If this route itself cannot run (Vercel down, cron broken), nothing here
  *  can say so. It therefore pings a healthchecks.io check on every run, and
- *  healthchecks.io emails Tonio when a day passes without a ping.
+ *  healthchecks.io emails the maintainer when a day passes without a ping.
  *
  *  Configuration, as environment variables on the deployment:
  *    CRON_SECRET      as for api/cron/digest

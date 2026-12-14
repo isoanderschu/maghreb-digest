@@ -49,8 +49,7 @@ NS = {
 
 _ADAPTERS: dict[str, callable] = {}
 
-# GOOGLE NEWS FAILURES, recorded where they happen (Codex, bridge thread
-# gnews-blip-resilience). On 04/10 Google News answered nothing for ~5 minutes
+# GOOGLE NEWS FAILURES, recorded where they happen. On 04/10 Google News answered nothing for ~5 minutes
 # while Morocco and Algeria fetched: every query failed its 3 tries, and the
 # outlets that depend on it read as empty - indistinguishable from a quiet day.
 # Each failed query is kept here (with its route: primary, fallback or
@@ -1060,7 +1059,7 @@ def finish(source: dict, raw: list[dict], window_hours: int,
     spec = source.get("sections") or {}
     if spec.get("feed_template"):
         # Template sources fetch only the sections listed today; a row from a
-        # section dropped since the snapshot must not come back (Codex).
+        # section dropped since the snapshot must not come back.
         include = set(spec.get("include", []))
         items = [it for it in items if it.get("section") in include]
     else:

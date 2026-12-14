@@ -13,7 +13,6 @@ import json
 import re
 
 import browser
-import sys
 import time
 from collections import defaultdict
 import threading
@@ -38,7 +37,6 @@ from fetch import HEADERS, TIMEOUT, _SESSION, _clean, _get
 # No worker ever waits on a lock, per-host concurrency is bounded by
 # construction, and total parallelism scales with the number of publishers.
 PER_HOST = 3
-BODY_LIMIT = 4000
 # A daily cron must finish. Enrichment only adds body text and images on top of
 # the feed, so it is the right thing to time-box.
 DEADLINE_SECONDS = 150.0
@@ -154,16 +152,6 @@ def _jsonld(html: str) -> dict:
 # it is not working. That saves ~114 pointless round trips on a Morocco run.
 _RESOLVE_PROBES = 3
 _resolve_state = {"attempts": 0, "successes": 0, "enabled": True}
-
-
-def resolution_status() -> str:
-    st = _resolve_state
-    if st["attempts"] == 0:
-        return "not attempted"
-    return (
-        f"{st['successes']}/{st['attempts']} resolved"
-        f"{'' if st['enabled'] else ' - disabled after probe'}"
-    )
 
 
 def resolve_gnews_url(gnews_url: str) -> str | None:

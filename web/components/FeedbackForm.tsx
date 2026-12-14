@@ -10,7 +10,7 @@ const MAX_BYTES = 6_000_000; // per image, before base64
 /** The feedback composer.
  *
  *  A plain textarea plus screenshot support by paste OR file pick. On submit it
- *  POSTs to /api/feedback, which emails Tonio. If email is
+ *  POSTs to /api/feedback, which emails the maintainer. If email is
  *  not configured on the deployment the form falls back to a prefilled mailto,
  *  so a reader is never left with no way to send. */
 export default function FeedbackForm({

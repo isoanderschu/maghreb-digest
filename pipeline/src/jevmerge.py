@@ -25,7 +25,7 @@ wrong, 17 unclear; only-Jev pairs 26 right, 0 wrong, 8 unclear; Qwen took
    bad joins jump (17 on election day) and at 0.75 turnout becomes a 24-28
    story blob.
 
-The rule text is Tonio's five rulings of 2026-09-24. Live blogs never reach
+The rule text is five merge rules, set 2026-09-24. Live blogs never reach
 this step (cluster.mergeable), so the fifth rule is enforced in code rather
 than asked of the model. If either API is down nothing merges: a missed merge
 shows a story twice, a wrong one invents a connection.
@@ -89,7 +89,7 @@ def extend_to_leads(
 ) -> tuple[list[list[int]], list[tuple[int, int, float]]]:
     """Second, looser pass for one running story told in many pieces.
 
-    Tonio, 2026-09-29 ("Option A"): Iraq's Iranian-flight dispute came out as
+    Iraq's Iranian-flight dispute (29/09) came out as
     ~20 stories - the ban, the protests, the exemption talks, the resumption -
     because the pieces score 0.78-0.84 with each other, just under the 0.85
     bar, and a top 14 drawn from 20 small instalments skipped all of them.

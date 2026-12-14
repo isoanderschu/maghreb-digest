@@ -267,7 +267,7 @@ sources:
     #   تكنولوجيا/Technologie      0         4   67-83%  51   <- excluded
     #   فن وثقافة/Art & Culture    0         4   70-81%  51   <- excluded
     #   رياضة/Sport                0        20   63-69% 160   <- excluded
-    #   الأنشطة الملكية/royales    0         3   77-91%  24   <- Tonio's call
+    #   الأنشطة الملكية/royales    0         3   77-91%  24   <- excluded by choice
     #   عالم/Monde                 2         3   68-82%  86   <- KEPT
     #   إفريقيا/Africa             2         2      44%  10   <- KEPT
     #   سياسة/Politique           23        27    5- 6%  53
@@ -294,7 +294,7 @@ sources:
   # what it carries is ~90% foreign video segments (Senegal, Ebola, Dubai...).
   # Kept because it costs almost nothing and occasionally carries a domestic
   # item; triage marks the foreign copy off_beat. A real fix needs Playwright.
-  # OFF 2026-09-20 at Tonio's instruction: no video in the digest. Measured that
+  # OFF since 2026-09-20: no video in the digest. Measured that
   # day, Medi1 supplied 35 of 366 articles and 21 of 21 video segments in the
   # published Morocco digest - every video item came from here. The config note
   # below was always true; we were keeping a ~90% foreign-video source for the

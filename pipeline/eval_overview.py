@@ -8,8 +8,8 @@ current config, on the stories of a published digest. Triage, merging and
 summaries are NOT rerun: the snapshot's labels are the input, which isolates
 the overview from everything upstream.
 
-`--must-read` takes story positions in the snapshot's `stories` list (A<n>, as
-in .agent-bridge/threads/fix-overview/all-stories.md) and reports where each
+`--must-read` takes story positions in the snapshot's `stories` list (A<n>)
+and reports where each
 one ended: on the page, ranked below it, dropped before the ranker, or never a
 candidate at all (its triage level kept it out).
 """

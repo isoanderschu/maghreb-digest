@@ -1,9 +1,8 @@
-"""Email to Tonio, and the small HTML kit the alert and weekly emails share.
+"""Email to the maintainer, and the small HTML kit the alert and weekly emails share.
 
 Sent through Resend (resend.com) with a sending-only API key, from Resend's
 shared onboarding address to the address on the account - no domain to set
-up. Chosen with Codex (bridge thread weekly-report-and-alerts) over a Gmail
-app password, which would open the whole mailbox if it leaked.
+up. Chosen over a Gmail app password, which would open the whole mailbox if it leaked.
 
 Configuration, as GitHub Actions secrets (and the same names on Vercel for
 the freshness check, web/app/api/cron/freshness):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Codex's controlled test of packed Jev (turn 058), on the 23/09 fixture.
+"""Controlled test of packed Jev, on the 23/09 fixture.
 
 Four arms over the same bge-m3 K=10 neighbour pool, same rule text, same
 evidence (English headlines only), live blogs excluded as in production:
@@ -33,7 +33,7 @@ DK = next(l.split("=", 1)[1].strip() for l in open(ROOT.parent / ".env") if l.st
 d = json.loads((FIX / "merge-2026-09-23.scored.json").read_text())
 S = d["stories"]; pos_of = {s["k"]: i for i, s in enumerate(S)}
 labels = {}
-for x in json.loads((FIX / "merge-2026-09-23.labels-tonio-rules.json").read_text()):
+for x in json.loads((FIX / "merge-2026-09-23.labels-rules.json").read_text()):
     labels[tuple(sorted((pos_of[x["a"]], pos_of[x["b"]])))] = x["label"]
 for x in json.loads((FIX / "merge-2026-09-23.top90-labels.json").read_text()):
     labels[tuple(sorted((x["a"], x["b"])))] = x["label"]

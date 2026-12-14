@@ -37,8 +37,8 @@ export function lettermark(sourceName: string): { text: string; hue: number } {
 }
 
 /** "today" / "yesterday" / "2d ago", then the publishing date ("19 Sept"),
- *  by calendar day relative to `ref`. One wording across the site (Tonio,
- *  2026-09-29: never "9d ago" - from three days on, show the date). */
+ *  by calendar day relative to `ref`. One wording across the site (never
+ *  "9d ago" - from three days on, show the date). */
 export function daysAgo(iso: string | null, ref: Date): string {
   if (!iso) return "";
   const when = new Date(iso);

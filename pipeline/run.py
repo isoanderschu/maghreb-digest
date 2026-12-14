@@ -41,7 +41,6 @@ import fetch as fetch_mod  # noqa: E402
 import freshness  # noqa: E402
 import intake  # noqa: E402
 from fetch import fetch_source  # noqa: E402
-from label import MODEL as LABEL_MODEL  # noqa: E402
 from label import (  # noqa: E402
     beat_weight,
     is_excluded,
@@ -872,7 +871,7 @@ def main() -> None:
     faulthandler.dump_traceback_later(WATCHDOG_SECONDS, exit=True)
     ap = argparse.ArgumentParser()
     ap.add_argument("country")
-    # 36 h, not 48 (Tonio, 13/10): at a 06:xx build that keeps the whole
+    # 36 h, not 48: at a 06:xx build that keeps the whole
     # previous day and the evening before, and drops the daytime news of two
     # days ago, which the previous page already carried (src/freshness.py).
     ap.add_argument("--window", type=int, default=36)
@@ -949,8 +948,8 @@ def main() -> None:
     # the junk gate, X's by x_fetch): Qwen via DeepInfra, Haiku via Anthropic.
     print(llm.usage_report())
 
-    # RUN SUMMARY for the weekly report and the outage alerts (Tonio,
-    # 2026-10-04; pipeline/weekly_report.py, pipeline/notify_run.py). One file
+    # RUN SUMMARY for the weekly report and the outage alerts
+    # (pipeline/weekly_report.py, pipeline/notify_run.py). One file
     # per country and run with every number both read. Costs are ESTIMATES:
     # list prices times tokens; X from the credit balance before and after.
     # Bookkeeping must never fail a build that has already written its page.

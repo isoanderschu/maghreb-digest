@@ -87,37 +87,6 @@ MAX_DF_ARABIC = 3           # Arabic has no case, so lean harder on rarity
 MIN_SHARED_TERMS = {"ar": 2}
 MIN_TERM_LEN = 5
 
-# Common capitalised words that lead or fill an English headline without naming
-# an entity - excluded so they do not count as a shared or a conflicting name.
-_EN_TEMPLATE = {
-    "earthquake", "magnitude", "strikes", "hits", "region", "islands", "island",
-    "south", "north", "east", "west", "new", "breaking", "opinion", "video",
-    "the", "a", "an", "of", "in", "on", "at", "and", "or", "to", "for",
-}
-
-
-def _en_name_terms(text: str) -> set[str]:
-    """Name-shaped tokens in an English headline: capitalised words (not the very
-    first, which is capitalised by sentence case) and multi-digit numbers, minus
-    the boilerplate above. These are what individuate the event."""
-    words = re.findall(r"[A-Za-zÀ-ɏ]+|\d[\d.,]*", text)
-    out: set[str] = set()
-    for k, w in enumerate(words):
-        if any(c.isdigit() for c in w) and len(re.sub(r"\D", "", w)) >= 1:
-            out.add(re.sub(r"[.,]", "", w))
-        elif k > 0 and w[:1].isupper() and w.lower() not in _EN_TEMPLATE:
-            out.add(w.lower())
-    return out
-
-
-def _en_entities_conflict(a: str, b: str) -> bool:
-    """True when two English headlines both name something and share NO name -
-    different named entities, so different events. Only decisive when both sides
-    actually carry names; a generic headline (empty set) never conflicts."""
-    na, nb = _en_name_terms(a), _en_name_terms(b)
-    return bool(na and nb and not (na & nb))
-
-
 def _rare_terms(items: list[dict], lang: str) -> list[set[str]]:
     """Per-item set of terms specific enough to individuate an event.
 
@@ -262,7 +231,7 @@ def _similarity_matrix(items: list[dict], lang: str) -> np.ndarray | None:
     return sim
 
 
-# Live blogs never merge - Tonio's rule, 2026-09-24. A live blog covers a whole
+# Live blogs never merge. A live blog covers a whole
 # day at once (turnout, fraud, observers, results), so as a merge candidate it
 # is a bridge: union-find would chain every thread it mentions into one story,
 # which is exactly the "2026 Legislative Elections - 16 more" folding he
@@ -270,7 +239,7 @@ def _similarity_matrix(items: list[dict], lang: str) -> np.ndarray | None:
 # high-score Jev merge was two live blogs, and four more of the unchecked
 # >= 0.9 pairs were a live blog paired with a turnout figure or a poll closing.
 #
-# Matched narrowly, per Codex: a title that STARTS with the live marker, or a
+# Matched narrowly: a title that STARTS with the live marker, or a
 # URL with a /live/ segment. A broad substring misfires - SNRT's "خط مباشر"
 # is a "direct" flight route, Hespress's "التواصل المباشر" is "direct
 # communication", and TelQuel's "le live de Hicham Masrar" is an influencer's
@@ -412,8 +381,8 @@ def cluster_age_days(cluster: list[dict], now: datetime | None = None) -> int:
 
 def mergeable(clusters: list[list[dict]], labels: list[dict]) -> list[int]:
     """Clusters that may take part in cross-language merging: labelled, with an
-    English headline, and not a live blog (Tonio's rule of 2026-09-24: a live
-    blog covering many developments is always standalone)."""
+    English headline, and not a live blog (a live blog covering many
+    developments is always standalone)."""
     return [
         i
         for i, lab in enumerate(labels)
@@ -475,53 +444,3 @@ def apply_groups(
             out_clusters.append(cluster)
             out_labels.append(labels[i])
     return out_clusters, out_labels, merges, regrouped
-
-
-def merge_by_english(
-    clusters: list[list[dict]],
-    labels: list[dict],
-    threshold: float = 0.42,
-) -> tuple[list[list[dict]], list[dict], int, list[int]]:
-    """OFFLINE ONLY: TF-IDF auto-merge over the English headlines.
-
-    Production merging is jevmerge.py (embeddings + packed Jev). This survives
-    for compare_models.py and eval_models.py, which measure what translation
-    alone achieves: a cross-language pair scoring >= `threshold` with no entity
-    conflict merges, nothing else does. The LLM same-event judge that used to
-    sit here (Qwen, TF-IDF candidates capped at 300, batches of 15, plus group
-    revalidation) was removed on 2026-09-24: on the 24/09 run the pairs only it
-    merged were 32 right, 20 wrong, 17 unclear, and it took ~500 s a run.
-    """
-    labelled = mergeable(clusters, labels)
-    if len(labelled) < 2:
-        return clusters, labels, 0, []
-    texts = [
-        f"{labels[i]['headline_en']} {labels[i].get('summary_en', '')}"
-        for i in labelled
-    ]
-    try:
-        matrix = TfidfVectorizer(sublinear_tf=True, min_df=1).fit_transform(texts)
-    except ValueError:
-        return clusters, labels, 0, []
-    sim = cosine_similarity(matrix)
-    parent = list(range(len(labelled)))
-
-    def find(x: int) -> int:
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-
-    for a in range(len(labelled)):
-        for b in range(a + 1, len(labelled)):
-            if sim[a, b] < threshold:
-                continue
-            ca, cb = clusters[labelled[a]], clusters[labelled[b]]
-            if {i.get("lang") for i in ca} & {i.get("lang") for i in cb}:
-                continue
-            if not _en_entities_conflict(texts[a], texts[b]):
-                parent[find(a)] = find(b)
-    comps: dict[int, list[int]] = {}
-    for k in range(len(labelled)):
-        comps.setdefault(find(k), []).append(labelled[k])
-    return apply_groups(clusters, labels, list(comps.values()))

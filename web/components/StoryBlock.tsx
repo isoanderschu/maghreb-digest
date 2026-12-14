@@ -13,11 +13,10 @@ import {
 
 /** Posts shown under a story before "Show all": Iraq's accounts write ~10x
  *  Morocco's volume, and one busy story could carry a dozen. Collapsed, never
- *  dropped - every post stays one click away (Tonio, 2026-09-26/27). */
+ *  dropped - every post stays one click away. */
 const POSTS_SHOWN = 5;
 
-/** "Latest report" (Tonio, 2026-10-13; idea from Codex, bridge thread
- *  freshness-day-behind). The lead is picked for its image and length, not its
+/** "Latest report". The lead is picked for its image and length, not its
  *  date, so on 13/10 four of the 56 top stories showed a lead 6-15 hours older
  *  than their newest article - a fresh development sat unseen in the list.
  *  The newest article is shown right under the lead when it is at least this

@@ -11,15 +11,15 @@ const PER_PERSON = 5;
 
 /** Posts grouped by person, for the X section.
  *
- *  Nothing is dropped - every relevant post is in the data, so she never has
- *  to go to X (Tonio, 2026-09-26). The name buttons FILTER: each click adds or
- *  removes that person, so she can pick one, two or any number; "All" clears
+ *  Nothing is dropped - every relevant post is in the data, so the reader never
+ *  has to go to X. The name buttons FILTER: each click adds or
+ *  removes that person, so the reader can pick one, two or any number; "All" clears
  *  the selection. With several people on screen each shows its
  *  latest five, with a button for the rest; with one person (only one posted,
  *  or she filtered to one) all of that person's posts show. People are ordered
  *  by their most recent post; within a person, newest first. Each post carries
- *  its own "8h ago" / "yesterday", so there are no date headings (Tonio,
- *  2026-09-29: one date signal, not two). */
+ *  its own "8h ago" / "yesterday", so there are no date headings (one date
+ *  signal, not two). */
 export default function XPeople({
   people,
   showStory,

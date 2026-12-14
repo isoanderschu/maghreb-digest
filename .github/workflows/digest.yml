@@ -283,7 +283,7 @@ jobs:
           echo "::error::could not push the digest after 3 attempts"
           exit 1
 
-  # OUTAGE ALERT (Tonio, 2026-09-29 for Jev; widened 2026-10-04). An email
+  # OUTAGE ALERT. An email
   # only when something BIG broke in this run - a country's build did not
   # finish, Jev was down, or Google News was down - never for one source
   # (pipeline/notify_run.py says exactly what counts). Sent through Resend

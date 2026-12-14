@@ -21,8 +21,7 @@ places:
   - Nineveh
   - Diyala
 
-# Read by triage (step 1) and the overview ranker. Drafted 2026-09-27 for the
-# first Iraq builds (bridge thread iraq-launch); Tonio to confirm.
+# Read by triage (step 1) and the overview ranker.
 geography: >-
   GEOGRAPHIC CASES: the Kurdistan Region is part of Iraq - its government,
   parties, budget and oil disputes with Baghdad are Iraqi domestic news. Iran,
@@ -47,12 +46,12 @@ research:
 # Merging (src/jevmerge.py): besides the usual >= 0.85 pairs, a story joins a
 # bigger one at >= this score when it matches that story's LEAD directly (no
 # chains). For running stories told in many pieces - the Iranian-flight
-# dispute on 29/09 came out as ~20 stories. Tonio, 2026-09-29 ("Option A").
+# dispute on 29/09 came out as ~20 stories.
 merge_lead_bar: 0.80
 
-# Free title filters, before any paid call (quality.country_patterns). Tonio,
-# 2026-09-29: the daily dollar and gold rate reports go - his mother does not
-# follow them (29/09: 27 such titles, e.g. "USD/IQD climbs in Baghdad and
+# Free title filters, before any paid call (quality.country_patterns). The
+# daily dollar and gold rate reports are out of scope for the reader
+# (29/09: 27 such titles, e.g. "USD/IQD climbs in Baghdad and
 # Erbil", "أسعار الذهب تنخفض في الأسواق المحلية ببغداد"). Tested on all 608
 # titles of that day: no real dollar story matched (the customs transfer rule,
 # the dollar shipment, India buying Basra crude). Oil prices are NOT filtered.
@@ -71,14 +70,13 @@ title_filters:
     - '^آخر الأخبار العاجلة|كل الاخبار\s*$'
 
 # Straight translations between a newsroom's editions are removed before the
-# junk gate; the English copy stays and links the Arabic (src/transgate.py,
-# bridge thread iraq-enar-duplicates, Tonio 2026-09-27).
+# junk gate; the English copy stays and links the Arabic (src/transgate.py).
 translation_gate:
   newsrooms: [shafaq, n964, rudaw]
   keep: en
   drop: ar
 
-# Probed live 2026-09-27 from a residential IP (bridge thread iraq-launch). As
+# Probed live 2026-09-27 from a residential IP. As
 # everywhere in this repo, the comment on each source says what was tried and
 # why it is routed the way it is. Arabic and English editions of one outlet are
 # separate sources sharing a `newsroom`, so outlet counts count the newsroom
@@ -106,7 +104,7 @@ sources:
     alignment: independent
     sections:
       from_url: true
-      # Foreign-news sections are not fetched (Tonio, 2026-09-27): on the
+      # Foreign-news sections are not fetched: on the
       # second candidate build these sections across all outlets gave ~120
       # articles a day, most removed as `foreign` by the junk gate, and no
       # top-14 story depended on them (other outlets carried the Iraqi angle).
@@ -126,7 +124,7 @@ sources:
     title_strip: '^Shafaq News\.*\s*'
     sections:
       from_url: true
-      # Foreign-news sections are not fetched (Tonio, 2026-09-27): on the
+      # Foreign-news sections are not fetched: on the
       # second candidate build these sections across all outlets gave ~120
       # articles a day, most removed as `foreign` by the junk gate, and no
       # top-14 story depended on them (other outlets carried the Iraqi angle).
@@ -164,7 +162,7 @@ sources:
     sections:
       from_url: true
       skip_segments: [news]
-      # Foreign-news sections are not fetched (Tonio, 2026-09-27): on the
+      # Foreign-news sections are not fetched: on the
       # second candidate build these sections across all outlets gave ~120
       # articles a day, most removed as `foreign` by the junk gate, and no
       # top-14 story depended on them (other outlets carried the Iraqi angle).
@@ -191,7 +189,7 @@ sources:
     sections:
       from_url: true
       skip_segments: [categories]
-      # Foreign-news sections are not fetched (Tonio, 2026-09-27): on the
+      # Foreign-news sections are not fetched: on the
       # second candidate build these sections across all outlets gave ~120
       # articles a day, most removed as `foreign` by the junk gate, and no
       # top-14 story depended on them (other outlets carried the Iraqi angle).
@@ -211,7 +209,7 @@ sources:
     sections:
       from_url: true
       skip_segments: [categories]
-      # Foreign-news sections are not fetched (Tonio, 2026-09-27): on the
+      # Foreign-news sections are not fetched: on the
       # second candidate build these sections across all outlets gave ~120
       # articles a day, most removed as `foreign` by the junk gate, and no
       # top-14 story depended on them (other outlets carried the Iraqi angle).
@@ -248,7 +246,7 @@ sources:
     alignment: state
     sections:
       from_url: true
-      # Foreign-news sections are not fetched (Tonio, 2026-09-27): on the
+      # Foreign-news sections are not fetched: on the
       # second candidate build these sections across all outlets gave ~120
       # articles a day, most removed as `foreign` by the junk gate, and no
       # top-14 story depended on them (other outlets carried the Iraqi angle).
@@ -272,7 +270,7 @@ sources:
   #      everything (sections, news sitemap, the ara.tv short links in its
   #      posts) and Google News sees ~2 of its Iraq items a day, while
   #      @AlArabiya_Iraq posts ~60 one-line news items a day. Its posts enter
-  #      the ARTICLE stream (Tonio, 2026-09-27: the "hybrid" design): they
+  #      the ARTICLE stream (the "hybrid" design): they
   #      are stories and count as one outlet, not commentary.
   - id: alarabiya_iraq
     name: Al Arabiya (Iraq)
@@ -294,8 +292,8 @@ exclude_url_patterns:
   - videos
 
 # For accounts with `topic_filter: true`: the search only returns posts that
-# contain one of these words, so off-topic posts are never bought. Tonio,
-# 2026-09-29. Proper names, not topics, so Twitter's word matching is exact.
+# contain one of these words, so off-topic posts are never bought. Proper
+# names, not topics, so Twitter's word matching is exact.
 x_topic_terms: [Iraq, Iraqi, Iraqis, "Iraq’s", Kurdistan, KRG, KRI, Peshmerga,
   Baghdad, Erbil, Kirkuk, Najaf, Basra, Mosul, Sulaimani, Sulaymaniyah, Duhok,
   Koya, Soran, Sinjar, Zaidi, Sudani, Barzani, Talabani, PUK, KDP, PMF, Hashd,
@@ -307,7 +305,7 @@ x_topic_terms: [Iraq, Iraqi, Iraqis, "Iraq’s", Kurdistan, KRG, KRI, Peshmerga,
 # given resolves to an unrelated 0-follower account - pending her correction.
 x_accounts:
   # ~37/day, English: Kurdistan, Syria, Iran; much relayed from others.
-  # Commentary, not news (Tonio, 2026-09-27), until the trial shows he carries
+  # Commentary, not news, until a trial shows the account carries
   # Iraqi news no outlet has.
   - handle: vvanwilgenburg
     name: Wladimir van Wilgenburg

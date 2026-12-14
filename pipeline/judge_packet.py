@@ -5,7 +5,7 @@
 
 Lists, in one shuffled table and with NO system verdicts: every central story
 (screen survivors and screen rejects alike), every unlabelled story, and a
-random sample of the remaining tail. Tonio marks each row must-see / fine / no.
+random sample of the remaining tail. A judge marks each row must-see / fine / no.
 The key file maps row numbers to story ids and to which bucket each came from,
 so page recall, screen false drops and triage misses can be scored afterwards
 without the judge ever seeing which system chose what.

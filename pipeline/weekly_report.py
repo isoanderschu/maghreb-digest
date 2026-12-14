@@ -1,9 +1,8 @@
 """The Saturday email: how the digest did this week.
 
-Tonio, 2026-10-04: one email a week, nicely formatted, with stories per day,
-when the run fired, what it cost, whether an alert went out, the problems,
-and the sources per country. Agreed with Codex (bridge thread
-weekly-report-and-alerts):
+One email a week, nicely formatted, with stories per day, when the run
+fired, what it cost, whether an alert went out, the problems, and the
+sources per country:
 
 - STORIES AND SOURCES come from git: the snapshot each country published per
   day (web/data/<country>.json in the digest-bot commits). That is what the
@@ -14,7 +13,7 @@ weekly-report-and-alerts):
 - COSTS come from each build's run-summary artifact (run.py) and are
   ESTIMATES: list prices times tokens, X from the credit balance. A run with
   no summary is "unknown", never zero. Spend counts every run, rebuilds too.
-- CREDIT LEFT (Tonio, 2026-10-31): X and DeepInfra report their balance. TypeSafe
+- CREDIT LEFT: X and DeepInfra report their balance. TypeSafe
   and Anthropic do not (no endpoint; Anthropic's Admin API is closed to
   individual accounts), so those two count down from the dashboard balance in
   config/credits.json. Each report leaves what it arrived at in a

@@ -4,9 +4,8 @@ On 04/10 Google News answered nothing for about five minutes while Morocco
 and Algeria fetched (04:20 UTC); Tunisia and Iraq, five minutes later, were
 fine. Eight outlets that depend on Google News - as their only route, as the
 fallback for a blocked site, or as the supplement to a short feed - came back
-empty or short, and both pages went out at half size. Tonio, 2026-10-04: one
-bad minute must not ruin the day. Designed with Codex (bridge thread
-gnews-blip-resilience). Three layers:
+empty or short, and both pages went out at half size. One bad minute must
+not ruin the day. Three layers:
 
 1. RETRY LATER IN THE SAME RUN. fetch.py records every Google News query that
    failed its three tries. After the first pass (and the X fetch, which fills
@@ -25,7 +24,7 @@ gnews-blip-resilience). Three layers:
    turns the run red (an email), while the page publishes anyway. Recovery and
    remaining damage are separate fields: carrying over hides nothing.
 
-Only a recorded failure counts (Codex): a request that succeeded and found
+Only a recorded failure counts: a request that succeeded and found
 nothing new - Inkyfada, a post every week or two - is a quiet day, whatever
 the snapshot holds.
 """
@@ -96,7 +95,7 @@ def load_snapshot(path: Path) -> dict[str, list[dict]]:
         for r in rows:
             if not isinstance(r, dict) or not isinstance(r.get("url"), str):
                 continue
-            # Field types too: one bad row must not abort carry-over (Codex).
+            # Field types too: one bad row must not abort carry-over.
             if any(r.get(k) is not None and not isinstance(r.get(k), str)
                    for k in ("title", "summary", "image_url", "section")):
                 continue
@@ -171,7 +170,7 @@ def recover(got: Fetched, window: int, snapshot_path: Path, safe_fetch
     first_reasons = dict(degraded)
     for at in RETRY_AT:
         # Elapsed time, not the schedule: a slow first pass or X fetch can
-        # already have used the budget (Codex).
+        # already have used the budget.
         if not degraded or at > DEADLINE or time.monotonic() - got.started > DEADLINE:
             break
         wait = got.started + at - time.monotonic()
@@ -227,7 +226,7 @@ def recover(got: Fetched, window: int, snapshot_path: Path, safe_fetch
         health.append({
             "id": sid, "name": s["name"], "count": len(live) + len(extra),
             # `count` is what the page shows; `fresh` is what today's fetch
-            # actually got (Codex: carried articles must not hide an outage).
+            # actually got (carried articles must not hide an outage).
             "fresh": len(live),
             "degraded": sid in degraded,
             # Which kind of request is still failing: an outage of Google
@@ -248,7 +247,7 @@ def dedupe_resolved(items: list[dict]) -> tuple[list[dict], int]:
     The dedupe before enrichment could not see that (Google links differ, and
     url_hash stays the discovery URL). Live items win over carried ones."""
     def key(it: dict) -> str:
-        # Host is case-insensitive; path and query are not (Codex).
+        # Host is case-insensitive; path and query are not.
         u = urlsplit((it.get("url") or "").strip())
         host = u.netloc.lower().removeprefix("www.")
         return f"{host}{u.path.rstrip('/')}?{u.query}"

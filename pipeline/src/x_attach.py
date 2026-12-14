@@ -13,7 +13,7 @@ week of the reader's own twelve accounts:
 So X is not a second newsroom. Posts attach to the story they comment on, and
 the residue - relevant posts matching no story - goes in the X section.
 
-NO CAPS (Tonio, 2026-09-26): every relevant post is shown, so the reader never
+NO CAPS: every relevant post is shown, so the reader never
 has to go to X. Until then per-author and per-story caps hid most of them
 (26/09: 19 of 27 relevant posts hidden). What made showing everything
 reasonable is upstream: replies to other people are dropped at fetch
@@ -205,7 +205,7 @@ def render_post(post: dict) -> dict:
         "engagement": post.get("engagement"),
         "thread_parts": post.get("thread_parts", 1),
         # Every part of a collapsed thread, readable in place. Other-language
-        # copies are NOT published (Tonio, 2026-09-26): the preferred language
+        # copies are NOT published: the preferred language
         # is enough, and the page does not mention the others. They stay in
         # the X trace for review.
         "parts": post.get("parts") or [],

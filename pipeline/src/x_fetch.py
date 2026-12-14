@@ -68,12 +68,12 @@ RATE_SLEEP = 1.2        # the API 429s readily; one call every ~1.2s is accepted
 #     fail identically, and the cached posts still in the window are served;
 #   - X_BUDGET_S caps the whole fetch, for a half-working service where
 #     successes keep resetting the streak. It is checked before every request,
-#     retry sleep and page (Codex, bridge thread x-outage-stop: a slow
-#     paginated account otherwise ran 412 s on its own).
+#     retry sleep and page (a slow paginated account otherwise ran 412 s
+#     on its own).
 # Worst case is now ~2 minutes for an outage and X_BUDGET_S for anything else.
 # The budget is BEST EFFORT: urllib's timeout bounds each blocking socket
 # operation, not a whole response, so a server dripping a body slowly can
-# still overrun it (Codex, turn 004). Nothing here can cancel that read; the
+# still overrun it. Nothing here can cancel that read; the
 # 25-minute watchdog in run.py stays the backstop for it.
 TIMEOUT = 20
 CREDITS_TIMEOUT = 10    # the balance is bookkeeping; never wait long for it
@@ -103,7 +103,7 @@ TRANSLATION_BURST_MIN = 15
 TRANSLATION_PART_SIM = 0.65
 
 # Which copy of a multilingual post to keep: English, then French, then
-# Arabic, then Spanish (Tonio, 2026-09-26), then anything else (Catalan...).
+# Arabic, then Spanish, then anything else (Catalan...).
 # Only that copy is shown; the others are not displayed or mentioned.
 LANG_PREFERENCE = ["en", "fr", "ar", "es"]
 
@@ -669,9 +669,9 @@ def _same_thread(a: dict, b: dict) -> bool:
 def drop_replies(posts: list[dict]) -> tuple[list[dict], int]:
     """Remove replies to other people; keep the author's own posts and threads.
 
-    Tonio, 2026-09-26: in her X feed a reply from Haddad to some Spanish
-    journalist does not appear unless she also follows that journalist; it lives
-    on his profile's Replies tab. She cannot follow those exchanges, so neither
+    In an X feed, a reply from Haddad to some Spanish journalist does not
+    appear unless the reader also follows that journalist; it lives on his
+    profile's Replies tab. The reader cannot follow those exchanges, so neither
     does the digest. On 24/09 that was 46 of 91 raw posts, all Haddad's.
 
     Kept: posts that are not replies (including quote posts), and replies to

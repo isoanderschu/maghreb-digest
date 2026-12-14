@@ -91,7 +91,6 @@ BEAT_WEIGHT = {"central": 1.0, "relevant": 0.7, "marginal": 0.35, "off_beat": 0.
 # thinking config uses the older budget_tokens form - so we send neither, which
 # is also what we want for a bounded extraction task.
 MODEL = os.getenv("DIGEST_LABEL_MODEL", "claude-haiku-4-5")
-EFFORT_CAPABLE = ("opus-5", "opus-4", "sonnet-5", "fable")
 
 # Triage batches are big because each story is only a title or two.
 TRIAGE_BATCH = 30
@@ -530,7 +529,7 @@ central, relevant, marginal or off_beat - they are for you, not the reader."""
 # The summary prompt carries BEAT_BRIEF, which is written in the label
 # vocabulary, and Qwen3-32B sometimes signs off with it: 8 Tunisian summaries on
 # 29/09 ended ". Central" or ".Off_beat", on the page. The reader never sees
-# labels (Tonio, 2026-09-29), so a trailing label word after a sentence end is
+# labels, so a trailing label word after a sentence end is
 # cut in code, whatever the prompt says.
 _LABEL_TAIL = re.compile(
     r"(?<=[.!?])\s*[\(\[]?(central|relevant|marginal|off[_ -]?beat)[\)\]]?\.?\s*$",
@@ -844,7 +843,7 @@ def triage_clusters(
         # 29/09 Iraq story of the day - 24 articles, mostly the Iranian-flight
         # dispute - after its first title: "Four presidencies stress support
         # for government and rule of law", and the ranker skipped it as a
-        # routine statement. Tonio: the title should be what most report.
+        # routine statement. The title should be what most outlets report.
         old = "- headline_en: translate the first title into natural English"
         assert old in system
         system = system.replace(
@@ -917,12 +916,12 @@ def summarise_clusters(
 # photo. Relevance has to be judged per post.
 #
 # The English gloss is doing double duty, exactly as the story headlines do in
-# merge_by_english: it is what the post is ATTACHED to a story by. A post in
+# cross-language merging: it is what the post is ATTACHED to a story by. A post in
 # Spanish and a cluster of Arabic articles share no vocabulary, so matching has
 # to happen in English or not at all.
 # The whole post, thread included. At 420 characters a 14-part thread was
 # glossed from its first part and Bennis's explicit endorsement of Bourita was
-# cut off (Codex review, 2026-09-26). ~26 posts a day, so this is cheap.
+# cut off. ~26 posts a day, so this is cheap.
 MAX_CHARS_PER_POST = 12000
 POST_BATCH = 25
 # The gloss is the row the reader sees, and Qwen3-32B kept writing the topic

@@ -52,7 +52,7 @@ _STOPWORDS = {
     "العراق",   # Iraq
     "رباط",     # bare: "bond/tie"; the city is الرباط
     # Common words that are also a name somewhere, found in the 2026-09-26
-    # A/B on real DZ/TN/MA headlines (Codex 012). Full phrases that contain
+    # A/B on real DZ/TN/MA headlines. Full phrases that contain
     # them ("ولاية الخميس ...") still match; only the bare word is dropped.
     "الخميس",   # Thursday (also Khemis Miliana)
     "خميس",

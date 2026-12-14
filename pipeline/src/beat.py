@@ -80,14 +80,6 @@ ACTORS = _rx(
     r"الديوان الملكي", r"ظهير",
 )
 
-# Where a story is being heard. Present in almost every crime report, so it
-# never on its own turns wrongdoing into her beat.
-VENUE = _rx(
-    r"parquet", r"procureur", r"tribunal", r"cour d.appel", r"juge\b", r"police",
-    r"gendarmerie", r"dgsn", r"brigade",
-    r"النيابة العامة", r"وكيل الملك", r"المحكمة", r"الشرطة", r"الدرك", r"قاضي",
-)
-
 # How big. Public money at scale, or explicitly national reach.
 SCALE = _rx(
     r"\d[\d\s.,]*\s*(millions?|milliards?|mdh|mmdh)", r"national(e|es|aux)?\b",

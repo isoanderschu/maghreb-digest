@@ -6,7 +6,7 @@
 Fixture: fixtures/xattach-2026-09-24.json - the 28 relevant Morocco posts of
 24/09 (gloss, relevance, original text), the 204 published story headlines,
 and per post the set of acceptable answers (story indices, "N" = none),
-labelled by Claude reading every post and every headline. 9 posts must attach
+labelled by reading every post and every headline. 9 posts must attach
 (results, turnout, Sahara turnout, Ceuta crisis, EU "sanctions"); the rest
 may or must stay unattached.
 
