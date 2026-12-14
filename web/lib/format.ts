@@ -55,13 +55,14 @@ export function shortDate(d: Date): string {
   return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 }
 
-/** For X posts: hours while under a day ("7h ago"), then day words. */
-export function relativeTime(iso: string | null): string {
+/** For X posts: hours while under a day ("7h ago"), then day words. Only for
+ *  the browser (components/RelativeTime): it depends on the reader's clock. */
+export function relativeTime(iso: string | null, now: number): string {
   if (!iso) return "";
-  const hours = (Date.now() - new Date(iso).getTime()) / 3_600_000;
+  const hours = (now - new Date(iso).getTime()) / 3_600_000;
   if (hours < 1) return "just now";
   if (hours < 24) return `${Math.round(hours)}h ago`;
-  return daysAgo(iso, new Date());
+  return daysAgo(iso, new Date(now));
 }
 
 /** "today 05:40" / "yesterday 22:40" / "12 Oct 18:05", all in Berlin time,

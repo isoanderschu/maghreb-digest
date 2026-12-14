@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Avatar from "@/components/Avatar";
-import { relativeTime } from "@/lib/format";
+import RelativeTime from "@/components/RelativeTime";
 // Type-only, so it is erased at build and never pulls data.ts's node:fs into
 // this client bundle.
 import type { Post, PostCopy } from "@/lib/data";
@@ -69,9 +69,7 @@ export default function VoiceRow({
               target="_blank"
               rel="noopener noreferrer"
             >
-              <time dateTime={post.published_at}>
-                {relativeTime(post.published_at)}
-              </time>
+              <RelativeTime iso={post.published_at} />
             </a>
           </>
         )}
