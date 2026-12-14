@@ -8,13 +8,13 @@ evidence (English headlines only), live blogs excluded as in production:
 Then union-find over A1's max-pooled scores to count bad components.
 Every directional score, neighbour list and position is saved.
 """
-import json, random, sys, time, urllib.request
+import json, os, random, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
-import cluster, jev  # noqa: E402
+import cluster, embed, jev  # noqa: E402
 
 FIX = ROOT / "fixtures"
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("matched.json")
@@ -28,7 +28,9 @@ RULES = (
     "the same story as anything."
 )
 GK = jev.api_key()
-DK = next(l.split("=", 1)[1].strip() for l in open(ROOT.parent / ".env") if l.startswith("DEEPINFRA_API_KEY="))
+for _line in open(ROOT.parent / ".env"):
+    if _line.startswith("DEEPINFRA_API_KEY="):
+        os.environ.setdefault("DEEPINFRA_API_KEY", _line.split("=", 1)[1].strip())
 
 d = json.loads((FIX / "merge-2026-09-23.scored.json").read_text())
 S = d["stories"]; pos_of = {s["k"]: i for i, s in enumerate(S)}
@@ -42,12 +44,10 @@ live = {i for i, s in enumerate(S)
         or any(cluster.is_live_blog({"title": t}) for t in s.get("orig") or [])}
 keep = [i for i in range(len(S)) if i not in live]
 
-body = json.dumps({"model": "BAAI/bge-m3", "input": [S[i]["en"] for i in keep]}).encode()
-r = json.loads(urllib.request.urlopen(urllib.request.Request(
-    "https://api.deepinfra.com/v1/openai/embeddings", data=body,
-    headers={"Authorization": f"Bearer {DK}", "Content-Type": "application/json"}), timeout=120).read())
-E = np.array([e["embedding"] for e in sorted(r["data"], key=lambda e: e["index"])])
-E /= np.linalg.norm(E, axis=1, keepdims=True); sim = E @ E.T
+E = embed.embed([S[i]["en"] for i in keep])
+if E is None:
+    sys.exit("DEEPINFRA_API_KEY missing or the embedding API failed")
+sim = E @ E.T
 nbrs = {}
 for a, i in enumerate(keep):
     order = [keep[b] for b in np.argsort(-sim[a]) if b != a][:K]

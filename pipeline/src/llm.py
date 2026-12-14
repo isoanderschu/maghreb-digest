@@ -9,7 +9,7 @@ Why this exists: on a measured day the three countries need ~160,000 tokens
 across ~40 calls. On Haiku 4.5 that is ~$5.50/month; on an open model it is
 between $0 and $0.75. The work - translating headlines and filling a fixed enum
 - does not need a frontier model, but it DOES need Arabic, which is where the
-model choice actually matters. See compare_models.py.
+model choice actually matters.
 
 Configuration, all environment:
 

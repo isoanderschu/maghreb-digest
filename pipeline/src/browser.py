@@ -1,7 +1,7 @@
 """A headless Chromium, for the publishers that will not talk to a script.
 
-Why this exists, measured from a GitHub runner on 2026-09-20 (both probes are
-committed: .github/workflows/probe.yml and probe-browser.yml):
+Why this exists, measured from a GitHub runner on 2026-09-20 (the probe
+workflows have since been removed; git history keeps them):
 
     url                                     requests    chromium
     snrtnews.com/article/158834             403         200, articleSection=مجتمع

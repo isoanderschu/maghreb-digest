@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Daily digest pipeline for one country.
 
-    python run.py morocco [--window 48] [--no-enrich] [--effort low]
+    python run.py morocco [--window 36] [--no-enrich] [--effort low]
 
 Writes a frozen JSON snapshot to web/data/<country>.json. The web app and (later)
 the email renderer both read that snapshot - the digest is a data structure, not
@@ -19,15 +19,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "src"))
-
-import jev  # noqa: E402
-import llm  # noqa: E402
-import stages  # noqa: E402
-import x_fetch  # noqa: E402
-from fetch import fetch_source  # noqa: E402
-
-WEB_DATA = ROOT.parent / "web" / "data"
-
 
 def _load_dotenv() -> None:
     """Populate missing API keys from a gitignored .env, for local runs.
@@ -47,12 +38,28 @@ def _load_dotenv() -> None:
         name, _, value = line.partition("=")
         os.environ.setdefault(name.strip(), value.strip().strip("'\""))
 
+
 # Whole-run watchdog (see main()). 25 minutes stays under the workflow's
 # 30-minute job ceiling, so the stack dump fires before GitHub cancels the job
 # with no output. It needs the room: one hung DeepInfra call may use its full
 # 180 s timeout before falling back to Haiku, and an election-day intake of 465
 # articles with such a hang ran past 15 minutes.
 WATCHDOG_SECONDS = 1500.0
+
+# Module constants such as jev.ROUTE read the environment at import, so a
+# local .env has to be loaded before the pipeline modules are imported. Only
+# when run as a script: check_build.py imports this file and must not pick up
+# real keys.
+if __name__ == "__main__":
+    _load_dotenv()
+
+import jev  # noqa: E402
+import llm  # noqa: E402
+import stages  # noqa: E402
+import x_fetch  # noqa: E402
+from fetch import fetch_source  # noqa: E402
+
+WEB_DATA = ROOT.parent / "web" / "data"
 
 
 def build(
@@ -146,7 +153,6 @@ def main() -> None:
         ),
     )
     args = ap.parse_args()
-    _load_dotenv()
 
     digest = build(
         args.country,
