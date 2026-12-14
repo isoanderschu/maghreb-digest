@@ -32,6 +32,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import jev  # noqa: E402
 import junkgate  # noqa: E402
 import run as pipeline  # noqa: E402
+import stages  # noqa: E402
 from enrich import enrich_all  # noqa: E402
 from quality import partition  # noqa: E402
 
@@ -47,7 +48,7 @@ def capture(country: str, window: int) -> list[dict]:
         got = pipeline._safe_fetch(src, window)
         print(f"   {src['id']:14s} {len(got):4d}")
         raw.extend(got)
-    kept, dropped = pipeline.gate_0(raw, cfg.get("exclude_url_patterns", []))
+    kept, dropped = stages.gate_0(raw, cfg.get("exclude_url_patterns", []))
     kept, _ = partition(kept, pre_enrich=True)
     seen, items = set(), []
     for it in kept:
@@ -56,7 +57,7 @@ def capture(country: str, window: int) -> list[dict]:
             items.append(it)
     print(f"   gate 0 -> {len(items)}")
     items = enrich_all(items, deadline_seconds=300)
-    items, late = pipeline.gate_0(items, cfg.get("exclude_url_patterns", []))
+    items, late = stages.gate_0(items, cfg.get("exclude_url_patterns", []))
     # The same post-enrich section gate production runs (run.py), not a subset.
     items, _ = fetch_mod.late_section_gate(items, sources)
     print(f"   stage 5 -> {len(items)} articles")

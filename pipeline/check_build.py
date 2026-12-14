@@ -112,6 +112,7 @@ def _install(case: dict, calls: dict) -> None:
     import urllib.request
 
     import run
+    import enrich
     import fetch
     import embed
     import jev
@@ -170,7 +171,7 @@ def _install(case: dict, calls: dict) -> None:
         return items
 
     run.fetch_source = fake_fetch
-    run.enrich_all = fake_enrich
+    enrich.enrich_all = fake_enrich
     research.collect = lambda *_a, **_k: []
 
     accounts_posts = case.get("posts", [])
