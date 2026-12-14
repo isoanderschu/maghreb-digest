@@ -1,16 +1,18 @@
 name: Checks
 
 # Offline tests: no network, no API keys, no spend. They run on every change
-# to the pipeline, and not on the daily digest commits, which only touch
+# to the pipeline or the image proxy, and not on the daily digest commits, which only touch
 # web/data.
 on:
   push:
     paths:
       - "pipeline/**"
+      - "web/app/img/route.ts"
       - ".github/workflows/checks.yml"
   pull_request:
     paths:
       - "pipeline/**"
+      - "web/app/img/route.ts"
       - ".github/workflows/checks.yml"
   workflow_dispatch:
 
@@ -41,3 +43,6 @@ jobs:
 
       - name: Whole build, same input, same page
         run: python3 pipeline/check_build.py
+
+      - name: Image proxy covers every publisher
+        run: python3 pipeline/check_image_hosts.py

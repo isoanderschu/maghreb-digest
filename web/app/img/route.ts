@@ -2,64 +2,95 @@ import { NextRequest } from "next/server";
 
 /** Image proxy.
  *
- *  Story thumbnails come from nine different publishers. Hotlinking them means
+ *  Story thumbnails come from about forty publishers. Hotlinking them means
  *  the reader's browser announces itself to every one of those outlets on every
- *  page view - IP address, and by implication which North African papers she
- *  reads and when. For a tool whose whole purpose is reading this press
- *  privately, that is the wrong default, and it is the same reasoning that made
- *  the outlet logos a build-time fetch rather than a hotlink.
+ *  page view - IP address, and by implication which papers she reads and when.
+ *  For a tool whose whole purpose is reading this press privately, that is the
+ *  wrong default, and it is the same reasoning that made the outlet logos a
+ *  build-time fetch rather than a hotlink.
  *
  *  Proxying also fixes publishers that refuse hotlinks outright (Le360's Arc
  *  resizer returns 403 to a bare request).
  *
  *  The allowlist is what stops this being an open proxy. Without it, anyone
  *  could point the endpoint at arbitrary URLs and use our deployment to fetch
- *  and cache them.
+ *  and cache them. It has to cover every configured publisher: an image whose
+ *  host is missing fails the proxy and Thumb falls back to a DIRECT publisher
+ *  load, which is exactly the leak the proxy exists to prevent, and nothing
+ *  shows it. pipeline/check_image_hosts.py compares this list with the
+ *  pipeline's source configs in CI.
  *
- *  Covers all three countries' publishers. An earlier list held only the
- *  Moroccan domains, so every Tunisian and Algerian image failed the proxy and
- *  fell through to a DIRECT publisher load - exactly the IP leak the proxy
- *  exists to prevent, silently, for two thirds of the site.
- *
- *  It matches PUBLISHER DOMAINS and permits their subdomains, rather than
- *  enumerating hostnames. A first version listed exact hosts I guessed by hand
- *  and silently blocked i1.hespress.com - 39 of 74 images, the largest single
- *  source on the page - because images live on CDN subdomains (i1, f2, static)
- *  that no amount of guessing produces. The thumbnails just vanished, since
- *  Thumb removes itself on error.
+ *  It matches PUBLISHER DOMAINS and permits their subdomains, because images
+ *  live on CDN subdomains (i1.hespress.com, media.shafaq.com) that cannot be
+ *  enumerated in advance.
  */
 const ALLOWED_DOMAINS = [
+  // Algeria
+  "algerie-eco.com",
   "aps.dz",
-  "attessia.tn",
-  "aujourdhui.ma",
-  "businessnews.com.tn",
   "echoroukonline.com",
-  "elhiwarettounsi.com",
   "elkhabar.com",
+  "elmoudjahid.dz",
   "elwatan.dz",
+  "entv.dz",
+  "horizons.dz",
+  "lematindalgerie.com",
+  "lequotidien-oran.dz",
+  "radiom.info",
+  "tsa-algerie.com",
+  "twala.info",
+  // Iraq
+  "964media.com",
+  "alsumaria.tv",
+  "amwaj.media",
+  "ina.iq",
+  "rudaw.net",
+  "shafaq.com",
+  // Morocco
+  "aujourdhui.ma",
   "hespress.com",
-  "kapitalis.com",
-  "lapresse.tn",
   "le360.ma",
   "leconomiste.com",
-  "lequotidien-oran.dz",
   "mapnews.ma",
   "medi1tv.com",
+  "snrtnews.com",
+  "telquel.ma",
+  "yabiladi.com",
+  // Tunisia
+  "africanmanager.com",
+  "attessia.tn",
+  "businessnews.com.tn",
+  "elhiwarettounsi.com",
+  "inkyfada.com",
+  "kapitalis.com",
+  "lapresse.tn",
+  "leaders.com.tn",
   "nawaat.org",
   "nessma.tv",
-  "radiom.info",
-  "snrtnews.com",
+  "realites.com.tn",
   "tap.info.tn",
-  "telquel.ma",
-  "tsa-algerie.com",
-  "watania.tn",
+  "tunisiatv.tn",
 ];
+
+/** WordPress's image CDN (Jetpack Photon) serves a publisher's images as
+ *  https://i0.wp.com/<publisher host>/<path>. It will fetch from any site, so
+ *  it is allowed only when the host in its path is itself allowed. */
+const PHOTON = /^i[0-3]\.wp\.com$/;
 
 /** Exact domain, or a subdomain of it. The leading dot matters: without it
  *  "nothespress.com" would pass a naive endsWith check. */
-function hostAllowed(hostname: string): boolean {
+function domainAllowed(hostname: string): boolean {
   const h = hostname.toLowerCase();
   return ALLOWED_DOMAINS.some((d) => h === d || h.endsWith(`.${d}`));
+}
+
+function urlAllowed(url: URL): boolean {
+  if (url.protocol !== "https:") return false;
+  if (PHOTON.test(url.hostname)) {
+    const origin = url.pathname.split("/")[1] ?? "";
+    return domainAllowed(origin);
+  }
+  return domainAllowed(url.hostname);
 }
 
 const MAX_BYTES = 4_000_000;
@@ -74,12 +105,46 @@ export async function GET(request: NextRequest) {
   } catch {
     return new Response("bad url", { status: 400 });
   }
-  if (url.protocol !== "https:" || !hostAllowed(url.hostname)) {
+  if (!urlAllowed(url)) {
     return new Response("host not allowed", { status: 403 });
   }
 
   try {
-    const upstream = await fetch(url, {
+    const upstream = await fetchAllowed(url);
+    if (upstream === null) {
+      return new Response("redirect not allowed", { status: 502 });
+    }
+
+    const type = (upstream.headers.get("content-type") ?? "").toLowerCase();
+    // SVG can carry scripts, and this route serves it from our own origin.
+    if (!upstream.ok || !type.startsWith("image/") || type.startsWith("image/svg")) {
+      return new Response("upstream failed", { status: 502 });
+    }
+    const body = await upstream.arrayBuffer();
+    if (body.byteLength > MAX_BYTES) {
+      return new Response("too large", { status: 502 });
+    }
+
+    return new Response(body, {
+      headers: {
+        "Content-Type": type,
+        "Cache-Control": "public, max-age=86400, s-maxage=604800, immutable",
+        "X-Content-Type-Options": "nosniff",
+        "Content-Security-Policy": "default-src 'none'; sandbox",
+      },
+    });
+  } catch {
+    return new Response("fetch error", { status: 502 });
+  }
+}
+
+/** Fetch, following at most three redirects by hand so that every hop is
+ *  checked against the allowlist; an automatic redirect could lead the proxy
+ *  to any host. Returns null when a redirect leaves the allowlist. */
+async function fetchAllowed(start: URL): Promise<Response | null> {
+  let url = start;
+  for (let hop = 0; hop < 4; hop++) {
+    const response = await fetch(url, {
       headers: {
         // Some publishers serve images only to what looks like a browser, and
         // Le360's resizer wants a same-site referer.
@@ -93,28 +158,15 @@ export async function GET(request: NextRequest) {
       // meant for serialisable data, and routing multi-hundred-kilobyte binaries
       // through it is a production-only failure mode we cannot reproduce
       // locally. Edge caching is what actually matters here and it comes from
-      // the Cache-Control header below, which the CDN honours.
+      // the Cache-Control header GET sets, which the CDN honours.
       cache: "no-store",
       signal: AbortSignal.timeout(8000),
+      redirect: "manual",
     });
-
-    const type = upstream.headers.get("content-type") ?? "";
-    if (!upstream.ok || !type.startsWith("image/")) {
-      return new Response("upstream failed", { status: 502 });
-    }
-    const body = await upstream.arrayBuffer();
-    if (body.byteLength > MAX_BYTES) {
-      return new Response("too large", { status: 502 });
-    }
-
-    return new Response(body, {
-      headers: {
-        "Content-Type": type,
-        "Cache-Control": "public, max-age=86400, s-maxage=604800, immutable",
-        "X-Content-Type-Options": "nosniff",
-      },
-    });
-  } catch {
-    return new Response("fetch error", { status: 502 });
+    const location = response.headers.get("location");
+    if (response.status < 300 || response.status >= 400 || !location) return response;
+    url = new URL(location, url);
+    if (!urlAllowed(url)) return null;
   }
+  return null;
 }
