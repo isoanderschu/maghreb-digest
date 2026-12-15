@@ -1,6 +1,6 @@
 # Maghreb & Iraq daily digest
 
-A news page built for one reader: a political scientist who follows Morocco,
+A news page built for one reader: a political scientist who works on Morocco,
 Algeria, Tunisia and Iraq. Every morning a pipeline reads about 40 news
 outlets in Arabic, French and English and about 35 X accounts, works out
 which articles report the same event, and publishes one English page per
