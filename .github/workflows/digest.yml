@@ -64,8 +64,14 @@ jobs:
         env:
           WANTED: ${{ github.event.inputs.country }}
           ALL: '["morocco","algeria","tunisia","iraq"]'
+        # The value then becomes the matrix, which later steps use in file
+        # names and on the command line, so only a known country gets through.
         run: |
           if [ -n "$WANTED" ]; then
+            case "$WANTED" in
+              morocco|algeria|tunisia|iraq) ;;
+              *) echo "::error::unknown country: $WANTED"; exit 1 ;;
+            esac
             printf 'countries=["%s"]\n' "$WANTED" >> "$GITHUB_OUTPUT"
           else
             printf 'countries=%s\n' "$ALL" >> "$GITHUB_OUTPUT"
@@ -174,8 +180,9 @@ jobs:
           # its entire log in one flush at minute 12, leaving no way to see
           # which stage was stuck.
           PYTHONUNBUFFERED: "1"
+          COUNTRY: ${{ matrix.country }}
         run: |
-          python pipeline/run.py ${{ matrix.country }} \
+          python pipeline/run.py "$COUNTRY" \
             --window 36 --enrich-deadline 300
 
       - name: Upload snapshot

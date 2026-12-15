@@ -163,12 +163,25 @@ const DATA_DIR = path.join(process.cwd(), "data");
  *  ("… in Tamaghza. Central"). */
 const LABEL_TAIL = /(?<=[.!?])\s*[([]?(central|relevant|marginal|off[_ -]?beat)[)\]]?\.?\s*$/i;
 
+/** Every link and picture in a digest comes from a scraped feed or the X API.
+ *  React already refuses javascript: links, but nothing else stops a data:,
+ *  file: or other non-web URL from reaching the page, so a value that is not
+ *  http(s) is replaced while the file is parsed: a link becomes "#", a
+ *  picture becomes null (the card then shows the outlet's logo). */
+const WEB_URL = /^https?:\/\//i;
+function keepWebLinks(key: string, value: unknown): unknown {
+  if (typeof value !== "string" || WEB_URL.test(value)) return value;
+  if (key === "url") return "#";
+  if (key === "image_url") return null;
+  return value;
+}
+
 export function getDigest(country: string): Digest | null {
   // The slug comes from the URL; only known countries map to a file.
   if (!COUNTRIES.some((c) => c.slug === country)) return null;
   const file = path.join(DATA_DIR, `${country}.json`);
   if (!fs.existsSync(file)) return null;
-  const digest = JSON.parse(fs.readFileSync(file, "utf8")) as Digest;
+  const digest = JSON.parse(fs.readFileSync(file, "utf8"), keepWebLinks) as Digest;
 
   // Resolve each post's avatar here, on the server, where the manifest lives.
   // VoiceRow is a client component (it toggles the post text open), so it

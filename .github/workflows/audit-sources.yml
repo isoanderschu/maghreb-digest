@@ -35,11 +35,18 @@ jobs:
       - continue-on-error: true
         run: python -m playwright install --with-deps chromium || true
       - name: Audit
+        # The country comes from the dispatch input: through the environment,
+        # not interpolated into the script, and only a known country runs.
         env:
           PYTHONUNBUFFERED: "1"
+          COUNTRY: ${{ matrix.country }}
         run: |
-          python pipeline/audit_sources.py ${{ matrix.country }} --window 48
-          cat pipeline/out/sources-${{ matrix.country }}.md >> "$GITHUB_STEP_SUMMARY"
+          case "$COUNTRY" in
+            morocco|algeria|tunisia|iraq) ;;
+            *) echo "::error::unknown country: $COUNTRY"; exit 1 ;;
+          esac
+          python pipeline/audit_sources.py "$COUNTRY" --window 48
+          cat "pipeline/out/sources-$COUNTRY.md" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

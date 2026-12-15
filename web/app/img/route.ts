@@ -76,6 +76,7 @@ const ALLOWED_DOMAINS = [
  *  https://i0.wp.com/<publisher host>/<path>. It will fetch from any site, so
  *  it is allowed only when the host in its path is itself allowed. */
 const PHOTON = /^i[0-3]\.wp\.com$/;
+const HOSTNAME = /^[a-z0-9.-]+$/i;
 
 /** Exact domain, or a subdomain of it. The leading dot matters: without it
  *  "nothespress.com" would pass a naive endsWith check. */
@@ -87,8 +88,10 @@ function domainAllowed(hostname: string): boolean {
 function urlAllowed(url: URL): boolean {
   if (url.protocol !== "https:") return false;
   if (PHOTON.test(url.hostname)) {
+    // The path segment is raw, still percent-encoded: "evil.com%23.hespress.com"
+    // ends in ".hespress.com" but is not that host. Plain host names only.
     const origin = url.pathname.split("/")[1] ?? "";
-    return domainAllowed(origin);
+    return HOSTNAME.test(origin) && domainAllowed(origin);
   }
   return domainAllowed(url.hostname);
 }
@@ -120,8 +123,8 @@ export async function GET(request: NextRequest) {
     if (!upstream.ok || !type.startsWith("image/") || type.startsWith("image/svg")) {
       return new Response("upstream failed", { status: 502 });
     }
-    const body = await upstream.arrayBuffer();
-    if (body.byteLength > MAX_BYTES) {
+    const body = await readCapped(upstream, MAX_BYTES);
+    if (body === null) {
       return new Response("too large", { status: 502 });
     }
 
@@ -169,4 +172,32 @@ async function fetchAllowed(start: URL): Promise<Response | null> {
     if (!urlAllowed(url)) return null;
   }
   return null;
+}
+
+/** The body, or null as soon as it passes `limit` bytes: a stated length is
+ *  checked first, and a stream that runs on is cut off rather than held in
+ *  memory whole. */
+async function readCapped(response: Response, limit: number): Promise<Uint8Array | null> {
+  if (Number(response.headers.get("content-length") ?? 0) > limit) return null;
+  if (!response.body) return new Uint8Array();
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > limit) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  const out = new Uint8Array(size);
+  let at = 0;
+  for (const c of chunks) {
+    out.set(c, at);
+    at += c.byteLength;
+  }
+  return out;
 }

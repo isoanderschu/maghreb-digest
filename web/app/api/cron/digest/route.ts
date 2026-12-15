@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { cronAuthorized, dispatchWorkflow, unauthorized } from "@/lib/cron";
 
 /** Morning trigger for the digest build.
  *
@@ -15,21 +16,10 @@ import { NextRequest, NextResponse } from "next/server";
  *  hour in Berlin dispatches: 04:xx UTC in summer (CEST), 05:xx in winter.
  *  Not earlier (the page is read later and should carry the night's news), and never starting at 07:00.
  *
- *  Configuration, as environment variables on the deployment:
- *    CRON_SECRET            Vercel sends it as "Authorization: Bearer ..." on
- *                           every cron call; anything else is refused, so a
- *                           stranger cannot trigger builds.
- *    GITHUB_DISPATCH_TOKEN  fine-grained GitHub token, this repository only,
- *                           permission Actions: read and write.
+ *  Configuration: CRON_SECRET and GITHUB_DISPATCH_TOKEN, see lib/cron.ts.
  */
-const REPO = process.env.GITHUB_REPO || "isoanderschu/maghreb-digest";
-const WORKFLOW = "digest.yml";
-
 export async function GET(req: NextRequest) {
-  const secret = process.env.CRON_SECRET;
-  if (!secret || req.headers.get("authorization") !== `Bearer ${secret}`) {
-    return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  }
+  if (!cronAuthorized(req)) return unauthorized();
   const berlinHour = Number(
     new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", hour: "2-digit", hour12: false })
       .format(new Date()),
@@ -37,27 +27,5 @@ export async function GET(req: NextRequest) {
   if (berlinHour !== 6 && req.nextUrl.searchParams.get("force") !== "1") {
     return NextResponse.json({ skipped: true, reason: `Berlin hour is ${berlinHour}, not 6` });
   }
-  const token = process.env.GITHUB_DISPATCH_TOKEN;
-  if (!token) {
-    return NextResponse.json({ error: "GITHUB_DISPATCH_TOKEN not set" }, { status: 503 });
-  }
-  const r = await fetch(
-    `https://api.github.com/repos/${REPO}/actions/workflows/${WORKFLOW}/dispatches`,
-    {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ ref: "main" }),
-    },
-  );
-  if (r.status !== 204) {
-    const detail = (await r.text()).slice(0, 300);
-    console.error(`digest dispatch failed: HTTP ${r.status} ${detail}`);
-    return NextResponse.json({ error: `GitHub answered ${r.status}`, detail }, { status: 502 });
-  }
-  return NextResponse.json({ dispatched: true, at: new Date().toISOString() });
+  return dispatchWorkflow("digest.yml");
 }

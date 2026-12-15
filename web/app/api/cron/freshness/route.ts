@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { cronAuthorized, unauthorized } from "@/lib/cron";
 
 /** Morning freshness check: is every country page actually showing today?
  *
@@ -19,7 +20,7 @@ import { NextRequest, NextResponse } from "next/server";
  *  healthchecks.io emails the maintainer when a day passes without a ping.
  *
  *  Configuration, as environment variables on the deployment:
- *    CRON_SECRET      as for api/cron/digest
+ *    CRON_SECRET      see lib/cron.ts
  *    RESEND_API_KEY   sending-only Resend key (set in Vercel Environment Variables)
  *    ALERT_EMAIL_TO   where the alert goes; defaults to the feedback inbox
  *    HEALTHCHECK_URL  the healthchecks.io ping URL (optional)
@@ -88,10 +89,7 @@ async function sendEmail(stale: Check[], today: string, origin: string): Promise
 }
 
 export async function GET(req: NextRequest) {
-  const secret = process.env.CRON_SECRET;
-  if (!secret || req.headers.get("authorization") !== `Bearer ${secret}`) {
-    return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  }
+  if (!cronAuthorized(req)) return unauthorized();
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit",
     hour: "2-digit", hour12: false,

@@ -16,6 +16,10 @@ import {
   type Digest,
 } from "@/lib/data";
 
+// Only the countries built at deploy time exist; any other path is a 404
+// without rendering anything.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return availableCountries().map((country) => ({ country }));
 }
