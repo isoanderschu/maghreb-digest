@@ -2,7 +2,7 @@
   "country": "tunisia",
   "display_name": "Tunisia",
   "country_code": "TN",
-  "generated_at": "2026-12-15T01:34:29.406491+00:00",
+  "generated_at": "2026-12-15T05:39:59.517171+00:00",
   "digest_date": "2026-12-15",
   "window_hours": 36,
   "provenance": {
@@ -14,90 +14,63 @@
   "overview_order": [
     {
       "label": "",
-      "lead_id": "tu-20261215-050",
+      "lead_id": "tu-20261215-042",
       "member_ids": [
-        "tu-20261215-050"
+        "tu-20261215-042"
       ],
-      "why": "Press censorship ban - first since Ben Ali, direct freedom of speech attack",
+      "why": "Press ban: first censorship since Ben Ali regime, institutional action",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "tu-20261215-060",
+      "lead_id": "tu-20261215-020",
       "member_ids": [
-        "tu-20261215-060"
+        "tu-20261215-020"
       ],
-      "why": "Lawyer strike over judicial conditions signals institutional dysfunction",
+      "why": "Medication shortage threatens public health access across country",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "tu-20261215-072",
+      "lead_id": "tu-20261215-012",
       "member_ids": [
-        "tu-20261215-072"
+        "tu-20261215-012"
       ],
-      "why": "2027 Finance Law labour and social security changes alter entitlements",
+      "why": "Mdhilla chemical complex resumes after shutdown; production impact",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "tu-20261215-019",
+      "lead_id": "tu-20261215-069",
       "member_ids": [
-        "tu-20261215-019"
-      ],
-      "why": "Medication shortage creates immediate public health crisis",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "tu-20261215-061",
-      "member_ids": [
-        "tu-20261215-061"
-      ],
-      "why": "Street blockade near Central Bank shows political instability and pressure",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "tu-20261215-011",
-      "member_ids": [
-        "tu-20261215-011"
+        "tu-20261215-069"
       ],
       "why": "",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "tu-20261215-048",
+      "lead_id": "tu-20261215-081",
       "member_ids": [
-        "tu-20261215-048"
+        "tu-20261215-081"
       ],
       "why": "",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "tu-20261215-091",
+      "lead_id": "tu-20261215-057",
       "member_ids": [
-        "tu-20261215-091"
+        "tu-20261215-057"
       ],
       "why": "",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "tu-20261215-014",
+      "lead_id": "tu-20261215-085",
       "member_ids": [
-        "tu-20261215-014"
-      ],
-      "why": "",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "tu-20261215-073",
-      "member_ids": [
-        "tu-20261215-073"
+        "tu-20261215-085"
       ],
       "why": "",
       "source": "ranked"
@@ -113,83 +86,108 @@
     },
     {
       "label": "",
-      "lead_id": "tu-20261215-076",
+      "lead_id": "tu-20261215-073",
       "member_ids": [
-        "tu-20261215-076"
+        "tu-20261215-073"
       ],
       "why": "",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "tu-20261215-077",
+      "lead_id": "tu-20261215-074",
       "member_ids": [
-        "tu-20261215-077"
+        "tu-20261215-074"
       ],
       "why": "",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "tu-20261215-025",
+      "lead_id": "tu-20261215-055",
       "member_ids": [
-        "tu-20261215-025"
+        "tu-20261215-055"
+      ],
+      "why": "",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "tu-20261215-078",
+      "member_ids": [
+        "tu-20261215-078"
+      ],
+      "why": "",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "tu-20261215-039",
+      "member_ids": [
+        "tu-20261215-039"
+      ],
+      "why": "",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "tu-20261215-043",
+      "member_ids": [
+        "tu-20261215-043"
       ],
       "why": "",
       "source": "ranked"
     }
   ],
   "stats": {
-    "articles": 130,
-    "stories": 103,
-    "visible": 97,
+    "articles": 123,
+    "stories": 96,
+    "visible": 89,
     "corroboration_only": 0,
     "dropped_gate0": 0,
-    "dropped_junk": 191,
-    "labelled": 103,
-    "x_posts": 17,
+    "dropped_junk": 169,
+    "labelled": 96,
+    "x_posts": 15,
     "x_attached": 1,
-    "x_unattached": 12,
+    "x_unattached": 11,
     "research": 0
   },
   "topics": {
-    "economy, business and finance": 48,
-    "society": 11,
-    "science and technology": 9,
-    "crime, law and justice": 4,
-    "environment": 9,
-    "health": 8,
-    "politics": 8,
-    "education": 4,
-    "disaster, accident and emergency incident": 1,
+    "economy, business and finance": 46,
+    "science and technology": 8,
+    "crime, law and justice": 2,
+    "environment": 7,
+    "society": 8,
+    "health": 7,
+    "politics": 12,
+    "education": 5,
     "conflict, war and peace": 1
   },
   "junk_dropped": {
     "weather": 4,
-    "index_page": 11,
+    "index_page": 6,
     "too_short": 6,
-    "jev:listing": 6,
-    "jev:foreign": 69,
-    "jev:sport": 10,
+    "jev:weather": 11,
+    "jev:listing": 5,
+    "jev:foreign": 59,
+    "jev:sport": 13,
     "jev:feature": 4,
-    "jev:crime": 15,
+    "jev:crime": 12,
     "jev:lifestyle": 4,
-    "jev:notice": 7,
+    "jev:notice": 8,
     "jev:promotion": 13,
-    "jev:technology": 10,
-    "jev:weather": 10,
+    "jev:technology": 9,
     "jev:obituary": 1,
-    "jev:celebrity": 13,
-    "jev:research": 3,
-    "jev:accident": 2,
-    "jev:reaction": 3
+    "jev:celebrity": 11,
+    "jev:reaction": 2,
+    "jev:research": 1
   },
   "source_health": [
     {
       "id": "lapresse",
       "name": "La Presse",
-      "count": 72,
-      "fresh": 72,
+      "count": 56,
+      "fresh": 56,
       "degraded": false,
       "retried": false,
       "carried": 0
@@ -215,8 +213,8 @@
     {
       "id": "businessnews",
       "name": "Business News",
-      "count": 43,
-      "fresh": 43,
+      "count": 38,
+      "fresh": 38,
       "degraded": false,
       "retried": false,
       "carried": 0
@@ -224,8 +222,8 @@
     {
       "id": "tap",
       "name": "TAP",
-      "count": 96,
-      "fresh": 96,
+      "count": 97,
+      "fresh": 97,
       "degraded": false,
       "retried": false,
       "carried": 0
@@ -242,8 +240,8 @@
     {
       "id": "nessma",
       "name": "Nessma TV",
-      "count": 65,
-      "fresh": 65,
+      "count": 67,
+      "fresh": 67,
       "degraded": false,
       "retried": false,
       "carried": 0
@@ -260,8 +258,8 @@
     {
       "id": "realites",
       "name": "Réalités",
-      "count": 16,
-      "fresh": 16,
+      "count": 11,
+      "fresh": 11,
       "degraded": false,
       "retried": false,
       "carried": 0
@@ -269,8 +267,8 @@
     {
       "id": "africanmanager",
       "name": "African Manager",
-      "count": 33,
-      "fresh": 33,
+      "count": 30,
+      "fresh": 30,
       "degraded": false,
       "retried": false,
       "carried": 0
@@ -290,7 +288,7 @@
   "stories": [
     {
       "id": "tu-20261215-000",
-      "headline_en": "Health minister explores new avenues for health cooperation with Japan in Tokyo",
+      "headline_en": "Tunisian health minister explores new cooperation with Japan on hospitals and pharmaceutical industry",
       "summary_en": "Health minister Mustapha Ferjani agrees to sign a protocol with Japanese officials and a medical group to boost investment in the sector.",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
@@ -299,11 +297,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-13T18:27:31+00:00",
-      "salience": 0.8527,
+      "salience": 0.8276,
       "components": {
         "attention_mass": 0.7304,
         "alignment_entropy": 0.971,
-        "recency": 0.8029,
+        "recency": 0.677,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -377,9 +375,9 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-011",
-      "headline_en": "Mdhilla: The chemical complex resumes production after three weeks of shutdown",
-      "summary_en": "The Tunisian Chemical Group in Mdhilla resumes production after a three-week halt due to a shortage of imported raw materials.",
+      "id": "tu-20261215-012",
+      "headline_en": "Mdhilla chemical complex resumes production after three weeks of shutdown",
+      "summary_en": "The Tunisian Chemical Group (GCT) in Mdhilla resumes production after a three-week halt due to a shortage of imported raw materials.",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
       "labelled": true,
@@ -387,11 +385,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T09:17:00+00:00",
-      "salience": 0.7389,
+      "salience": 0.7147,
       "components": {
         "attention_mass": 0.4608,
         "alignment_entropy": 0.9183,
-        "recency": 0.773,
+        "recency": 0.6518,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -426,7 +424,7 @@
           "newsroom": "businessnews",
           "alignment": "independent",
           "title": "Mdhilla : le Groupe chimique tunisien relance sa production après trois semaines d’arrêt",
-          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQMUtpd1dMUmx1Mm52bVp0WGo2R3lITGVaQ2p2TEYwUkNlRVNJeHczdmlOY01SeDVSTGZRNV9ZYVU3dzJGT25xQkdFejRpcDVwODExRWJId3A1dkdnOGtodU85YmRDckVmUjN6YUZLVlVxdHV3c1l3bVdWcE9mVGlOZ1pvSS1XUTNubGxHSUhoY3pzRm1iNDBSMldwVXRIN05jZzJaUWRiNGVTWjJUTzBFWkJ2ZGh0eEluTXUtN0o3WTFuOHhEaEk2UFAzSGw0Zw?oc=5",
+          "url": "https://businessnews.com.tn/2026/12/14/mdhilla-le-groupe-chimique-tunisien-relance-sa-production-apres-trois-semaines-darret/1433695/",
           "lang": "fr",
           "published_at": "2026-12-14T09:17:00+00:00",
           "is_lead": false
@@ -436,20 +434,20 @@
     },
     {
       "id": "tu-20261215-007",
-      "headline_en": "Medenine: Disruption and water cut-off in several localities on Tuesday",
-      "summary_en": "",
-      "topic": "society",
+      "headline_en": "Medenine water supply disrupted tomorrow in several areas",
+      "summary_en": "A water supply disruption is expected tomorrow in several areas of Médenine.",
+      "topic": "economy, business and finance",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T12:33:00+00:00",
-      "salience": 0.6404,
+      "salience": 0.6196,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.6627,
+        "recency": 0.5588,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -483,57 +481,57 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-006",
-      "headline_en": "40th edition of IACE Business Days closes with call for forward-looking state investment",
-      "summary_en": "Central Bank Governor Fethi Zouhaier Nouri calls for investment in energy and water transitions to address financial pressures.",
+      "id": "tu-20261215-008",
+      "headline_en": "Sousse removes over 400 tons of rubble in Tafalla",
+      "summary_en": "More than 400 tons of rubble have been removed in Tafalla, Sousse, as part of a local clean-up operation.",
       "topic": "economy, business and finance",
-      "beat_relevance": "central",
+      "beat_relevance": "relevant",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-13T16:59:33+00:00",
-      "salience": 0.6387,
+      "day_n": 1,
+      "first_published": "2026-12-14T18:18:00+00:00",
+      "salience": 0.5678,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.6543,
+        "recency": 0.8998,
         "burst": 0.0,
-        "beat_affinity": 1.0
+        "beat_affinity": 0.7
       },
       "alignments": [
         "independent",
         "state"
       ],
-      "image_url": "https://i0.wp.com/www.lapresse.tn/wp-content/uploads/2026/12/nouiri.jpg?fit=860%2C497&quality=72&ssl=1",
+      "image_url": "http://www.tap.info.tn/temp/images/660x660/cache_660x660_Analog_medium_20913981_148578_15122026.JPG",
       "articles": [
         {
-          "source_name": "African Manager",
-          "newsroom": "africanmanager",
-          "alignment": "independent",
-          "title": "Nouri prêche l’investissement & prête à l’État",
-          "url": "https://africanmanager.com/nouri-preche-linvestissement-prete-a-letat/",
+          "source_name": "TAP",
+          "newsroom": "tap",
+          "alignment": "state",
+          "title": "Sousse : plus de 400 tonnes de gravats évacuées à Tafalla",
+          "url": "https://www.tap.info.tn/fr/Portail-R%C3%A9gions/20914126-sousse-plus-de",
           "lang": "fr",
-          "published_at": "2026-12-14T15:23:34+00:00",
-          "is_lead": false
+          "published_at": "2026-12-15T03:08:00+00:00",
+          "is_lead": true
         },
         {
-          "source_name": "La Presse",
-          "newsroom": "lapresse",
-          "alignment": "state",
-          "title": "Clôture de la 40e édition des Journées de l’entreprise de l’IACE: Le plaidoyer de Fethi Zouhaier Nouri pour un financement tourné vers l’avenir",
-          "url": "https://www.lapresse.tn/2026/12/13/cloture-de-la-40e-edition-des-journees-de-lentreprise-de-liace-le-plaidoyer-de-fethi-zouhaier-nouri-pour-un-financement-tourne-vers-lavenir/",
-          "lang": "fr",
-          "published_at": "2026-12-13T16:59:33+00:00",
-          "is_lead": true
+          "source_name": "Nessma TV",
+          "newsroom": "nessma",
+          "alignment": "independent",
+          "title": "سوسة: تدخل جهوي للنظافة و إزالة النقاط السوداء لفواضل الهدم والبناء و الأتربة بمنطقة الطفالة",
+          "url": "https://www.nessma.tv/ar/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D9%88%D8%B7%D9%86%D9%8A%D8%A9/%D8%AC%D9%87%D8%A7%D8%AA/%D8%B3%D9%88%D8%B3%D8%A9-%D8%AA%D8%AF%D8%AE%D9%84-%D8%AC%D9%87%D9%88%D9%8A-%D9%84%D9%84%D9%86%D8%B8%D8%A7%D9%81%D8%A9-%D9%88-%D8%A5%D8%B2%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%A7%D8%B7-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1-%D9%84%D9%81%D9%88%D8%A7%D8%B6%D9%84-%D8%A7%D9%84%D9%87%D8%AF%D9%85-%D9%88%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1-%D9%88-%D8%A7%D9%84%D8%A3%D8%AA%D8%B1%D8%A8%D8%A9-%D8%A8%D9%85%D9%86%D8%B7%D9%82%D8%A9-%D8%A7%D9%84%D8%B7%D9%81%D8%A7%D9%84%D8%A9/610098",
+          "lang": "ar",
+          "published_at": "2026-12-14T18:18:00+00:00",
+          "is_lead": false
         }
       ],
       "posts": []
     },
     {
       "id": "tu-20261215-002",
-      "headline_en": "Africa First Expo opens to promote 'Consume African' in the context of African integration",
-      "summary_en": "",
+      "headline_en": "Africa First Expo opens in Tunisia to promote 'Buy African'",
+      "summary_en": "The first 'Africa First Expo' will open Monday to promote African consumption and regional integration.",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
       "labelled": true,
@@ -541,11 +539,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T11:15:00+00:00",
-      "salience": 0.5866,
+      "salience": 0.5675,
       "components": {
         "attention_mass": 0.4608,
         "alignment_entropy": 0.9183,
-        "recency": 0.6114,
+        "recency": 0.5156,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -560,7 +558,7 @@
           "newsroom": "nessma",
           "alignment": "independent",
           "title": "افتتاح الدورة الأولى للصالون الإفريقي ''أفريكا فيرست إكسبو''",
-          "url": "https://news.google.com/rss/articles/CBMisgRBVV95cUxPMVFEY3NacG80NkxXb090NUQta0xrSk5oQ3BGS05Tb2hMUmJGSXItWFVXaU9MTlNIQXFXM1Q1VkdIR0hLTW01d054OVlZWC1hV1A1XzhjZmFGcVVtcGxrcV92b2dNTVRPbzhXUGtBY1RvMGQyUDkwcmNfdFI5WlNVMUxqZG9WdW9KRlBJSG02QWtfNzFaOElnVEY2T1lrSXFWaXhIemZnazQ0ZGIxdWRWd2lKYWhrN3RodXhJV2ptYWphQmhzV29sNEVIZWVOQ3pUdlFjU3ZLUjBTTHgtekFjcjRzSjdUcDRPOGE2ZEZ1djNnRHQxNGliSUpwbmJ6Rzg3ajNNT1MxUmNhU0VfbkxyMjdfUGg2MzZaS0tlczlBM0hlY2JlbWVKRDFiaHMwNm5kUnVZbWR2U0N6dzNNWkh3blpKdEsyWW5aLUxzbWd1VWh0VzYzSmZaOTRYTi1JTXRadHdXUkdrTFFqeGVXMGRFVTRsV1FFRWc5UFdVemhxTjNfaC1icFpobW9HUE4taGZNNHhuS0NnM1hxYTZYSkFJTmZxVXlSVUNqNmJfMFRNY1BIUjRBWU5hN092b3dmaUxWc2lRU1NTWlNENWM1eFM1TmxYWkhMLTBpWGhHNU5CNF9ZMlBLdjc0bzJvSHd4S1RYdG5TbkhDTExxU2JMV2xGUjMwblJLY1BFbEQwaHJKYnd1N05GbjFydWtCU2JhYXpTVkpYMzBZeW45WGhQM3JDNWV30gG3BEFVX3lxTE9Lek1YclNUaFRsWFhhOEEyS2F5bVUxYzJ1bThhSjZjN1FETFpMS1RBeWt4Mnk2c19CZ3RXckVaVWpqMjNUdTNCd0c3U2Ezekc4VTVDY05lOFprc3VwbWFmX1FocmtKYzBKRnZ2TnJfRWJMY3RXMjhjVl9wcVNlLUVaLWtjbDkxY0tXMG02eE5nMFZ6SnhqQjBBRnJPUVNBakFCdFdtUTZBM2U2RHBoYjVVal9QQ2ZRQUFrd1BTelZmMGQ3c0dhV0x2bWZFVHE5dHJFWk5OS1BTX1l5ODU2WWw3cFEyZDJpdTVwdXdGYWpUQ2kyQ0NRNWlFTDdwT2ZxQ1BwWmF5elFSeDJkbzNGajhCdzRWQW40SzgyQlgxMlNJd3JCdzlWTUhpdGpuVThMZ1daUE1yZ1VPSVYzT3BhS28tbExVWGVXazg4N1Nja3BMWlRjV3BOalMyWDNDMnY4SENKRG5aUU9JQ1dvT3JSLTlGSHUwRVJoRGwyQ1lGaFhZNnJOX2swOUQzc05abktpa3dhaThVZ0ZPeHFxaUprWk1jR29PaEk2Wi1NWnpGX1hHbmpDS1d4WldkaHkyUFQ3cTRkVEdyTUF5aHRhRkFZRzVWNlRDdnl3blloLXpieG9UOF8wQ1lZZzFtai14SW5McW5mNVl5NnNkNDhHZkJoaGxWQURaQlc0ak5rLThOdHR4dFM0WVVRS1UzendCNHhISklGR2dBQkZVYmJsdzlyUFFZVWxhakhtdw?oc=5",
+          "url": "https://www.nessma.tv/ar/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D9%88%D8%B7%D9%86%D9%8A%D8%A9/actu/%D8%A7%D9%81%D8%AA%D8%AA%D8%A7%D8%AD-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89-%D9%84%D9%84%D8%B5%D8%A7%D9%84%D9%88%D9%86-%D8%A7%D9%84%D8%A5%D9%81%D8%B1%D9%8A%D9%82%D9%8A-%D8%A3%D9%81%D8%B1%D9%8A%D9%83%D8%A7-%D9%81%D9%8A%D8%B1%D8%B3%D8%AA-%D8%A5%D9%83%D8%B3%D8%A8%D9%88/610008",
           "lang": "ar",
           "published_at": "2026-12-14T13:46:00+00:00",
           "is_lead": false
@@ -589,9 +587,9 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-087",
+      "id": "tu-20261215-081",
       "headline_en": "Court of Audit adopts 'Sind' AI platform",
-      "summary_en": "",
+      "summary_en": "The Court of Audit adopts the 'Sind' AI platform for improved oversight and efficiency.",
       "topic": "science and technology",
       "beat_relevance": "central",
       "labelled": true,
@@ -599,11 +597,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T20:01:00+00:00",
-      "salience": 0.5587,
+      "salience": 0.5338,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7933,
+        "recency": 0.6689,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -626,7 +624,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-046",
+      "id": "tu-20261215-038",
       "headline_en": "Migrant trafficking, drugs, arms: The EU equips itself with a new arsenal of sanctions",
       "summary_en": "EU unveils new sanctions regime targeting migrant trafficking, drug, and arms networks. The move aims to combat organized crime from third countries threatening EU security.",
       "topic": "crime, law and justice",
@@ -636,11 +634,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T21:39:04+00:00",
-      "salience": 0.5698,
+      "salience": 0.5432,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8492,
+        "recency": 0.7161,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -665,7 +663,7 @@
     {
       "id": "tu-20261215-001",
       "headline_en": "Agriculture minister calls on private sector to invest in forest protection",
-      "summary_en": "",
+      "summary_en": "The agriculture minister calls on the private sector to invest in forest ecosystem protection.",
       "topic": "environment",
       "beat_relevance": "relevant",
       "labelled": true,
@@ -673,11 +671,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T10:17:00+00:00",
-      "salience": 0.5844,
+      "salience": 0.5656,
       "components": {
         "attention_mass": 0.4608,
         "alignment_entropy": 0.9183,
-        "recency": 0.6004,
+        "recency": 0.5063,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -712,7 +710,7 @@
           "newsroom": "nessma",
           "alignment": "independent",
           "title": "وزير الفلاحة يدعو المؤسسات الاقتصادية والبنوك إلى الاستثمار في حماية الغابات",
-          "url": "https://news.google.com/rss/articles/CBMivgVBVV95cUxNZWJsSDVPdGdCanozaUlLSjN5SktZLUQ5RlZPeHphODkxS0U4SHA5dU1ocDNidzBmUVR4YU1PM1dDcWxKWUM3eXVJX1QwTG9NZmNFMzVSN01WNEVfQWJQR1FKakxNWWgzbXJqNC1sYVFtU2doX1lvaTNhZ25vdkFZWl9icG9ZWVFyUFBoUzZmVGx5UUlsSXJkekFMX3V6bTA1RDBPbEZRRTRMT1VNdU5IUGxZOFdwNkloeVZJTUtzVVQ1OHBObUFjR2xpQzJ0RVRsNjZjNzhWck1NY0theHNNUnBXVzBTV0k3SGdXZHIxZE1kRE9rRUViLUZBaE02VUdMMS0wZWs3aEllUUtCTGlJam1rUzFqa3cyNEVIc3JxWnhpd1U4Z3RaS1pObjNnRDVzU3JsRkpiN0lERlk3emVKNjhob1dYSm1JOTdqampPS0ZiXzlwYklMbVdmeHNLRmVsbzMtd2J4VUpMcGpXZThsYXZlZHE1ZnhVYjNzM0NfU3pxUHF0VGRUZm1JVWtNb01PRWpxNGJ3bFpEVmRpeGdMYWlPVE00RVlLNkhwNFo2OXhMOVFxaXI0MmhTb2t5US1ZQ2I0S2lJMnhmemhhaVNfd0ZBQ2RHZWExVkRjUUQ4djFYcWRjM1R4YmJfYS1udjMwT3Z4cEpCWGwxWl90b0RzOXlLR0VFckVKWmNtc09mVVduRnVUS3V2MHdBN3JrZm1fTzMxdzFMSnRLR05nZEZtNHZWN1ZsYnhPMGxyVW0tdGZvOHo5VWRvRHVyN3JETHV2MWtMdzRzUnNpa2daSXQ2UjRQQkxOQlpjeXZtaGhzUFREWVdTS1EzWXZoVl9DWHRnR09vQXBtQmhSOHFvTFp3cnRPeGhnZ1BSQ0VlS1Axdm5qNnhmSl9PQjNfcmVtcl9qMU5oMi1ta1E3ckU0alE?oc=5",
+          "url": "https://www.nessma.tv/ar/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D9%88%D8%B7%D9%86%D9%8A%D8%A9/actu/%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D9%81%D9%84%D8%A7%D8%AD%D8%A9-%D9%8A%D8%AF%D8%B9%D9%88-%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%A8%D9%86%D9%88%D9%83-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1-%D9%81%D9%8A-%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%BA%D8%A7%D8%A8%D8%A7%D8%AA/609944",
           "lang": "ar",
           "published_at": "2026-12-14T10:17:00+00:00",
           "is_lead": false
@@ -721,7 +719,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-048",
+      "id": "tu-20261215-039",
       "headline_en": "Sajalni Tunisia: Registering an imported phone will cost 20 dinars from 2027",
       "summary_en": "Starting 2027, registering an imported mobile phone under Sajalni will cost 20 dinars, with an exemption for the first registration.",
       "topic": "economy, business and finance",
@@ -731,11 +729,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T19:19:28+00:00",
-      "salience": 0.5541,
+      "salience": 0.53,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7707,
+        "recency": 0.6499,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -759,8 +757,8 @@
     },
     {
       "id": "tu-20261215-003",
-      "headline_en": "Tunisian expatriate skills network to be launched in the Grenoble consular district",
-      "summary_en": "",
+      "headline_en": "Tunisian diaspora in Grenoble to be networked in new initiative",
+      "summary_en": "A network of Tunisian professionals in the Grenoble consular area is being established to strengthen diaspora contributions.",
       "topic": "society",
       "beat_relevance": "relevant",
       "labelled": true,
@@ -768,11 +766,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T08:09:00+00:00",
-      "salience": 0.5751,
+      "salience": 0.5577,
       "components": {
         "attention_mass": 0.4608,
         "alignment_entropy": 0.9183,
-        "recency": 0.5536,
+        "recency": 0.4668,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -816,7 +814,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-044",
+      "id": "tu-20261215-036",
       "headline_en": "From Kasserine to Paris | Plea and international cooperation for women's rights",
       "summary_en": "A Tunisian women's rights activist participates in a study visit to France under a Mediterranean equality program.",
       "topic": "society",
@@ -826,11 +824,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T22:40:12+00:00",
-      "salience": 0.5772,
+      "salience": 0.5494,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.886,
+        "recency": 0.7471,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -853,7 +851,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-019",
+      "id": "tu-20261215-020",
       "headline_en": "Medication shortage: Uncertain access to treatment!",
       "summary_en": "Drug shortages persist, affecting both low- and high-cost medications, with pharmacists and patients struggling to find alternatives.",
       "topic": "health",
@@ -863,11 +861,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T17:02:53+00:00",
-      "salience": 0.5402,
+      "salience": 0.5182,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.701,
+        "recency": 0.5911,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -890,6 +888,43 @@
       "posts": []
     },
     {
+      "id": "tu-20261215-068",
+      "headline_en": "Nouri preaches investment and lends to the state",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-14T15:23:34+00:00",
+      "salience": 0.5103,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.5517,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://cdnfr.africanmanager.com/wp-content/uploads/2026/12/fethi.jpg",
+      "articles": [
+        {
+          "source_name": "African Manager",
+          "newsroom": "africanmanager",
+          "alignment": "independent",
+          "title": "Nouri prêche l’investissement & prête à l’État",
+          "url": "https://africanmanager.com/nouri-preche-linvestissement-prete-a-letat/",
+          "lang": "fr",
+          "published_at": "2026-12-14T15:23:34+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
       "id": "tu-20261215-015",
       "headline_en": "The Tunindex shows a slight increase of 0.07% at the end of the session",
       "summary_en": "Tunindex rose 0.07% to 19,438.74 points with low trading volume, reflecting modest market activity.",
@@ -900,11 +935,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T16:23:00+00:00",
-      "salience": 0.5486,
+      "salience": 0.5234,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.8037,
+        "recency": 0.6777,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -938,54 +973,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-014",
-      "headline_en": "Tunisian-Libyan cooperation: The Court of Auditors deploys the AI platform 'Sanad'",
-      "summary_en": "Tunisia and Libya’s audit court launches AI platform 'Sanad' to enhance cooperation. The tool is intended to improve transparency and financial oversight in both countries.",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-14T20:53:00+00:00",
-      "salience": 0.5645,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.8224,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": "http://www.tap.info.tn/temp/images/660x660/cache_660x660_Analog_medium_20913297_57700_14122026.JPG",
-      "articles": [
-        {
-          "source_name": "TAP",
-          "newsroom": "tap",
-          "alignment": "state",
-          "title": "Coopération tuniso-libyenne : la Cour des comptes déploie la plateforme dIA « Sanad »",
-          "url": "https://www.tap.info.tn/fr/Portail-Politique/20913429-coop%C3%A9ration",
-          "lang": "fr",
-          "published_at": "2026-12-14T20:53:00+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "TAP",
-          "newsroom": "tap",
-          "alignment": "state",
-          "title": "Coopération tuniso-libyenne : la Cour des comptes déploie la plateforme d'IA « Sanad »",
-          "url": "https://www.tap.info.tn/fr/Portail-Titres-de-l-actualit%C3%A9/20913429-coop%C3%A9ration",
-          "lang": "fr",
-          "published_at": "2026-12-14T20:53:00+00:00",
-          "is_lead": false
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "tu-20261215-073",
+      "id": "tu-20261215-070",
       "headline_en": "Climate finance: Tunisia says no to debt!",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -995,11 +983,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T13:43:05+00:00",
-      "salience": 0.522,
+      "salience": 0.5029,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6102,
+        "recency": 0.5145,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1022,44 +1010,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-071",
-      "headline_en": "Inflation stable, but prices soar on the market",
-      "summary_en": "Inflation remains stable at 5.6%, but market prices continue to rise sharply, driven by manufactured goods and food.",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-14T15:24:00+00:00",
-      "salience": 0.5309,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.6545,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://cdnfr.africanmanager.com/wp-content/uploads/2026/12/inf11.jpg",
-      "articles": [
-        {
-          "source_name": "African Manager",
-          "newsroom": "africanmanager",
-          "alignment": "independent",
-          "title": "L’inflation stable, mais les prix flambent carrément sur le marché",
-          "url": "https://africanmanager.com/linflation-stable-mais-les-prix-flambent-carrement-sur-le-marche/",
-          "lang": "fr",
-          "published_at": "2026-12-14T15:24:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "tu-20261215-097",
+      "id": "tu-20261215-091",
       "headline_en": "Gafsa: Opening of applications for participation in the recall vote campaign in Sidi Bouzid 1 district",
       "summary_en": "",
       "topic": "politics",
@@ -1069,11 +1020,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T14:18:00+00:00",
-      "salience": 0.525,
+      "salience": 0.5054,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6251,
+        "recency": 0.5271,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1096,7 +1047,55 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-056",
+      "id": "tu-20261215-004",
+      "headline_en": "Bizerte shoreline works to be completed in 2027",
+      "summary_en": "Works on the Bizerte coastal promenade are expected to finish in June 2027, with 30% progress and 90,000 m³ of industrial waste removed.",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-14T15:22:07+00:00",
+      "salience": 0.5195,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": 1.0,
+        "recency": 0.6583,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent",
+        "state"
+      ],
+      "image_url": "https://businessnews.com.tn/wp-content/uploads/2026/12/Bizerte.jpg",
+      "articles": [
+        {
+          "source_name": "Business News",
+          "newsroom": "businessnews",
+          "alignment": "independent",
+          "title": "Bizerte : 90.000 m³ de déchets industriels retirés, le chantier du littoral avance à 30%",
+          "url": "https://businessnews.com.tn/2026/12/14/bizerte-90-000-m%c2%b3-de-dechets-industriels-retires-le-chantier-du-littoral-avance-a-30/1433802/",
+          "lang": "fr",
+          "published_at": "2026-12-14T19:37:50+00:00",
+          "is_lead": true
+        },
+        {
+          "source_name": "La Presse",
+          "newsroom": "lapresse",
+          "alignment": "state",
+          "title": "Bizerte : les travaux de la corniche devraient s’achever en juin 2027",
+          "url": "https://www.lapresse.tn/2026/12/14/bizerte-les-travaux-de-la-corniche-devraient-sachever-en-juin-2027/",
+          "lang": "fr",
+          "published_at": "2026-12-14T15:22:07+00:00",
+          "is_lead": false
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "tu-20261215-047",
       "headline_en": "Schools, justice, freedoms: Hichem Ajbouni confronts Kais Saied with his promises",
       "summary_en": "",
       "topic": "politics",
@@ -1106,11 +1105,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T13:36:00+00:00",
-      "salience": 0.5214,
+      "salience": 0.5024,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6072,
+        "recency": 0.512,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1133,55 +1132,44 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-010",
-      "headline_en": "National conference on family values and societal change",
-      "summary_en": "",
-      "topic": "society",
-      "beat_relevance": "relevant",
+      "id": "tu-20261215-067",
+      "headline_en": "Inflation stable, but prices soar on the market",
+      "summary_en": "Inflation remains stable at 5.6%, but market prices continue to rise sharply, driven by manufactured goods and food.",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-12-14T14:25:00+00:00",
-      "salience": 0.5236,
+      "first_published": "2026-12-14T15:24:00+00:00",
+      "salience": 0.5104,
       "components": {
-        "attention_mass": 0.2696,
-        "alignment_entropy": 1.0,
-        "recency": 0.679,
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.5519,
         "burst": 0.0,
-        "beat_affinity": 0.7
+        "beat_affinity": 1.0
       },
       "alignments": [
-        "independent",
-        "state"
+        "independent"
       ],
-      "image_url": "http://www.tap.info.tn/temp/images/660x660/cache_660x660_Analog_medium_20911664_150090_14122026.JPG",
+      "image_url": "https://cdnfr.africanmanager.com/wp-content/uploads/2026/12/inf11.jpg",
       "articles": [
         {
-          "source_name": "Nessma TV",
-          "newsroom": "nessma",
+          "source_name": "African Manager",
+          "newsroom": "africanmanager",
           "alignment": "independent",
-          "title": "ندوة وطنية حول الأسرة والقيم تبحث سبل التوفيق بين الثوابت والتحولات المجتمعية",
-          "url": "https://www.nessma.tv/ar/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D9%88%D8%B7%D9%86%D9%8A%D8%A9/actu/%D9%86%D8%AF%D9%88%D8%A9-%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D8%AD%D9%88%D9%84-%D8%A7%D9%84%D8%A3%D8%B3%D8%B1%D8%A9-%D9%88%D8%A7%D9%84%D9%82%D9%8A%D9%85-%D8%AA%D8%A8%D8%AD%D8%AB-%D8%B3%D8%A8%D9%84-%D8%A7%D9%84%D8%AA%D9%88%D9%81%D9%8A%D9%82-%D8%A8%D9%8A%D9%86-%D8%A7%D9%84%D8%AB%D9%88%D8%A7%D8%A8%D8%AA-%D9%88%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AC%D8%AA%D9%85%D8%B9%D9%8A%D8%A9/610034",
-          "lang": "ar",
-          "published_at": "2026-12-14T16:17:00+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "TAP",
-          "newsroom": "tap",
-          "alignment": "state",
-          "title": "Une conférence nationale sur les valeurs familiales à l’épreuve des mutations sociétales",
-          "url": "https://www.tap.info.tn/fr/Portail-Titres-de-l-actualit%C3%A9/20911941-une-conf%C3%A9rence",
+          "title": "L’inflation stable, mais les prix flambent carrément sur le marché",
+          "url": "https://africanmanager.com/linflation-stable-mais-les-prix-flambent-carrement-sur-le-marche/",
           "lang": "fr",
-          "published_at": "2026-12-14T14:25:00+00:00",
+          "published_at": "2026-12-14T15:24:00+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "tu-20261215-091",
+      "id": "tu-20261215-085",
       "headline_en": "STAG announces resumption of remote payment of electricity and gas bills",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -1191,11 +1179,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T10:14:00+00:00",
-      "salience": 0.5055,
+      "salience": 0.489,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5277,
+        "recency": 0.445,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1218,7 +1206,55 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-050",
+      "id": "tu-20261215-011",
+      "headline_en": "National conference on family values and societal change",
+      "summary_en": "",
+      "topic": "society",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-14T14:25:00+00:00",
+      "salience": 0.5023,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": 1.0,
+        "recency": 0.5726,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent",
+        "state"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Nessma TV",
+          "newsroom": "nessma",
+          "alignment": "independent",
+          "title": "ندوة وطنية حول الأسرة والقيم تبحث سبل التوفيق بين الثوابت والتحولات المجتمعية",
+          "url": "https://www.nessma.tv/ar/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D9%88%D8%B7%D9%86%D9%8A%D8%A9/actu/%D9%86%D8%AF%D9%88%D8%A9-%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D8%AD%D9%88%D9%84-%D8%A7%D9%84%D8%A3%D8%B3%D8%B1%D8%A9-%D9%88%D8%A7%D9%84%D9%82%D9%8A%D9%85-%D8%AA%D8%A8%D8%AD%D8%AB-%D8%B3%D8%A8%D9%84-%D8%A7%D9%84%D8%AA%D9%88%D9%81%D9%8A%D9%82-%D8%A8%D9%8A%D9%86-%D8%A7%D9%84%D8%AB%D9%88%D8%A7%D8%A8%D8%AA-%D9%88%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AC%D8%AA%D9%85%D8%B9%D9%8A%D8%A9/610034",
+          "lang": "ar",
+          "published_at": "2026-12-14T16:17:00+00:00",
+          "is_lead": true
+        },
+        {
+          "source_name": "TAP",
+          "newsroom": "tap",
+          "alignment": "state",
+          "title": "Une conférence nationale sur les valeurs familiales à l’épreuve des mutations sociétales",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxORDV4NXg4OFR0ckRqRUx5d0FjZkVhdWlpZUswZW9aWWNGV2oxX195OHVmYkFBUnB4X2N1aGVzSkxHNE8zOXEta2w2cUd4SkoyZnFRYzlOUlRiQnphMUhZSWIxQkEycWpJZU1fUTNxTXFQZEwteWpvbEtubkJLTmlPeFN0UXVGY1UySVB0c1hSR3FFYnd3?oc=5",
+          "lang": "fr",
+          "published_at": "2026-12-14T14:25:00+00:00",
+          "is_lead": false
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "tu-20261215-042",
       "headline_en": "Tunisia: Le Monde diplomatique banned from sale, the first such case since Ben Ali",
       "summary_en": "",
       "topic": "crime, law and justice",
@@ -1228,11 +1264,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T14:12:50+00:00",
-      "salience": 0.5246,
+      "salience": 0.5051,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6229,
+        "recency": 0.5253,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1265,10 +1301,10 @@
           "published_at": "2026-12-14T18:16:14+00:00",
           "beat_relevance": "central",
           "engagement": {
-            "likes": 37,
+            "likes": 38,
             "reposts": 10,
             "replies": 0,
-            "views": 1680
+            "views": 1787
           },
           "thread_parts": 1,
           "parts": [],
@@ -1277,6 +1313,43 @@
           "reply_to": null
         }
       ]
+    },
+    {
+      "id": "tu-20261215-073",
+      "headline_en": "2.2 million Tunisians still without health insurance!",
+      "summary_en": "",
+      "topic": "health",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-14T09:08:09+00:00",
+      "salience": 0.485,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4251,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://cdnfr.africanmanager.com/wp-content/uploads/2026/12/medecin-tunisie-drapeau-1024x561-1.jpg",
+      "articles": [
+        {
+          "source_name": "African Manager",
+          "newsroom": "africanmanager",
+          "alignment": "independent",
+          "title": "2,2 M de Tunisiens toujours sans assurance maladie !",
+          "url": "https://africanmanager.com/couverture-sanitaire-22-millions-de-tunisiens-toujours-sans-assurance/",
+          "lang": "fr",
+          "published_at": "2026-12-14T09:08:09+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
     },
     {
       "id": "tu-20261215-025",
@@ -1289,11 +1362,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T15:04:35+00:00",
-      "salience": 0.5291,
+      "salience": 0.5089,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6457,
+        "recency": 0.5445,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1316,81 +1389,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-072",
-      "headline_en": "2027 Finance Law: main developments in labor law and social security",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-14T14:24:03+00:00",
-      "salience": 0.5256,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.6278,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://cdnfr.africanmanager.com/wp-content/uploads/2026/12/jduf.jpg",
-      "articles": [
-        {
-          "source_name": "African Manager",
-          "newsroom": "africanmanager",
-          "alignment": "independent",
-          "title": "Loi de finances 2027 : principaux développements en droit du travail et en sécurité sociale",
-          "url": "https://africanmanager.com/loi-de-finances-2027-principaux-developpements-en-droit-du-travail-et-en-securite-sociale/",
-          "lang": "fr",
-          "published_at": "2026-12-14T14:24:03+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "tu-20261215-061",
-      "headline_en": "Pro-Hezbollah demonstrators block the streets near the Central Bank",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-14T09:27:00+00:00",
-      "salience": 0.5022,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.5108,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": "http://www.tap.info.tn/Images/logo_tap_Facebook.png",
-      "articles": [
-        {
-          "source_name": "TAP",
-          "newsroom": "tap",
-          "alignment": "state",
-          "title": "manifestants pro-Hezbollah bloquent les rues près de la Banque centrale",
-          "url": "https://www.tap.info.tn/fr/Portail-Monde/20911048-manifestants",
-          "lang": "fr",
-          "published_at": "2026-12-14T09:27:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "tu-20261215-008",
+      "id": "tu-20261215-009",
       "headline_en": "Kebili: 66 microproject funding approvals distributed",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -1400,11 +1399,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T11:53:00+00:00",
-      "salience": 0.5017,
+      "salience": 0.4838,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.5692,
+        "recency": 0.48,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -1438,44 +1437,44 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-076",
-      "headline_en": "2.2 million Tunisians still without health insurance!",
+      "id": "tu-20261215-057",
+      "headline_en": "Pro-Hezbollah demonstrators block the streets near the Central Bank",
       "summary_en": "",
-      "topic": "health",
+      "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-12-14T09:08:09+00:00",
-      "salience": 0.5008,
+      "first_published": "2026-12-14T09:27:00+00:00",
+      "salience": 0.4861,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5041,
+        "recency": 0.4307,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
-        "independent"
+        "state"
       ],
-      "image_url": "https://cdnfr.africanmanager.com/wp-content/uploads/2026/12/medecin-tunisie-drapeau-1024x561-1.jpg",
+      "image_url": "http://www.tap.info.tn/Images/logo_tap_Facebook.png",
       "articles": [
         {
-          "source_name": "African Manager",
-          "newsroom": "africanmanager",
-          "alignment": "independent",
-          "title": "2,2 M de Tunisiens toujours sans assurance maladie !",
-          "url": "https://africanmanager.com/couverture-sanitaire-22-millions-de-tunisiens-toujours-sans-assurance/",
+          "source_name": "TAP",
+          "newsroom": "tap",
+          "alignment": "state",
+          "title": "manifestants pro-Hezbollah bloquent les rues près de la Banque centrale",
+          "url": "https://www.tap.info.tn/fr/Portail-Monde/20911048-manifestants",
           "lang": "fr",
-          "published_at": "2026-12-14T09:08:09+00:00",
+          "published_at": "2026-12-14T09:27:00+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "tu-20261215-088",
+      "id": "tu-20261215-082",
       "headline_en": "434 interventions by civil protection recorded in 24 hours",
       "summary_en": "",
       "topic": "science and technology",
@@ -1485,11 +1484,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T08:31:00+00:00",
-      "salience": 0.4983,
+      "salience": 0.4829,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4913,
+        "recency": 0.4143,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1512,8 +1511,8 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-092",
-      "headline_en": "452 plans ... opening of two competitions for the recruitment of officers and sergeants in prisons and reform",
+      "id": "tu-20261215-069",
+      "headline_en": "2027 Finance Law: main developments in labor law and social security",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
@@ -1521,72 +1520,35 @@
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-12-14T13:00:00+00:00",
-      "salience": 0.5184,
+      "first_published": "2026-12-14T14:24:03+00:00",
+      "salience": 0.5059,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5922,
+        "recency": 0.5294,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
         "independent"
       ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "Nessma TV",
-          "newsroom": "nessma",
-          "alignment": "independent",
-          "title": "452 خطة.. فتح مناظرتين لانتداب ضباط ورقباء بالسجون والإصلاح",
-          "url": "https://news.google.com/rss/articles/CBMiwARBVV95cUxOaUs4NDU2MUIwOFpVek4tbXlGdmVFRHl2b2R0NmpVVk5ScHlxTUx0WnQtZTF6WkJDdXE0b3E4djNhTnBqWnZHRmdOVG1HVUFXcXl1UGl2ajJfbDJIVGg0QzNfUEpFbkNoLW1kWERPbzNIbkdpeEhQaEtxV3lQV2NGN3p1dUV6N0JfRWJGRmRIa1VlUXBkRFlsUG9RZmd3Nm15aTl0ZEJNQ1RlbWNwNEtaeFRoeWhuTlJSZHpnbDE5eFJqZkVZazFNWVk0bGdoYnk2M2dFaFE2QUFxN2NqWExmSWoyeG9PSTcwa0g2ZmVydnZQSGtISDZhZmVQcHNuMWxnQjVBWnB2blVYOUp6MF9oYXk1MnY3SFBtZndTQXdFRE53Q1hBUlhJZklhbkhacW1waGdvajAxcmZZbVM0Z3VhbHFJZkhHU2FmdVVqZnFORm1WY2s0YUxRZENHUC1NaUw1NFVLaGEyT2RsVzdlamJzUVhpZldxTXBGOV9wTEloYXlzbzFubldpSHdnT3pFcEhDN2N1ZDlFTUk2NEtlT2NIeVFjTTFiTDJJZjM0TVY4MGNnMWlqdTdtTGVJMjRHQzhNTFlBdzRiSG5PRHZDQnNLZlhrZFBPYm82RGNZVGVuWEk1TmNKS0tfN1BTYU1FdEVtMlZqNGJabTlndl9hM1lVck5LNnU2T1VYVXByMm5EOFZCd2N5cDVfSmp2SERzdVZyU0RBY2VQRUMwTWlVZllsUEJ1MFBudUdmejNLblZjb1LSAcYEQVVfeXFMTUdTNDAtNkVqZkZlLU9oeFJKN0h0QmtyYVhKaFhHN3ZZRUxrdjJMMWFXNENkaThXQmNtbEpGZnVMeFZWQVdzTkJoM09PQkVFLU13OUJuNmJTMkhHYjdKRjgxMllVSzdLTlRBakdQeUowOThWMTFXSmdJbmV0OEdLcHNCY1MyU2pzaGlnWUlDWVVYYmhVck9ES0Y0UjZFRTdnSktrZUlFWGRYbENZbjY5R2p1SjJIM2phdklJbHVmVUNkVmJ4SnBNLTd6N2h1QmxKWjBENDE4NlN5bU5aT2xURVZYeGtjR3hOMzBRTDlUX251RmZJUTFyS2laSmhqZi1nUjNLWTNfUXUzTnlScVVMY1Bfblhscl9hNGNUVmt0UncxTUxYTHJPbzJzenpsTFdManpKc3BBRWJLN2YzcHNXUi0zbk56bVp3MEJ2YVhqVXFTWVJzVmYyUE9kanRla2kwMVpDSWhyaFFTNkZhMTgwQkpndkswaXBydFE5WWZxTGZtNGg1M0RiVTN2akh6eHZXQ1JQSUI5bEQtNER1ampWV3JVMGJiVGJMMHJaODVSYk14Y2pTNTRjZ1pTcTd1cEo1NFluWnRuUVo5aWhBMEdrWWI0a3daSGtzV2ZfOEdiQ2VlVUl0R3hCeWFFUUpvZzR1dHBta1lWbTJSdEtFQjJ4Z2o5dWQza250VUxMY3pxQUJVRDRnUy1kVk92VDVTeTZwVnEwNko2RWRQUm5RSGRKcW5uMEVIbFpOb1F2aGtGdDI2RjdleDdB?oc=5",
-          "lang": "ar",
-          "published_at": "2026-12-14T13:00:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "tu-20261215-081",
-      "headline_en": "32,550 new posts planned in ministries",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-14T07:47:08+00:00",
-      "salience": 0.4953,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4765,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://cdnfr.africanmanager.com/wp-content/uploads/2025/05/emploie.jpg",
+      "image_url": "https://cdnfr.africanmanager.com/wp-content/uploads/2026/12/jduf.jpg",
       "articles": [
         {
           "source_name": "African Manager",
           "newsroom": "africanmanager",
           "alignment": "independent",
-          "title": "32,55 mille nouveaux postes prévus dans les ministères",
-          "url": "https://africanmanager.com/programmation-de-32-mille-557-recrutements-dans-les-differents-ministeres/",
+          "title": "Loi de finances 2027 : principaux développements en droit du travail et en sécurité sociale",
+          "url": "https://africanmanager.com/loi-de-finances-2027-principaux-developpements-en-droit-du-travail-et-en-securite-sociale/",
           "lang": "fr",
-          "published_at": "2026-12-14T07:47:08+00:00",
+          "published_at": "2026-12-14T14:24:03+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "tu-20261215-055",
+      "id": "tu-20261215-046",
       "headline_en": "Taxation, financing, bureaucracy: these obstacles condemn Tunisian companies to managing the emergency",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -1596,11 +1558,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T08:45:00+00:00",
-      "salience": 0.4992,
+      "salience": 0.4837,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4961,
+        "recency": 0.4183,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1623,56 +1585,45 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-004",
-      "headline_en": "Tunis Science City offers science workshops for children and families during school holidays",
+      "id": "tu-20261215-078",
+      "headline_en": "32,550 new posts planned in ministries",
       "summary_en": "",
-      "topic": "education",
-      "beat_relevance": "relevant",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-12-14T08:48:00+00:00",
-      "salience": 0.4973,
+      "first_published": "2026-12-14T07:47:08+00:00",
+      "salience": 0.4804,
       "components": {
-        "attention_mass": 0.2696,
-        "alignment_entropy": 1.0,
-        "recency": 0.5475,
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4018,
         "burst": 0.0,
-        "beat_affinity": 0.7
+        "beat_affinity": 1.0
       },
       "alignments": [
-        "independent",
-        "state"
+        "independent"
       ],
-      "image_url": "https://i0.wp.com/www.lapresse.tn/wp-content/uploads/2025/10/La-Cite-des-Sciences-12.jpg?fit=1300%2C750&quality=72&ssl=1",
+      "image_url": "https://cdnfr.africanmanager.com/wp-content/uploads/2025/05/emploie.jpg",
       "articles": [
         {
-          "source_name": "La Presse",
-          "newsroom": "lapresse",
-          "alignment": "state",
-          "title": "Vacances scolaires : la Cité des sciences de Tunis propose des ateliers scientifiques pour petits et grands",
-          "url": "https://www.lapresse.tn/2026/12/14/vacances-scolaires-la-cite-des-sciences-de-tunis-propose-des-ateliers-scientifiques-pour-petits-et-grands/",
-          "lang": "fr",
-          "published_at": "2026-12-14T11:07:00+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "Nessma TV",
-          "newsroom": "nessma",
+          "source_name": "African Manager",
+          "newsroom": "africanmanager",
           "alignment": "independent",
-          "title": "مدينة العلوم بتونس تنظم برنامجا علميا متنوعا لفائدة الأطفال والتلاميذ خلال العطلة المدرسية",
-          "url": "https://news.google.com/rss/articles/CBMioAZBVV95cUxQVUtwTVRjenZPZURJUzB3b3djUzhFUmlfUU8zemo2YmVfZUh4NDJFektsVTVRNTlwQm1PR25ncUNoV1hPYlVBcm1INnNrVWx4a3c4R1I1Y2ZCNkdhazVLUDVzYktDOXpYQzZleFZBejU4UEJNVi1LRDhraHNhWThMS1BxVkpGWThpZ2Y2NjJjS2NNMnRTaFJxMW03dmRrMlBZODNaS19rX243dEV1LTZNekdQNUlFZEctNVV4Z1FuaG1YQktoQ3lmT1dEWUpqN0trbXF2QWdGT01BdHhRQkwycUpzZjc1TXQyZWQ5aVQ2RUsxbldTVlp5LUMtZEE3bDBoUk8tY3VvM29FWkF6cUtCa0ZBTUt4cWdySUdyblVvRHJBTXB1bHI4d29NNmNNSk15TktOQjU4Qm9Eb1I1azFDeFdKNXVlWV82VHhfcnh6aUxCUGNrZ1FmeVZUcTZmQWR2ZG94T1lKUi1PbFBHTWhyRTVXMVczckZ5cTJqUFhqUnlxcDVUdHlCcjZwdEF0SVI5THlacDdHU2RpTlZkeF9nakhRWTlJZE5XSjJkcnBaeUNxX2o4SmQwd1ByeXRMRE1qRFdEQTRzeXR5OEd4YjR4SGdtNDVtbHRpZGdBbTdCVVJwSHdMNXZXMEpwbnhQanY1RGgyVjNRSl8yV0llOVV6RE0tVXZXOW0tNHIzXzFMV2E0OWVBaHpCb0dSWDc3SlRSbnFUNFJHTVFMVDlWUVhMT01xeGtTMGdtSC1wcmFST2loOFQ4U0ZXWE84T3JHMXVDQ2dDMlB1RGJhY3pCcnc3S2VMRjZNaGxWMDVzWHdpc2tNSjZmSjR4cnV1Y2RBOWJ6emxGc0ozdXhaT3VXRE0tdGV5d2FpSGpJYXlKY1hGZGJ6LXdMOVN6Zko0NGwyNUc3UjV3NHFxd3JJdjhUSXFGblBRU191RWRMdFdmRTZGQk5paDgwdm5TUlJfWW1pR1MyQnREZzBFeDF2bmVDLUUzcWFzNlN1X1hGRGRMbHlDN2lSNG84Rkk5T2xDVWxCQm9qQ1JvV3U2ZmlvZE5yZjdQatIBpgZBVV95cUxQTUlpLXlXSmNQVHFkSEx1Q3YtWE5QaHF6N1lXWDFKYnFVNENXUWxUb3pSY2FXNmhfVHlKYk13dkEtNDhNak5mdEQwd0lCOXBZU0JMNTBkS29sc2dJeEw5MG9fUy1paktFaTVoQzBQQkF6U0dObXBHTm4wendOemVTdERPSmZoRjAwWVNXSURFME5ZRUJUZlhBM0tOOVdpeG9Gc3JVVjQ0ZUxPZ3JpTkEwVUh4NjFzeDFaemtqZW0td1JyRzB1eEdRSmtBbEE5dXd3UUJKZ0NKOVZZaFBjWVFrRmZFUmRuTUxwQ2VXR0RMRkFoQlRIYXp3cTBPVURtcXhsQUEwMjNyLU1sSko5N2VEYVJ5cXc5cFE0M3g3ZVJLNnJITTRuT2hmNDA4X3VPSTZFS2x4b19OeXZfZ2ZONGI3R1BMcFcyWlMyQXNLb2JpOUJ1NzkwUUJkMTVic25POXo1dTJYbmwxaDY3RjRMSUlJZF8ySDVrSVVhbWhnUkJ5NXBPY3FGM2xlVlBpaERZdjBjSWE5bjR0SnRLeU9DS3hfM2w4dld5eFBnN2EtU1pfM01ZMDdqQ3VJMFdsdFh4RGJ3aGZJc1ZVRzhqS284MTNSRVRwbTIwUFdwcDR4SnlrdWFuaUMta3htVjFDdlBBNUV1QVBHb3FzaDJ1clcwU3dRWWpRdUFZMVJIMS0ybFZjbnA1M3d6X0xEazhCblF4MzlUNUVjY3FmakdIWWFxNnpSb25SbExZTjJjZDBTNEhXN2ZpMHVDVERHXzduR3BoNWk1cS0tUmFBY085M2pzTU1FLWRBU2wycjVKZHJESjVmX0UxQ2F3T3NaUTI4UHhINDM5SUUyeTVBblVYU1dPV2FXTjBJQ29kS2d3Uml0LVlCai1uTWhSM0hzcnRWYWdoYUlobkNHaXZNRncxTDdtOWd4cU56ajMwOUVXWjNiSGtTY3UxWmtfd2ttZmxBeXJ4MG11X2NUYVk1bDhZVUNub194MDRGYlNERTRjOFJyU1I3M3hReW1KZ1JrT0I1cU04YlBuQTN0N0J6ZzJ6d2czczNEM2dWNDBBUQ?oc=5",
-          "lang": "ar",
-          "published_at": "2026-12-14T08:48:00+00:00",
-          "is_lead": false
+          "title": "32,55 mille nouveaux postes prévus dans les ministères",
+          "url": "https://africanmanager.com/programmation-de-32-mille-557-recrutements-dans-les-differents-ministeres/",
+          "lang": "fr",
+          "published_at": "2026-12-14T07:47:08+00:00",
+          "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "tu-20261215-005",
-      "headline_en": "December 15 is the final deadline for submitting monthly individual declarations",
+      "id": "tu-20261215-006",
+      "headline_en": "December 15 deadline for monthly personal declarations",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
@@ -1681,11 +1632,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T08:45:00+00:00",
-      "salience": 0.4946,
+      "salience": 0.4778,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.5337,
+        "recency": 0.45,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -1710,7 +1661,7 @@
           "newsroom": "nessma",
           "alignment": "independent",
           "title": "غدا آخر أجل لإيداع التصريح الشهري.. دعوة لتفادي خطايا التأخير",
-          "url": "https://news.google.com/rss/articles/CBMivARBVV95cUxPald3VlByamtVSl9RTF9Lakd0b0IteF92NFFxNGxJZUJWb2l2eF8xUGdSaWw5djFQSkpLMEZjbHVQMXFrZGlyLU11ZThJOG5KTV90T1lKcEMzSm5JS3JRMTBGWHR5UUNJckNHYkI4TGJkNHlwNnd5Q05WUHhCdEpqMXNtY244d0NGUlc1RDZKMkpwNjR0Y2ZaMUhWSFNSbzE3aHk4aTd6U29tZjZGbFpreWVkWl9aOXFKNW16Q1RTejdRRVotVjRQN0pUV01lSkxja1VqV0VPLVNHOFVTUGl4QkRCdDF6X0gxOS14NHFBQ1VPSzdEZ19xc0pWMVRmYktmRllOdmctWnFuWndVVUNqNHZSekhQSVRITmZ6QjlYMGtxOHUwbEdnbUkycHR6dzZINTdiTy12cHc4NEFYVlo3cXBnaHRtMlpZVHJLUkNMaE5MRWxfZkZVY3VSaFJTVFExLTlNdkFBVWVmVW1YMV9aZkw0MjBqU1ZCUVJOekd3dnVOc2JPbVFwUTB4WjkzQ1l2VGktSVZ4eDV5QUlzUFk3TWZWLW5veEtuTnBKUDdPS1hXb1Z3Snh3dU1FZUhWSnkwMk50YjlFNU5vekRTcUhiWGxvaVBWQmJ3bEw5TzJrMnp1bTZlOF9QQ0FMbnNSSW0tWHRfUkRYY3g3WFl6SXowakU4MVFFU0cwSFk3ZGs5dENvQ1NRSjNQaEdoSnVyNVZkRm4wUnc0U1lfTDQzZWhJZ3RnODVpUkZZd1RFZdIBwgRBVV95cUxPN254Und2Y29CNjMwZEVobUJxYkRsSUFCN0tlWUE1V1hIVjRudUZ2RU1EajdRWjF2MlRLeE5WV0NvRGhrRzdzdHMyMXdsN0h6V2ROemdQWFBRSjNqeGdidFdmcFhrbFVxTnM0eERLd1hZQjZyZnJKTnoxd0hYX0dMdC02RDJpMGxvMzJDaTNOb25YZXlFNzl5QVdNN19HWk5SRHV6YWItbXU3Q1FHclE0MUNWQTNCQjF5S1VySUR6WnJzZ3Vrd1hoaDl5bUI2YlVMdHFOVmZBU2o2M2ZPY1RFOXdITmpvUUdQVXVsWGJ0T2VDQTJRVlVtd0hmRFRVM3NUNG9pNEo3ZTNSZ3JudWQ2NnEtamVSVGhKSVpNaUpGOVNaX0x1c0cyZ2JKbFhJUHlOdkZVem9kRkVPRU5SM05vekpKdHBrNUNiWF9ya0xibkFzeFpiS2lDYl93V0ZkekktVnZsR09YS1E2TmpINDZwSklYTl9sM1JteHlMaHFVa2FhRkxWNFNiVnJyTmlwbDhpX3I5UFhDZVVhMldZR3NoNTg3SzdXcV9UdDlCM29FYm1rU1UwN0sya3pENkc3NUxrek1TQ0RuMm5UTGYzMGFreVk5LVAxc2ZYWGFDSG1CT0NqanFIUFk4S2RHVkI5bWVOci1xZUlId1lQck9ydGxSeHotMjZhOGtVcTRoaFlKT3JWOEF1bG1PM0tCNGdyd3NrcmRhV3pBM1IwbDREZW9yMGV5dXhVQzNVM1MzU0V5dENpZw?oc=5",
+          "url": "https://www.nessma.tv/ar/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D9%88%D8%B7%D9%86%D9%8A%D8%A9/actu/%D8%BA%D8%AF%D8%A7-%D8%A2%D8%AE%D8%B1-%D8%A3%D8%AC%D9%84-%D9%84%D8%A5%D9%8A%D8%AF%D8%A7%D8%B9-%D8%A7%D9%84%D8%AA%D8%B5%D8%B1%D9%8A%D8%AD-%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A-%D8%AF%D8%B9%D9%88%D8%A9-%D9%84%D8%AA%D9%81%D8%A7%D8%AF%D9%8A-%D8%AE%D8%B7%D8%A7%D9%8A%D8%A7-%D8%A7%D9%84%D8%AA%D8%A3%D8%AE%D9%8A%D8%B1/609904",
           "lang": "ar",
           "published_at": "2026-12-14T08:45:00+00:00",
           "is_lead": false
@@ -1719,7 +1670,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-077",
+      "id": "tu-20261215-074",
       "headline_en": "Power cuts: No guarantee of avoiding them in summer 2027",
       "summary_en": "",
       "topic": "environment",
@@ -1729,11 +1680,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T08:19:13+00:00",
-      "salience": 0.4975,
+      "salience": 0.4822,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4873,
+        "recency": 0.4109,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1756,9 +1707,216 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-060",
-      "headline_en": "Kasserine: Lawyers on strike to demand better conditions for the operation of jurisdictions",
-      "summary_en": "Lawyers in Kasserine are on strike to demand better working conditions for courts.",
+      "id": "tu-20261215-005",
+      "headline_en": "Tunis science city offers summer workshops for children and families",
+      "summary_en": "",
+      "topic": "education",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-14T08:48:00+00:00",
+      "salience": 0.4802,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": 1.0,
+        "recency": 0.4617,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent",
+        "state"
+      ],
+      "image_url": "https://i0.wp.com/www.lapresse.tn/wp-content/uploads/2025/10/La-Cite-des-Sciences-12.jpg?fit=1300%2C750&quality=72&ssl=1",
+      "articles": [
+        {
+          "source_name": "La Presse",
+          "newsroom": "lapresse",
+          "alignment": "state",
+          "title": "Vacances scolaires : la Cité des sciences de Tunis propose des ateliers scientifiques pour petits et grands",
+          "url": "https://www.lapresse.tn/2026/12/14/vacances-scolaires-la-cite-des-sciences-de-tunis-propose-des-ateliers-scientifiques-pour-petits-et-grands/",
+          "lang": "fr",
+          "published_at": "2026-12-14T11:07:00+00:00",
+          "is_lead": true
+        },
+        {
+          "source_name": "Nessma TV",
+          "newsroom": "nessma",
+          "alignment": "independent",
+          "title": "مدينة العلوم بتونس تنظم برنامجا علميا متنوعا لفائدة الأطفال والتلاميذ خلال العطلة المدرسية",
+          "url": "https://www.nessma.tv/ar/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D9%88%D8%B7%D9%86%D9%8A%D8%A9/actu/%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A8%D8%AA%D9%88%D9%86%D8%B3-%D8%AA%D9%86%D8%B8%D9%85-%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%D8%A7-%D8%B9%D9%84%D9%85%D9%8A%D8%A7-%D9%85%D8%AA%D9%86%D9%88%D8%B9%D8%A7-%D9%84%D9%81%D8%A7%D8%A6%D8%AF%D8%A9-%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84-%D9%88%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%85%D9%8A%D8%B0-%D8%AE%D9%84%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%B7%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D9%8A%D8%A9/609908",
+          "lang": "ar",
+          "published_at": "2026-12-14T08:48:00+00:00",
+          "is_lead": false
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "tu-20261215-016",
+      "headline_en": "Direct date sales from producer to consumer in Kebili and Tozeur",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-14T10:31:00+00:00",
+      "salience": 0.4804,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": 1.0,
+        "recency": 0.463,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent",
+        "state"
+      ],
+      "image_url": "https://cdnfr.africanmanager.com/wp-content/uploads/2026/10/datte.jpg",
+      "articles": [
+        {
+          "source_name": "African Manager",
+          "newsroom": "africanmanager",
+          "alignment": "independent",
+          "title": "Vente directe de dattes au consommateur à Kébili et Tozeur",
+          "url": "https://africanmanager.com/deux-points-de-vente-du-producteur-au-consommateur-a-kebili-et-tozeur/",
+          "lang": "fr",
+          "published_at": "2026-12-14T11:11:13+00:00",
+          "is_lead": true
+        },
+        {
+          "source_name": "TAP",
+          "newsroom": "tap",
+          "alignment": "state",
+          "title": "Dattes : Deux points de vente du producteur au consommateur à Kébili et Tozeur",
+          "url": "https://www.tap.info.tn/fr/Portail-R%C3%A9gions/20911189-dattes-deux",
+          "lang": "fr",
+          "published_at": "2026-12-14T10:31:00+00:00",
+          "is_lead": false
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "tu-20261215-043",
+      "headline_en": "Tunisia exports more but slips deeper into deficit: the diagnosis of Mohamed Nekhili",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-14T09:25:00+00:00",
+      "salience": 0.486,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4301,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://businessnews.com.tn/wp-content/uploads/2025/05/IMGBN112070nekhili.jpg",
+      "articles": [
+        {
+          "source_name": "Business News",
+          "newsroom": "businessnews",
+          "alignment": "independent",
+          "title": "La Tunisie exporte plus, mais s’enfonce dans le déficit : le diagnostic de Mohamed Nekhili",
+          "url": "https://businessnews.com.tn/2026/12/14/la-tunisie-exporte-plus-mais-senfonce-dans-le-deficit-le-diagnostic-de-mohamed-nekhili/1433697/",
+          "lang": "fr",
+          "published_at": "2026-12-14T09:25:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "tu-20261215-050",
+      "headline_en": "Sfax: CRDA trains project leaders in livestock and beekeeping",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T03:39:00+00:00",
+      "salience": 0.4639,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9194,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": "http://www.tap.info.tn/temp/images/660x660/cache_660x660_Analog_medium_20914023_181119_15122026.JPG",
+      "articles": [
+        {
+          "source_name": "TAP",
+          "newsroom": "tap",
+          "alignment": "state",
+          "title": "Sfax : le CRDA forme des porteurs de projets en élevage et apiculture",
+          "url": "https://www.tap.info.tn/fr/Portail-R%C3%A9gions/20914163-sfax-le-crda",
+          "lang": "fr",
+          "published_at": "2026-12-15T03:39:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "tu-20261215-049",
+      "headline_en": "Tataouine-A1 highway connection: governor calls for removing obstacles",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T03:59:00+00:00",
+      "salience": 0.4665,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9323,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": "http://www.tap.info.tn/temp/images/660x660/cache_660x660_Analog_medium_20914140_314859_15122026.JPG",
+      "articles": [
+        {
+          "source_name": "TAP",
+          "newsroom": "tap",
+          "alignment": "state",
+          "title": "Liaison Tataouine-autoroute A1 : le gouverneur appelle à lever les obstacles",
+          "url": "https://www.tap.info.tn/fr/Portail-R%C3%A9gions/20914184-liaison",
+          "lang": "fr",
+          "published_at": "2026-12-15T03:59:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "tu-20261215-055",
+      "headline_en": "Kasserine: lawyers strike to demand better conditions for courts",
+      "summary_en": "Lawyers in Kasserine are on strike to demand better conditions for courts.",
       "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
@@ -1766,13 +1924,124 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T16:33:00+00:00",
-      "salience": 0.5373,
+      "salience": 0.5158,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6866,
+        "recency": 0.579,
         "burst": 0.0,
         "beat_affinity": 1.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": "http://www.tap.info.tn/temp/images/660x660/cache_660x660_Analog_medium_20911560_524424_14122026.JPEG",
+      "articles": [
+        {
+          "source_name": "TAP",
+          "newsroom": "tap",
+          "alignment": "state",
+          "title": "Kasserine : Les avocats en grève pour réclamer de meilleures conditions de fonctionnement des juridictions",
+          "url": "https://www.tap.info.tn/fr/Portail-Titres-de-l-actualit%C3%A9/20912663-kasserine-les",
+          "lang": "fr",
+          "published_at": "2026-12-14T16:33:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "tu-20261215-053",
+      "headline_en": "Gafsa: regional council wants to protect social allocations for women entrepreneurs",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T03:50:00+00:00",
+      "salience": 0.4653,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9265,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": "http://www.tap.info.tn/temp/images/660x660/cache_660x660_Analog_medium_20914103_364648_15122026.JPG",
+      "articles": [
+        {
+          "source_name": "TAP",
+          "newsroom": "tap",
+          "alignment": "state",
+          "title": "Gafsa : le conseil régional veut préserver lallocation sociale des femmes entrepreneures",
+          "url": "https://www.tap.info.tn/fr/Portail-R%C3%A9gions/20914175-gafsa-le-conseil",
+          "lang": "fr",
+          "published_at": "2026-12-15T03:50:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "tu-20261215-054",
+      "headline_en": "Bizerte: Habib Abid inspects progress of environmental projects",
+      "summary_en": "",
+      "topic": "environment",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T02:58:00+00:00",
+      "salience": 0.4587,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8936,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": "http://www.tap.info.tn/temp/images/660x660/cache_660x660_Analog_medium_20913957_180098_15122026.JPG",
+      "articles": [
+        {
+          "source_name": "TAP",
+          "newsroom": "tap",
+          "alignment": "state",
+          "title": "Bizerte: Habib Abid inspecte lavancement des chantiers environnementaux",
+          "url": "https://www.tap.info.tn/fr/Portail-Titres-de-l-actualit%C3%A9/20914106-bizerte-habib-abid",
+          "lang": "fr",
+          "published_at": "2026-12-15T02:58:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "tu-20261215-058",
+      "headline_en": "Zaghouan: regional conference on inclusion of people with disabilities",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T02:38:00+00:00",
+      "salience": 0.4563,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8813,
+        "burst": 0.0,
+        "beat_affinity": 0.7
       },
       "alignments": [
         "state"
@@ -1783,54 +2052,17 @@
           "source_name": "TAP",
           "newsroom": "tap",
           "alignment": "state",
-          "title": "Kasserine : Les avocats en grève pour réclamer de meilleures conditions de fonctionnement des juridictions",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPT2lYWEpNckltZEg4bkdyRFpzXzYtQjQ2cEJEV0tOTTVodjJZMS14cmJaNG84WFZiRjlLNjZsUU9mQXBuT0RUSVBNTHh6QVlHTTJVck9mNDVFd1dJWFFSd1g4anJSV09RYVYtU3ZsSWQ0bEpmZG1LbkN2M1RSVzVwbnpQNFdHWG5iaC1uRA?oc=5",
+          "title": "Zaghouan : une conférence régionale sur linclusion des personnes handicapées",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFA2MXQ1QllRWXlpTXMySkctcUlnVFlpZF9NSlhGV05EOXFUOGtMTDNuTWNwU2laY0R6RGNCWjU2ejBhenV4MHFyZVJOYmppd2RoUVIzM2RjSmczR1RfRTN6ZXNHSkQ1eEoyTXJQUk1RRjYtQ1k0TTl6Tw?oc=5",
           "lang": "fr",
-          "published_at": "2026-12-14T16:33:00+00:00",
+          "published_at": "2026-12-15T02:38:00+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "tu-20261215-084",
-      "headline_en": "The trade balance stuck at a deficit",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-13T16:01:00+00:00",
-      "salience": 0.4494,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.247,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://cdnfr.africanmanager.com/wp-content/uploads/2026/09/expo-1.jpg",
-      "articles": [
-        {
-          "source_name": "African Manager",
-          "newsroom": "africanmanager",
-          "alignment": "independent",
-          "title": "La balance commerciale vissée à un déficit",
-          "url": "https://africanmanager.com/la-balance-commerciale-vissee-a-un-deficit/",
-          "lang": "fr",
-          "published_at": "2026-12-13T16:01:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "tu-20261215-069",
+      "id": "tu-20261215-065",
       "headline_en": "SONEDE: from managing abundance to mastering demand",
       "summary_en": "",
       "topic": "environment",
@@ -1840,11 +2072,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-13T19:57:10+00:00",
-      "salience": 0.4582,
+      "salience": 0.4491,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2911,
+        "recency": 0.2454,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1877,11 +2109,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-13T19:12:26+00:00",
-      "salience": 0.4564,
+      "salience": 0.4476,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2821,
+        "recency": 0.2379,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1904,80 +2136,6 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-038",
-      "headline_en": "Sidi Bouzid: Graduate unemployment at the heart of a debate on Law No. 18 of 2025",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-13T16:17:01+00:00",
-      "salience": 0.45,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2498,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": "https://www.lapresse.tn/wp-content/uploads/2025/09/Diplomes-au-chomage-.jpg",
-      "articles": [
-        {
-          "source_name": "La Presse",
-          "newsroom": "lapresse",
-          "alignment": "state",
-          "title": "Sidi Bouzid : le chômage des diplômés au cœur d’un débat sur la loi n°18 de 2025",
-          "url": "https://www.lapresse.tn/2026/12/13/sidi-bouzid-le-chomage-des-diplomes-au-coeur-dun-debat-sur-la-loi-n18-de-2025/",
-          "lang": "fr",
-          "published_at": "2026-12-13T16:17:01+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "tu-20261215-035",
-      "headline_en": "2027 Budget: A Step Back!",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-13T17:33:18+00:00",
-      "salience": 0.4527,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2634,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": "https://i0.wp.com/www.lapresse.tn/wp-content/uploads/2026/10/Loi-de-finances-tunisienne-2027.jpg?fit=1600%2C900&quality=72&ssl=1",
-      "articles": [
-        {
-          "source_name": "La Presse",
-          "newsroom": "lapresse",
-          "alignment": "state",
-          "title": "Budget 2027: Un cran en deçà !",
-          "url": "https://www.lapresse.tn/2026/12/13/budget-2027-un-cran-en-deca/",
-          "lang": "fr",
-          "published_at": "2026-12-13T17:33:18+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
       "id": "tu-20261215-032",
       "headline_en": "Tokyo: Tunisia strengthens partnerships with Indonesia, Senegal, Nigeria and the World Bank",
       "summary_en": "",
@@ -1988,11 +2146,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-13T19:03:13+00:00",
-      "salience": 0.4561,
+      "salience": 0.4473,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2803,
+        "recency": 0.2364,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2015,7 +2173,44 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-016",
+      "id": "tu-20261215-035",
+      "headline_en": "2027 Budget: A Step Back!",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-12-13T17:33:18+00:00",
+      "salience": 0.4444,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2221,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": "https://i0.wp.com/www.lapresse.tn/wp-content/uploads/2026/10/Loi-de-finances-tunisienne-2027.jpg?fit=1600%2C900&quality=72&ssl=1",
+      "articles": [
+        {
+          "source_name": "La Presse",
+          "newsroom": "lapresse",
+          "alignment": "state",
+          "title": "Budget 2027: Un cran en deçà !",
+          "url": "https://www.lapresse.tn/2026/12/13/budget-2027-un-cran-en-deca/",
+          "lang": "fr",
+          "published_at": "2026-12-13T17:33:18+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "tu-20261215-017",
       "headline_en": "Rainfall deficit: Seeding compromised, solutions to be accelerated",
       "summary_en": "",
       "topic": "environment",
@@ -2025,11 +2220,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T21:15:28+00:00",
-      "salience": 0.4471,
+      "salience": 0.4209,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8354,
+        "recency": 0.7044,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2052,7 +2247,44 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-089",
+      "id": "tu-20261215-056",
+      "headline_en": "Tunisian-Libyan cooperation: Court of Audit deploys AI platform 'Sanad'",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-14T20:53:00+00:00",
+      "salience": 0.4187,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.6935,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": "http://www.tap.info.tn/temp/images/660x660/cache_660x660_Analog_medium_20913297_57700_14122026.JPG",
+      "articles": [
+        {
+          "source_name": "TAP",
+          "newsroom": "tap",
+          "alignment": "state",
+          "title": "Coopération tuniso-libyenne : la Cour des comptes déploie la plateforme d'IA « Sanad »",
+          "url": "https://www.tap.info.tn/fr/Portail-Politique/20913429-coop%C3%A9ration",
+          "lang": "fr",
+          "published_at": "2026-12-14T20:53:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "tu-20261215-083",
       "headline_en": "Gabes: creation of a taxi line to connect the new land transport station with the city center",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2062,11 +2294,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T20:15:00+00:00",
-      "salience": 0.4402,
+      "salience": 0.4151,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.801,
+        "recency": 0.6755,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2089,8 +2321,8 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-095",
-      "headline_en": "Beja: Ministry of Education organizes on December 19 and 20 the National Theater Arts Fair in primary schools",
+      "id": "tu-20261215-089",
+      "headline_en": "Beja: Ministry of National Education organizes on 19 and 20 December the national theater arts fair in primary schools",
       "summary_en": "",
       "topic": "education",
       "beat_relevance": "relevant",
@@ -2099,11 +2331,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T20:07:00+00:00",
-      "salience": 0.4393,
+      "salience": 0.4143,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7966,
+        "recency": 0.6717,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2117,7 +2349,7 @@
           "newsroom": "nessma",
           "alignment": "independent",
           "title": "باجة: وزارة التربية تنظّم يومي 19 و20 ديسمبر الملتقى الوطني للفنون الركحية بالمدارس الابتدائية",
-          "url": "https://news.google.com/rss/articles/CBMikAZBVV95cUxOX3hZZDdXSFExbF9FZkVrSDZDeDc0SVRJMmY1clRXdGZZdDNHc2dmLUNIY1YtdWluYjkwaV9GMlBNSVRaTXVyQjVQY0x6WUdqYm5UVWZ3N09ndWRULWFGcDhwT2Z0OUR2WDZjZFo2eWJZNEVfdWJMLUZzS2pZM0g2LWR2OWhTQTVsOW9ocjRjMkNZeEJLbGNtRzZfdDZPb0JjMk9mT3ZLcWZTSElBSVlZdEQ4d2hubXpmc3hEZXNkLXNHSTFXaVgzN2hFR2p6SGFWUnRZYng3M2NsNkRjOGF0MkJhcktaSENGb0NMTHRhb0E0WjV5cFBKWk81QU5iNDJ2bklPa3lUT2FZU0EtaEpRYnVJd1lvcGVzdmtGZDAyTVY3SzZ0VHRYNE95WDhUV2lDaXJuRmZ3MUJpMmRjbGZLcW9EeUx0Q3ZJdlM4d1lVVEVOSFpxVHFDWWJscV9VcjBvTmtScWVieFo5ZDEyT2tCQ2xCUE5IWTE2Q1E5aXVtaTFROXJfLUNsRFVtTTZkeDhwVy1ubWJnZk1QZUlCRk5vdHdEcTBSb3dEYkJoenVzNGpRVU9Na1gwQnlKb0kxZmdsRDQwZV9ETDF5M3pZM2p1X19QTjB2R3FsZ01CcDNKQkN4S213Y3UxcnlTeFNZQnhuNWYwNFFUbEtTRTYzZUsxQ0pFTGlmcFBvNVJwSldrcVA5Wk9YbWIwMmwtM19qSFZqSl94WTFzNHJ2WFRjT0hiMkN0ZjRjZW5vUV9sWlhtM2VvcUlZTWNMQWZSMWhmc01fV2Y0WVpzOHdIa05YYUViQ2d4QjBmYVJYWG81Y3RjakVMVDFULW55UUJpR1FyRExxaEFoeFh4Z0F5TUtmcjNPTEJMOF9uaXRNZTVza2M1aXNIQWpUNHJxVzlaUzFyR2YyX01vNjVMNVJWTTVoN1BRVUhCSnE5RFYwOE1LMUxSeTloOTJzZmNNb0N0WDQ1bEhmMU1IdG9ROEJDanp3M195RU1TVmVlSi1hZS0tMENaWlo3aUY0OFBDSnZSbGQtMGpi0gGWBkFVX3lxTE9lVWdGZUdMaEdmVmhTaERXaFlKQ0lpT2ljUktfTENwMnllQldzWVA2X29pRFE0SFViN3pKd1RGZ3pVcl9LQWc4UkxOaWFpSExDbjk2VGhZbFhrZVVubFpYVjYweFY5d2ZlUUZDb01Fb3pkRVVnZGYtMmlaa2JyZmJ4VDRvNWZtQlg2am02eTh0T19GaDlWUFlnLTlCOTM1WDBTR0NEQTc4Uk1lLWhIZWZfbFdtTUN3ZW1DZUNjOFZkdWtTaHRNdXV6T2d6aWJzazZEQ2ZPZ0g5cDRVTnhwNUhMRVlsX2QxaWl4X1J5bDR1NWxOQ1BZN2pvclAyUVlsMGpSYzU0SjZybVNIYm1hTV9oX2FMZUpEQWxncm83VVJZTFU1eEN0T2Q3czJBVWJNN1JEaHphSENUVU8tTFFfM054ZWhJV3A0RVhqWl9LRWtyX2tDYmNuTERaQ2tzaGNiUzhzbk1ib295T1ZMdE5mNUlHTDZDMm9qdkpCZ3l4S0RYeVBJWVV3dE0xZHNPRVlFdDlMeDN6TmVReEVmSXJ5S0Qzb0ljYnNCeXFMLVBzV3liWmxxRTFaNktfZTllSWJUSWlVdVp3cGVMeWprWmxqRVJPVlZKY3puVmx4WHpVMUpFT1FBeWxRamF6MjhmMjRGaTZ2WjBseFZHSDdnQUJTSzE4clduWERIOUwwXzBxMFZXSTVEazBiZUhlTGhuSWFlTUlNTkZ2QWdqSm5pRnQtbDlWVDJXc092ZEdTeTktUUhZQWp6dmhhZFQ0dFI5NkR3bmpZaFdLRlBQdk5XNlg2cU9BZzB3RUlaeWVCQ21IR1I1LXN3Y014b0Y2b3A2R1F2MGc4YXZvYmdkVkE3bnU4RGtrV19Kd3NqdEoyVDZ0LS1adUYzSDJteGxuZnBkWXNFV1NIZk9jVWN3b1MxSFJSZE1VWUNFWENPYVMwNFY3TmlBWTVsT01SQ2hobUN3VWFHaXBQU1lVNUZVTlVZN2otcWRyZDV6akVZU3NYbnNzOFZnRXJReWRPODUzNVFyQXJKUWlmelhDY2c?oc=5",
+          "url": "https://www.nessma.tv/ar/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D9%88%D8%B7%D9%86%D9%8A%D8%A9/actu/%D8%A8%D8%A7%D8%AC%D8%A9-%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%AA%D9%86%D8%B8-%D9%85-%D9%8A%D9%88%D9%85%D9%8A-19-%D9%8820-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-%D8%A7%D9%84%D9%85%D9%84%D8%AA%D9%82%D9%89-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%84%D9%84%D9%81%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%B1%D9%83%D8%AD%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%85%D8%AF%D8%A7%D8%B1%D8%B3-%D8%A7%D9%84%D8%A7%D8%A8%D8%AA%D8%AF%D8%A7%D8%A6%D9%8A%D8%A9/610118",
           "lang": "ar",
           "published_at": "2026-12-14T20:07:00+00:00",
           "is_lead": true
@@ -2126,44 +2358,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-047",
-      "headline_en": "Bizerte: 90,000 cubic meters of industrial waste removed, the coastal construction site is 30% complete",
-      "summary_en": "",
-      "topic": "environment",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-14T19:37:50+00:00",
-      "salience": 0.4361,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.7806,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://businessnews.com.tn/wp-content/uploads/2026/12/Bizerte.jpg",
-      "articles": [
-        {
-          "source_name": "Business News",
-          "newsroom": "businessnews",
-          "alignment": "independent",
-          "title": "Bizerte : 90.000 m³ de déchets industriels retirés, le chantier du littoral avance à 30%",
-          "url": "https://businessnews.com.tn/2026/12/14/bizerte-90-000-m%c2%b3-de-dechets-industriels-retires-le-chantier-du-littoral-avance-a-30/1433802/",
-          "lang": "fr",
-          "published_at": "2026-12-14T19:37:50+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "tu-20261215-065",
+      "id": "tu-20261215-061",
       "headline_en": "ONAGRI: Food exports up 19.9% in 2026",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2173,11 +2368,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T19:20:46+00:00",
-      "salience": 0.4343,
+      "salience": 0.4101,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7714,
+        "recency": 0.6505,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2200,65 +2395,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-012",
-      "headline_en": "Report — Direct producer-to-consumer sales in Nabeul: Dates for all",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-13T17:18:36+00:00",
-      "salience": 0.4342,
-      "components": {
-        "attention_mass": 0.4608,
-        "alignment_entropy": 0.9183,
-        "recency": 0.5491,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "independent",
-        "state"
-      ],
-      "image_url": "https://cdnfr.africanmanager.com/wp-content/uploads/2026/10/datte.jpg",
-      "articles": [
-        {
-          "source_name": "African Manager",
-          "newsroom": "africanmanager",
-          "alignment": "independent",
-          "title": "Vente directe de dattes au consommateur à Kébili et Tozeur",
-          "url": "https://africanmanager.com/deux-points-de-vente-du-producteur-au-consommateur-a-kebili-et-tozeur/",
-          "lang": "fr",
-          "published_at": "2026-12-14T11:11:13+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "TAP",
-          "newsroom": "tap",
-          "alignment": "state",
-          "title": "Dattes : Deux points de vente du producteur au consommateur à Kébili et Tozeur",
-          "url": "https://www.tap.info.tn/fr/Portail-R%C3%A9gions/20911189-dattes-deux",
-          "lang": "fr",
-          "published_at": "2026-12-14T10:31:00+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "La Presse",
-          "newsroom": "lapresse",
-          "alignment": "state",
-          "title": "Reportage — Point de vente du producteur au consommateur, à Nabeul: Les dattes pour tous",
-          "url": "https://www.lapresse.tn/2026/12/13/reportage-point-de-vente-du-producteur-au-consommateur-a-nabeul-les-dattes-pour-tous/",
-          "lang": "fr",
-          "published_at": "2026-12-13T17:18:36+00:00",
-          "is_lead": false
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "tu-20261215-066",
+      "id": "tu-20261215-062",
       "headline_en": "Bilateral trade: Increase in imports and exports between Tunisia and Italy",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2268,11 +2405,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T18:20:22+00:00",
-      "salience": 0.4279,
+      "salience": 0.4048,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7397,
+        "recency": 0.6238,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2295,44 +2432,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-100",
-      "headline_en": "Sousse: Regional cleaning intervention and removal of black spots from construction and demolition waste and dust in the Tafala area",
-      "summary_en": "",
-      "topic": "society",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-14T18:18:00+00:00",
-      "salience": 0.4277,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.7385,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "Nessma TV",
-          "newsroom": "nessma",
-          "alignment": "independent",
-          "title": "سوسة: تدخل جهوي للنظافة و إزالة النقاط السوداء لفواضل الهدم والبناء و الأتربة بمنطقة الطفالة",
-          "url": "https://news.google.com/rss/articles/CBMitgZBVV95cUxQU05HQ0pmZHdzOTF6ZXNkMndHVDJjbVNRSnpFLUUzLUQwcVUwS3dESEFTdUJoLU9PbmdoOUx0amRxN2dhZzVFb3pIejJHdnkxTEp1U3ZUT3RCMWN2OXk1OHdqMHVJZU9lN3ZlM2dTMWRabmNGY0o5eURwXzNSZjhqRm9vLXI5TTdSczZsZDVuOHhkd0xjY0RONkVmZFNrN3BwTTN6Q2pSd0hLT21pTWdqVHMwcC1GckNkMGh5MWNIX3VpVmVfMlpfMmttWUVZeFlqNkRKQ3AxblNMNDdMOFNyV09Sc0Y1d29Ldk9JZjR6ZmlUX0FuTWJGWHZDZlhETkFCeEpxZ0VrUjZ0RTU2ZFNONXFLd3QyTW5RdUxpV1JwYXRqUExmVHl6SHRCSlROb1Y1aV9tc1p3WkpiZmNxRndJVHpfT21kSTNrT2VRWTFRcG9Pam0taXg3UGRnNlpYLUdSQnFlNjN6Z3FoWHNzS3oyM2JFRlJRMVhEdkhaU3NzVnBQa296RGluLWcydWpIVHFvN3MyT09WRnNlQ0JVXzZGNHo3VHpyZXJhTVdLUmZ2TVhuRlllWlJkaExHbTd0SHRaRldlcVhaX2oxdUZMQVR3UUlSQ190Z3BBM21iV2dpVnZ6a0Q5V3pPRmpoMXdqZXZoMU5odHdvNmg3Nk9DUTduZm5HTVV5eGJQaU1HUWoxWUZOZ21TWmFXeUhmZ2t0ZXlvdld1Y1ppeFhCb1ZZM1JBdGZQWF96Zkl2RHdIcXlGQWY0VHdmWmp1VTQ5ZHhnVlE2QUI0bnZXVmJoUVZscDJDU3FON1JzbzcwcjZEejV6NVd0MWtKSklWZGQ3VmExYzZtam41Y2lFTlg5MnczRmd0SThfOHI0ZnliRWFNWEh3ZVluWjFpN0FJZG54S1g0VE5NWWJjYTF0S3JLQzR5NzkxbDc1WHhoamZpTU1CeE5iTmJHdVc4RU1xLWtTM0xyYUtnMnlOdjhDZmNFWDRXanZjcmhYRHd2a080UWROQzI5aGtyb0drQV9DeFRmd2h6QmJBRjJ4MmFULVFCa2pPNExwdFpkeGZjZExRdUlZRFd3aTA0Wks4NnfSAbsGQVVfeXFMT1QyeEt3WVlOYVZJV0lnTzJ5SmZTcFJldzVpcW1uQzEzWDdaTThGMkJlOUhHN3RmcGlrRWYzYXRrWWNiajh2YU5FQkNGY1pVdlpSbm1pek56c0lpcmRfaG9ObEF3a0sxU1gzcU96VVEyMmNBVno1UnplWE4wbnh6RU5qN2cxTHk1MmlIdG1RQ29aZmpISmxseFFBM1pSWlBTLVRGdFJ1YmJtTTZOTmNLRDYxYVZXYUpXYlhkLW82Yzhad09mR3RvVEp6UVhqYlZYWXBOd0g0a25xUG9tQXd3ZkRRRTJCOG1jZk1qaWVoaUpMUmtKVzhqcE40N3VZVVF6RzJTdU54amV4Y3NSWm9udXdzZTNGTkJMVGU2NVh2aC1ZRHp3elpJdGlKUWIwa0c2MWlmRm5TY3RSN0NrUHVOSlI3cUExLUc5cWJSMVdlU2RHQ1llQS1ncGx6a05fS2d6TUFsUWdZbS1Yd1lIcXN5MGktWnpLZUh1TjByWVpTOEdqLV9KdHpuT3Y5UzNyTUFUU0F1Nnp1WkdpNVhZeElJaVViWEVCTTVCM0gxZmlBaDBLQ3JJYU5SZHpZdENpVElBUjF4QUVPMHBvdWZ5dFlJem5xcWJNWkpjaENZZTRYSWVoUE9QZkwxOHR0ZWdjS2toM085eEktbG50dGYySHdmbThyMGNqWWhLUzlWMWllYnQwN2xobVZfa3drWUszMnhlS2N5YVJIWVh5UFRvR0lYbFRZV2R3aHJVN3N4TEEzXzZwQWk0QTM0MnRJUm1CZWhkeW10LTRaYl8tU1FMSUdOQkZCbGF1WHhkelRTam9Rak0wNG5oYnNab0twNzFNMEV3RFhzX29IdFI3ZjBHalZLSDZNVlNvdlRJX3pWRjVFeW16b2Qya1J0b1FJWVR5MUpUdkxrWDlUZk5rbGhVeEQ3SjBDNHVHSy0wbFRZbHNjQTcxS183Rk5jYnhUeHQ0azdUa3pYa3pjNXd5OFdETkVuWVltRnluSjdBNEhiUFBvdXdodWRrU243cU56aWptN2RURlRSYTRYRHFWZUdNMllkNE91Zm84V3RBWExLY0QwM3hGUHVMTG9hNl91aW8?oc=5",
-          "lang": "ar",
-          "published_at": "2026-12-14T18:18:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "tu-20261215-017",
+      "id": "tu-20261215-018",
       "headline_en": "Universal health coverage by 2030: Does the sector have the means to achieve its ambitions?",
       "summary_en": "",
       "topic": "health",
@@ -2342,11 +2442,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T18:07:25+00:00",
-      "salience": 0.4266,
+      "salience": 0.4036,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7331,
+        "recency": 0.6182,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2369,44 +2469,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-098",
-      "headline_en": "Scouting: Tunisia hosts the 26th Arab Girl Scout Camp with the participation of 250 Arab scouts and leaders",
-      "summary_en": "",
-      "topic": "society",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-14T17:58:00+00:00",
-      "salience": 0.4257,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.7283,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "Nessma TV",
-          "newsroom": "nessma",
-          "alignment": "independent",
-          "title": "الكشافة: تونس تحتضن فعاليات المخيم العربي الـ26 للمرشدات بمشاركة 250 مرشدة وقائدة عربية",
-          "url": "https://news.google.com/rss/articles/CBMi2AVBVV95cUxOc2loUE93WWtmX1dVYjQ0dDRiTDNVV21PWjV0dU01MGdlWVJYSXdObjdaa1pPdzB6U21FWm5yNmk2TnpnLUtVZnM3X0tRblJRYm9tS2ZfVHZ0Um1LcjVSRDlWeVExTE43bkczSGUzR2ZNN2lEdmxwTGVqakpfZWxYTFFOYnY2NUx1UERsMDNzQ3hVc3RScmY5Wno4b196REs5U2VBZkFuTl9HUkFtME9sRG0tNmNjWkUyLV9jUHNCUUlNajdpVjZjdC1fckRqZlRzUS1MeDdLc0dKTkd2dWs0SURIZUtJQWlCN0E3MUJtZjMtMkFJSF83bjg4OHhjMjFFd0NWT0FSWHFIUDAtcHFyVzVPaDlhYWRzX29ocHZ5bjA3NkNvMTQ5Q20tbXowZGxRbld4SEpyUnRRT1B5M18yeExCcmdtSnBpWlJCc0YyN3ZSdWNYODI1ZTJMbG9pNnVhZGNIMWhnNnphOWh0OG9Semp2ZjFHMVcwVG12cjhEWkFZMVJueHlDSHFDa2FURWR5aHducjRvT2NxUG5rZWlyTE5WU1Uyc2xnZ2djYzR5czkzOGlXNTQ2ZlhnNFJiVElZVDhwOWkyTUtkTHhfOTNwOHdJSl9xM0x2aWM5R3l1aE1FLW1OWTQ3eVdGSldMdjRLcTNOWXI2SG5BM1VSbFRUTlJ2Ny1OWERQLVQ4UXJQcUhBVm9ZNnpGS1lfTWhCUmxvRzh0M1lVV3o3cW1pUTBxMWtiQ1RmVkg4NFlQUVpUWU1YQkZmaWJYU3h1VVowUEhoempCNVp0bnAtLUlGdXQzUW9YcVRoRDZVMGdaS3hNcTJBRmxkT0haSXpVTVNVWnYwcDJUWl9YWDJrNTBBWHNLbWRBVk5TUU0zeng0RTNMZC1qTThnTWdmeFEyVjBTRmVRUzAweElkNXBaaC1jTm91UndMWXZ4RUxWMW1qcWZhRk5SU05jY1JPZNIB3gVBVV95cUxQMGwycmgtbDh4LXZnMjNDUUlBWEtpVG9IaFZ2ZGlHbzlGY00tTE5EMmFjOFVsVldfcENTODhELS1pdU4ySlhzVVNyV1hVZjgyUk91THN2dzdHekMyRlVfVUREV01tQUMzR2xIMVZuVUpKT2RZVzRnaXFRM3BRc0ZPMHpHY1hxVVpKX25NbU80NmJZbVB5aWg2MW9obTBoLVdhVXZSNUJaUTI1WHJqT2UybnpsS3Vya0FHSnRIaFlVejk3VmwxNDlhd1FVeEVJUWxYT0J3NTFiSFlRRktTVG9SWldIaUZiX2JsWGlTWmYzQmFNbmNESW5JcXg5RzNJRm5DWUhjWnZVT2ZYeTM2VFdzZ0J5Tko5TnFWTlk2ZE1qNXpONEFTdmtpMkYxRTJSbGFha0tWbzJkZkVna1NTazhfd0xiYWFENnY0ZU1hb0FLTlRHZDhHTkFPYl9YUTdrMFRpTTVFemRQcDAwUnAycUhIdjVjbTg3U0xoT2hxbDlyaDhzTm5YaE5wNk9sR2NEOFN4OHEtdWEyOTFlZ1VOWVdyQ0NpQ0poelNJamk3UEpFM1NyVUJKc1BOZHdCV1dSR18zYi1walk3MGpPamlvdjQ4SFNSbDdMMFRXUWtXNDlFVkZVeDlGT0J5VkE2V0IzTnh0VThSTW9UUzRTTmhtVGtYWXMxRUdTbTlNb21mX0ZSRE95czAxNE10b0R4RHpIdndNT2M1R3IxclgzVEd3bjNKQnQ3QzgzbkR4VjNadThJMEFTdW14UTg3OFpvU1dIM3ozNnZobElMYTlGWGNwdTNRSVJlM3dkTlNWRjlPb3VMZjFhemNVTElLNkJzSHNTZkdfb0xYQmNjcmRvdVROaEViWjIzeFFhNzN3NGFFQkVVX1hsdG9Pd2xqclg0NHAtdElUZHZBSEdwci04QVljNEd6eVR5elVNWVROX29EZUdvamk0d180MmZwdEhUR0g5QQ?oc=5",
-          "lang": "ar",
-          "published_at": "2026-12-14T17:58:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "tu-20261215-018",
+      "id": "tu-20261215-019",
       "headline_en": "Vehicle circulation tax or vignette: What is the trade-off behind the tax?",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2416,11 +2479,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T17:15:56+00:00",
-      "salience": 0.4215,
+      "salience": 0.3993,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7074,
+        "recency": 0.5965,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2443,7 +2506,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-093",
+      "id": "tu-20261215-087",
       "headline_en": "National Feed Office: stable and differential prices for Eid 2027 animal breeders",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2453,11 +2516,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T17:11:00+00:00",
-      "salience": 0.421,
+      "salience": 0.3989,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7049,
+        "recency": 0.5944,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2480,7 +2543,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-020",
+      "id": "tu-20261215-021",
       "headline_en": "Tunisia-China: Chinese investors interested in cultural and creative industries",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2490,11 +2553,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T16:54:31+00:00",
-      "salience": 0.4194,
+      "salience": 0.3975,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6969,
+        "recency": 0.5877,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2517,7 +2580,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-021",
+      "id": "tu-20261215-022",
       "headline_en": "Nabil Ben Salah, a doctor in addictionology and toxicology and mission officer at the Health minister's office, on LA PRESSE: 'Stigmatization hinders recovery'",
       "summary_en": "",
       "topic": "health",
@@ -2527,11 +2590,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T16:45:55+00:00",
-      "salience": 0.4186,
+      "salience": 0.3968,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6928,
+        "recency": 0.5842,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2554,7 +2617,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-070",
+      "id": "tu-20261215-066",
       "headline_en": "Gabes: 20 km of rural road network gets a facelift",
       "summary_en": "",
       "topic": "environment",
@@ -2564,11 +2627,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T16:12:43+00:00",
-      "salience": 0.4154,
+      "salience": 0.3942,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.677,
+        "recency": 0.5709,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2591,7 +2654,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-023",
+      "id": "tu-20261215-024",
       "headline_en": "National economic orientations: From planning to execution",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2601,11 +2664,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T16:00:03+00:00",
-      "salience": 0.4142,
+      "salience": 0.3932,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.671,
+        "recency": 0.5659,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2628,7 +2691,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-051",
+      "id": "tu-20261215-040",
       "headline_en": "Tunisia: Generalized training to come for learning how to get married and live as a couple",
       "summary_en": "",
       "topic": "society",
@@ -2638,11 +2701,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T15:19:00+00:00",
-      "salience": 0.4104,
+      "salience": 0.39,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6522,
+        "recency": 0.55,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2665,7 +2728,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-049",
+      "id": "tu-20261215-041",
       "headline_en": "Without Abdelwaheb Abdallah, our media wouldn't be selling pots today",
       "summary_en": "",
       "topic": "society",
@@ -2675,11 +2738,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T15:00:00+00:00",
-      "salience": 0.4087,
+      "salience": 0.3886,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6436,
+        "recency": 0.5428,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2702,8 +2765,8 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-062",
-      "headline_en": "Medical caravan: Patients with low incomes operated on free of charge for cataracts at the hospital of the internal security forces in La Marsa",
+      "id": "tu-20261215-014",
+      "headline_en": "Medical caravan: Low-income patients receive free cataract surgery at security forces hospital in La Marsa",
       "summary_en": "",
       "topic": "health",
       "beat_relevance": "relevant",
@@ -2712,11 +2775,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T14:30:00+00:00",
-      "salience": 0.4061,
+      "salience": 0.3863,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6304,
+        "recency": 0.5316,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2739,7 +2802,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-053",
+      "id": "tu-20261215-044",
       "headline_en": "Agriculture: Olive oil pulls exports and boosts the food surplus",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2749,11 +2812,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T14:21:00+00:00",
-      "salience": 0.4053,
+      "salience": 0.3856,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6264,
+        "recency": 0.5282,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2776,7 +2839,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-067",
+      "id": "tu-20261215-063",
       "headline_en": "STTeS seminar: Digital technology and AI, levers of the 'One Health' approach",
       "summary_en": "",
       "topic": "science and technology",
@@ -2786,11 +2849,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T14:04:22+00:00",
-      "salience": 0.4038,
+      "salience": 0.3844,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6192,
+        "recency": 0.5222,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2813,7 +2876,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-096",
+      "id": "tu-20261215-090",
       "headline_en": "Manouba: Approval of funding for 5 farmers and review of 8 files under the Eid sacrifice program",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2823,11 +2886,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T13:32:00+00:00",
-      "salience": 0.4011,
+      "salience": 0.3821,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6055,
+        "recency": 0.5106,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2850,7 +2913,44 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-068",
+      "id": "tu-20261215-086",
+      "headline_en": "452 plans; two competitions to recruit officers and sergeants in prisons and correctional facilities",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-14T13:00:00+00:00",
+      "salience": 0.3799,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4994,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Nessma TV",
+          "newsroom": "nessma",
+          "alignment": "independent",
+          "title": "452 خطة.. فتح مناظرتين لانتداب ضباط ورقباء بالسجون والإصلاح",
+          "url": "https://www.nessma.tv/ar/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D9%88%D8%B7%D9%86%D9%8A%D8%A9/actu/%D8%B6%D8%A8%D8%A7%D8%B7-%D9%88%D8%B1%D9%82%D8%A8%D8%A7%D8%A1-%D9%81%D8%AA%D8%AD-%D9%85%D9%86%D8%A7%D8%B8%D8%B1%D8%AA%D9%8A%D9%86-%D9%84%D8%A7%D9%86%D8%AA%D8%AF%D8%A7%D8%A8-452-%D8%B9%D9%88%D9%86%D8%A7-%D8%A8%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%B3%D8%AC%D9%88%D9%86-%D9%88%D8%A7%D9%84%D8%A5%D8%B5%D9%84%D8%A7%D8%AD/609982",
+          "lang": "ar",
+          "published_at": "2026-12-14T13:00:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "tu-20261215-064",
       "headline_en": "Shiites in Tunisia: Chronicle of a quiet faith",
       "summary_en": "",
       "topic": "society",
@@ -2860,11 +2960,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T12:41:32+00:00",
-      "salience": 0.3969,
+      "salience": 0.3786,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5846,
+        "recency": 0.493,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2887,7 +2987,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-090",
+      "id": "tu-20261215-084",
       "headline_en": "Siliana: 14 direct product-to-consumer sales points in 9 communes",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2897,11 +2997,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T11:33:00+00:00",
-      "salience": 0.3915,
+      "salience": 0.374,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5575,
+        "recency": 0.4701,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2924,7 +3024,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-074",
+      "id": "tu-20261215-071",
       "headline_en": "93% mobile internet access and a sharp rise in 5G consumption",
       "summary_en": "",
       "topic": "science and technology",
@@ -2934,11 +3034,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T11:09:22+00:00",
-      "salience": 0.3897,
+      "salience": 0.3725,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5484,
+        "recency": 0.4624,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2961,7 +3061,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-075",
+      "id": "tu-20261215-072",
       "headline_en": "Labor market: 4,000 BTS graduates missing",
       "summary_en": "",
       "topic": "education",
@@ -2971,11 +3071,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T10:37:47+00:00",
-      "salience": 0.3873,
+      "salience": 0.3705,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5365,
+        "recency": 0.4524,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2998,7 +3098,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-094",
+      "id": "tu-20261215-088",
       "headline_en": "To strengthen agricultural investment: Tunisia participates in 6 international specialized fairs in 2027",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3008,11 +3108,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T09:47:00+00:00",
-      "salience": 0.3836,
+      "salience": 0.3673,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5179,
+        "recency": 0.4367,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3035,43 +3135,6 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-052",
-      "headline_en": "Tunisia exports more, but sinks into deficit: the diagnosis of Mohamed Nekhili",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-14T09:25:00+00:00",
-      "salience": 0.382,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.51,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "Business News",
-          "newsroom": "businessnews",
-          "alignment": "independent",
-          "title": "La Tunisie exporte plus, mais s’enfonce dans le déficit : le diagnostic de Mohamed Nekhili",
-          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQMkVVV1VLa2NPTWNTTm13aWYzc1JNQjRXZlJ4V19LOGoydnY2SUtERkZxajN6R2J3Vm81anlwdnRtUkx2TlktaG83S1E0SGh3TEJRRzhmSGxfQ1BQZmZWUGNPd1ZraFJCY2VYT3hLSm5BRkU2YXFOeHBQNWM1Um5tSGpqbGcweHZTRGsyRVd0NzRtb2x1NUxCUWtIdUNLeHBFM3F5VGpJZzZRWnZHNmNfbjVHRzFaMUhEbTU1enZiclhJVFdudm9wODVzOC1VN0U?oc=5",
-          "lang": "fr",
-          "published_at": "2026-12-14T09:25:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
       "id": "tu-20261215-027",
       "headline_en": "Tunisia: A new Spanish hotel brand is opening near the border with Algeria",
       "summary_en": "",
@@ -3082,11 +3145,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T09:22:10+00:00",
-      "salience": 0.3818,
+      "salience": 0.3659,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.509,
+        "recency": 0.4293,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3109,7 +3172,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-099",
+      "id": "tu-20261215-093",
       "headline_en": "Ministry of Agriculture explains the method for determining the water well needs of arid regions",
       "summary_en": "",
       "topic": "environment",
@@ -3119,11 +3182,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T08:41:00+00:00",
-      "salience": 0.3789,
+      "salience": 0.3634,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4947,
+        "recency": 0.4172,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3146,7 +3209,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-101",
+      "id": "tu-20261215-094",
       "headline_en": "Tourist municipalities support program: Additional funds of 990,000 dinars allocated to Kerkenah municipality",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3156,11 +3219,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T08:05:36+00:00",
-      "salience": 0.3765,
+      "salience": 0.3614,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4827,
+        "recency": 0.407,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3183,7 +3246,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-078",
+      "id": "tu-20261215-075",
       "headline_en": "SONEDE CEO warns of engineer shortage!",
       "summary_en": "",
       "topic": "science and technology",
@@ -3193,11 +3256,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T08:04:11+00:00",
-      "salience": 0.3764,
+      "salience": 0.3613,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4822,
+        "recency": 0.4066,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3220,7 +3283,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-079",
+      "id": "tu-20261215-076",
       "headline_en": "Cereal campaign: Kasserine crosses 60% completion",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3230,11 +3293,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T07:56:36+00:00",
-      "salience": 0.3759,
+      "salience": 0.3609,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4797,
+        "recency": 0.4045,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3257,7 +3320,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-080",
+      "id": "tu-20261215-077",
       "headline_en": "New substitution wells planned in Nefta and Hazoua",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3267,11 +3330,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T07:49:08+00:00",
-      "salience": 0.3754,
+      "salience": 0.3605,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4772,
+        "recency": 0.4024,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3294,45 +3357,8 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-058",
-      "headline_en": "TotalEnergies will sell its 65% stake in two fields in the Republic of Congo to Perenco",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-14T07:07:00+00:00",
-      "salience": 0.3727,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4634,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "TAP",
-          "newsroom": "tap",
-          "alignment": "state",
-          "title": "TotalEnergies va céder à Perenco sa participation de 65% dans deux champs en République du Congo",
-          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9SU2RFX3dhYVVQSk5QZURjSVJPTnZGYWFOME5JM2RNQXNVM1RJdmZwQ3BTNFNVMlViQ0t5X3VzcmtjZFFxVEppOEV2RkNQZGsxUkRrczhuTGVfRnFvQkpmTGR2d1ZCWUhvbnlILUtuQUpOTmFG?oc=5",
-          "lang": "fr",
-          "published_at": "2026-12-14T07:07:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
       "id": "tu-20261215-013",
-      "headline_en": "Nantes-Tunis flight: A Tunisian nurse saves a passenger who suffered a medical emergency",
+      "headline_en": "Tunisian nurse saves passenger on Nantes-Tunis flight after medical emergency",
       "summary_en": "",
       "topic": "health",
       "beat_relevance": "marginal",
@@ -3341,11 +3367,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T08:35:00+00:00",
-      "salience": 0.3653,
+      "salience": 0.3469,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.5875,
+        "recency": 0.4954,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3370,7 +3396,7 @@
           "newsroom": "businessnews",
           "alignment": "independent",
           "title": "Malaise à bord d’un vol Transavia : le réflexe salvateur d’une infirmière tunisienne",
-          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOTG9vM3lBNUd2b0h5UVJQU2NuVkF0YnZveTdfSVE3WGFXMFFaNm1qMHhBV2psVE9wR3hIT0lsbi1uX3BWYjMxVnhHeG5Qc2RFZENOVkxjRkNVQXNVZG5nZkdEUmFqQVl3akdwb0xQU2tQd3FXNnJLaGRIREVVQW9VTDJKVkh4bWY1Uy1tZHFENHZxakJtZ0xDSjU2TUh6Q3M3aXg1bDNTY3VYRV9hNkRmbzQ2S2FieU1iT1VIX3ltRDhZWWRyWHM0?oc=5",
+          "url": "https://businessnews.com.tn/2026/12/14/malaise-a-bord-dun-vol-transavia-le-reflexe-salvateur-dune-infirmiere-tunisienne/1433678/",
           "lang": "fr",
           "published_at": "2026-12-14T08:35:00+00:00",
           "is_lead": false
@@ -3389,11 +3415,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-13T19:45:24+00:00",
-      "salience": 0.3377,
+      "salience": 0.3287,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2887,
+        "recency": 0.2434,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3426,11 +3452,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-13T18:57:03+00:00",
-      "salience": 0.3358,
+      "salience": 0.3271,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2792,
+        "recency": 0.2354,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3453,229 +3479,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-036",
-      "headline_en": "The Sahloul Hospital prepares to restart liver transplants",
-      "summary_en": "",
-      "topic": "health",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-13T17:20:22+00:00",
-      "salience": 0.3322,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.261,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": "https://www.lapresse.tn/wp-content/uploads/2026/09/CHU-Sahloul.jpg",
-      "articles": [
-        {
-          "source_name": "La Presse",
-          "newsroom": "lapresse",
-          "alignment": "state",
-          "title": "L’hôpital Sahloul se prépare à relancer les greffes du foie",
-          "url": "https://www.lapresse.tn/2026/12/13/lhopital-sahloul-se-prepare-a-relancer-les-greffes-du-foie/",
-          "lang": "fr",
-          "published_at": "2026-12-13T17:20:22+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
       "id": "tu-20261215-037",
-      "headline_en": "Anti-drug and anti-violence awareness: An action in favor of the Moroccan Street College",
-      "summary_en": "",
-      "topic": "crime, law and justice",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-13T17:10:17+00:00",
-      "salience": 0.3318,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2592,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": "https://i0.wp.com/www.lapresse.tn/wp-content/uploads/2026/12/droguesensibilisation.jpg?fit=1246%2C720&quality=72&ssl=1",
-      "articles": [
-        {
-          "source_name": "La Presse",
-          "newsroom": "lapresse",
-          "alignment": "state",
-          "title": "Sensibilisation antidrogue et antiviolence: Une action en faveur du collège de la rue du Maroc",
-          "url": "https://www.lapresse.tn/2026/12/13/sensibilisation-antidrogue-et-antiviolence-une-action-en-faveur-du-college-de-la-rue-du-maroc/",
-          "lang": "fr",
-          "published_at": "2026-12-13T17:10:17+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "tu-20261215-039",
-      "headline_en": "Signing of a joint Tunisia-Senegal action plan: Kais Saied's firm determination to strengthen cooperation with Africa",
-      "summary_en": "",
-      "topic": "disaster, accident and emergency incident",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-13T16:00:49+00:00",
-      "salience": 0.3294,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.247,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": "https://www.lapresse.tn/wp-content/uploads/2026/05/kais-saied-3.jpg",
-      "articles": [
-        {
-          "source_name": "La Presse",
-          "newsroom": "lapresse",
-          "alignment": "state",
-          "title": "Signature d’un plan d’action conjoint tuniso-sénégalais: La ferme détermination de Kaïs Saïed à renforcer la coopération avec l’Afrique",
-          "url": "https://www.lapresse.tn/2026/12/13/signature-dun-plan-daction-conjoint-tuniso-senegalais-la-ferme-determination-de-kais-saied-a-renforcer-la-cooperation-avec-lafrique/",
-          "lang": "fr",
-          "published_at": "2026-12-13T16:00:49+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "tu-20261215-040",
-      "headline_en": "Road safety: speed responsible for 37% of deaths on Tunisian roads in 2026",
-      "summary_en": "",
-      "topic": "crime, law and justice",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-13T15:29:53+00:00",
-      "salience": 0.3283,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2417,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": "https://www.lapresse.tn/wp-content/uploads/2026/08/accident.jpg",
-      "articles": [
-        {
-          "source_name": "La Presse",
-          "newsroom": "lapresse",
-          "alignment": "state",
-          "title": "Sécurité routière : la vitesse responsable de 37 % des décès sur les routes tunisiennes en 2026",
-          "url": "https://www.lapresse.tn/2026/12/13/securite-routiere-la-vitesse-responsable-de-37-des-deces-sur-les-routes-tunisiennes-en-2026/",
-          "lang": "fr",
-          "published_at": "2026-12-13T15:29:53+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "tu-20261215-042",
-      "headline_en": "Tree cutting in Sidi Dhrif and Aïn Zaghouan: Explanations from the Ministry of Agriculture",
-      "summary_en": "",
-      "topic": "environment",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-13T14:39:46+00:00",
-      "salience": 0.3267,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2335,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": "https://www.lapresse.tn/wp-content/uploads/2025/12/ministere-de-lagriculture.jpg",
-      "articles": [
-        {
-          "source_name": "La Presse",
-          "newsroom": "lapresse",
-          "alignment": "state",
-          "title": "Coupe d’arbres à Sidi Dhrif et Aïn Zaghouan : les explications du ministère de l’Agriculture",
-          "url": "https://www.lapresse.tn/2026/12/13/coupe-darbres-a-sidi-dhrif-et-ain-zaghouan-les-explications-du-ministere-de-lagriculture/",
-          "lang": "fr",
-          "published_at": "2026-12-13T14:39:46+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "tu-20261215-043",
-      "headline_en": "Zarzis-Marseille: winter services make a comeback after nine years of absence",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-13T14:29:52+00:00",
-      "salience": 0.3264,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2319,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": "https://www.lapresse.tn/wp-content/uploads/2025/06/port-zarzis-1024x591-2.jpg",
-      "articles": [
-        {
-          "source_name": "La Presse",
-          "newsroom": "lapresse",
-          "alignment": "state",
-          "title": "Zarzis-Marseille : les dessertes hivernales font leur grand retour après neuf ans d’absence",
-          "url": "https://www.lapresse.tn/2026/12/13/zarzis-marseille-les-dessertes-hivernales-font-leur-grand-retour-apres-neuf-ans-dabsence/",
-          "lang": "fr",
-          "published_at": "2026-12-13T14:29:52+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "tu-20261215-045",
       "headline_en": "Dr Chaima Hkimi represents the Institut Pasteur de Tunis in Paris",
       "summary_en": "",
       "topic": "science and technology",
@@ -3685,11 +3489,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T19:04:08+00:00",
-      "salience": 0.2925,
+      "salience": 0.2686,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7626,
+        "recency": 0.643,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3712,7 +3516,44 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-102",
+      "id": "tu-20261215-092",
+      "headline_en": "Scouting: Tunisia hosts the 26th Arab Girl Guides Camp with the participation of 250 Arab guides and leaders",
+      "summary_en": "",
+      "topic": "education",
+      "beat_relevance": "marginal",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-14T17:58:00+00:00",
+      "salience": 0.2628,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.6142,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "Nessma TV",
+          "newsroom": "nessma",
+          "alignment": "independent",
+          "title": "الكشافة: تونس تحتضن فعاليات المخيم العربي الـ26 للمرشدات بمشاركة 250 مرشدة وقائدة عربية",
+          "url": "https://www.nessma.tv/ar/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D9%88%D8%B7%D9%86%D9%8A%D8%A9/actu/%D8%A7%D9%84%D9%83%D8%B4%D8%A7%D9%81%D8%A9-%D8%AA%D9%88%D9%86%D8%B3-%D8%AA%D8%AD%D8%AA%D8%B6%D9%86-%D9%81%D8%B9%D8%A7%D9%84%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D9%8A%D9%85-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A-%D8%A7%D9%84-26-%D9%84%D9%84%D9%85%D8%B1%D8%B4%D8%AF%D8%A7%D8%AA-%D8%A8%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%A9-250-%D9%85%D8%B1%D8%B4%D8%AF%D8%A9-%D9%88%D9%82%D8%A7%D8%A6%D8%AF%D8%A9-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/610086",
+          "lang": "ar",
+          "published_at": "2026-12-14T17:58:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "tu-20261215-095",
       "headline_en": "Four astronomical phenomena will be observed in the sky in one night!",
       "summary_en": "",
       "topic": "science and technology",
@@ -3722,11 +3563,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T17:51:02+00:00",
-      "salience": 0.285,
+      "salience": 0.2622,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7248,
+        "recency": 0.6112,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3749,7 +3590,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-022",
+      "id": "tu-20261215-023",
       "headline_en": "Jbel Oust: Can it respond to the emergency alone?",
       "summary_en": "",
       "topic": "health",
@@ -3759,11 +3600,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T16:12:26+00:00",
-      "salience": 0.2754,
+      "salience": 0.2541,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6768,
+        "recency": 0.5707,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3786,7 +3627,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-054",
+      "id": "tu-20261215-045",
       "headline_en": "When the road becomes a livelihood: STAROIL gives voice to transport professionals",
       "summary_en": "",
       "topic": "society",
@@ -3796,11 +3637,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T15:45:00+00:00",
-      "salience": 0.2728,
+      "salience": 0.252,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6641,
+        "recency": 0.56,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3823,43 +3664,6 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-024",
-      "headline_en": "Bizerte: Work on the promenade should end in June 2027",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-14T15:22:07+00:00",
-      "salience": 0.2707,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.6536,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": "https://i0.wp.com/www.lapresse.tn/wp-content/uploads/2026/09/corniche-de-bizerte.jpg?fit=1600%2C900&quality=72&ssl=1",
-      "articles": [
-        {
-          "source_name": "La Presse",
-          "newsroom": "lapresse",
-          "alignment": "state",
-          "title": "Bizerte : les travaux de la corniche devraient s’achever en juin 2027",
-          "url": "https://www.lapresse.tn/2026/12/14/bizerte-les-travaux-de-la-corniche-devraient-sachever-en-juin-2027/",
-          "lang": "fr",
-          "published_at": "2026-12-14T15:22:07+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
       "id": "tu-20261215-026",
       "headline_en": "Ramadan 2027: The first dates are becoming clearer",
       "summary_en": "",
@@ -3870,11 +3674,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T14:58:34+00:00",
-      "salience": 0.2686,
+      "salience": 0.2484,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.643,
+        "recency": 0.5422,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3897,7 +3701,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-064",
+      "id": "tu-20261215-060",
       "headline_en": "Siliana: Advancement of olive picking operations",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3907,11 +3711,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T13:40:00+00:00",
-      "salience": 0.2618,
+      "salience": 0.2427,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6089,
+        "recency": 0.5134,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3934,8 +3738,8 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-009",
-      "headline_en": "Oil: Brent crude rises to $85.91 per barrel",
+      "id": "tu-20261215-010",
+      "headline_en": "Brent crude oil price rebounds to $85.91 per barrel",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "off_beat",
@@ -3944,11 +3748,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-12-14T13:57:00+00:00",
-      "salience": 0.2531,
+      "salience": 0.2303,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.7263,
+        "recency": 0.6125,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -3992,11 +3796,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T09:01:01+00:00",
-      "salience": 0.2403,
+      "salience": 0.2246,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5016,
+        "recency": 0.423,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4019,7 +3823,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-085",
+      "id": "tu-20261215-079",
       "headline_en": "16 wild boars spotted in Tataouine ... 5 eliminated",
       "summary_en": "",
       "topic": "science and technology",
@@ -4029,11 +3833,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-14T07:58:00+00:00",
-      "salience": 0.236,
+      "salience": 0.221,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4801,
+        "recency": 0.4049,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4066,11 +3870,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-13T19:16:26+00:00",
-      "salience": 0.1966,
+      "salience": 0.1877,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2829,
+        "recency": 0.2386,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4093,132 +3897,21 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-082",
-      "headline_en": "4 blocs for 34.6 million dinars, at the price and below the price",
+      "id": "tu-20261215-080",
+      "headline_en": "Radaei: Iran issues orders to break the US naval blockade",
       "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-13T16:07:00+00:00",
-      "salience": 0.1896,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2481,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://cdnfr.africanmanager.com/wp-content/uploads/2026/12/fhhhf.jpg",
-      "articles": [
-        {
-          "source_name": "African Manager",
-          "newsroom": "africanmanager",
-          "alignment": "independent",
-          "title": "4 blocs pour 34,6 MDT, au cours et sous le cours",
-          "url": "https://africanmanager.com/4-blocs-pour-346-mdt-au-cours-et-sous-le-cours/",
-          "lang": "fr",
-          "published_at": "2026-12-13T16:07:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "tu-20261215-083",
-      "headline_en": "Nouvelair, ringing dividends and silent figures",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-13T16:05:41+00:00",
-      "salience": 0.1896,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2478,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://cdnfr.africanmanager.com/wp-content/uploads/2026/12/yfhyf.jpg",
-      "articles": [
-        {
-          "source_name": "African Manager",
-          "newsroom": "africanmanager",
-          "alignment": "independent",
-          "title": "Nouvelair, dividendes sonnants et chiffres muets",
-          "url": "https://africanmanager.com/nouvelair-dividendes-sonnants-et-chiffres-muets/",
-          "lang": "fr",
-          "published_at": "2026-12-13T16:05:41+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "tu-20261215-041",
-      "headline_en": "A target of 80% reuse of treated wastewater by 2050",
-      "summary_en": "",
-      "topic": "environment",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-13T15:24:09+00:00",
-      "salience": 0.1882,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2408,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "state"
-      ],
-      "image_url": "https://www.lapresse.tn/wp-content/uploads/2025/07/eaux-usees.jpg",
-      "articles": [
-        {
-          "source_name": "La Presse",
-          "newsroom": "lapresse",
-          "alignment": "state",
-          "title": "Un objectif de 80 % de réutilisation des eaux usées traitées à l’horizon 2050",
-          "url": "https://www.lapresse.tn/2026/12/13/un-objectif-de-80-de-reutilisation-des-eaux-usees-traitees-a-lhorizon-2050/",
-          "lang": "fr",
-          "published_at": "2026-12-13T15:24:09+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "tu-20261215-086",
-      "headline_en": "Radaei: Iran issues orders to break the American naval blockade",
-      "summary_en": "",
-      "topic": "science and technology",
+      "topic": "politics",
       "beat_relevance": "off_beat",
       "labelled": true,
       "corroboration_only": false,
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-12-14T21:00:00+00:00",
-      "salience": 0.1653,
+      "salience": 0.1394,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8264,
+        "recency": 0.6969,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -4232,7 +3925,7 @@
           "newsroom": "nessma",
           "alignment": "independent",
           "title": "رضائي: إيران تصدر أوامر لكسر الحصار البحري الأميركي",
-          "url": "https://news.google.com/rss/articles/CBMiigRBVV95cUxOZ25CN05VWUc1UHZKVkJiTGU3b2stQWVaaWxaRldOb25uLXd6RnRrdWdwWjJTMS12WUFYTTJYN1pvU3JCdi1HUEFGWXQ0ZlJpM3VFNFdxV0RqTzlrMUpiMGlfYmVLSER0N1phX2JoXzFVa3VJdTZHazUtOGlBOUk4dUpvXzg0ZmtsSVh3VDR1VEpZVnFUTUR5V0lpXzJUVnVCaUdYalFORE56YlQxYW4wSmMxazlxRmlsWWVHQ3UxU09pYzFOdUIwYXhhdjgzSldwTGoxQWIwU18xLUt6VTBtZEVIc1NXRHNoR3QzMmZnbmhEZUd0ZVFSQVFXczlnT0lpMGxKdV93MGNpMVZIclRBZUpUOURVSWRkUGxvS2ZiV3ZBdkZnZEVpWWhScXdJbDVVd3VQNDZiYzFQRXdkTF9jSGhTbjBrNnVoamlkRGJaVVhTVFNkeVduZzB4Vk9uMlo2a1Vnbk5DVGdXcEdPbnA0b2JsOEM5emhzUE5heUxuSGxJVUxIejNoWXI0NEtoTVNERVZoWUR2Z2lmSF94Qm44am9ycjJoZkVVWUdYQ015UEpKU1U5UHN2Wmt4QndWcDVyODg3bWxNWWpkR3puaE9makthVnFhRzJxWWN6Zjg4NTdkc3E1RWJVTjZuaUJudU5UX2RJSEl2UUNBc2IxcFVLLWpRUjlrZWkxcFHSAY8EQVVfeXFMTlMyN3VHeXRCZE02X3B5YUtHemVYWGpENmtlQnU1OXNPN3NFRkcyZi1WcXI3SjB0NVRFR0pKX214N0hCZmd1TmNPSnM5c01QS3JDSUFfRUFVZklmWEhMaGJyWWZhS2c2Ung1Y1dmcUI1VDRhbHRDclVYT0R5bE1vOU9NZVJoZEN5Wmhwc1dQOU8yd2pmaEMwenB6OFM5ZkdtNXZ5VHg2MFoyeFdUSTZzdjJoYVBCS2U2SlVPU0p4ZHFES1dQR0JSNXBER2p3ZXlsYmlxZVRWamVEM2FsZV9MLWlCYlp0M2R1SDVMTFdxaTM0YjU5OHNycUtUSmwxUGJZZXprQzVTQk1qa2NHWXJydHhlRWJUY0RqOHQ5R085VE1oZDNOUEc5WmkyRTVMUnlnREx6bUhUUGtvY3FIWkhTbFYtVmppelloUUYzb3JXaFB1N3UyYmhmczY3WjFCXzJPd2tlcUM3U0lMNG5qZU05UUY2Q1ZJOVFlNGlNY25EZ0M3WEUzY3djSnlOWEtSWjVWY1ZCY1FDMW4zbEdPSlE1NjVnX0VHbVpReGpSSTNEM2NVT3M1dmk3NjBTYVlHcXF0UUpzRUlTRGFnam9tLWd4aG41TENpRnVDYkhrSkloRGdQR0l4UjFydHFYN056Wl9LR0NIQXA3cDc0UUdZaXdKN0dQQmZBLU5OMHZkNjc2Q28?oc=5",
+          "url": "https://www.nessma.tv/ar/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9/actu/%D8%B1%D8%B6%D8%A7%D8%A6%D9%8A-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D8%AA%D8%B5%D8%AF%D8%B1-%D8%A3%D9%88%D8%A7%D9%85%D8%B1-%D9%84%D9%83%D8%B3%D8%B1-%D8%A7%D9%84%D8%AD%D8%B5%D8%A7%D8%B1-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A-%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D9%83%D9%8A/610140",
           "lang": "ar",
           "published_at": "2026-12-14T21:00:00+00:00",
           "is_lead": true
@@ -4241,7 +3934,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-059",
+      "id": "tu-20261215-052",
       "headline_en": "Occupied West Bank: 75 Palestinians arrested by Zionist forces",
       "summary_en": "",
       "topic": "politics",
@@ -4251,11 +3944,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-12-14T10:28:00+00:00",
-      "salience": 0.1066,
+      "salience": 0.0899,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5329,
+        "recency": 0.4493,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -4278,7 +3971,7 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-057",
+      "id": "tu-20261215-048",
       "headline_en": "No, Libya has not banned women from driving",
       "summary_en": "",
       "topic": "politics",
@@ -4288,11 +3981,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-12-14T08:55:00+00:00",
-      "salience": 0.0999,
+      "salience": 0.0842,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4995,
+        "recency": 0.4212,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -4315,7 +4008,44 @@
       "posts": []
     },
     {
-      "id": "tu-20261215-063",
+      "id": "tu-20261215-051",
+      "headline_en": "TotalEnergies to sell 65% stake in two fields in the Republic of Congo to Perenco",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "off_beat",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": true,
+      "day_n": 1,
+      "first_published": "2026-12-14T07:07:00+00:00",
+      "salience": 0.0782,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3908,
+        "burst": 0.0,
+        "beat_affinity": 0.0
+      },
+      "alignments": [
+        "state"
+      ],
+      "image_url": "http://www.tap.info.tn/Images/logo_tap_Facebook.png",
+      "articles": [
+        {
+          "source_name": "TAP",
+          "newsroom": "tap",
+          "alignment": "state",
+          "title": "TotalEnergies va céder à Perenco sa participation de 65% dans deux champs en République du Congo",
+          "url": "https://www.tap.info.tn/fr/Portail-Monde/20910702-totalenergies-va",
+          "lang": "fr",
+          "published_at": "2026-12-14T07:07:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "tu-20261215-059",
       "headline_en": "Xi calls on the EU not to cut China off from its trade",
       "summary_en": "",
       "topic": "politics",
@@ -4325,11 +4055,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-12-14T06:14:00+00:00",
-      "salience": 0.0893,
+      "salience": 0.0753,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4467,
+        "recency": 0.3767,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -4362,11 +4092,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-12-13T17:55:29+00:00",
-      "salience": 0.0535,
+      "salience": 0.0451,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2675,
+        "recency": 0.2255,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -4402,10 +4132,10 @@
       "published_at": "2026-12-14T15:30:00+00:00",
       "beat_relevance": "central",
       "engagement": {
-        "likes": 23,
+        "likes": 24,
         "reposts": 6,
         "replies": 0,
-        "views": 552
+        "views": 573
       },
       "thread_parts": 1,
       "parts": [],
@@ -4642,29 +4372,6 @@
         "reposts": 4,
         "replies": 0,
         "views": 702
-      },
-      "thread_parts": 1,
-      "parts": [],
-      "variants": [],
-      "quoted": null,
-      "reply_to": null
-    },
-    {
-      "id": "2132155405044220288",
-      "handle": "R_Ghannouchi",
-      "author_name": "Rached Ghannouchi",
-      "alignment": "critical",
-      "gloss_en": "Rached Ghannouchi argues the betrayal of revolution is turning people's sacrifices into ladders for individual gain.",
-      "text": "📌الثورة في فكر الغنوشي أكبر خيانة للأحلام أن تتحوّل تضحيات الناس إلى سلّم لمصالح الأفراد #الحرية_للمعتقلين_السياسيين #غنوشي_لست_وحدك #تونس https://t.co/DjZTQkTWp2",
-      "lang": "ar",
-      "url": "https://twitter.com/R_Ghannouchi/status/2132155405044220288",
-      "published_at": "2026-12-13T16:47:16+00:00",
-      "beat_relevance": "relevant",
-      "engagement": {
-        "likes": 18,
-        "reposts": 4,
-        "replies": 4,
-        "views": 439
       },
       "thread_parts": 1,
       "parts": [],
