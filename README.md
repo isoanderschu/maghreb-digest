@@ -5,7 +5,7 @@ Algeria, Tunisia and Iraq. Every morning a pipeline reads about 40 news
 outlets in Arabic, French and English and about 35 X accounts, works out
 which articles report the same event, and publishes one English page per
 country with the 14 stories that matter most for her work. Every story links
-to the original articles.
+to the original articles. The UI is kept very basic on purpose. 
 
 Live: **https://maghreb-and-iraq-news-digest.vercel.app**
 
