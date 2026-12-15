@@ -164,6 +164,8 @@ const DATA_DIR = path.join(process.cwd(), "data");
 const LABEL_TAIL = /(?<=[.!?])\s*[([]?(central|relevant|marginal|off[_ -]?beat)[)\]]?\.?\s*$/i;
 
 export function getDigest(country: string): Digest | null {
+  // The slug comes from the URL; only known countries map to a file.
+  if (!COUNTRIES.some((c) => c.slug === country)) return null;
   const file = path.join(DATA_DIR, `${country}.json`);
   if (!fs.existsSync(file)) return null;
   const digest = JSON.parse(fs.readFileSync(file, "utf8")) as Digest;

@@ -89,6 +89,26 @@ function isSameOrigin(request: NextRequest): boolean {
 
 type Attachment = { filename: string; content: string };
 
+/** The form only sends pictures, but the route is public, so anything else
+ *  posted here would arrive in the maintainer's inbox as a file attachment
+ *  under a trusted subject line. Each attachment is identified by its first
+ *  bytes, not by its name; anything that is not a known image format is
+ *  dropped, and the file name gets the extension of the detected format. */
+function imageExtension(base64: string): string | null {
+  const head = Buffer.from(base64.slice(0, 24), "base64");
+  const ascii = head.toString("latin1");
+  if (head[0] === 0x89 && ascii.slice(1, 4) === "PNG") return "png";
+  if (head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff) return "jpg";
+  if (ascii.startsWith("GIF8")) return "gif";
+  if (ascii.startsWith("RIFF") && ascii.slice(8, 12) === "WEBP") return "webp";
+  if (ascii.slice(4, 8) === "ftyp") {
+    const brand = ascii.slice(8, 12);
+    if (brand === "avif" || brand === "avis") return "avif";
+    if (["heic", "heix", "hevc", "mif1", "msf1"].includes(brand)) return "heic";
+  }
+  return null;
+}
+
 function escapeHtml(s: string): string {
   return s
     .replace(/&/g, "&amp;")
@@ -157,12 +177,23 @@ export async function POST(request: NextRequest) {
   }
 
   const note = (typeof body.note === "string" ? body.note : "").trim().slice(0, MAX_NOTE_CHARS);
-  const images = Array.isArray(body.images) ? body.images.slice(0, 6) : [];
+  const sent = Array.isArray(body.images) ? body.images.slice(0, 6) : [];
+  const images = sent.flatMap((a, i) => {
+    const content = typeof a?.content === "string" ? a.content : "";
+    const ext = imageExtension(content);
+    if (!ext) return [];
+    const stem =
+      (typeof a?.filename === "string"
+        ? a.filename.replace(/\.[^.]*$/, "").replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 80)
+        : "") || `screenshot-${i + 1}`;
+    return [{ filename: `${stem}.${ext}`, content }];
+  });
+  const dropped = sent.length - images.length;
   if (!note && images.length === 0) {
     return NextResponse.json({ error: "empty" }, { status: 400 });
   }
 
-  const total = images.reduce((n, a) => n + (typeof a?.content === "string" ? a.content.length : 0), 0);
+  const total = images.reduce((n, a) => n + a.content.length, 0);
   if (total > MAX_TOTAL_BYTES) {
     return NextResponse.json({ error: "too_large" }, { status: 413 });
   }
@@ -179,6 +210,9 @@ export async function POST(request: NextRequest) {
     (images.length
       ? `<p style="color:#666;font-size:12px">${images.length} screenshot(s) attached</p>`
       : "") +
+    (dropped
+      ? `<p style="color:#666;font-size:12px">${dropped} attachment(s) dropped: not an image</p>`
+      : "") +
     `</div>`;
 
   try {
@@ -194,22 +228,14 @@ export async function POST(request: NextRequest) {
         subject: `Digest feedback${where}`,
         html,
         text: note || "(screenshot only)",
-        attachments: images.map((a, i) => ({
-          filename:
-            (typeof a?.filename === "string"
-              ? a.filename.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 80)
-              : "") || `screenshot-${i + 1}.png`,
-          content: typeof a?.content === "string" ? a.content : "",
-        })),
+        attachments: images,
       }),
       signal: AbortSignal.timeout(15000),
     });
     if (!res.ok) {
-      const detail = await res.text();
-      return NextResponse.json(
-        { error: "send_failed", detail: detail.slice(0, 200) },
-        { status: 502 },
-      );
+      // Resend's error text stays in the server log, not in the public response.
+      console.error(`feedback send failed: HTTP ${res.status} ${(await res.text()).slice(0, 300)}`);
+      return NextResponse.json({ error: "send_failed" }, { status: 502 });
     }
     return NextResponse.json({ ok: true });
   } catch {
