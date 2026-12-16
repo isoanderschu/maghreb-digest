@@ -2,7 +2,7 @@
   "country": "morocco",
   "display_name": "Morocco",
   "country_code": "MA",
-  "generated_at": "2026-12-16T02:14:09.357562+00:00",
+  "generated_at": "2026-12-16T05:30:05.865831+00:00",
   "digest_date": "2026-12-16",
   "window_hours": 36,
   "provenance": {
@@ -14,54 +14,63 @@
   "overview_order": [
     {
       "label": "",
-      "lead_id": "mo-20261216-006",
-      "member_ids": [
-        "mo-20261216-006"
-      ],
-      "why": "Germany commits €501m to Morocco's water, climate, development; major foreign in",
-      "source": "ranked"
-    },
-    {
-      "label": "",
       "lead_id": "mo-20261216-000",
       "member_ids": [
         "mo-20261216-000"
       ],
-      "why": "King issues stern warnings over health system state; institutional accountabilit",
+      "why": "King demands healthcare system overhaul; institutional accountability action",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "mo-20261216-017",
+      "lead_id": "mo-20261216-038",
       "member_ids": [
-        "mo-20261216-017"
+        "mo-20261216-038"
       ],
-      "why": "Cabinet approves defense industry law; institutional action on strategic sector",
+      "why": "Finance minister warns foreign reserves depleting; economic direction at risk",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "mo-20261216-037",
+      "lead_id": "mo-20261216-007",
       "member_ids": [
-        "mo-20261216-037"
+        "mo-20261216-007"
       ],
-      "why": "Finance minister warns of foreign currency reserve depletion; macro vulnerabilit",
+      "why": "MINURSO withdraws observers; Morocco's Western Sahara position shifts",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "mo-20261216-004",
+      "lead_id": "mo-20261216-006",
       "member_ids": [
-        "mo-20261216-004"
+        "mo-20261216-006"
       ],
-      "why": "MINURSO withdraws observers from Western Sahara; shifts territorial monitoring",
+      "why": "Germany commits 500m euros; major foreign investment and reform funding",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "mo-20261216-005",
+      "lead_id": "mo-20261216-061",
       "member_ids": [
-        "mo-20261216-005"
+        "mo-20261216-061"
+      ],
+      "why": "173,000 job losses reported; employment crisis enters governance focus",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "mo-20261216-074",
+      "member_ids": [
+        "mo-20261216-074"
+      ],
+      "why": "",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "mo-20261216-115",
+      "member_ids": [
+        "mo-20261216-115"
       ],
       "why": "",
       "source": "ranked"
@@ -77,27 +86,36 @@
     },
     {
       "label": "",
-      "lead_id": "mo-20261216-009",
+      "lead_id": "mo-20261216-111",
       "member_ids": [
-        "mo-20261216-009"
+        "mo-20261216-111"
       ],
       "why": "",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "mo-20261216-003",
+      "lead_id": "mo-20261216-004",
       "member_ids": [
-        "mo-20261216-003"
+        "mo-20261216-004"
       ],
       "why": "",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "mo-20261216-023",
+      "lead_id": "mo-20261216-026",
       "member_ids": [
-        "mo-20261216-023"
+        "mo-20261216-026"
+      ],
+      "why": "",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "mo-20261216-002",
+      "member_ids": [
+        "mo-20261216-002"
       ],
       "why": "",
       "source": "ranked"
@@ -113,79 +131,60 @@
     },
     {
       "label": "",
-      "lead_id": "mo-20261216-007",
+      "lead_id": "mo-20261216-009",
       "member_ids": [
-        "mo-20261216-007"
-      ],
-      "why": "",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "mo-20261216-064",
-      "member_ids": [
-        "mo-20261216-064"
-      ],
-      "why": "",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "mo-20261216-127",
-      "member_ids": [
-        "mo-20261216-127"
+        "mo-20261216-009"
       ],
       "why": "",
       "source": "ranked"
     }
   ],
   "stats": {
-    "articles": 201,
-    "stories": 130,
-    "visible": 126,
+    "articles": 182,
+    "stories": 117,
+    "visible": 114,
     "corroboration_only": 0,
     "dropped_gate0": 0,
-    "dropped_junk": 89,
-    "labelled": 130,
-    "x_posts": 15,
+    "dropped_junk": 77,
+    "labelled": 117,
+    "x_posts": 14,
     "x_attached": 2,
-    "x_unattached": 9,
+    "x_unattached": 8,
     "research": 12
   },
   "topics": {
-    "economy, business and finance": 68,
-    "politics": 34,
-    "crime, law and justice": 5,
+    "economy, business and finance": 61,
+    "politics": 32,
     "education": 11,
-    "health": 7,
-    "disaster, accident and emergency incident": 1,
-    "environment": 1,
+    "crime, law and justice": 4,
+    "health": 5,
     "society": 2,
+    "environment": 1,
     "lifestyle and leisure": 1
   },
   "junk_dropped": {
     "weather": 4,
-    "market_bulletin": 4,
+    "market_bulletin": 3,
     "index_page": 1,
     "too_short": 3,
-    "jev:reaction": 15,
+    "jev:reaction": 10,
     "jev:foreign": 3,
-    "jev:research": 2,
-    "jev:lifestyle": 7,
+    "jev:research": 3,
+    "jev:lifestyle": 6,
     "jev:celebrity": 5,
-    "jev:crime": 13,
+    "jev:crime": 10,
     "jev:weather": 1,
-    "jev:promotion": 9,
+    "jev:promotion": 8,
     "jev:sport": 4,
-    "jev:feature": 17,
+    "jev:feature": 15,
     "jev:listing": 1
   },
   "source_health": [
     {
       "id": "hespress_ar",
       "name": "Hespress",
-      "count": 53,
-      "fresh": 53,
+      "count": 52,
+      "fresh": 52,
       "degraded": false,
       "retried": false,
       "carried": 0
@@ -202,8 +201,8 @@
     {
       "id": "telquel",
       "name": "TelQuel",
-      "count": 49,
-      "fresh": 49,
+      "count": 32,
+      "fresh": 32,
       "degraded": false,
       "retried": false,
       "carried": 0
@@ -220,8 +219,8 @@
     {
       "id": "yabiladi",
       "name": "Yabiladi",
-      "count": 21,
-      "fresh": 21,
+      "count": 20,
+      "fresh": 20,
       "degraded": false,
       "retried": false,
       "carried": 0
@@ -229,8 +228,8 @@
     {
       "id": "le360",
       "name": "Le360",
-      "count": 59,
-      "fresh": 59,
+      "count": 49,
+      "fresh": 49,
       "degraded": false,
       "retried": false,
       "carried": 0
@@ -238,8 +237,8 @@
     {
       "id": "leconomiste",
       "name": "L'Économiste",
-      "count": 59,
-      "fresh": 59,
+      "count": 58,
+      "fresh": 58,
       "degraded": false,
       "retried": false,
       "carried": 0
@@ -247,8 +246,8 @@
     {
       "id": "snrt",
       "name": "SNRT News",
-      "count": 6,
-      "fresh": 6,
+      "count": 5,
+      "fresh": 5,
       "degraded": false,
       "retried": false,
       "carried": 0
@@ -256,21 +255,21 @@
   ],
   "stories": [
     {
-      "id": "mo-20261216-001",
+      "id": "mo-20261216-002",
       "headline_en": "Bank Al-Maghrib maintains key interest rate at 2.25%",
-      "summary_en": "Bank Al-Maghrib kept its key interest rate at 2.25%, citing contained inflation and uncertain global conditions.",
+      "summary_en": "Bank Al-Maghrib keeps key interest rate at 2.25%, citing stable inflation and global uncertainty.",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-14T16:28:00+00:00",
-      "salience": 0.8852,
+      "day_n": 1,
+      "first_published": "2026-12-15T13:28:27+00:00",
+      "salience": 0.8659,
       "components": {
         "attention_mass": 0.8329,
         "alignment_entropy": 0.7897,
-        "recency": 0.7602,
+        "recency": 0.6635,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -360,24 +359,14 @@
           "lang": "fr",
           "published_at": "2026-12-15T13:28:27+00:00",
           "is_lead": false
-        },
-        {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
-          "alignment": "independent",
-          "title": "Taux directeur : le marché attend moins la décision de BAM que le discours du wali",
-          "url": "https://telquel.ma/2026/12/14/taux-directeur-le-marche-attend-moins-la-decision-de-bam-que-le-discours-du-wali_2022727",
-          "lang": "fr",
-          "published_at": "2026-12-14T16:28:00+00:00",
-          "is_lead": false
         }
       ],
       "posts": []
     },
     {
       "id": "mo-20261216-006",
-      "headline_en": "Germany provides 501 million euros in loans to Morocco for water, climate, and development reforms",
-      "summary_en": "Germany pledged 500 million euros in loans to support Moroccan reforms in water, climate, gender inclusion, and public administration.",
+      "headline_en": "Germany grants Morocco 500 million euros in loans for water, climate, and gender reforms",
+      "summary_en": "Germany approves 500 million euros in loans for Moroccan reforms in water, climate, women’s inclusion, and public administration.",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
       "labelled": true,
@@ -385,11 +374,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T13:48:49+00:00",
-      "salience": 0.8245,
+      "salience": 0.8076,
       "components": {
         "attention_mass": 0.7304,
         "alignment_entropy": 0.865,
-        "recency": 0.6615,
+        "recency": 0.5773,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -435,7 +424,7 @@
           "newsroom": "yabiladi",
           "alignment": "diaspora",
           "title": "Le Maroc obtient 500 millions d’euros de financements allemands pour l’eau, le climat et les réformes",
-          "url": "https://www.yabiladi.com/articles/details/210652/maroc-obtient-millions-d-euros-financements.html",
+          "url": "https://www.yabiladi.com/articles/details/210652/maroc-obtient-millions-euros-financements.html",
           "lang": "fr",
           "published_at": "2026-12-15T14:37:00+00:00",
           "is_lead": false
@@ -454,8 +443,8 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-005",
-      "headline_en": "Zineb Bentahila becomes Morocco's first ambassador to Israel",
+      "id": "mo-20261216-004",
+      "headline_en": "Zineb Bentahila appointed as Morocco's first ambassador to Israel",
       "summary_en": "Zineb Bentahila was named Morocco’s first ambassador to Israel; Hamas criticized the appointment.",
       "topic": "politics",
       "beat_relevance": "central",
@@ -464,11 +453,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-14T21:46:20+00:00",
-      "salience": 0.8237,
+      "salience": 0.8008,
       "components": {
         "attention_mass": 0.6092,
         "alignment_entropy": 0.9464,
-        "recency": 0.9002,
+        "recency": 0.7857,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -554,7 +543,7 @@
     },
     {
       "id": "mo-20261216-000",
-      "headline_en": "King Mohammed VI issues stern warnings over the state of Morocco's health system",
+      "headline_en": "King Mohammed VI issues stern warnings to the government over the state of the healthcare system",
       "summary_en": "King Mohammed VI issued a stern warning to the government over persistent failures in the healthcare system.",
       "topic": "politics",
       "beat_relevance": "central",
@@ -563,11 +552,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-14T19:30:19+00:00",
-      "salience": 0.7968,
+      "salience": 0.7774,
       "components": {
         "attention_mass": 0.6092,
         "alignment_entropy": 0.8113,
-        "recency": 0.7658,
+        "recency": 0.6684,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -641,65 +630,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-008",
-      "headline_en": "Made in Europe: Morocco and Turkey remain excluded from EU automotive rules requiring 75% EU parts",
-      "summary_en": "The EU excluded Morocco from automotive subsidies for locally assembled cars, requiring 75% European components.",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T13:19:32+00:00",
-      "salience": 0.7522,
-      "components": {
-        "attention_mass": 0.4608,
-        "alignment_entropy": 0.9183,
-        "recency": 0.8395,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent",
-        "palace_close"
-      ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/01/automobile.jpg",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Made in Europe: le Maroc et la Turquie toujours exclus du dispositif automobile européen, la bataille se poursuit",
-          "url": "https://fr.le360.ma/economie/made-in-europe-le-maroc-et-la-turquie-toujours-exclus-du-dispositif-automobile-europeen-la-bataille_OIHNGSHZRRGVDDD6UQ4IGBUEUM/",
-          "lang": "fr",
-          "published_at": "2026-12-15T22:02:09+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Hespress FR",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "« Made in Europe » : l'automobile marocaine tenue à distance",
-          "url": "https://fr.hespress.com/500510-made-in-europe-lautomobile-marocaine-tenue-a-distance.html",
-          "lang": "fr",
-          "published_at": "2026-12-15T16:20:49+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
-          "alignment": "independent",
-          "title": "« Made in Europe » : 75 % de composants européens exigés, le Maroc toujours exclu",
-          "url": "https://telquel.ma/instant-t/2026/12/15/made-in-europe-ce-que-le-vote-des-eurodeputes-change-pour-lautomobile-marocaine_2022950/",
-          "lang": "fr",
-          "published_at": "2026-12-15T13:19:32+00:00",
-          "is_lead": false
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-022",
+      "id": "mo-20261216-020",
       "headline_en": "Tax revenues: Morocco collects 35.7 billion dirhams extra in eleven months",
       "summary_en": "Moroccan tax revenues rose by 35.7 billion dirhams in the first 11 months of 2026.",
       "topic": "economy, business and finance",
@@ -709,11 +640,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-14T18:17:38+00:00",
-      "salience": 0.7467,
+      "salience": 0.7336,
       "components": {
         "attention_mass": 0.6092,
         "alignment_entropy": 0.9464,
-        "recency": 0.5151,
+        "recency": 0.4496,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -768,8 +699,124 @@
       "posts": []
     },
     {
+      "id": "mo-20261216-009",
+      "headline_en": "Morocco remains excluded from the European automotive 'Made in Europe' program",
+      "summary_en": "The EU excluded Morocco from automotive subsidies for locally assembled cars, requiring 75% European components.",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T13:19:32+00:00",
+      "salience": 0.7309,
+      "components": {
+        "attention_mass": 0.4608,
+        "alignment_entropy": 0.9183,
+        "recency": 0.7327,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent",
+        "palace_close"
+      ],
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/01/automobile.jpg",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "Made in Europe: le Maroc et la Turquie toujours exclus du dispositif automobile européen, la bataille se poursuit",
+          "url": "https://fr.le360.ma/economie/made-in-europe-le-maroc-et-la-turquie-toujours-exclus-du-dispositif-automobile-europeen-la-bataille_OIHNGSHZRRGVDDD6UQ4IGBUEUM/",
+          "lang": "fr",
+          "published_at": "2026-12-15T22:02:09+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "Hespress FR",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "« Made in Europe » : l'automobile marocaine tenue à distance",
+          "url": "https://fr.hespress.com/500510-made-in-europe-lautomobile-marocaine-tenue-a-distance.html",
+          "lang": "fr",
+          "published_at": "2026-12-15T16:20:49+00:00",
+          "is_lead": true
+        },
+        {
+          "source_name": "TelQuel",
+          "newsroom": "telquel",
+          "alignment": "independent",
+          "title": "« Made in Europe » : 75 % de composants européens exigés, le Maroc toujours exclu",
+          "url": "https://telquel.ma/instant-t/2026/12/15/made-in-europe-ce-que-le-vote-des-eurodeputes-change-pour-lautomobile-marocaine_2022950/",
+          "lang": "fr",
+          "published_at": "2026-12-15T13:19:32+00:00",
+          "is_lead": false
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-008",
+      "headline_en": "Ministry of Education bans filming students without permission",
+      "summary_en": "The Ministry of Education banned unauthorized video and photo sharing of students on social media.",
+      "topic": "education",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T13:05:31+00:00",
+      "salience": 0.7225,
+      "components": {
+        "attention_mass": 0.4608,
+        "alignment_entropy": 0.9183,
+        "recency": 0.691,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent",
+        "palace_close"
+      ],
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/12/eleves_ecole.jpg",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "Écoles: le ministère de l’Éducation nationale interdit de filmer les élèves sans autorisation",
+          "url": "https://fr.le360.ma/societe/ecoles-le-ministere-de-leducation-nationale-encadre-strictement-la-prise-dimages-des-eleves_27LX5T5QHBFPDLFHEOTNTCPAQI/",
+          "lang": "fr",
+          "published_at": "2026-12-15T20:37:47+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "TelQuel",
+          "newsroom": "telquel",
+          "alignment": "independent",
+          "title": "Vidéos d’élèves sur les réseaux sociaux : l’Éducation nationale serre la vis",
+          "url": "https://telquel.ma/instant-t/2026/12/15/videos-deleves-sur-les-reseaux-sociaux-leducation-nationale-serre-la-vis_2023052/",
+          "lang": "fr",
+          "published_at": "2026-12-15T17:30:40+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "Hespress FR",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "Images et vidéos à l'école, Benabdallah veut mettre fin aux abus",
+          "url": "https://fr.hespress.com/500473-images-et-videos-dans-les-salles-de-classe-benabdallah-veut-mettre-fin-aux-abus.html",
+          "lang": "fr",
+          "published_at": "2026-12-15T13:05:31+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
       "id": "mo-20261216-003",
-      "headline_en": "Mustapha Lakhsem receives three-month suspended sentence, acquitted of public funds misuse",
+      "headline_en": "Mustapha Lakhsem sentenced to three months in prison with probation for document forgery, but acquitted of embezzling public funds",
       "summary_en": "Former mayor and MP Mustapha Lakhsem received a suspended 3-month sentence for administrative fraud.",
       "topic": "crime, law and justice",
       "beat_relevance": "central",
@@ -778,11 +825,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T14:12:21+00:00",
-      "salience": 0.7346,
+      "salience": 0.7155,
       "components": {
         "attention_mass": 0.4608,
         "alignment_entropy": 1.0,
-        "recency": 0.7513,
+        "recency": 0.6558,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -847,79 +894,21 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-009",
-      "headline_en": "Ministry of Education bans filming students without authorization",
-      "summary_en": "The Ministry of Education banned unauthorized video and photo sharing of students on social media.",
-      "topic": "education",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T13:05:31+00:00",
-      "salience": 0.7427,
-      "components": {
-        "attention_mass": 0.4608,
-        "alignment_entropy": 0.9183,
-        "recency": 0.7917,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent",
-        "palace_close"
-      ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/12/eleves_ecole.jpg",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Écoles: le ministère de l’Éducation nationale interdit de filmer les élèves sans autorisation",
-          "url": "https://fr.le360.ma/societe/ecoles-le-ministere-de-leducation-nationale-encadre-strictement-la-prise-dimages-des-eleves_27LX5T5QHBFPDLFHEOTNTCPAQI/",
-          "lang": "fr",
-          "published_at": "2026-12-15T20:37:47+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
-          "alignment": "independent",
-          "title": "Vidéos d’élèves sur les réseaux sociaux : l’Éducation nationale serre la vis",
-          "url": "https://telquel.ma/instant-t/2026/12/15/videos-deleves-sur-les-reseaux-sociaux-leducation-nationale-serre-la-vis_2023052/",
-          "lang": "fr",
-          "published_at": "2026-12-15T17:30:40+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Hespress FR",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "Images et vidéos à l'école, Benabdallah veut mettre fin aux abus",
-          "url": "https://fr.hespress.com/500473-images-et-videos-dans-les-salles-de-classe-benabdallah-veut-mettre-fin-aux-abus.html",
-          "lang": "fr",
-          "published_at": "2026-12-15T13:05:31+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-004",
-      "headline_en": "MINURSO withdraws final 40 military observers from Western Sahara posts",
-      "summary_en": "UN observers withdrew from all posts west of the Sahara's sand wall, completing MINURSO’s exit.",
+      "id": "mo-20261216-007",
+      "headline_en": "MINURSO withdraws its last 40 military observers from four posts in Western Sahara",
+      "summary_en": "",
       "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 2,
-      "first_published": "2026-12-14T16:39:18+00:00",
-      "salience": 0.726,
+      "first_published": "2026-12-14T17:37:45+00:00",
+      "salience": 0.708,
       "components": {
         "attention_mass": 0.4608,
         "alignment_entropy": 1.0,
-        "recency": 0.7084,
+        "recency": 0.6183,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -969,91 +958,13 @@
           "lang": "fr",
           "published_at": "2026-12-14T17:37:45+00:00",
           "is_lead": false
-        },
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "L’œil de Gueddar. Sahara: fin de partie pour Alger",
-          "url": "https://fr.le360.ma/medias/loeil-de-gueddar-sahara-fin-de-partie-pour-alger_IMXYS6LW6RGOXEJF32AR2J3K7Q/",
-          "lang": "fr",
-          "published_at": "2026-12-14T16:39:18+00:00",
-          "is_lead": false
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20261216-021",
-      "headline_en": "Purchasing power: Fouzi Lekjaa outlines the government's social and tax measures",
-      "summary_en": "Finance Minister Lekjaa outlined measures to boost purchasing power, including subsidies and aid increases.",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-14T17:05:32+00:00",
-      "salience": 0.741,
-      "components": {
-        "attention_mass": 0.4608,
-        "alignment_entropy": 0.9183,
-        "recency": 0.7835,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent",
-        "palace_close"
-      ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/12/Lekjaa4.jpg",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Pouvoir d’achat: Lekjaa dévoile les mesures sociales et fiscales du gouvernement",
-          "url": "https://fr.le360.ma/politique/pouvoir-dachat-lekjaa-devoile-les-mesures-sociales-et-fiscales-du-gouvernement_SQDNS2CPDZAYTOTXMBGIBSR5DQ/",
-          "lang": "fr",
-          "published_at": "2026-12-15T20:22:53+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Hespress FR",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "Pouvoir d’achat : Lekjaa détaille les mesures sociales et fiscales du gouvernement",
-          "url": "https://fr.hespress.com/500411-pouvoir-dachat-lekjaa-detaille-les-mesures-sociales-et-fiscales-du-gouvernement.html",
-          "lang": "fr",
-          "published_at": "2026-12-14T22:22:13+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Pouvoir d’achat: Fouzi Lekjaa défend les mesures sociales et annonce l’ouverture du marché de gros de Rabat",
-          "url": "https://fr.le360.ma/politique/pouvoir-dachat-fouzi-lekjaa-defend-les-mesures-sociales-et-annonce-louverture-du-marche-de-gros-de_J3S52QFNKBEATJ76LHHIUUFSNA/",
-          "lang": "fr",
-          "published_at": "2026-12-14T21:10:00+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
-          "alignment": "independent",
-          "title": "Retraites, électricité, aide sociale directe… Fouzi Lekjaa liste les mesures de soutien au pouvoir d’achat",
-          "url": "https://telquel.ma/instant-t/2026/12/14/retraites-electricite-aide-sociale-directe-fouzi-lekjaa-liste-les-mesures-de-soutien-au-pouvoir-dachat_2022760/",
-          "lang": "fr",
-          "published_at": "2026-12-14T17:05:32+00:00",
-          "is_lead": false
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-002",
-      "headline_en": "Government prioritizes Eid Al-Adha livestock readiness and delays import decisions",
+      "id": "mo-20261216-001",
+      "headline_en": "Government prioritizes Eid al-Adha livestock preparation as import plans are delayed",
       "summary_en": "Morocco faces a 3 million sheep shortfall for Aïd Al-Adha, with limited room for imports.",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
@@ -1062,11 +973,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-14T20:25:57+00:00",
-      "salience": 0.7293,
+      "salience": 0.7109,
       "components": {
         "attention_mass": 0.4608,
         "alignment_entropy": 0.9183,
-        "recency": 0.7249,
+        "recency": 0.6327,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1120,65 +1031,8 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-023",
-      "headline_en": "The 2027 Finance Law published in the Official Gazette",
-      "summary_en": "The 2027 Finance Act was officially published, introducing new fiscal measures.",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T09:35:47+00:00",
-      "salience": 0.7049,
-      "components": {
-        "attention_mass": 0.4608,
-        "alignment_entropy": -0.0,
-        "recency": 0.6027,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/11/PLF-2027.jpg",
-      "articles": [
-        {
-          "source_name": "L'Économiste",
-          "newsroom": "leconomiste",
-          "alignment": "independent",
-          "title": "La loi de finances au BO",
-          "url": "https://www.leconomiste.com/flash-infos/la-loi-de-finances-au-bo/",
-          "lang": "fr",
-          "published_at": "2026-12-15T14:05:00+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Hespress FR",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "La loi de finances 2027 publiée au Bulletin officiel",
-          "url": "https://fr.hespress.com/500496-la-loi-de-finances-2027-publiee-au-bulletin-officiel.html",
-          "lang": "fr",
-          "published_at": "2026-12-15T11:37:55+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
-          "alignment": "independent",
-          "title": "La loi de Finances 2027 publiée au Bulletin officiel",
-          "url": "https://telquel.ma/instant-t/2026/12/15/la-loi-de-finances-2027-publiee-au-bulletin-officiel_2022883/",
-          "lang": "fr",
-          "published_at": "2026-12-15T09:35:47+00:00",
-          "is_lead": false
-        }
-      ],
-      "posts": []
-    },
-    {
       "id": "mo-20261216-011",
-      "headline_en": "International experts assess Morocco's anti-money laundering and counter-terrorism efforts",
+      "headline_en": "International experts arrive in Rabat to assess Morocco's anti-money laundering and anti-terrorism financing efforts",
       "summary_en": "International team to assess Morocco's anti-money laundering and counter-terrorism financing efforts in 2027.",
       "topic": "crime, law and justice",
       "beat_relevance": "central",
@@ -1187,11 +1041,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-15T02:00:13+00:00",
-      "salience": 0.656,
+      "salience": 0.6371,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.7408,
+        "recency": 0.6466,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1224,7 +1078,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-026",
+      "id": "mo-20261216-024",
       "headline_en": "Foreign trade: Morocco aims for 2,000 economic operators accredited by 2028",
       "summary_en": "Morocco expands 'Authorized Economic Operator' program, aiming for 2,000 participants by 2028 to boost trade efficiency.",
       "topic": "economy, business and finance",
@@ -1234,11 +1088,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T16:33:00+00:00",
-      "salience": 0.6527,
+      "salience": 0.6343,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.7246,
+        "recency": 0.6324,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1272,7 +1126,7 @@
     },
     {
       "id": "mo-20261216-010",
-      "headline_en": "Consultants urge government action against foreign product overflows in Morocco",
+      "headline_en": "Consultants urge the government to act against the flood of foreign goods into Morocco",
       "summary_en": "Advisers urge government action against foreign product flooding, citing rising trade deficit and flawed free trade agreements.",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
@@ -1281,11 +1135,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T17:43:43+00:00",
-      "salience": 0.6605,
+      "salience": 0.6411,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.7632,
+        "recency": 0.6661,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1319,8 +1173,113 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-007",
-      "headline_en": "Bank Al-Maghrib forecasts 0.7% inflation for 2026 and 4.3% economic growth",
+      "id": "mo-20261216-021",
+      "headline_en": "Purchasing power: Lekjaa details the government's social and tax measures",
+      "summary_en": "Finance Minister Lekjaa outlines measures to boost purchasing power, including tax cuts and subsidies for water and electricity.",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-12-14T21:10:00+00:00",
+      "salience": 0.6446,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": 1.0,
+        "recency": 0.6839,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent",
+        "palace_close"
+      ],
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/12/Lekjaa4.jpg",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "Pouvoir d’achat: Lekjaa dévoile les mesures sociales et fiscales du gouvernement",
+          "url": "https://fr.le360.ma/politique/pouvoir-dachat-lekjaa-devoile-les-mesures-sociales-et-fiscales-du-gouvernement_SQDNS2CPDZAYTOTXMBGIBSR5DQ/",
+          "lang": "fr",
+          "published_at": "2026-12-15T20:22:53+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "Hespress FR",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "Pouvoir d’achat : Lekjaa détaille les mesures sociales et fiscales du gouvernement",
+          "url": "https://fr.hespress.com/500411-pouvoir-dachat-lekjaa-detaille-les-mesures-sociales-et-fiscales-du-gouvernement.html",
+          "lang": "fr",
+          "published_at": "2026-12-14T22:22:13+00:00",
+          "is_lead": true
+        },
+        {
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "Pouvoir d’achat: Fouzi Lekjaa défend les mesures sociales et annonce l’ouverture du marché de gros de Rabat",
+          "url": "https://fr.le360.ma/politique/pouvoir-dachat-fouzi-lekjaa-defend-les-mesures-sociales-et-annonce-louverture-du-marche-de-gros-de_J3S52QFNKBEATJ76LHHIUUFSNA/",
+          "lang": "fr",
+          "published_at": "2026-12-14T21:10:00+00:00",
+          "is_lead": false
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-026",
+      "headline_en": "The 2027 Finance Law published in the Official Gazette",
+      "summary_en": "The 2027 Finance Law is published in the Official Gazette, completing the first budget cycle under the El Mansouri government.",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T09:35:47+00:00",
+      "salience": 0.613,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": -0.0,
+        "recency": 0.526,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "L'Économiste",
+          "newsroom": "leconomiste",
+          "alignment": "independent",
+          "title": "La loi de finances au BO",
+          "url": "https://www.leconomiste.com/flash-infos/la-loi-de-finances-au-bo/",
+          "lang": "fr",
+          "published_at": "2026-12-15T14:05:00+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "TelQuel",
+          "newsroom": "telquel",
+          "alignment": "independent",
+          "title": "La loi de Finances 2027 publiée au Bulletin officiel",
+          "url": "https://telquel.ma/instant-t/2026/12/15/la-loi-de-finances-2027-publiee-au-bulletin-officiel_2022883/",
+          "lang": "fr",
+          "published_at": "2026-12-15T09:35:47+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-005",
+      "headline_en": "Bank Al-Maghrib forecasts 4.3% economic growth in 2026 and inflation of 0.7%",
       "summary_en": "Bank Al-Maghrib forecasts 4.3% economic growth in 2026, down from 4.9% in 2025, with inflation at 0.7%.",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
@@ -1329,11 +1288,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T14:16:00+00:00",
-      "salience": 0.6449,
+      "salience": 0.6275,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.6853,
+        "recency": 0.5981,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1397,55 +1356,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-017",
-      "headline_en": "Cabinet approves defense industry law establishing DIFAA and amending Law 10-20",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-14T20:20:00+00:00",
-      "salience": 0.6161,
-      "components": {
-        "attention_mass": 0.2696,
-        "alignment_entropy": 1.0,
-        "recency": 0.5414,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent",
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/5E5V53J3Y5F6JOYTPJM3I2KV7A.jpg?auth=576e7e525d247c138ccb997afb614c20897e2a6e25b57d991a39ac384c4cda07&smart=true&width=5876&height=3861",
-      "articles": [
-        {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
-          "alignment": "independent",
-          "title": "Industrie de défense : le Conseil des ministres approuve les projets de loi créant l'agence DIFAA et révisant la loi 10-20",
-          "url": "https://telquel.ma/instant-t/2026/12/15/industrie-de-defense-le-conseil-des-ministres-approuve-les-projets-de-loi-creant-lagence-difaa-et-revisant-la-loi-10-20_2022908/",
-          "lang": "fr",
-          "published_at": "2026-12-15T11:30:42+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Défense. De la stratégie aux zones industrielles, ce que DIFAA aura entre les mains",
-          "url": "https://fr.le360.ma/politique/defense-de-la-strategie-aux-zones-industrielles-ce-que-difaa-aura-entre-les-mains_CC2XF3VO65F7PM2NYQJM63QKGE/",
-          "lang": "fr",
-          "published_at": "2026-12-14T20:20:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-032",
+      "id": "mo-20261216-031",
       "headline_en": "Parliamentary call to end \"fragile employment\"",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -1455,11 +1366,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T19:42:00+00:00",
-      "salience": 0.5523,
+      "salience": 0.5329,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7616,
+        "recency": 0.6647,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1482,44 +1393,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-037",
-      "headline_en": "Minister of Economy and Finance warns of depletion of Morocco's foreign currency reserves",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T21:00:48+00:00",
-      "salience": 0.5609,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.8044,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/Lekjaa-PLF-CGEM.8.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "وزير الاقتصاد والمالية يحذر من استنزاف احتياطيات العملة الصعبة بالمغرب",
-          "url": "https://www.hespress.com/%d9%88%d8%b2%d9%8a%d8%b1-%d8%a7%d9%84%d8%a7%d9%82%d8%aa%d8%b5%d8%a7%d8%af-%d9%88%d8%a7%d9%84%d9%85%d8%a7%d9%84%d9%8a%d8%a9-%d9%8a%d8%ad%d8%b0%d8%b1-%d9%85%d9%86-%d8%a7%d8%b3%d8%aa%d9%86%d8%b2%d8%a7-1856414.html",
-          "lang": "ar",
-          "published_at": "2026-12-15T21:00:48+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-126",
+      "id": "mo-20261216-114",
       "headline_en": "Automotive file – Vignette: Fiscal amnesty for overdue payments",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -1529,11 +1403,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T22:46:54+00:00",
-      "salience": 0.5732,
+      "salience": 0.5512,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.866,
+        "recency": 0.7558,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1556,8 +1430,8 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-040",
-      "headline_en": "Lakjaa promises the business community to review tax irregularities and encourage profit investment",
+      "id": "mo-20261216-038",
+      "headline_en": "Minister of Economy and Finance warns of depletion of Morocco's foreign currency reserves",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
@@ -1565,36 +1439,73 @@
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-12-15T19:45:21+00:00",
-      "salience": 0.5527,
+      "first_published": "2026-12-15T21:00:48+00:00",
+      "salience": 0.5404,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7634,
+        "recency": 0.7021,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/Lekjaa-PLF-CGEM.1.jpg",
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/Lekjaa-PLF-CGEM.8.jpg",
       "articles": [
         {
           "source_name": "Hespress",
           "newsroom": "hespress",
           "alignment": "independent",
-          "title": "لقجع يعد المقاولات بمراجعة الاختلالات الجبائية وتشجيع استثمار الأرباح",
-          "url": "https://www.hespress.com/%d9%84%d9%82%d8%ac%d8%b9-%d9%8a%d8%b9%d8%af-%d8%a7%d9%84%d9%85%d9%82%d8%a7%d9%88%d9%84%d8%a7%d8%aa-%d8%a8%d9%85%d8%b1%d8%a7%d8%ac%d8%b9%d8%a9-%d8%a7%d9%84%d8%a7%d8%ae%d8%aa%d9%84%d8%a7%d9%84%d8%a7-1856397.html",
+          "title": "وزير الاقتصاد والمالية يحذر من استنزاف احتياطيات العملة الصعبة بالمغرب",
+          "url": "https://www.hespress.com/%d9%88%d8%b2%d9%8a%d8%b1-%d8%a7%d9%84%d8%a7%d9%82%d8%aa%d8%b5%d8%a7%d8%af-%d9%88%d8%a7%d9%84%d9%85%d8%a7%d9%84%d9%8a%d8%a9-%d9%8a%d8%ad%d8%b0%d8%b1-%d9%85%d9%86-%d8%a7%d8%b3%d8%aa%d9%86%d8%b2%d8%a7-1856414.html",
           "lang": "ar",
-          "published_at": "2026-12-15T19:45:21+00:00",
+          "published_at": "2026-12-15T21:00:48+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20261216-020",
-      "headline_en": "Label Vie Group makes direct listing on Casablanca Stock Exchange",
+      "id": "mo-20261216-109",
+      "headline_en": "Defense and security: New strategic direction",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T19:46:53+00:00",
+      "salience": 0.5334,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.667,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "L'Économiste",
+          "newsroom": "leconomiste",
+          "alignment": "independent",
+          "title": "Défense et sécurité: Nouveau cap stratégique",
+          "url": "https://www.leconomiste.com/defense-et-securite-nouveau-cap-strategique/",
+          "lang": "fr",
+          "published_at": "2026-12-15T19:46:53+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-019",
+      "headline_en": "LabelVie Groupe enters the Casablanca Stock Exchange via direct listing",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
@@ -1603,11 +1514,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T17:12:19+00:00",
-      "salience": 0.55,
+      "salience": 0.531,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7502,
+        "recency": 0.6548,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1640,44 +1551,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-120",
-      "headline_en": "IS, imports, public procurement: The CGEM discusses with Lekjaâ",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T20:54:00+00:00",
-      "salience": 0.5601,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.8007,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "L'Économiste",
-          "newsroom": "leconomiste",
-          "alignment": "independent",
-          "title": "IS, importations, commande publique : La CGEM discute avec Lekjaâ",
-          "url": "https://www.leconomiste.com/flash-infos/is-importations-commande-publique-la-cgem-discute-avec-lekjaa/",
-          "lang": "fr",
-          "published_at": "2026-12-15T20:54:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-127",
+      "id": "mo-20261216-115",
       "headline_en": "Local elections: Legal framework revised",
       "summary_en": "",
       "topic": "politics",
@@ -1687,11 +1561,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T19:46:53+00:00",
-      "salience": 0.5528,
+      "salience": 0.5334,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7642,
+        "recency": 0.667,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1714,141 +1588,8 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-019",
-      "headline_en": "Public prosecutor calls for more alternative sentences, citing insufficient results",
-      "summary_en": "",
-      "topic": "crime, law and justice",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-14T15:16:26+00:00",
-      "salience": 0.5569,
-      "components": {
-        "attention_mass": 0.2696,
-        "alignment_entropy": 1.0,
-        "recency": 0.2455,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent",
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/3OPG6PQNNNGKLNWSRFJLJK7LC4.jpg?auth=1fc31f44157dbc02da973b2a69ec524a7862b49947d98c1b4ad5bb273bc858c9&smart=true&width=570&height=320",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Justice: le Ministère public appelle à prononcer davantage de peines alternatives",
-          "url": "https://fr.le360.ma/societe/justice-le-ministere-public-appelle-a-prononcer-davantage-de-peines-alternatives_TR44TCNJ25ESZFP7GNBC3KTU2Q/",
-          "lang": "fr",
-          "published_at": "2026-12-14T16:31:32+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
-          "alignment": "independent",
-          "title": "Peines alternatives : “Le bilan demeure en deçà des attentes”, selon le ministère public",
-          "url": "https://telquel.ma/2026/12/14/peines-alternatives-le-bilan-demeure-en-deca-des-attentes-selon-le-ministere-public_2022713",
-          "lang": "fr",
-          "published_at": "2026-12-14T15:16:26+00:00",
-          "is_lead": false
-        }
-      ],
-      "posts": []
-    },
-    {
       "id": "mo-20261216-013",
-      "headline_en": "Cabinet meeting chaired by King Mohammed VI discusses electoral reforms, defense industry, and high-level appointments",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-14T19:19:37+00:00",
-      "salience": 0.5907,
-      "components": {
-        "attention_mass": 0.2696,
-        "alignment_entropy": 1.0,
-        "recency": 0.4144,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "palace_close",
-        "state"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/MEK5JRJSMNFJXJATCBT6PRWYHA.jpeg?auth=f7f20dd8ff4f98746f511d1c12b77ae57e8ad4c7210399c78d6a5de830030408&smart=true&width=1280&height=853",
-      "articles": [
-        {
-          "source_name": "SNRT News",
-          "newsroom": "snrt",
-          "alignment": "state",
-          "title": "صاحب الجلالة الملك محمد السادس يترأس مجلسا وزاريا",
-          "url": "https://snrtnews.com/ar/article/164149",
-          "lang": "ar",
-          "published_at": "2026-12-15T05:05:42+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Réformes électorales, industrie de défense, nouvelles nominations à de hautes fonctions au menu du Conseil des ministres présidé par le Roi",
-          "url": "https://fr.le360.ma/politique/reformes-electorales-industrie-de-defense-nouvelles-nominations-a-de-hautes-fonctions-au-menu-du_JS4H7SOA5VE3JLCJ5TXK5I7J3I/",
-          "lang": "fr",
-          "published_at": "2026-12-14T19:19:37+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-045",
-      "headline_en": "Royal appointments accelerate regions' transition to territorial health groups",
-      "summary_en": "",
-      "topic": "health",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T17:30:44+00:00",
-      "salience": 0.539,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.6952,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/Youns-Bjijou-hopital.jpeg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "التعيينات الملكية تسرّع انتقال الجهات إلى نظام المجموعات الصحية الترابية",
-          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%aa%d8%b9%d9%8a%d9%8a%d9%86%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d9%84%d9%83%d9%8a%d8%a9-%d8%aa%d8%b3%d8%b1%d8%b9-%d8%a7%d9%86%d8%aa%d9%82%d8%a7%d9%84-%d8%a7%d9%84%d8%ac%d9%87%d8%a7%d8%aa-1856179.html",
-          "lang": "ar",
-          "published_at": "2026-12-15T17:30:44+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-064",
-      "headline_en": "Employment, energy, and external trade: BAM reports 173,000 job losses and rising energy costs",
+      "headline_en": "Lekjaa promises to address fiscal issues and encourage reinvestment of profits for businesses",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
@@ -1856,36 +1597,36 @@
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-12-15T21:31:19+00:00",
-      "salience": 0.5643,
+      "first_published": "2026-12-16T00:19:34+00:00",
+      "salience": 0.5612,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8217,
+        "recency": 0.806,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/02/INDUSTRIE.jpg",
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/12/Lekjaa-PLF-CGEM.4.jpg",
       "articles": [
         {
           "source_name": "Hespress FR",
           "newsroom": "hespress",
           "alignment": "independent",
-          "title": "Emploi, énergie et échanges extérieurs : BAM relève la perte de 173.000 postes et la hausse de la facture énergétique",
-          "url": "https://fr.hespress.com/500565-emploi-energie-et-echanges-exterieurs-bam-releve-la-perte-de-173-000-postes-et-la-hausse-de-la-facture-energetique.html",
+          "title": "Lekjaa promet aux entreprises de corriger les dysfonctionnements fiscaux et d’encourager le réinvestissement des bénéfices",
+          "url": "https://fr.hespress.com/500595-lekjaa-promet-aux-entreprises-de-corriger-les-dysfonctionnements-fiscaux-et-dencourager-le-reinvestissement-des-benefices.html",
           "lang": "fr",
-          "published_at": "2026-12-15T21:31:19+00:00",
+          "published_at": "2026-12-16T00:19:34+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20261216-035",
-      "headline_en": "Governor of Bank Al-Maghrib warns of European restrictions threatening Moroccan car exports",
+      "id": "mo-20261216-108",
+      "headline_en": "IS, imports, public procurement: The CGEM discusses with Lekjaâ",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
@@ -1893,133 +1634,12 @@
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-12-15T23:00:41+00:00",
-      "salience": 0.5749,
+      "first_published": "2026-12-15T20:54:00+00:00",
+      "salience": 0.5398,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8743,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/jouahri-CP.jpeg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "والي بنك المغرب ينبّه إلى تهديد قيود أوروبية لصادرات السيارات المغربية",
-          "url": "https://www.hespress.com/%d9%88%d8%a7%d9%84%d9%8a-%d8%a8%d9%86%d9%83-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d9%8a%d9%86%d8%a8%d9%91%d9%87-%d8%a5%d9%84%d9%89-%d8%aa%d9%87%d8%af%d9%8a%d8%af-%d9%82%d9%8a%d9%88%d8%af-%d8%a3%d9%88-1856442.html",
-          "lang": "ar",
-          "published_at": "2026-12-15T23:00:41+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-014",
-      "headline_en": "Morocco's commitments, including on Western Sahara, highlighted in Spain's political transition",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-14T16:19:30+00:00",
-      "salience": 0.5616,
-      "components": {
-        "attention_mass": 0.2696,
-        "alignment_entropy": -0.0,
-        "recency": 0.2687,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/12/feijoo_sanchez.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress FR",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "Les engagements envers le Maroc, notamment sur le Sahara, au coeur de la transition politique en Espagne",
-          "url": "https://fr.hespress.com/500380-les-engagements-envers-le-maroc-notamment-sur-le-sahara-au-coeur-de-la-transition-politique-en-espagne.html",
-          "lang": "fr",
-          "published_at": "2026-12-14T18:41:36+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
-          "alignment": "independent",
-          "title": "Espagne : le Maroc parmi les dossiers prioritaires de la passation de pouvoir entre Sánchez et Feijóo",
-          "url": "https://telquel.ma/instant-t/2026/12/14/espagne-le-maroc-parmi-les-dossiers-prioritaires-de-la-passation-de-pouvoir-entre-sanchez-et-feijoo_2022730/",
-          "lang": "fr",
-          "published_at": "2026-12-14T16:19:30+00:00",
-          "is_lead": false
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-094",
-      "headline_en": "Distribution and franchising: the Competition Council clarifies the rules of the game",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T18:39:56+00:00",
-      "salience": 0.5459,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.7295,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/GZ6TLJVPVBAWJP2EI3HYJBQRLI.jpg?auth=a8bdd0a0dce9474fce0e76616361fcb4c3bedfb148208b1a9cc44e4e8dd3876a&smart=true&width=1920&height=913",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Distribution et franchise: le Conseil de la concurrence précise les règles du jeu",
-          "url": "https://fr.le360.ma/economie/distribution-et-franchise-le-conseil-de-la-concurrence-precise-les-regles-du-jeu_JJPZDMKBQVCNBIIWEVD5SZXNEA/",
-          "lang": "fr",
-          "published_at": "2026-12-15T18:39:56+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-123",
-      "headline_en": "Pensions: Three projects adopted unanimously",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T19:38:27+00:00",
-      "salience": 0.5519,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.7597,
+        "recency": 0.6988,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2032,17 +1652,17 @@
           "source_name": "L'Économiste",
           "newsroom": "leconomiste",
           "alignment": "independent",
-          "title": "Retraites: Trois projets adoptés à l’unanimité",
-          "url": "https://www.leconomiste.com/retraites-trois-projets-adoptes-a-l-unanimite/",
+          "title": "IS, importations, commande publique : La CGEM discute avec Lekjaâ",
+          "url": "https://www.leconomiste.com/flash-infos/is-importations-commande-publique-la-cgem-discute-avec-lekjaa/",
           "lang": "fr",
-          "published_at": "2026-12-15T19:38:27+00:00",
+          "published_at": "2026-12-15T20:54:00+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20261216-059",
+      "id": "mo-20261216-056",
       "headline_en": "Bjijou gathers health system actors around reform priorities",
       "summary_en": "",
       "topic": "health",
@@ -2052,11 +1672,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T23:58:44+00:00",
-      "salience": 0.582,
+      "salience": 0.5589,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9102,
+        "recency": 0.7944,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2079,340 +1699,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-121",
-      "headline_en": "Defense and security: New strategic direction",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T19:46:53+00:00",
-      "salience": 0.5528,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.7642,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "L'Économiste",
-          "newsroom": "leconomiste",
-          "alignment": "independent",
-          "title": "Défense et sécurité: Nouveau cap stratégique",
-          "url": "https://www.leconomiste.com/defense-et-securite-nouveau-cap-strategique/",
-          "lang": "fr",
-          "published_at": "2026-12-15T19:46:53+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-041",
-      "headline_en": "Fitch downgrades BMCI bank rating",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T17:14:31+00:00",
-      "salience": 0.5375,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.6875,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/04/BMCI-1.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "\"فيتش\" تخفض تصنيف بنك \"BMCI\"",
-          "url": "https://www.hespress.com/%d9%81%d9%8a%d8%aa%d8%b4-%d8%aa%d8%ae%d9%81%d8%b6-%d8%aa%d8%b5%d9%86%d9%8a%d9%81-%d8%a8%d9%86%d9%83-bmci-1856224.html",
-          "lang": "ar",
-          "published_at": "2026-12-15T17:14:31+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-072",
-      "headline_en": "Inflation targeting delayed, growth slowing, European protectionism… Jouahri’s diagnosis",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T22:36:44+00:00",
-      "salience": 0.572,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.8599,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
-          "alignment": "independent",
-          "title": "Ciblage de l’inflation reporté, croissance ralentie, protectionnisme européen… le diagnostic de Jouahri",
-          "url": "https://telquel.ma/2026/12/15/ciblage-de-linflation-reporte-croissance-au-ralenti-protectionnisme-europeen-le-diagnostic-de-jouahri_2023100",
-          "lang": "fr",
-          "published_at": "2026-12-15T22:36:44+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-090",
-      "headline_en": "Alcohol tax: the RNI questions the government’s priorities",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T21:13:30+00:00",
-      "salience": 0.5623,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.8116,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/DW4NC7AAAJG6HE74YYL7B6KOBA.jfif?auth=963ea83d4efc0d9fc8c87dcfbfd1e4983963cb871bb56db1cfcf8f36fca9297b&smart=true&width=1280&height=960",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Taxe sur l’alcool: le RNI s’interroge sur les priorités du gouvernement",
-          "url": "https://fr.le360.ma/societe/taxe-sur-lalcool-le-rni-sinterroge-sur-les-priorites-du-gouvernement_UVP6QF63EVHTHC66V6A757EKLE/",
-          "lang": "fr",
-          "published_at": "2026-12-15T21:13:30+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-093",
-      "headline_en": "Before the business leaders, Lekjaa warns of foreign exchange reserves fueled by 'ephemeral phenomena'",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T19:13:21+00:00",
-      "salience": 0.5493,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.7466,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/RPSFD4XKYNHYRHY7KJO7MQNROM.jpeg?auth=7d20df94f1eb8fd7b307d8a4a2dc05e3f5bfbb66a0d42293197c52d2f9a31645&smart=true&width=1280&height=852",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Devant le patronat, Lekjaa alerte sur des réserves de change alimentées par des «phénomènes éphémères»",
-          "url": "https://fr.le360.ma/economie/devant-le-patronat-lekjaa-alerte-sur-des-reserves-de-change-alimentees-par-des-phenomenes-ephemeres_CNOWJAU6LFC6TIKGMEG7K5WC4M/",
-          "lang": "fr",
-          "published_at": "2026-12-15T19:13:21+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-115",
-      "headline_en": "Closure of the investigation on rice imports",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T19:03:06+00:00",
-      "salience": 0.5483,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.7413,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "L'Économiste",
-          "newsroom": "leconomiste",
-          "alignment": "independent",
-          "title": "Clôture de l’enquête sur les importations de riz",
-          "url": "https://www.leconomiste.com/cloture-de-l-enquete-sur-les-importations-de-riz/",
-          "lang": "fr",
-          "published_at": "2026-12-15T19:03:06+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-012",
-      "headline_en": "Details of 2027 pension increases and expanded rights for widows and orphans",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T18:07:36+00:00",
-      "salience": 0.5427,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.7133,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/12/loi-de-finances-2.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress FR",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "Retraites : Lekjaa détaille les mesures en faveur des retraités, des veuves et des orphelins",
-          "url": "https://fr.hespress.com/500518-retraites-lekjaa-detaille-les-mesures-en-faveur-des-retraites-des-veuves-et-des-orphelins.html",
-          "lang": "fr",
-          "published_at": "2026-12-15T18:07:36+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-089",
-      "headline_en": "Morocco economic growth to slow to 3 percent in 2027",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T17:15:00+00:00",
-      "salience": 0.5375,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.6877,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "diaspora"
-      ],
-      "image_url": "https://static.yabiladi.com/files/articles/yabiladi.5cf12be56bdfdefe313e7b6c1027c91e20261215174320.webp",
-      "articles": [
-        {
-          "source_name": "Yabiladi",
-          "newsroom": "yabiladi",
-          "alignment": "diaspora",
-          "title": "Morocco economic growth to slow to 3 percent in 2027",
-          "url": "https://en.yabiladi.com/articles/details/210676/morocco-economic-growth-slow-percent.html",
-          "lang": "fr",
-          "published_at": "2026-12-15T17:15:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-092",
-      "headline_en": "«Darkoum hadi»: how, six years after the signing of the tripartite agreement, Morocco and Israel are full of good news",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T15:37:51+00:00",
-      "salience": 0.5286,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.6428,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/TCOO7VKY75DQVHOUEAGZQWIQGA.jpg?auth=59ee85cf212263ad9a903c546a749b05ab3502d67be4c86cdcfaed6009681305&smart=true&width=4673&height=3103",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "«Darkoum hadi»: comment, six ans après la signature de l’accord tripartite, le Maroc et Israël font le plein de bonnes nouvelles",
-          "url": "https://fr.le360.ma/politique/darkoum-hadi-comment-six-ans-apres-la-signature-de-laccord-tripartite-le-maroc-et-israel-font-le_75RPH2L3CNGE3BRXZV4RVQGZ7Q/",
-          "lang": "fr",
-          "published_at": "2026-12-15T15:37:51+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-029",
+      "id": "mo-20261216-028",
       "headline_en": "Live broadcast: Question and answer session in the House of Councillors",
       "summary_en": "",
       "topic": "politics",
@@ -2422,11 +1709,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T15:03:23+00:00",
-      "salience": 0.5255,
+      "salience": 0.5096,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6276,
+        "recency": 0.5478,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2449,7 +1736,155 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-069",
+      "id": "mo-20261216-061",
+      "headline_en": "Employment, energy, and external trade: BAM reports 173,000 job losses and rising energy costs",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T21:31:19+00:00",
+      "salience": 0.5434,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7171,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/02/INDUSTRIE.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress FR",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "Emploi, énergie et échanges extérieurs : BAM relève la perte de 173.000 postes et la hausse de la facture énergétique",
+          "url": "https://fr.hespress.com/500565-emploi-energie-et-echanges-exterieurs-bam-releve-la-perte-de-173-000-postes-et-la-hausse-de-la-facture-energetique.html",
+          "lang": "fr",
+          "published_at": "2026-12-15T21:31:19+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-040",
+      "headline_en": "Fitch downgrades BMCI bank rating",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T17:14:31+00:00",
+      "salience": 0.52,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.6,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/04/BMCI-1.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "\"فيتش\" تخفض تصنيف بنك \"BMCI\"",
+          "url": "https://www.hespress.com/%d9%81%d9%8a%d8%aa%d8%b4-%d8%aa%d8%ae%d9%81%d8%b6-%d8%aa%d8%b5%d9%86%d9%8a%d9%81-%d8%a8%d9%86%d9%83-bmci-1856224.html",
+          "lang": "ar",
+          "published_at": "2026-12-15T17:14:31+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-111",
+      "headline_en": "Pensions: Three projects adopted unanimously",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T19:38:27+00:00",
+      "salience": 0.5326,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.6631,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "L'Économiste",
+          "newsroom": "leconomiste",
+          "alignment": "independent",
+          "title": "Retraites: Trois projets adoptés à l’unanimité",
+          "url": "https://www.leconomiste.com/retraites-trois-projets-adoptes-a-l-unanimite/",
+          "lang": "fr",
+          "published_at": "2026-12-15T19:38:27+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-085",
+      "headline_en": "Distribution and franchising: the Competition Council clarifies the rules of the game",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T18:39:56+00:00",
+      "salience": 0.5273,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.6367,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/GZ6TLJVPVBAWJP2EI3HYJBQRLI.jpg?auth=a8bdd0a0dce9474fce0e76616361fcb4c3bedfb148208b1a9cc44e4e8dd3876a&smart=true&width=1920&height=913",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "Distribution et franchise: le Conseil de la concurrence précise les règles du jeu",
+          "url": "https://fr.le360.ma/economie/distribution-et-franchise-le-conseil-de-la-concurrence-precise-les-regles-du-jeu_JJPZDMKBQVCNBIIWEVD5SZXNEA/",
+          "lang": "fr",
+          "published_at": "2026-12-15T18:39:56+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-066",
       "headline_en": "Benmoussa wants to measure Moroccan well-being beyond GDP",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2459,11 +1894,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T14:40:53+00:00",
-      "salience": 0.5236,
+      "salience": 0.5079,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6179,
+        "recency": 0.5393,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2486,7 +1921,229 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-065",
+      "id": "mo-20261216-036",
+      "headline_en": "Governor of Bank Al-Maghrib warns of European restrictions threatening Moroccan car exports",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T23:00:41+00:00",
+      "salience": 0.5526,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7631,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/jouahri-CP.jpeg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "والي بنك المغرب ينبّه إلى تهديد قيود أوروبية لصادرات السيارات المغربية",
+          "url": "https://www.hespress.com/%d9%88%d8%a7%d9%84%d9%8a-%d8%a8%d9%86%d9%83-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d9%8a%d9%86%d8%a8%d9%91%d9%87-%d8%a5%d9%84%d9%89-%d8%aa%d9%87%d8%af%d9%8a%d8%af-%d9%82%d9%8a%d9%88%d8%af-%d8%a3%d9%88-1856442.html",
+          "lang": "ar",
+          "published_at": "2026-12-15T23:00:41+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-083",
+      "headline_en": "«Darkoum hadi»: how, six years after the signing of the tripartite agreement, Morocco and Israel are full of good news",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T15:37:51+00:00",
+      "salience": 0.5122,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.561,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/TCOO7VKY75DQVHOUEAGZQWIQGA.jpg?auth=59ee85cf212263ad9a903c546a749b05ab3502d67be4c86cdcfaed6009681305&smart=true&width=4673&height=3103",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "«Darkoum hadi»: comment, six ans après la signature de l’accord tripartite, le Maroc et Israël font le plein de bonnes nouvelles",
+          "url": "https://fr.le360.ma/politique/darkoum-hadi-comment-six-ans-apres-la-signature-de-laccord-tripartite-le-maroc-et-israel-font-le_75RPH2L3CNGE3BRXZV4RVQGZ7Q/",
+          "lang": "fr",
+          "published_at": "2026-12-15T15:37:51+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-084",
+      "headline_en": "Before the business leaders, Lekjaa warns of foreign exchange reserves fueled by 'ephemeral phenomena'",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T19:13:21+00:00",
+      "salience": 0.5303,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.6516,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/RPSFD4XKYNHYRHY7KJO7MQNROM.jpeg?auth=7d20df94f1eb8fd7b307d8a4a2dc05e3f5bfbb66a0d42293197c52d2f9a31645&smart=true&width=1280&height=852",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "Devant le patronat, Lekjaa alerte sur des réserves de change alimentées par des «phénomènes éphémères»",
+          "url": "https://fr.le360.ma/economie/devant-le-patronat-lekjaa-alerte-sur-des-reserves-de-change-alimentees-par-des-phenomenes-ephemeres_CNOWJAU6LFC6TIKGMEG7K5WC4M/",
+          "lang": "fr",
+          "published_at": "2026-12-15T19:13:21+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-069",
+      "headline_en": "Inflation targeting delayed, growth slowing, European protectionism… Jouahri’s diagnosis",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T22:36:44+00:00",
+      "salience": 0.5501,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7505,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "TelQuel",
+          "newsroom": "telquel",
+          "alignment": "independent",
+          "title": "Ciblage de l’inflation reporté, croissance ralentie, protectionnisme européen… le diagnostic de Jouahri",
+          "url": "https://telquel.ma/2026/12/15/ciblage-de-linflation-reporte-croissance-au-ralenti-protectionnisme-europeen-le-diagnostic-de-jouahri_2023100",
+          "lang": "fr",
+          "published_at": "2026-12-15T22:36:44+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-081",
+      "headline_en": "Alcohol tax: the RNI questions the government’s priorities",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T21:13:30+00:00",
+      "salience": 0.5417,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7083,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/DW4NC7AAAJG6HE74YYL7B6KOBA.jfif?auth=963ea83d4efc0d9fc8c87dcfbfd1e4983963cb871bb56db1cfcf8f36fca9297b&smart=true&width=1280&height=960",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "Taxe sur l’alcool: le RNI s’interroge sur les priorités du gouvernement",
+          "url": "https://fr.le360.ma/societe/taxe-sur-lalcool-le-rni-sinterroge-sur-les-priorites-du-gouvernement_UVP6QF63EVHTHC66V6A757EKLE/",
+          "lang": "fr",
+          "published_at": "2026-12-15T21:13:30+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-103",
+      "headline_en": "Closure of the investigation on rice imports",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T19:03:06+00:00",
+      "salience": 0.5294,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.647,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "L'Économiste",
+          "newsroom": "leconomiste",
+          "alignment": "independent",
+          "title": "Clôture de l’enquête sur les importations de riz",
+          "url": "https://www.leconomiste.com/cloture-de-l-enquete-sur-les-importations-de-riz/",
+          "lang": "fr",
+          "published_at": "2026-12-15T19:03:06+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-062",
       "headline_en": "Morocco–EU: Trade has multiplied by six since 2000, 62.3 billion euros in 2025",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2496,11 +2153,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T14:12:46+00:00",
-      "salience": 0.5212,
+      "salience": 0.5058,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6059,
+        "recency": 0.5289,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2523,7 +2180,81 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-073",
+      "id": "mo-20261216-015",
+      "headline_en": "Details of pension increases and expanded rights for widows and orphans in 2027",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T18:07:36+00:00",
+      "salience": 0.5245,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.6225,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/12/loi-de-finances-2.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress FR",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "Retraites : Lekjaa détaille les mesures en faveur des retraités, des veuves et des orphelins",
+          "url": "https://fr.hespress.com/500518-retraites-lekjaa-detaille-les-mesures-en-faveur-des-retraites-des-veuves-et-des-orphelins.html",
+          "lang": "fr",
+          "published_at": "2026-12-15T18:07:36+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-080",
+      "headline_en": "Morocco economic growth to slow to 3 percent in 2027",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T17:15:00+00:00",
+      "salience": 0.52,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.6002,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "diaspora"
+      ],
+      "image_url": "https://static.yabiladi.com/files/articles/yabiladi.5cf12be56bdfdefe313e7b6c1027c91e20261215174320.webp",
+      "articles": [
+        {
+          "source_name": "Yabiladi",
+          "newsroom": "yabiladi",
+          "alignment": "diaspora",
+          "title": "Morocco economic growth to slow to 3 percent in 2027",
+          "url": "https://en.yabiladi.com/articles/details/210676/morocco-economic-growth-slow-percent.html",
+          "lang": "fr",
+          "published_at": "2026-12-15T17:15:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-070",
       "headline_en": "Defense industry: who will finance and train Morocco’s future champions?",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2533,11 +2264,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T14:12:59+00:00",
-      "salience": 0.5212,
+      "salience": 0.5058,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.606,
+        "recency": 0.5289,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2560,7 +2291,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-099",
+      "id": "mo-20261216-090",
       "headline_en": "Fact-checking. No, Morocco has not modified the procedures for the entry of Algerian citizens",
       "summary_en": "",
       "topic": "politics",
@@ -2570,11 +2301,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T14:00:21+00:00",
-      "salience": 0.5201,
+      "salience": 0.5049,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6007,
+        "recency": 0.5243,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2597,7 +2328,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-074",
+      "id": "mo-20261216-071",
       "headline_en": "2027 elections: the city unity regime extended to six new cities",
       "summary_en": "",
       "topic": "politics",
@@ -2607,11 +2338,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T13:45:21+00:00",
-      "salience": 0.5189,
+      "salience": 0.5038,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5945,
+        "recency": 0.5189,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2634,7 +2365,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-088",
+      "id": "mo-20261216-079",
       "headline_en": "Moroccan and American armies test a medical evacuation drone in Tan-Tan",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2644,11 +2375,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T13:09:00+00:00",
-      "salience": 0.5159,
+      "salience": 0.5012,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5797,
+        "recency": 0.5059,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2671,8 +2402,8 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-067",
-      "headline_en": "Prices, VEFA, blockchain: ANCFCC reshapes land rules",
+      "id": "mo-20261216-074",
+      "headline_en": "Defense industry: the Council of Ministers approves bills creating the DIFAA agency and revising law 10-20",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
@@ -2680,35 +2411,35 @@
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-12-15T11:33:14+00:00",
-      "salience": 0.5085,
+      "first_published": "2026-12-15T11:30:42+00:00",
+      "salience": 0.4945,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5424,
+        "recency": 0.4726,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/04/immobilier.jpg",
+      "image_url": null,
       "articles": [
         {
-          "source_name": "Hespress FR",
-          "newsroom": "hespress",
+          "source_name": "TelQuel",
+          "newsroom": "telquel",
           "alignment": "independent",
-          "title": "Prix, VEFA, blockchain : l'ANCFCC rebat les cartes du foncier",
-          "url": "https://fr.hespress.com/500478-prix-vefa-blockchain-lancfcc-rebat-les-cartes-du-foncier.html",
+          "title": "Industrie de défense : le Conseil des ministres approuve les projets de loi créant l'agence DIFAA et révisant la loi 10-20",
+          "url": "https://telquel.ma/instant-t/2026/12/15/industrie-de-defense-le-conseil-des-ministres-approuve-les-projets-de-loi-creant-lagence-difaa-et-revisant-la-loi-10-20_2022908/",
           "lang": "fr",
-          "published_at": "2026-12-15T11:33:14+00:00",
+          "published_at": "2026-12-15T11:30:42+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20261216-077",
+      "id": "mo-20261216-075",
       "headline_en": "Diplomacy, health, finance… The 29 appointments by King Mohammed VI in the Council of Ministers",
       "summary_en": "",
       "topic": "politics",
@@ -2718,11 +2449,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T11:12:42+00:00",
-      "salience": 0.5069,
+      "salience": 0.4933,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5347,
+        "recency": 0.4667,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2745,7 +2476,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-101",
+      "id": "mo-20261216-092",
       "headline_en": "Feijóo and Morocco: bluffing before the game even starts",
       "summary_en": "",
       "topic": "politics",
@@ -2755,11 +2486,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T10:38:50+00:00",
-      "salience": 0.5045,
+      "salience": 0.4912,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5223,
+        "recency": 0.4558,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2835,7 +2566,7 @@
       ]
     },
     {
-      "id": "mo-20261216-118",
+      "id": "mo-20261216-106",
       "headline_en": "Judicial cooperation: A Moroccan delegation on a working visit to the French Court of Cassation",
       "summary_en": "",
       "topic": "politics",
@@ -2845,11 +2576,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T10:22:00+00:00",
-      "salience": 0.5032,
+      "salience": 0.4901,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5162,
+        "recency": 0.4505,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2863,7 +2594,7 @@
           "newsroom": "leconomiste",
           "alignment": "independent",
           "title": "Coopération judiciaire : Une délégation marocaine en visite de travail à la Cour de cassation française",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOTUNVc2VGVGItQWQ3THdXa3U0TkRLaThILXlPOWtfR1JaVkhCRHlHQ2Z5azZ0NzYxTVQ0U08zSXV0YV8yUnZHSVo5UlhFc2tVWW94NlhqUGlPQ25LQmp1V2tEX18wVmtzR0QxUG5jS1FFbWs4dXQ3aDhMOWo2NHVGWXZXU1JhWDEtYmFMaGU4QXlMRmxLMEZQbHY2NldRSnI4eWc5Nmx4TGhnOURKdU1KNXdnbkQ4MW5xMVAyOFFKX081OUd0XzlvUU91WWRueGxJelBEd1R0OGpkdw?oc=5",
+          "url": "https://www.leconomiste.com/flash-infos/cooperation-judiciaire-une-delegation-marocaine-en-visite-de-travail-a-la-cour-de-cassation-francaise/",
           "lang": "fr",
           "published_at": "2026-12-15T10:22:00+00:00",
           "is_lead": true
@@ -2872,7 +2603,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-125",
+      "id": "mo-20261216-113",
       "headline_en": "National Industry Day 2026: Morocco strengthens support for SMEs with 80% cost coverage for decarbonization",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2882,11 +2613,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T10:20:00+00:00",
-      "salience": 0.5031,
+      "salience": 0.49,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5155,
+        "recency": 0.4499,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2909,7 +2640,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-114",
+      "id": "mo-20261216-102",
       "headline_en": "Defense industry: Mehdi Tazi bets on a new Moroccan industrial ecosystem",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2919,11 +2650,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T10:13:13+00:00",
-      "salience": 0.5026,
+      "salience": 0.4896,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5131,
+        "recency": 0.4478,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2946,8 +2677,45 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-016",
-      "headline_en": "Jauad El Kharraz, international energy expert, appointed as new head of Morocco's energy efficiency agency",
+      "id": "mo-20261216-057",
+      "headline_en": "Sahara: Mike Waltz, an asset for the Morocco–United States partnership?",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T09:45:56+00:00",
+      "salience": 0.4879,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4394,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/12/bourita_waltz.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress FR",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "Sahara : Mike Waltz, un atout pour le partenariat Maroc–États-Unis ?",
+          "url": "https://fr.hespress.com/500289-sahara-mike-waltz-un-atout-pour-le-partenariat-maroc-etats-unis.html",
+          "lang": "fr",
+          "published_at": "2026-12-15T09:45:56+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-017",
+      "headline_en": "Jauad El Kharraz, a global energy specialist, appointed as director of the Moroccan energy efficiency agency",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
@@ -2956,11 +2724,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-14T22:15:00+00:00",
-      "salience": 0.5009,
+      "salience": 0.4866,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.5656,
+        "recency": 0.4936,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2994,44 +2762,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-060",
-      "headline_en": "Sahara: Mike Waltz, an asset for the Morocco–United States partnership?",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T09:45:56+00:00",
-      "salience": 0.5007,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.5035,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/12/bourita_waltz.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress FR",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "Sahara : Mike Waltz, un atout pour le partenariat Maroc–États-Unis ?",
-          "url": "https://fr.hespress.com/500289-sahara-mike-waltz-un-atout-pour-le-partenariat-maroc-etats-unis.html",
-          "lang": "fr",
-          "published_at": "2026-12-15T09:45:56+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-033",
+      "id": "mo-20261216-032",
       "headline_en": "International index monitors protests in Morocco",
       "summary_en": "",
       "topic": "politics",
@@ -3041,11 +2772,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T09:12:26+00:00",
-      "salience": 0.4984,
+      "salience": 0.4859,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4919,
+        "recency": 0.4293,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3069,7 +2800,7 @@
     },
     {
       "id": "mo-20261216-018",
-      "headline_en": "Hicham Zouanat, new head of OFPPT, brings expertise in labor dialogue",
+      "headline_en": "Hicham Zouanat, a social dialogue expert, appointed as director of the Moroccan vocational training organization",
       "summary_en": "",
       "topic": "education",
       "beat_relevance": "relevant",
@@ -3078,11 +2809,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-14T20:35:45+00:00",
-      "salience": 0.4875,
+      "salience": 0.4748,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.4981,
+        "recency": 0.4348,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3116,7 +2847,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-058",
+      "id": "mo-20261216-055",
       "headline_en": "African Union Peace and Security Council: Morocco reaffirms commitment to the sovereignty and territorial integrity of the Democratic Republic of Congo",
       "summary_en": "",
       "topic": "politics",
@@ -3126,11 +2857,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T05:52:17+00:00",
-      "salience": 0.4856,
+      "salience": 0.4747,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.428,
+        "recency": 0.3736,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3153,8 +2884,45 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-061",
-      "headline_en": "The Council of Ministers completes the appointment of general managers of the 12 territorial health groups",
+      "id": "mo-20261216-047",
+      "headline_en": "Drought threatens the lifestyle of Morocco's nomads",
+      "summary_en": "",
+      "topic": "society",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-16T04:23:26+00:00",
+      "salience": 0.471,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9548,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/nomade.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "الجفاف يهدد نمط عيش رحل المغرب",
+          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%ac%d9%81%d8%a7%d9%81-%d9%8a%d9%87%d8%af%d8%af-%d9%86%d9%85%d8%b7-%d8%b9%d9%8a%d8%b4-%d8%b1%d8%ad%d9%84-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-1855999.html",
+          "lang": "ar",
+          "published_at": "2026-12-16T04:23:26+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-014",
+      "headline_en": "Royal appointments accelerate the transition to territorial health groups",
       "summary_en": "",
       "topic": "health",
       "beat_relevance": "central",
@@ -3163,11 +2931,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-15T01:23:21+00:00",
-      "salience": 0.471,
+      "salience": 0.462,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3551,
+        "recency": 0.3099,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3190,7 +2958,81 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-102",
+      "id": "mo-20261216-035",
+      "headline_en": "The Moroccan contractor benefits from new facilitations in payment and tax withholding",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-16T03:00:21+00:00",
+      "salience": 0.4602,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9012,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2022/02/banque-service.jpeg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "المقاول المغربي يستفيد من تسهيلات جديدة في الأداء والخصم الضريبي",
+          "url": "https://www.hespress.com/%d8%a7%d9%84%d9%85%d9%82%d8%a7%d9%88%d9%84-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8%d9%8a-%d9%8a%d8%b3%d8%aa%d9%81%d9%8a%d8%af-%d9%85%d9%86-%d8%aa%d8%b3%d9%87%d9%8a%d9%84%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a-1856199.html",
+          "lang": "ar",
+          "published_at": "2026-12-16T03:00:21+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-067",
+      "headline_en": "Agadir: 9% increase in overnight stays in EHTC by end of October",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-16T02:54:54+00:00",
+      "salience": 0.4596,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8978,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/12/agadir_tourisme.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress FR",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "Agadir: hausse de 9% des nuitées dans les EHTC à fin octobre",
+          "url": "https://fr.hespress.com/500332-agadir-hausse-de-9-des-nuitees-dans-les-ehtc-a-fin-octobre.html",
+          "lang": "fr",
+          "published_at": "2026-12-16T02:54:54+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-094",
       "headline_en": "Fathallah Sijilmassi: an expert on the AU to represent Morocco's voice",
       "summary_en": "",
       "topic": "politics",
@@ -3200,11 +3042,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-14T21:34:58+00:00",
-      "salience": 0.4606,
+      "salience": 0.4529,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.303,
+        "recency": 0.2645,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3227,7 +3069,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-062",
+      "id": "mo-20261216-058",
       "headline_en": "Morocco-Israel: Gadi Eisenkot praises the royal decision to appoint an ambassador to Tel Aviv",
       "summary_en": "",
       "topic": "politics",
@@ -3237,11 +3079,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-14T21:12:39+00:00",
-      "salience": 0.4597,
+      "salience": 0.4521,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2984,
+        "recency": 0.2604,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3264,7 +3106,44 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-103",
+      "id": "mo-20261216-095",
+      "headline_en": "Defense: From strategy to industrial zones, what DIFAA will control",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-12-14T20:20:00+00:00",
+      "salience": 0.4502,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2511,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/5E5V53J3Y5F6JOYTPJM3I2KV7A.jpg?auth=576e7e525d247c138ccb997afb614c20897e2a6e25b57d991a39ac384c4cda07&smart=true&width=5876&height=3861",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "Défense. De la stratégie aux zones industrielles, ce que DIFAA aura entre les mains",
+          "url": "https://fr.le360.ma/politique/defense-de-la-strategie-aux-zones-industrielles-ce-que-difaa-aura-entre-les-mains_CC2XF3VO65F7PM2NYQJM63QKGE/",
+          "lang": "fr",
+          "published_at": "2026-12-14T20:20:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-096",
       "headline_en": "UN Water Conference: Morocco dismantles Algerian accusations in Dubai",
       "summary_en": "",
       "topic": "politics",
@@ -3274,11 +3153,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-14T20:13:58+00:00",
-      "salience": 0.4573,
+      "salience": 0.45,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2865,
+        "recency": 0.25,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3301,7 +3180,44 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-063",
+      "id": "mo-20261216-093",
+      "headline_en": "Electoral reforms, defense industry, and new high-level appointments on the agenda of the Council of Ministers chaired by the King",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-12-14T19:19:37+00:00",
+      "salience": 0.4482,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2408,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/MEK5JRJSMNFJXJATCBT6PRWYHA.jpeg?auth=f7f20dd8ff4f98746f511d1c12b77ae57e8ad4c7210399c78d6a5de830030408&smart=true&width=1280&height=853",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "Réformes électorales, industrie de défense, nouvelles nominations à de hautes fonctions au menu du Conseil des ministres présidé par le Roi",
+          "url": "https://fr.le360.ma/politique/reformes-electorales-industrie-de-defense-nouvelles-nominations-a-de-hautes-fonctions-au-menu-du_JS4H7SOA5VE3JLCJ5TXK5I7J3I/",
+          "lang": "fr",
+          "published_at": "2026-12-14T19:19:37+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-059",
       "headline_en": "Cabinet meeting: The King approves electoral reforms and announces a strengthening of health governance",
       "summary_en": "",
       "topic": "politics",
@@ -3311,11 +3227,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-14T19:11:22+00:00",
-      "salience": 0.4549,
+      "salience": 0.4479,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2743,
+        "recency": 0.2394,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3338,7 +3254,44 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-106",
+      "id": "mo-20261216-060",
+      "headline_en": "Commitments to Morocco, particularly on the Sahara, at the heart of the political transition in Spain",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-12-14T18:41:36+00:00",
+      "salience": 0.4469,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2345,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/12/feijoo_sanchez.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress FR",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "Les engagements envers le Maroc, notamment sur le Sahara, au coeur de la transition politique en Espagne",
+          "url": "https://fr.hespress.com/500380-les-engagements-envers-le-maroc-notamment-sur-le-sahara-au-coeur-de-la-transition-politique-en-espagne.html",
+          "lang": "fr",
+          "published_at": "2026-12-14T18:41:36+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-099",
       "headline_en": "Pension revaluation: Lekjaa urges speed and refers the matter to the House of Counselors",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3348,11 +3301,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-14T18:37:25+00:00",
-      "salience": 0.4536,
+      "salience": 0.4468,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2679,
+        "recency": 0.2338,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3375,7 +3328,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-105",
+      "id": "mo-20261216-098",
       "headline_en": "Money laundering: 430 associations controlled by the Ministry of the Interior",
       "summary_en": "",
       "topic": "crime, law and justice",
@@ -3385,11 +3338,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-14T17:47:22+00:00",
-      "salience": 0.4517,
+      "salience": 0.4452,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2587,
+        "recency": 0.2258,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3412,7 +3365,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-108",
+      "id": "mo-20261216-101",
       "headline_en": "National Education: doctors harden their stance and threaten to approach the courts",
       "summary_en": "",
       "topic": "education",
@@ -3422,11 +3375,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-14T17:37:34+00:00",
-      "salience": 0.4514,
+      "salience": 0.4449,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.257,
+        "recency": 0.2243,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -3449,81 +3402,81 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-079",
-      "headline_en": "Industry: eight agreements signed in Fez to accelerate decarbonization and “Made in Morocco” innovation",
+      "id": "mo-20261216-012",
+      "headline_en": "Diesel prices drop by 0.52 dirhams in Morocco, while gasoline prices remain unchanged",
       "summary_en": "",
       "topic": "economy, business and finance",
-      "beat_relevance": "central",
+      "beat_relevance": "relevant",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-14T17:04:51+00:00",
-      "salience": 0.4502,
+      "day_n": 1,
+      "first_published": "2026-12-15T23:01:09+00:00",
+      "salience": 0.4327,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2512,
+        "recency": 0.7633,
         "burst": 0.0,
-        "beat_affinity": 1.0
+        "beat_affinity": 0.7
       },
       "alignments": [
         "independent"
       ],
-      "image_url": null,
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2021/10/gasoil.jpg",
       "articles": [
         {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
+          "source_name": "Hespress FR",
+          "newsroom": "hespress",
           "alignment": "independent",
-          "title": "Industrie : huit accords signés à Fès pour accélérer la décarbonation et l’innovation “Made in Morocco”",
-          "url": "https://telquel.ma/instant-t/2026/12/14/industrie-huit-accords-signes-a-fes-pour-accelerer-la-decarbonation-et-linnovation-made-in-morocco_2022791/",
+          "title": "Carburants : le gasoil baisse de 52 centimes au Maroc à partir de mercredi",
+          "url": "https://fr.hespress.com/500573-carburants-le-gasoil-baisse-de-52-centimes-au-maroc-a-partir-de-mercredi.html",
           "lang": "fr",
-          "published_at": "2026-12-14T17:04:51+00:00",
+          "published_at": "2026-12-15T23:01:09+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20261216-085",
-      "headline_en": "Al Haouz earthquake: Affected residents excluded from reconstruction aid announce new sit-in in front of Parliament",
+      "id": "mo-20261216-064",
+      "headline_en": "ONCF: 51 million passengers transported by end of November 2026",
       "summary_en": "",
-      "topic": "disaster, accident and emergency incident",
-      "beat_relevance": "central",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-14T15:00:05+00:00",
-      "salience": 0.4461,
+      "day_n": 1,
+      "first_published": "2026-12-15T22:46:01+00:00",
+      "salience": 0.4311,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2304,
+        "recency": 0.7553,
         "burst": 0.0,
-        "beat_affinity": 1.0
+        "beat_affinity": 0.7
       },
       "alignments": [
         "independent"
       ],
-      "image_url": null,
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2023/01/ONCF-12.jpg",
       "articles": [
         {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
+          "source_name": "Hespress FR",
+          "newsroom": "hespress",
           "alignment": "independent",
-          "title": "Séisme d’Al Haouz : des sinistrés exclus des aides à la reconstruction annoncent un nouveau sit-in devant le Parlement",
-          "url": "https://telquel.ma/instant-t/2026/12/14/seisme-dal-haouz-des-sinistres-exclus-des-aides-a-la-reconstruction-annoncent-un-nouveau-sit-in-devant-le-parlement_2022720/",
+          "title": "ONCF : 51 millions de voyageurs transportés à fin novembre 2026",
+          "url": "https://fr.hespress.com/500598-oncf-51-millions-de-voyageurs-transportes-a-fin-novembre-2026.html",
           "lang": "fr",
-          "published_at": "2026-12-14T15:00:05+00:00",
+          "published_at": "2026-12-15T22:46:01+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20261216-124",
+      "id": "mo-20261216-112",
       "headline_en": "Automotive file – Car insurance: QR code certificate to arrive soon",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3533,11 +3486,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T21:27:38+00:00",
-      "salience": 0.4439,
+      "salience": 0.4231,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8196,
+        "recency": 0.7153,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3560,192 +3513,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-038",
-      "headline_en": "Diesel prices drop by 0.52 dirhams, while gasoline prices remain unchanged in Morocco",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T20:25:36+00:00",
-      "salience": 0.437,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.785,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/07/carburant.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "أسعار الغازوال تنخفض بـ0.52 درهما.. وأثمنة البنزين بلا تغيير في المغرب",
-          "url": "https://www.hespress.com/%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%ba%d8%a7%d8%b2%d9%88%d8%a7%d9%84-%d8%aa%d9%86%d8%ae%d9%81%d8%b6-%d8%a8%d9%800-52-%d8%af%d8%b1%d9%87%d9%85%d8%a7-%d9%88%d8%a3%d8%ab%d9%85%d9%86%d8%a9-1856429.html",
-          "lang": "ar",
-          "published_at": "2026-12-15T20:25:36+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-044",
-      "headline_en": "Secondary school teachers call for demands to be met",
-      "summary_en": "",
-      "topic": "education",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T19:51:55+00:00",
-      "salience": 0.4334,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.7669,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2024/01/enseignants.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "أساتذة التأهيلي يدعون لتلبية المطالب",
-          "url": "https://www.hespress.com/%d8%a3%d8%b3%d8%a7%d8%aa%d8%b0%d8%a9-%d8%a7%d9%84%d8%aa%d8%a3%d9%87%d9%8a%d9%84%d9%8a-%d9%8a%d8%af%d8%b9%d9%88%d9%86-%d9%84%d8%aa%d9%84%d8%a8%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%b7%d8%a7%d9%84%d8%a8-1856231.html",
-          "lang": "ar",
-          "published_at": "2026-12-15T19:51:55+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-091",
-      "headline_en": "Change: Why the inflation targeting is postponed to January 2028",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T19:48:05+00:00",
-      "salience": 0.433,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.7648,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/UITINWSFV5FWXNQO3CO7BQSYGA.jpeg?auth=788332d20c85b4b1b9c3ae63c52d6a9c3cf3f2fe2a3a8984273eda6cd699cf57&smart=true&width=2161&height=1215",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Change: pourquoi le ciblage de l’inflation est reporté à janvier 2028",
-          "url": "https://fr.le360.ma/economie/change-pourquoi-le-ciblage-de-linflation-est-reporte-a-janvier-2028_53SRKNZSJBGAVPDQ4AQAFX72PA/",
-          "lang": "fr",
-          "published_at": "2026-12-15T19:48:05+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-128",
-      "headline_en": "Stock market: M.S.IN reveals its 2027 recommendations",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T19:38:53+00:00",
-      "salience": 0.432,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.76,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "L'Économiste",
-          "newsroom": "leconomiste",
-          "alignment": "independent",
-          "title": "Bourse: M.S.IN dévoile ses recommandations pour 2027",
-          "url": "https://www.leconomiste.com/bourse-m-s-in-devoile-ses-recommandations-pour-2027/",
-          "lang": "fr",
-          "published_at": "2026-12-15T19:38:53+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-050",
-      "headline_en": "El Jadida injects 2 billion dirhams into development",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T19:12:21+00:00",
-      "salience": 0.4292,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.7461,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/09/projet-travaux-chantier.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "الجديدة تضخ ملياري درهم في التنمية",
-          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d8%aa%d8%b6%d8%ae-%d9%85%d9%84%d9%8a%d8%a7%d8%b1%d9%8a-%d8%af%d8%b1%d9%87%d9%85-%d9%81%d9%8a-%d8%a7%d9%84%d8%aa%d9%86%d9%85%d9%8a%d8%a9-1856238.html",
-          "lang": "ar",
-          "published_at": "2026-12-15T19:12:21+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-024",
+      "id": "mo-20261216-022",
       "headline_en": "JNI 2026: Morocco generates 27 million tons of waste per year, 7 million of industrial origin",
       "summary_en": "",
       "topic": "environment",
@@ -3755,11 +3523,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-14T23:58:49+00:00",
-      "salience": 0.4282,
+      "salience": 0.415,
       "components": {
         "attention_mass": 0.4608,
         "alignment_entropy": -0.0,
-        "recency": 0.5194,
+        "recency": 0.4533,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3802,7 +3570,155 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-095",
+      "id": "mo-20261216-042",
+      "headline_en": "Secondary school teachers call for demands to be met",
+      "summary_en": "",
+      "topic": "education",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T19:51:55+00:00",
+      "salience": 0.4139,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.6693,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2024/01/enseignants.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "أساتذة التأهيلي يدعون لتلبية المطالب",
+          "url": "https://www.hespress.com/%d8%a3%d8%b3%d8%a7%d8%aa%d8%b0%d8%a9-%d8%a7%d9%84%d8%aa%d8%a3%d9%87%d9%8a%d9%84%d9%8a-%d9%8a%d8%af%d8%b9%d9%88%d9%86-%d9%84%d8%aa%d9%84%d8%a8%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%b7%d8%a7%d9%84%d8%a8-1856231.html",
+          "lang": "ar",
+          "published_at": "2026-12-15T19:51:55+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-082",
+      "headline_en": "Change: Why the inflation targeting is postponed to January 2028",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T19:48:05+00:00",
+      "salience": 0.4135,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.6675,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/UITINWSFV5FWXNQO3CO7BQSYGA.jpeg?auth=788332d20c85b4b1b9c3ae63c52d6a9c3cf3f2fe2a3a8984273eda6cd699cf57&smart=true&width=2161&height=1215",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "Change: pourquoi le ciblage de l’inflation est reporté à janvier 2028",
+          "url": "https://fr.le360.ma/economie/change-pourquoi-le-ciblage-de-linflation-est-reporte-a-janvier-2028_53SRKNZSJBGAVPDQ4AQAFX72PA/",
+          "lang": "fr",
+          "published_at": "2026-12-15T19:48:05+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-116",
+      "headline_en": "Stock market: M.S.IN reveals its 2027 recommendations",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T19:38:53+00:00",
+      "salience": 0.4127,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.6633,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "L'Économiste",
+          "newsroom": "leconomiste",
+          "alignment": "independent",
+          "title": "Bourse: M.S.IN dévoile ses recommandations pour 2027",
+          "url": "https://www.leconomiste.com/bourse-m-s-in-devoile-ses-recommandations-pour-2027/",
+          "lang": "fr",
+          "published_at": "2026-12-15T19:38:53+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-048",
+      "headline_en": "El Jadida injects 2 billion dirhams into development",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-15T19:12:21+00:00",
+      "salience": 0.4102,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.6512,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/09/projet-travaux-chantier.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "الجديدة تضخ ملياري درهم في التنمية",
+          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d8%aa%d8%b6%d8%ae-%d9%85%d9%84%d9%8a%d8%a7%d8%b1%d9%8a-%d8%af%d8%b1%d9%87%d9%85-%d9%81%d9%8a-%d8%a7%d9%84%d8%aa%d9%86%d9%85%d9%8a%d8%a9-1856238.html",
+          "lang": "ar",
+          "published_at": "2026-12-15T19:12:21+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261216-086",
       "headline_en": "Women's skills in high-level positions: the royal path",
       "summary_en": "",
       "topic": "politics",
@@ -3812,11 +3728,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T18:29:55+00:00",
-      "salience": 0.4249,
+      "salience": 0.4065,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7244,
+        "recency": 0.6323,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3839,7 +3755,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-097",
+      "id": "mo-20261216-088",
       "headline_en": "Douar Talat Zguaght: Japanese donation for the funding of a sustainable access to drinking water project",
       "summary_en": "",
       "topic": "education",
@@ -3849,11 +3765,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T18:00:37+00:00",
-      "salience": 0.422,
+      "salience": 0.4039,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7098,
+        "recency": 0.6195,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3876,7 +3792,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-046",
+      "id": "mo-20261216-043",
       "headline_en": "Teaching union criticizes 'Saturday holiday pledge'",
       "summary_en": "",
       "topic": "education",
@@ -3886,11 +3802,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T16:17:15+00:00",
-      "salience": 0.4121,
+      "salience": 0.3953,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6607,
+        "recency": 0.5766,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3913,7 +3829,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-047",
+      "id": "mo-20261216-044",
       "headline_en": "Artificial intelligence and employment: Al-Sadiki lists risks of exclusion and wealth concentration",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3923,11 +3839,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T15:30:07+00:00",
-      "salience": 0.4079,
+      "salience": 0.3916,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6394,
+        "recency": 0.558,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3950,7 +3866,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-042",
+      "id": "mo-20261216-041",
       "headline_en": "Bank of Morocco warns of 9% decline in agricultural value next year",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3960,11 +3876,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T15:00:24+00:00",
-      "salience": 0.4053,
+      "salience": 0.3893,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6263,
+        "recency": 0.5466,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3987,44 +3903,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-043",
-      "headline_en": "Fuel prices surge and inflation expected to rise, Bank of Morocco explains forecasts",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T14:13:34+00:00",
-      "salience": 0.4013,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.6063,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/carburants-1.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "المحروقات تقفز والتضخم مرشح للارتفاع .. \"بنك المغرب\" يوضح التوقعات",
-          "url": "https://www.hespress.com/%d8%a7%d9%84%d9%85%d8%ad%d8%b1%d9%88%d9%82%d8%a7%d8%aa-%d8%aa%d9%82%d9%81%d8%b2-%d9%88%d8%a7%d9%84%d8%aa%d8%b6%d8%ae%d9%85-%d9%85%d8%b1%d8%b4%d8%ad-%d9%84%d9%84%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-1856134.html",
-          "lang": "ar",
-          "published_at": "2026-12-15T14:13:34+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-051",
+      "id": "mo-20261216-049",
       "headline_en": "From student support initiatives to discipline: details of the suspension of teacher Serrouch",
       "summary_en": "",
       "topic": "education",
@@ -4034,11 +3913,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T14:00:31+00:00",
-      "salience": 0.4002,
+      "salience": 0.3849,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6008,
+        "recency": 0.5244,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4061,7 +3940,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-116",
+      "id": "mo-20261216-104",
       "headline_en": "Inflation: BAM releases its projections for 2027 and 2028",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -4071,11 +3950,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T13:58:00+00:00",
-      "salience": 0.4,
+      "salience": 0.3847,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5998,
+        "recency": 0.5235,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4098,7 +3977,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-048",
+      "id": "mo-20261216-045",
       "headline_en": "Health sector faces test of immediate results",
       "summary_en": "",
       "topic": "health",
@@ -4108,11 +3987,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T13:13:58+00:00",
-      "salience": 0.3963,
+      "salience": 0.3815,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5817,
+        "recency": 0.5077,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4135,7 +4014,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-075",
+      "id": "mo-20261216-072",
       "headline_en": "Omar Lahlou appointed to head the board of Crédit Agricole du Maroc",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -4145,11 +4024,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T13:00:22+00:00",
-      "salience": 0.3952,
+      "salience": 0.3806,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5762,
+        "recency": 0.5029,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4172,8 +4051,8 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-015",
-      "headline_en": "Eight new appointees in key health-related agencies under scrutiny",
+      "id": "mo-20261216-016",
+      "headline_en": "Eight appointees to health-related institutions under scrutiny",
       "summary_en": "",
       "topic": "health",
       "beat_relevance": "relevant",
@@ -4182,11 +4061,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-14T20:07:31+00:00",
-      "salience": 0.3947,
+      "salience": 0.3801,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5734,
+        "recency": 0.5004,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4219,7 +4098,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-076",
+      "id": "mo-20261216-073",
       "headline_en": "Hemodialysis in Missour: the arrival of a private operator",
       "summary_en": "",
       "topic": "health",
@@ -4229,11 +4108,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T12:28:57+00:00",
-      "salience": 0.3928,
+      "salience": 0.3784,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5638,
+        "recency": 0.4921,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4256,7 +4135,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-066",
+      "id": "mo-20261216-063",
       "headline_en": "CDG: Debate on debt funds in Morocco",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -4266,11 +4145,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T12:10:23+00:00",
-      "salience": 0.3913,
+      "salience": 0.3772,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5566,
+        "recency": 0.4858,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4293,7 +4172,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-087",
+      "id": "mo-20261216-078",
       "headline_en": "Fighting for innovation in the service of human rights: Two distinctions for the Ahmed El Hansali Digital School in Béni Mellal",
       "summary_en": "",
       "topic": "education",
@@ -4303,11 +4182,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T11:53:47+00:00",
-      "salience": 0.39,
+      "salience": 0.376,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5502,
+        "recency": 0.4802,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4330,7 +4209,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-122",
+      "id": "mo-20261216-110",
       "headline_en": "Manufacturing industries: Production index declines by 1.5% in Q3-2026",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -4340,11 +4219,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T09:35:00+00:00",
-      "salience": 0.3799,
+      "salience": 0.3672,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4996,
+        "recency": 0.4361,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4377,11 +4256,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T13:49:00+00:00",
-      "salience": 0.3774,
+      "salience": 0.3609,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": -0.0,
-        "recency": 0.6478,
+        "recency": 0.5653,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4414,7 +4293,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-053",
+      "id": "mo-20261216-051",
       "headline_en": "Expansion deal to improve wastewater network in Oujda",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -4424,11 +4303,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T06:22:34+00:00",
-      "salience": 0.3674,
+      "salience": 0.3563,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4371,
+        "recency": 0.3815,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4451,44 +4330,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-129",
-      "headline_en": "National Industry Day: Strengthening value chains in territories",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-15T03:26:42+00:00",
-      "salience": 0.3574,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.3869,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "L'Économiste",
-          "newsroom": "leconomiste",
-          "alignment": "independent",
-          "title": "Journée nationale de l’Industrie: Renforcer les chaînes de valeur dans les territoires",
-          "url": "https://www.leconomiste.com/journee-nationale-de-l-industrie-renforcer-les-chaines-de-valeur-dans-les-territoires/",
-          "lang": "fr",
-          "published_at": "2026-12-15T03:26:42+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-071",
+      "id": "mo-20261216-068",
       "headline_en": "Beni Mellal will host a new university city for about 100 million dirham",
       "summary_en": "",
       "topic": "education",
@@ -4496,13 +4338,13 @@
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-12-15T02:54:33+00:00",
-      "salience": 0.3557,
+      "salience": 0.346,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3783,
+        "recency": 0.3302,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4525,7 +4367,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-027",
+      "id": "mo-20261216-023",
       "headline_en": "Who is Yasmine Aboudrar, the new director of Casablanca Finance City?",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -4535,11 +4377,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-14T20:11:33+00:00",
-      "salience": 0.3528,
+      "salience": 0.3394,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.5248,
+        "recency": 0.458,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4573,7 +4415,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-056",
+      "id": "mo-20261216-054",
       "headline_en": "Details on strengthening maritime surveillance in Ifni",
       "summary_en": "",
       "topic": "politics",
@@ -4583,11 +4425,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-14T23:30:29+00:00",
-      "salience": 0.3457,
+      "salience": 0.3373,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3284,
+        "recency": 0.2866,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4610,7 +4452,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-034",
+      "id": "mo-20261216-033",
       "headline_en": "Party Leaders Support Tightening Legal Controls to Clean Up Upcoming Elections in Morocco",
       "summary_en": "",
       "topic": "politics",
@@ -4620,11 +4462,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-14T23:00:56+00:00",
-      "salience": 0.3443,
+      "salience": 0.3362,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3217,
+        "recency": 0.2808,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4647,7 +4489,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-104",
+      "id": "mo-20261216-097",
       "headline_en": "OMDH warns on the low presence of youth in Parliament",
       "summary_en": "",
       "topic": "politics",
@@ -4657,11 +4499,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-14T19:17:44+00:00",
-      "salience": 0.3351,
+      "salience": 0.3281,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2755,
+        "recency": 0.2404,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4684,44 +4526,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-057",
-      "headline_en": "The University Hospital in Tangier continues treating victims of medical injection complications",
-      "summary_en": "",
-      "topic": "health",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-14T19:00:04+00:00",
-      "salience": 0.3344,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2721,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/operation-de-oeil.jpeg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "المستشفى الجامعي في طنجة يواصل علاج ضحايا مضاعفات \"الحقن الطبية\"",
-          "url": "https://www.hespress.com/%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d8%b4%d9%81%d9%89-%d8%a7%d9%84%d8%ac%d8%a7%d9%85%d8%b9%d9%8a-%d9%81%d9%8a-%d8%b7%d9%86%d8%ac%d8%a9-%d9%8a%d9%88%d8%a7%d8%b5%d9%84-%d8%b9%d9%84%d8%a7%d8%ac-%d8%b6%d8%ad-1855660.html",
-          "lang": "ar",
-          "published_at": "2026-12-14T19:00:04+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-078",
+      "id": "mo-20261216-076",
       "headline_en": "Workplace accidents and occupational diseases: a decree project to increase compensation",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -4731,11 +4536,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-14T17:40:10+00:00",
-      "salience": 0.3315,
+      "salience": 0.3249,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2574,
+        "recency": 0.2247,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -4758,266 +4563,44 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-109",
-      "headline_en": "Pre-sale: the Land Conservation aims to allow mortgages before housing completion",
+      "id": "mo-20261216-034",
+      "headline_en": "New Year attracts Russians to Morocco",
       "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
+      "topic": "society",
+      "beat_relevance": "marginal",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-14T17:15:24+00:00",
-      "salience": 0.3306,
+      "day_n": 1,
+      "first_published": "2026-12-16T03:11:24+00:00",
+      "salience": 0.3216,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2531,
+        "recency": 0.9082,
         "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/3QHKCTOGRJHX7ALRZT24C46GOA.png?auth=029ecfa403800a8c7b52227a4c016d37af06485c5be0343c9b18f0393c7b05dd&smart=true&width=999&height=642",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Vente sur plan: la Conservation foncière veut permettre l’hypothèque avant l’achèvement du logement",
-          "url": "https://fr.le360.ma/economie/vente-sur-plan-la-conservation-fonciere-veut-permettre-lhypotheque-avant-lachevement-du-logement_SGEXI7E6DVANFDCVUIX7OBA5WY/",
-          "lang": "fr",
-          "published_at": "2026-12-14T17:15:24+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-080",
-      "headline_en": "Why Label’Vie and Retail Holding are merging and what it means for investors",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-14T16:23:41+00:00",
-      "salience": 0.3288,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2441,
-        "burst": 0.0,
-        "beat_affinity": 0.7
+        "beat_affinity": 0.35
       },
       "alignments": [
         "independent"
       ],
-      "image_url": null,
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2022/12/maroc-tourism.jpeg",
       "articles": [
         {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
-          "alignment": "independent",
-          "title": "Why Label’Vie and Retail Holding are merging and what It means for investors",
-          "url": "https://telquel.ma/2026/12/14/why-labelvie-and-retail-holding-are-merging-and-what-it-means-for-investors_2022533",
-          "lang": "fr",
-          "published_at": "2026-12-14T16:23:41+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-081",
-      "headline_en": "Casablanca: AnfaPlace up for sale as owner Grit struggles with debt",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-14T16:22:35+00:00",
-      "salience": 0.3288,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2439,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
-          "alignment": "independent",
-          "title": "Casablanca: AnfaPlace up for sale as owner Grit struggles with debt",
-          "url": "https://telquel.ma/2026/12/14/casablanca-anfaplace-up-for-sale-as-owner-grit-struggles-with-debt_2022603",
-          "lang": "fr",
-          "published_at": "2026-12-14T16:22:35+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-082",
-      "headline_en": "Chinese aerospace manufacturer shifts factory project from Slovakia to Morocco",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-14T16:18:36+00:00",
-      "salience": 0.3287,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2433,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
-          "alignment": "independent",
-          "title": "Chinese aerospace manufacturer shifts factory project from Slovakia to Morocco",
-          "url": "https://telquel.ma/2026/12/14/chinese-aerospace-manufacturer-shifts-factory-project-from-slovakia-to-morocco_2022628",
-          "lang": "fr",
-          "published_at": "2026-12-14T16:18:36+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-110",
-      "headline_en": "Fuel: Afriquia widens gap, competing stations step up",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-14T15:52:27+00:00",
-      "salience": 0.3278,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2389,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/6FFXVSTLKVD5LK3IUIIQRBZW6M.jpg?auth=97c462fabdbcd4c29cce4752b86b1282fe65f405ae5b5ab520e7f3bf0f7a33b2&smart=true&width=1600&height=1066",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Carburants: Afriquia creuse l’écart, les stations-service concurrentes montent au créneau",
-          "url": "https://fr.le360.ma/economie/carburants-afriquia-creuse-lecart-les-stations-service-concurrentes-montent-au-creneau_NLMO74VE7VD65HXCLONRPQ5POE/",
-          "lang": "fr",
-          "published_at": "2026-12-14T15:52:27+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-070",
-      "headline_en": "Continental mobility: Morocco ranks 42nd in Africa for visa openness in 2026",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-14T15:35:56+00:00",
-      "salience": 0.3272,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2362,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/12/visa_pour_le_maroc.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress FR",
+          "source_name": "Hespress",
           "newsroom": "hespress",
           "alignment": "independent",
-          "title": "Mobilité continentale : le Maroc 42e en Afrique en matière d’ouverture des visas en 2026",
-          "url": "https://fr.hespress.com/500335-mobilite-continentale-le-maroc-42e-en-afrique-en-matiere-douverture-des-visas-en-2026.html",
-          "lang": "fr",
-          "published_at": "2026-12-14T15:35:56+00:00",
+          "title": "رأس السنة تجذب الروس إلى المغرب",
+          "url": "https://www.hespress.com/%d8%b1%d8%a3%d8%b3-%d8%a7%d9%84%d8%b3%d9%86%d8%a9-%d8%aa%d8%ac%d8%b0%d8%a8-%d8%a7%d9%84%d8%b1%d9%88%d8%b3-%d8%a5%d9%84%d9%89-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-1855411.html",
+          "lang": "ar",
+          "published_at": "2026-12-16T03:11:24+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20261216-113",
-      "headline_en": "Agadir: a new mobile police rescue unit starting Tuesday",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-14T14:15:03+00:00",
-      "salience": 0.3247,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2233,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/7D7T2JGERFBWVCEFLUMXK2UEAY.jpeg?auth=5f5354ccb167eefb6194774b298bd23797ad80f7b61dd7ef8027b18dec39c389&smart=true&width=1073&height=749",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Agadir: une nouvelle unité mobile de police de secours dès ce mardi",
-          "url": "https://fr.le360.ma/societe/agadir-se-dote-dune-unite-mobile-de-police-de-secours-des-ce-mardi_64X4QUYVHJBG5PT2DJYSZHXYR4/",
-          "lang": "fr",
-          "published_at": "2026-12-14T14:15:03+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-117",
+      "id": "mo-20261216-105",
       "headline_en": "Automotive market: The festival of end-of-year promotions",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -5027,11 +4610,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T23:13:47+00:00",
-      "salience": 0.3165,
+      "salience": 0.294,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8823,
+        "recency": 0.77,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5054,7 +4637,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-030",
+      "id": "mo-20261216-029",
       "headline_en": "Live broadcast: Minister of Justice as guest on the program \"Point to the Line\"",
       "summary_en": "",
       "topic": "politics",
@@ -5063,12 +4646,12 @@
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-12-15T22:18:45+00:00",
-      "salience": 0.3098,
+      "first_published": "2026-12-15T22:25:16+00:00",
+      "salience": 0.2889,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8492,
+        "recency": 0.7445,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5084,14 +4667,14 @@
           "title": "بث مباشر .. وزير العدل ضيفا على برنامج \"نقطة إلى السطر\"",
           "url": "https://snrtnews.com/ar/live/bth-mbashr-wzyr-aldl-dyfa-ly-brnamj-nqtt-aly-alstr-164189",
           "lang": "ar",
-          "published_at": "2026-12-15T22:18:45+00:00",
+          "published_at": "2026-12-15T22:25:16+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20261216-036",
+      "id": "mo-20261216-037",
       "headline_en": "Cash funds attract Moroccans",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -5101,11 +4684,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T22:17:26+00:00",
-      "salience": 0.3097,
+      "salience": 0.2881,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8484,
+        "recency": 0.7405,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5138,11 +4721,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T20:00:59+00:00",
-      "salience": 0.2943,
+      "salience": 0.2747,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7717,
+        "recency": 0.6735,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5165,7 +4748,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-119",
+      "id": "mo-20261216-107",
       "headline_en": "Fenie Brossette: Finalization of the acquisition of Sopriam Agadir",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -5175,11 +4758,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T19:38:53+00:00",
-      "salience": 0.292,
+      "salience": 0.2727,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.76,
+        "recency": 0.6633,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5202,7 +4785,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-068",
+      "id": "mo-20261216-065",
       "headline_en": "DGSN: Year-end bonus and predictions from Ignacio Cembrero",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -5212,11 +4795,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T18:16:28+00:00",
-      "salience": 0.2835,
+      "salience": 0.2653,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7177,
+        "recency": 0.6264,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5239,7 +4822,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-096",
+      "id": "mo-20261216-087",
       "headline_en": "Olive oil: Lesieur Cristal presents its expertise to the International Olive Council",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -5249,11 +4832,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T18:07:50+00:00",
-      "salience": 0.2827,
+      "salience": 0.2645,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7134,
+        "recency": 0.6226,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5276,7 +4859,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-028",
+      "id": "mo-20261216-027",
       "headline_en": "Live broadcast: Press conference of the Governor of Bank Al-Maghrib",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -5286,11 +4869,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T16:41:58+00:00",
-      "salience": 0.2744,
+      "salience": 0.2573,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6721,
+        "recency": 0.5866,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5313,7 +4896,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-098",
+      "id": "mo-20261216-089",
       "headline_en": "Advertisers, agencies and media join forces to retain advertising value in Morocco",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -5323,11 +4906,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T15:59:28+00:00",
-      "salience": 0.2705,
+      "salience": 0.2539,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6525,
+        "recency": 0.5695,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5350,7 +4933,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-100",
+      "id": "mo-20261216-091",
       "headline_en": "Marrakech: the Arsat El Bilk garden gets a new look at the gates of Jemaâ el-Fna",
       "summary_en": "",
       "topic": "education",
@@ -5360,11 +4943,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T12:33:10+00:00",
-      "salience": 0.2531,
+      "salience": 0.2387,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5655,
+        "recency": 0.4935,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5387,7 +4970,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-052",
+      "id": "mo-20261216-050",
       "headline_en": "Notary profession prepares to welcome scribes",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -5397,11 +4980,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T10:10:57+00:00",
-      "salience": 0.2425,
+      "salience": 0.2294,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5123,
+        "recency": 0.4471,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5424,7 +5007,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-049",
+      "id": "mo-20261216-046",
       "headline_en": "Civil petition to defend Moroccan zellige",
       "summary_en": "",
       "topic": "crime, law and justice",
@@ -5434,11 +5017,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-15T09:37:45+00:00",
-      "salience": 0.2401,
+      "salience": 0.2274,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5006,
+        "recency": 0.4369,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5461,7 +5044,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-054",
+      "id": "mo-20261216-052",
       "headline_en": "Boujdour builds a space dedicated to resistance and liberation",
       "summary_en": "",
       "topic": "politics",
@@ -5469,13 +5052,13 @@
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-12-15T04:18:40+00:00",
-      "salience": 0.2202,
+      "salience": 0.21,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4011,
+        "recency": 0.3501,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5498,7 +5081,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-055",
+      "id": "mo-20261216-053",
       "headline_en": "Tangier employs modern technologies to secure traffic on damaged road axes",
       "summary_en": "",
       "topic": "education",
@@ -5506,13 +5089,13 @@
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-12-15T04:00:07+00:00",
-      "salience": 0.2192,
+      "salience": 0.2091,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.396,
+        "recency": 0.3456,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -5535,7 +5118,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-031",
+      "id": "mo-20261216-030",
       "headline_en": "From the Mediterranean to the Coast: The Iranian regime is redrawing the \"African influence\" map",
       "summary_en": "",
       "topic": "politics",
@@ -5545,11 +5128,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-12-16T02:00:06+00:00",
-      "salience": 0.1981,
+      "salience": 0.1729,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9903,
+        "recency": 0.8643,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5572,118 +5155,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-083",
-      "headline_en": "[Opinion] Sixteen years to marry, a whole life to emancipate",
-      "summary_en": "",
-      "topic": "society",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-14T16:09:07+00:00",
-      "salience": 0.1883,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2417,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
-          "alignment": "independent",
-          "title": "[Tribune] Seize ans pour se marier, toute une vie pour s’émanciper",
-          "url": "https://telquel.ma/2026/12/14/tribune-seize-ans-pour-se-marier-toute-une-vie-pour-semanciper_2022741",
-          "lang": "fr",
-          "published_at": "2026-12-14T16:09:07+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-084",
-      "headline_en": "Kiwi Collecte and ALCS gather Hakima Himmich around her autobiography",
-      "summary_en": "",
-      "topic": "society",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-14T15:13:40+00:00",
-      "salience": 0.1865,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2325,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
-          "alignment": "independent",
-          "title": "Kiwi Collecte et l’ALCS réunissent Hakima Himmich autour de son autobiographie",
-          "url": "https://telquel.ma/2026/12/14/kiwi-collecte-et-lalcs-reunissent-hakima-himmich-autour-de-son-autobiographie_2022732",
-          "lang": "fr",
-          "published_at": "2026-12-14T15:13:40+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-111",
-      "headline_en": "The Aïnouche of the day. He misunderstood the concept of 'participation stake'",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-14T15:00:22+00:00",
-      "salience": 0.1861,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2304,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/5OM53LGZ4FFW3PSSLFHXZ54EVQ.jpg?auth=c53d25aa510858087e3c00bd1f3980852c26688b1923069ce51e83aae4911463&smart=true&width=1600&height=900",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "L’Aïnouche du jour. Il avait mal compris le concept de «prise de participation»",
-          "url": "https://fr.le360.ma/medias/lainouche-du-jour-il-avait-mal-compris-le-concept-de-prise-de-participation_E5FY4NLPLZEB3JLDIBAXIH6MB4/",
-          "lang": "fr",
-          "published_at": "2026-12-14T15:00:22+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-086",
+      "id": "mo-20261216-077",
       "headline_en": "Why Eli Counted the Same Blackjack Hand Twice",
       "summary_en": "",
       "topic": "lifestyle and leisure",
@@ -5693,11 +5165,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-12-15T12:45:47+00:00",
-      "salience": 0.1141,
+      "salience": 0.0996,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5704,
+        "recency": 0.4979,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5720,7 +5192,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261216-107",
+      "id": "mo-20261216-100",
       "headline_en": "Eyal David, former deputy head of Israel's liaison office, expresses his 'pride' at seeing a Prime Minister of Moroccan origin",
       "summary_en": "",
       "topic": "politics",
@@ -5730,11 +5202,11 @@
       "excluded": true,
       "day_n": 2,
       "first_published": "2026-12-14T18:05:48+00:00",
-      "salience": 0.0524,
+      "salience": 0.0457,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2621,
+        "recency": 0.2287,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -5751,43 +5223,6 @@
           "url": "https://fr.le360.ma/politique/eyal-david-ex-numero-deux-du-bureau-de-liaison-disrael-dit-sa-fierte-de-voir-un-premier-ministre_4VSEFR7JRVFRXAQOO3KEXYJ47M/",
           "lang": "fr",
           "published_at": "2026-12-14T18:05:48+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261216-112",
-      "headline_en": "Spain: Feijóo demands transparency on Morocco and cultivates secrecy with Abascal",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "off_beat",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": true,
-      "day_n": 2,
-      "first_published": "2026-12-14T14:49:56+00:00",
-      "salience": 0.0457,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2287,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/HWC2MGUTJVHR7LEVX2ECZY5XL4.jpeg?auth=fac50c8ca5b6197efedb79f9ae80bfcf397abb9578fe4298ed7a110e0bf673d7&smart=true&width=1920&height=1280",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Espagne: Feijóo réclame la transparence sur le Maroc et cultive le secret avec Abascal",
-          "url": "https://fr.le360.ma/politique/espagne-feijoo-reclame-la-transparence-sur-le-maroc-et-cultive-le-secret-avec-abascal_7UN6EPF6ERDXZBGQV7OMJQ3Z2E/",
-          "lang": "fr",
-          "published_at": "2026-12-14T14:49:56+00:00",
           "is_lead": true
         }
       ],
@@ -5875,7 +5310,7 @@
         "likes": 7,
         "reposts": 0,
         "replies": 0,
-        "views": 350
+        "views": 351
       },
       "thread_parts": 1,
       "parts": [],
@@ -5986,7 +5421,7 @@
         "likes": 109,
         "reposts": 20,
         "replies": 16,
-        "views": 5874
+        "views": 5893
       },
       "thread_parts": 1,
       "parts": [],
@@ -6016,48 +5451,6 @@
       },
       "thread_parts": 1,
       "parts": [],
-      "variants": [],
-      "quoted": null,
-      "reply_to": null
-    },
-    {
-      "id": "2132504892379943406",
-      "handle": "Lahcenhaddad",
-      "author_name": "Lahcen Haddad",
-      "alignment": "palace_close",
-      "gloss_en": "Lahcen Haddad argues Algeria's UNESCO heritage claims misrepresent Moroccan craftsmanship by omitting provenance, distorting cultural history.",
-      "text": "Algeria’s Appropriation (some call it « theft ») of Moroccan Heritage: The Caftan and Zellige Cases. In 2024, Morocco challenged the use of a photograph it identified as showing a Ntaâ caftan from Fez in Algeria’s UNESCO nomination. Rabat later announced that the image had been withdrawn. After Algeria’s zellidje inscription in 2026, international media clarified that images used in their coverage showed Moroccan tilework in Paris and a Moroccan workshop in Salé. UNESCO inscriptions safeguard living traditions. They do not confer ownership or settle historical origins. The record runs from Almohad Marrakesh and the Chellah to the monuments the Marinids built in Tlemcen. The politics of identity is often visible in what a state chooses to leave out. Omit Fez, Salé or the names of the maâlems, and Moroccan work can quietly become evidence for someone else’s national story. Traditions travel. Their provenance should travel with them. A story for your international and culture desks. Morocco challenged the use of a photograph it identified as a Fez caftan in an Algerian UNESCO nomination. Later, international outlets clarified that images used in their coverage of Algeria’s zellidje inscription showed Moroccan workmanship in Paris and an atelier in Salé. The four cards above lay out the evidence and what UNESCO actually decided. I’d welcome independent reporting on both cases. @CNN @cnni @BBCWorld @Reuters @AP @AFP @AJEnglish @France24_en @nytimesworld @washingtonpost @guardian @FT @TheEconomist @NBCNews @ABC @CBSNews @SkyNews @TIME @MiddleEastEye @TheArtNewspaper A story worth bringing to a global audience. A caftan from Fez, a zellige workshop in Salé and Moroccan tilework in Paris all have histories that can be traced. What happens when the people and places behind those works disappear from the caption? The evidence is in the four cards above. If you cover culture, travel or fashion, this is a story your audience can help bring into view. @MrBeast @Cristiano @KimKardashian @Oprah @BarackObama @elonmusk @MKBHD @Mrwhosetheboss @nasdaily @DrewBinsky @AidaAlami @KimGhattas @borzou @LailaLalami @HishamAidi @hisham_melhem @shadihamid @artcrimeprof @arthistorynews",
-      "lang": "en",
-      "url": "https://twitter.com/Lahcenhaddad/status/2132504892379943406",
-      "published_at": "2026-12-14T15:56:01+00:00",
-      "beat_relevance": "central",
-      "engagement": {
-        "likes": 140,
-        "reposts": 46,
-        "replies": 11,
-        "views": 2403
-      },
-      "thread_parts": 3,
-      "parts": [
-        {
-          "id": "2132504892379943406",
-          "url": "https://twitter.com/Lahcenhaddad/status/2132504892379943406",
-          "text": "Algeria’s Appropriation (some call it « theft ») of Moroccan Heritage: The Caftan and Zellige Cases. In 2024, Morocco challenged the use of a photograph it identified as showing a Ntaâ caftan from Fez in Algeria’s UNESCO nomination. Rabat later announced that the image had been withdrawn. After Algeria’s zellidje inscription in 2026, international media clarified that images used in their coverage showed Moroccan tilework in Paris and a Moroccan workshop in Salé. UNESCO inscriptions safeguard living traditions. They do not confer ownership or settle historical origins. The record runs from Almohad Marrakesh and the Chellah to the monuments the Marinids built in Tlemcen. The politics of identity is often visible in what a state chooses to leave out. Omit Fez, Salé or the names of the maâlems, and Moroccan work can quietly become evidence for someone else’s national story. Traditions travel. Their provenance should travel with them.",
-          "published_at": "2026-12-14T15:56:01+00:00"
-        },
-        {
-          "id": "2132505065025855820",
-          "url": "https://twitter.com/Lahcenhaddad/status/2132505065025855820",
-          "text": "A story for your international and culture desks. Morocco challenged the use of a photograph it identified as a Fez caftan in an Algerian UNESCO nomination. Later, international outlets clarified that images used in their coverage of Algeria’s zellidje inscription showed Moroccan workmanship in Paris and an atelier in Salé. The four cards above lay out the evidence and what UNESCO actually decided. I’d welcome independent reporting on both cases. @CNN @cnni @BBCWorld @Reuters @AP @AFP @AJEnglish @France24_en @nytimesworld @washingtonpost @guardian @FT @TheEconomist @NBCNews @ABC @CBSNews @SkyNews @TIME @MiddleEastEye @TheArtNewspaper",
-          "published_at": "2026-12-14T15:56:42+00:00"
-        },
-        {
-          "id": "2132505180620947702",
-          "url": "https://twitter.com/Lahcenhaddad/status/2132505180620947702",
-          "text": "A story worth bringing to a global audience. A caftan from Fez, a zellige workshop in Salé and Moroccan tilework in Paris all have histories that can be traced. What happens when the people and places behind those works disappear from the caption? The evidence is in the four cards above. If you cover culture, travel or fashion, this is a story your audience can help bring into view. @MrBeast @Cristiano @KimKardashian @Oprah @BarackObama @elonmusk @MKBHD @Mrwhosetheboss @nasdaily @DrewBinsky @AidaAlami @KimGhattas @borzou @LailaLalami @HishamAidi @hisham_melhem @shadihamid @artcrimeprof @arthistorynews",
-          "published_at": "2026-12-14T15:57:09+00:00"
-        }
-      ],
       "variants": [],
       "quoted": null,
       "reply_to": null
