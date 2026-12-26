@@ -2,7 +2,7 @@
 
 A news page built for one reader: a political scientist who works on Morocco,
 Algeria, Tunisia and Iraq. Every morning a pipeline reads about 40 news
-outlets in Arabic, French and English and about 35 X accounts, works out
+outlets in Arabic, French and English and 37 X accounts, works out
 which articles report the same event, and publishes one English page per
 country with the 14 stories that matter most for her work. Every story links
 to the original articles. The UI is kept very basic on purpose. 
@@ -86,9 +86,15 @@ source fails, it is retried twice during the run
 articles from that source that are still inside the window are carried over,
 and the source is flagged.
 
-X posts of the commentary accounts are fetched in the same step through
-xdataapi.io ([`x_fetch.py`](pipeline/src/x_fetch.py), [`x_api.py`](pipeline/src/x_api.py)), but are only judged
-in step 11.
+X posts of the commentary accounts are fetched in the same step
+([`x_fetch.py`](pipeline/src/x_fetch.py)), but are only judged in step 11. For
+each account, the pipeline reads the timeline and asks only for posts newer
+than the ones it already has. The posts come from xdataapi.io, an unofficial
+provider. Everything specific to it is in one file,
+[`x_api.py`](pipeline/src/x_api.py), so that it can be replaced. It allows 30
+timeline reads a minute; when the limit is reached, the build waits as long as
+the provider says. The X fetch may take five minutes per country, then the
+build goes on with the posts it has.
 
 ### 2. Free filters
 
@@ -284,7 +290,8 @@ cost per model.
   rules in step 13 were added.
 - **Every failure degrades, none stops the page.** If Jev refuses calls, a
   circuit breaker stops asking and the page publishes unfiltered. If X is
-  down, three failed accounts in a row stop the X fetch. If Google News
+  down, three unreachable accounts in a row stop the X fetch, and posts from
+  earlier runs that are still inside the window are shown. If Google News
   fails, sources are retried and then carried over. Each of these shows up in
   the alert email instead of an empty page.
 
@@ -293,8 +300,13 @@ cost per model.
 ## Operations
 
 - **Alerts** ([`notify_run.py`](pipeline/notify_run.py)): an email when a
-  build does not finish, Jev is down, or Google News fails for several
-  outlets.
+  build does not finish, Jev is down, Google News fails for several outlets, or
+  X is down: the provider cannot be reached, has closed or refuses the key, the
+  credit is used up, at least half of a country's accounts fail, or no account
+  returns a post. It is sent right after the morning build.
+- **X check** ([`check-x.yml`](.github/workflows/check-x.yml)): started by
+  hand, reads every X account once and prints what came back. It builds and
+  publishes nothing and costs about one X credit per post.
 - **Freshness check** ([`web/app/api/cron/freshness`](web/app/api/cron/freshness/route.ts)):
   at 08:00 Berlin time, checks that every country page shows today's date.
 - **Weekly report** ([`weekly_report.py`](pipeline/weekly_report.py)): every
@@ -317,11 +329,13 @@ pipeline/
                       overview, freshness, research, llm, ...
   config/             one file per country: sources, X accounts, rules
   config/junk_questions.yml   the junk gate's questions and per-country approvals
-  check_*.py          offline tests (no network, no cost)
+  check_*.py          offline tests (no network, no cost), except
+                      check_x_live.py, which reads X for real
   eval_*.py           measurement scripts behind the thresholds above
   fixtures/           saved days and hand labels the evals run on
 web/                  Next.js site on Vercel; reads web/data/*.json
-.github/workflows/    daily build, offline checks, weekly report, source audit
+.github/workflows/    daily build, offline checks, X check, weekly report,
+                      source audit
 ```
 
 ## Running it
@@ -340,7 +354,7 @@ Offline tests, also run by CI on every change to `pipeline/`:
 ```bash
 python3 pipeline/check_build.py      # whole build on two saved days, compared with the expected page
 python3 pipeline/check_intake.py     # fetch retries and carry-over
-python3 pipeline/check_x_outage.py   # X outage stop, provider format and alert
+python3 pipeline/check_x_outage.py   # X outages, rate limits, provider format and alert
 ```
 
 `check_build.py` replaces every network and model call with fixed answers and
