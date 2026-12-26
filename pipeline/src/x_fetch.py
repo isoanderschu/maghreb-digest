@@ -219,6 +219,19 @@ def _save_cached(path: Path | None, posts: list[dict]) -> None:
 LAST_RUN: dict = {}
 
 
+def commentary_accounts(cfg: dict) -> list[dict]:
+    """A country's active commentary accounts, ready for fetch_accounts."""
+    terms = cfg.get("x_topic_terms") or []
+    return [{**a, "topic_terms": terms} if a.get("topic_filter") and terms else a
+            for a in cfg.get("x_accounts") or [] if a.get("active", True)]
+
+
+def news_accounts(cfg: dict) -> list[dict]:
+    """The X accounts configured as news sources (`method: x`)."""
+    return [{"handle": s["handle"], "name": s["name"], "alignment": s["alignment"]}
+            for s in cfg["sources"] if s["method"] == "x" and s.get("active", True)]
+
+
 def fetch_accounts(
     accounts: list[dict],
     window_hours: int,

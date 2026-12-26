@@ -87,10 +87,8 @@ def main() -> None:
           f"{len(page.get('voices') or [])} voices before")
 
     scratch = Path(tempfile.mkdtemp(prefix=f"refresh-x-{country}-"))
-    terms = cfg.get("x_topic_terms") or []
     posts = x_fetch.fetch_accounts(
-        [{**a, "topic_terms": terms} if a.get("topic_filter") and terms else a
-         for a in x_accounts],
+        x_fetch.commentary_accounts(cfg),
         window,
         cache_path=scratch / "x-posts.json",
     )

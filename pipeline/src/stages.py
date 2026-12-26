@@ -204,15 +204,11 @@ def _fetch_x(run: Run, do_x: bool) -> tuple[list[dict], list[dict], list[dict], 
         return posts, articles, health, x_trace
     print(f"       ({len(run.x_accounts)} X accounts, {len(run.x_news)} X news sources)")
     try:
-        terms = run.cfg.get("x_topic_terms") or []
         # News sources first: they make stories, and if the X fetch stops
         # early (x_api.X_BUDGET_S, x_fetch.OUTAGE_STREAK) commentary is what
         # should go missing.
         posts = x_fetch.fetch_accounts(
-            [{"handle": s["handle"], "name": s["name"], "alignment": s["alignment"]}
-             for s in run.x_news]
-            + [{**a, "topic_terms": terms} if a.get("topic_filter") and terms else a
-               for a in run.x_accounts],
+            x_fetch.news_accounts(run.cfg) + x_fetch.commentary_accounts(run.cfg),
             run.window,
             cache_path=run.cache_file("x-posts"),
         )
