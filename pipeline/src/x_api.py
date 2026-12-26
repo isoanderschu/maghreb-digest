@@ -36,6 +36,7 @@ KEY_ENV = "XDATAAPI_KEY"
 BASE = "https://api.xdataapi.io"
 ME = f"{BASE}/v1/me"            # balance; free to read
 CREDITS_PER_USD = 8_000
+CREDITS_PER_POST = 1            # checked live 2026-12-26: 69 posts, 69 credits
 LOW_CREDITS = 6_600             # ~3 weeks at ~310 posts a day
 PAGE = 100                      # the endpoint's maximum
 MAX_PAGES = 3                   # 300 new posts per account per run is ample
@@ -165,15 +166,24 @@ def balance(api_key: str, deadline: float | None = None) -> int | None:
 
     With a deadline it waits only for the time left, and not at all after it.
     """
-    try:
-        left = _remaining(deadline)
-        req = urllib.request.Request(ME, headers={"x-api-key": api_key})
-        with urllib.request.urlopen(
-                req, timeout=CREDITS_TIMEOUT if left is None
-                else min(CREDITS_TIMEOUT, left)) as r:
-            return int(json.load(r)["balance"])
-    except Exception:  # noqa: BLE001 - instrumentation only
-        return None
+    for attempt in range(2):
+        try:
+            left = _remaining(deadline)
+            req = urllib.request.Request(ME, headers={"x-api-key": api_key})
+            with urllib.request.urlopen(
+                    req, timeout=CREDITS_TIMEOUT if left is None
+                    else min(CREDITS_TIMEOUT, left)) as r:
+                return int(json.load(r)["balance"])
+        except Exception as exc:  # noqa: BLE001 - instrumentation only
+            # Refused for coming within a second of another call: once more.
+            if attempt or getattr(exc, "code", None) != 429:
+                return None
+            wait = RATE_SLEEP
+        try:
+            _pause(wait, deadline)
+        except XBudgetExceeded:
+            return None
+    return None
 
 
 def avatar_url(handle: str, api_key: str) -> str | None:

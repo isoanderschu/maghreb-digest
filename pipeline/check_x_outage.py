@@ -130,7 +130,7 @@ check("timeouts: 2 attempts per account", len(asked) == 6, f"{len(asked)} calls"
 check("timeouts: 17 accounts skipped, reason recorded",
       lr["skipped"] == 17 and "unreachable" in (lr["outage"] or ""), str(lr.get("outage")))
 check("timeouts: cached posts still served", len(posts) == 1 and posts[0]["handle"] == "acct05")
-check("timeouts: no closing balance call", calls.count("ME") == 1)
+check("timeouts: no closing balance call", calls.count("ME") == 0)
 check("timeouts: well under the 25-min watchdog", clock.t < 180, f"{clock.t:.0f} s fake time")
 
 # Before the change, for comparison: 5 attempts x 30 s per account, 20 accounts.
@@ -151,7 +151,7 @@ posts, lr, clock, calls = run(healthy)
 check("healthy: all 20 accounts asked, none skipped",
       len(set(c for c in calls if c != "ME")) == 20 and not lr["outage"] and lr["skipped"] == 0)
 check("healthy: posts from every account", len({p["handle"] for p in posts}) == 20, f"{len(posts)} posts")
-check("healthy: closing balance read", calls.count("ME") == 2)
+check("healthy: closing balance read", calls.count("ME") == 1)
 
 # 4. 429 still gets its long backoff (the API working as designed, not an outage).
 posts, lr, clock, calls = run(lambda h, n: http(429) if n <= 3 else page([]))
@@ -211,14 +211,13 @@ posts, lr, clock, calls = run(lambda h, n: (TimeoutError() if int(h[4:]) % 2 == 
 check("interleaved 4xx resets the streak", not lr["outage"] and lr["errors"] == 5,
       f"{lr['errors']} errors, outage={lr['outage']}")
 
-# 7e. The balance endpoint hangs (opening call: 10 s cap),
-# 20 searches of 14.4 s end at 298 s, 2 s before the budget. The closing
-# balance call may wait only those 2 s.
-posts, lr, clock, calls = run(lambda h, n: (page([]), 14.4),
+# 7e. The balance endpoint hangs, and 20 reads end 2 s before the budget. The
+# closing balance call may wait only those 2 s.
+posts, lr, clock, calls = run(lambda h, n: (page([]), 14.9),
                               info_cost=60.0)
 check("closing balance call stays inside the budget",
       clock.t <= x_api.X_BUDGET_S + 0.5 and lr["skipped"] == 0
-      and not lr["outage"] and calls.count("ME") == 2,
+      and not lr["outage"] and calls.count("ME") == 1,
       f"{clock.t:.1f} s fake time")
 
 # 7f. What the alert job makes of it. An X failure is emailed the same morning.
@@ -300,6 +299,26 @@ want = {"id": "20", "url": "https://x.com/a/status/20", "avatar_url": "pic", "la
         "engagement": {"likes": 1, "reposts": 2, "replies": 3, "views": 4}}
 wrong = {k: got[k] for k in want if got[k] != want[k]}
 check("format: every field arrives", not wrong, str(wrong) if wrong else "")
+
+# 10b. Spend is the posts bought; the balance survives one "too fast" refusal.
+refused = []
+real = (x_api.urllib.request.urlopen, x_api.time.sleep)
+class _Me:
+    def __enter__(self): return self
+    def __exit__(self, *a): return False
+    def read(self, *a): return b'{"balance": 931}'
+def _open(req, timeout=None):
+    refused.append(req.full_url)
+    if len(refused) == 1:
+        raise http(429)
+    return _Me()
+x_api.urllib.request.urlopen, x_api.time.sleep = _open, lambda s: None
+try:
+    check("balance: asked again after a 429", x_api.balance("k") == 931 and len(refused) == 2)
+finally:
+    x_api.urllib.request.urlopen, x_api.time.sleep = real
+posts, lr, clock, calls = run(healthy)
+check("spend is one credit per post bought", lr["credits_spent"] == lr["bought"] > 0)
 
 # 11. Reposts are dropped, also when the original is missing.
 posts, *_ = run(lambda h, n: page([{**post(h, 1), "is_retweet": True}, post(h, 2)]))

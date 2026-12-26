@@ -28,7 +28,7 @@ def main() -> None:
     hours = ap.parse_args().hours
     asked = bought = kept = 0
     failed: list[str] = []
-    spent = None
+    spent = 0
     for c in COUNTRIES:
         print(f"== {c}")
         cfg = yaml.safe_load((ROOT / "config" / f"{c}.yml").read_text())
@@ -43,10 +43,9 @@ def main() -> None:
             p = posts[0]
             print(f"       newest: {p['published_at']:%Y-%m-%d %H:%M} UTC, @{p['handle']}, "
                   f"lang {p['lang']}, {len(p['text'])} characters, link {bool(p['url'])}")
-        if lr["credits_before"] is not None and lr["credits_after"] is not None:
-            spent = (spent or 0) + lr["credits_before"] - lr["credits_after"]
+        spent += lr["credits_spent"]
     print(f"\n{asked} accounts, {hours} h: {bought} posts bought, {kept} usable, "
-          f"{spent} credits; at this rate ${bought / hours * 24 * 30 / x_api.CREDITS_PER_USD:.2f} a month")
+          f"{spent} credits; at this rate ${spent / hours * 24 * 30 / x_api.CREDITS_PER_USD:.2f} a month")
     if failed:
         sys.exit("FAILED - " + "; ".join(failed))
 

@@ -208,9 +208,7 @@ def main() -> None:
             llm_rows[model] = {"calls": calls, "tokens_in": tin, "tokens_out": tout,
                                "usd": round(tin / 1e6 * pin + tout / 1e6 * pout, 5)}
         xr = x_fetch.LAST_RUN
-        x_spent = (xr["credits_before"] - xr["credits_after"]
-                   if xr.get("credits_before") is not None and xr.get("credits_after") is not None
-                   else None)
+        x_spent = xr.get("credits_spent")
         summary = {
             "country": args.country,
             "digest_date": digest.get("digest_date"),
@@ -226,7 +224,7 @@ def main() -> None:
                     "route": "typesafe" if jev.direct_api_key() else "vercel"},
             "llm": llm_rows,
             "llm_usd": round(sum(r["usd"] for r in llm_rows.values()), 5),
-            "x": {**xr, "credits_spent": x_spent,
+            "x": {**xr,
                   "usd": round(x_spent / x_api.CREDITS_PER_USD, 5) if x_spent is not None else None},
         }
         sp = ROOT / "out" / f"run-summary-{args.country}.json"

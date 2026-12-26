@@ -11,7 +11,7 @@ sources per country:
 - TIMES, OUTCOMES, ALERTS come from the GitHub API (the digest workflow's runs
   and jobs) and each run's alert-result artifact.
 - COSTS come from each build's run-summary artifact (run.py) and are
-  ESTIMATES: list prices times tokens, X from the credit balance. A run with
+  ESTIMATES: list prices times tokens, X from the posts bought. A run with
   no summary is "unknown", never zero. Spend counts every run, rebuilds too.
 - CREDIT LEFT: X and DeepInfra report their balance. TypeSafe
   and Anthropic do not (no endpoint; Anthropic's Admin API is closed to
@@ -474,17 +474,6 @@ def build(days: int) -> tuple[str, str, str]:
     if latest_x is not None and latest_x < x_api.LOW_CREDITS:
         problems.append(f"X ({x_api.NAME}) credits are low: {latest_x:,} left "
                         f"(about ${latest_x / x_api.CREDITS_PER_USD:.2f}) - top up soon")
-    # X: each run's own before/after misses most of the drop, because the
-    # balance updates late (10.3¢ against a real 25¢, 25-31 Oct). The week's
-    # figure is the fall in the balance across the whole week.
-    readings = sorted(
-        (s["started_at"], v)
-        for r in all_runs if r["created"].date() >= day_list[0]
-        for s in r["summaries"].values()
-        for v in ((s.get("x") or {}).get("credits_before"), (s.get("x") or {}).get("credits_after"))
-        if v is not None and s.get("started_at") and s["x"].get("provider") == x_api.NAME)
-    if len(readings) > 1:
-        totals["x"] = max(totals["x"], (readings[0][1] - readings[-1][1]) / x_api.CREDITS_PER_USD)
 
     # What is left at TypeSafe and Anthropic: the last known balance minus every
     # run since that moment.

@@ -277,7 +277,6 @@ def fetch_accounts(
     began = time.monotonic()
     deadline = began + x_api.X_BUDGET_S
 
-    opening = x_api.balance(key, deadline)
     bought = 0
     errors, stopped = 0, False
 
@@ -364,13 +363,13 @@ def fetch_accounts(
     # In an outage the balance call would only add one more timeout.
     closing = None if outage else x_api.balance(key, deadline)
     LAST_RUN.update(provider=x_api.NAME, accounts=len(accounts), bought=bought,
-                    errors=errors, credits_exhausted=stopped, credits_before=opening,
-                    credits_after=closing, posts_in_window=len(out),
+                    errors=errors, credits_exhausted=stopped, credits_after=closing,
+                    credits_spent=bought * x_api.CREDITS_PER_POST, posts_in_window=len(out),
                     outage=outage, skipped=skipped,
                     seconds=round(time.monotonic() - began, 1))
     spend = f", {x_api.NAME} balance {closing:,}" if closing is not None else ""
-    if opening is not None and closing is not None and opening > closing:
-        spend += f" (-{opening - closing:,} this run)"
+    if spend and bought:
+        spend += f" (-{bought * x_api.CREDITS_PER_POST:,} this run)"
     print(f"       x: bought {bought} post(s) across "
           f"{len(accounts)} account(s){spend}")
     if closing is not None and closing < x_api.LOW_CREDITS:
