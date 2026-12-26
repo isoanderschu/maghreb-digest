@@ -2,7 +2,7 @@
   "country": "morocco",
   "display_name": "Morocco",
   "country_code": "MA",
-  "generated_at": "2026-12-26T05:30:50.900206+00:00",
+  "generated_at": "2026-12-26T12:34:54.764733+00:00",
   "digest_date": "2026-12-26",
   "window_hours": 36,
   "provenance": {
@@ -14,11 +14,38 @@
   "overview_order": [
     {
       "label": "",
-      "lead_id": "mo-20261226-004",
+      "lead_id": "mo-20261226-005",
       "member_ids": [
-        "mo-20261226-004"
+        "mo-20261226-005"
       ],
-      "why": "Parliament increases pensions: direct spending commitment affecting millions",
+      "why": "Morocco-Israel diplomatic ties resume; major foreign policy shift.",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "mo-20261226-006",
+      "member_ids": [
+        "mo-20261226-006"
+      ],
+      "why": "CNDH documents migrant deaths, demands investigation into border violence.",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "mo-20261226-020",
+      "member_ids": [
+        "mo-20261226-020"
+      ],
+      "why": "Justice Minister opens door to legal reforms on lease contracts.",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "mo-20261226-030",
+      "member_ids": [
+        "mo-20261226-030"
+      ],
+      "why": "New public procurement rules change access for construction companies.",
       "source": "ranked"
     },
     {
@@ -27,41 +54,23 @@
       "member_ids": [
         "mo-20261226-084"
       ],
-      "why": "Tax law changes: material change in state revenue, worker earnings",
+      "why": "2027 Finance Law reshapes taxation for individuals and businesses.",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "mo-20261226-067",
+      "lead_id": "mo-20261226-001",
       "member_ids": [
-        "mo-20261226-067"
+        "mo-20261226-001"
       ],
-      "why": "Defense agency granted broad powers: institutional shift in military governance",
+      "why": "",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "mo-20261226-024",
+      "lead_id": "mo-20261226-052",
       "member_ids": [
-        "mo-20261226-024"
-      ],
-      "why": "Justice Minister opens legal reforms: accountability action on institutional fla",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "mo-20261226-003",
-      "member_ids": [
-        "mo-20261226-003"
-      ],
-      "why": "Ruling party dissolves committee amid tensions: internal political fracture",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "mo-20261226-000",
-      "member_ids": [
-        "mo-20261226-000"
+        "mo-20261226-052"
       ],
       "why": "",
       "source": "ranked"
@@ -77,27 +86,9 @@
     },
     {
       "label": "",
-      "lead_id": "mo-20261226-065",
+      "lead_id": "mo-20261226-026",
       "member_ids": [
-        "mo-20261226-065"
-      ],
-      "why": "",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "mo-20261226-050",
-      "member_ids": [
-        "mo-20261226-050"
-      ],
-      "why": "",
-      "source": "ranked"
-    },
-    {
-      "label": "",
-      "lead_id": "mo-20261226-053",
-      "member_ids": [
-        "mo-20261226-053"
+        "mo-20261226-026"
       ],
       "why": "",
       "source": "ranked"
@@ -113,79 +104,85 @@
     },
     {
       "label": "",
-      "lead_id": "mo-20261226-054",
+      "lead_id": "mo-20261226-077",
       "member_ids": [
-        "mo-20261226-054"
+        "mo-20261226-077"
       ],
       "why": "",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "mo-20261226-081",
+      "lead_id": "mo-20261226-091",
       "member_ids": [
-        "mo-20261226-081"
+        "mo-20261226-091"
       ],
       "why": "",
       "source": "ranked"
     },
     {
       "label": "",
-      "lead_id": "mo-20261226-017",
+      "lead_id": "mo-20261226-016",
       "member_ids": [
-        "mo-20261226-017"
+        "mo-20261226-016"
+      ],
+      "why": "",
+      "source": "ranked"
+    },
+    {
+      "label": "",
+      "lead_id": "mo-20261226-048",
+      "member_ids": [
+        "mo-20261226-048"
       ],
       "why": "",
       "source": "ranked"
     }
   ],
   "stats": {
-    "articles": 143,
-    "stories": 107,
-    "visible": 102,
+    "articles": 120,
+    "stories": 95,
+    "visible": 92,
     "corroboration_only": 0,
-    "dropped_gate0": 6,
-    "dropped_junk": 75,
-    "labelled": 107,
-    "x_posts": 0,
-    "x_attached": 0,
-    "x_unattached": 0,
-    "research": 8
+    "dropped_gate0": 5,
+    "dropped_junk": 62,
+    "labelled": 95,
+    "x_posts": 8,
+    "x_attached": 1,
+    "x_unattached": 5,
+    "research": 7
   },
   "topics": {
-    "economy, business and finance": 53,
-    "politics": 30,
-    "health": 4,
-    "society": 3,
-    "crime, law and justice": 6,
-    "education": 7,
+    "politics": 23,
+    "economy, business and finance": 52,
+    "crime, law and justice": 7,
+    "health": 3,
+    "human interest": 1,
+    "education": 5,
     "environment": 1,
     "arts, culture, entertainment and media": 3
   },
   "junk_dropped": {
-    "weather": 4,
-    "market_bulletin": 2,
+    "weather": 7,
+    "market_bulletin": 1,
     "too_short": 3,
-    "jev:reaction": 7,
+    "jev:reaction": 5,
     "jev:foreign": 1,
-    "jev:lifestyle": 2,
-    "jev:research": 6,
-    "jev:crime": 26,
+    "jev:research": 7,
+    "jev:crime": 23,
     "jev:feature": 4,
     "jev:technology": 1,
-    "jev:promotion": 8,
+    "jev:promotion": 5,
     "jev:listing": 2,
-    "jev:sport": 4,
-    "jev:weather": 2,
     "jev:notice": 2,
-    "jev:obituary": 1
+    "jev:weather": 1
   },
   "source_health": [
     {
       "id": "hespress_ar",
       "name": "Hespress",
-      "count": 54,
-      "fresh": 54,
+      "count": 53,
+      "fresh": 53,
       "degraded": false,
       "retried": false,
       "carried": 0
@@ -193,8 +190,8 @@
     {
       "id": "hespress_fr",
       "name": "Hespress FR",
-      "count": 26,
-      "fresh": 26,
+      "count": 25,
+      "fresh": 25,
       "degraded": false,
       "retried": false,
       "carried": 0
@@ -202,8 +199,8 @@
     {
       "id": "telquel",
       "name": "TelQuel",
-      "count": 24,
-      "fresh": 24,
+      "count": 22,
+      "fresh": 22,
       "degraded": false,
       "retried": false,
       "carried": 0
@@ -220,8 +217,8 @@
     {
       "id": "yabiladi",
       "name": "Yabiladi",
-      "count": 35,
-      "fresh": 35,
+      "count": 21,
+      "fresh": 21,
       "degraded": false,
       "retried": false,
       "carried": 0
@@ -229,8 +226,8 @@
     {
       "id": "le360",
       "name": "Le360",
-      "count": 44,
-      "fresh": 44,
+      "count": 31,
+      "fresh": 31,
       "degraded": false,
       "retried": false,
       "carried": 0
@@ -238,8 +235,8 @@
     {
       "id": "leconomiste",
       "name": "L'Économiste",
-      "count": 17,
-      "fresh": 17,
+      "count": 12,
+      "fresh": 12,
       "degraded": false,
       "retried": false,
       "carried": 0
@@ -247,8 +244,8 @@
     {
       "id": "snrt",
       "name": "SNRT News",
-      "count": 24,
-      "fresh": 24,
+      "count": 23,
+      "fresh": 23,
       "degraded": false,
       "retried": false,
       "carried": 0
@@ -256,80 +253,21 @@
   ],
   "stories": [
     {
-      "id": "mo-20261226-004",
-      "headline_en": "Parliament approves increase in minimum pensions and widows' pensions",
-      "summary_en": "Pensioners demand a 'mobile pension' system as parliament approves a minimum pension of 1,700 dirhams in 2027, sparking debate over fairness and automatic adjustments.",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-24T19:54:13+00:00",
-      "salience": 0.7604,
-      "components": {
-        "attention_mass": 0.4608,
-        "alignment_entropy": 1.0,
-        "recency": 0.8802,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent",
-        "palace_close",
-        "state"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2025/08/Faible-pension-de-retraite.jpg",
-      "articles": [
-        {
-          "source_name": "SNRT News",
-          "newsroom": "snrt",
-          "alignment": "state",
-          "title": "متقاعدون يتطلعون إلى \"معاش متحرك \" بعد إقرار زيادات جديدة",
-          "url": "https://snrtnews.com/ar/article/164770",
-          "lang": "ar",
-          "published_at": "2026-12-26T02:27:01+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "المتقاعدون يطالبون بـ \"المعاش المتحرك'\"",
-          "url": "https://www.hespress.com/%d8%a7%d9%84%d9%85%d8%aa%d9%82%d8%a7%d8%b9%d8%af%d9%88%d9%86-%d9%8a%d8%b7%d8%a7%d9%84%d8%a8%d9%88%d9%86-%d8%a8%d9%80-%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%b4-%d8%a7%d9%84%d9%85%d8%aa%d8%ad%d8%b1%d9%83-1860981.html",
-          "lang": "ar",
-          "published_at": "2026-12-25T07:30:56+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "La Chambre des représentants adopte le relèvement des pensions minimales et des pensions de veuves",
-          "url": "https://fr.le360.ma/politique/la-chambre-des-representants-adopte-le-relevement-des-pensions-minimales-et-des-pensions-de-veuves_5VYFY6VZ75ESXP3KMCHMSLIORM/",
-          "lang": "fr",
-          "published_at": "2026-12-24T19:54:13+00:00",
-          "is_lead": false
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-003",
-      "headline_en": "RNI dissolves preparatory committee for congress amid internal tensions",
+      "id": "mo-20261226-001",
+      "headline_en": "RNI dissolves preparatory committee for party congress amid internal tensions",
       "summary_en": "Tensions within the RNI party escalate as President Mohamed Chaouki dissolves the congress preparatory committee, citing mismanagement and overreach.",
       "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-12-25T10:14:20+00:00",
-      "salience": 0.7461,
+      "salience": 0.72,
       "components": {
         "attention_mass": 0.6092,
         "alignment_entropy": 0.9464,
-        "recency": 0.512,
+        "recency": 0.3814,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -384,8 +322,8 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-007",
-      "headline_en": "ASMEX launches national survey to track Moroccan exporters",
+      "id": "mo-20261226-003",
+      "headline_en": "ASMEX launches national export barometer for Moroccan companies",
       "summary_en": "ASMEX launches Morocco Export Index to assess the competitiveness of Moroccan exporters, signaling policy interest in boosting trade.",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
@@ -394,11 +332,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T12:54:00+00:00",
-      "salience": 0.7353,
+      "salience": 0.6968,
       "components": {
         "attention_mass": 0.4608,
         "alignment_entropy": 0.9183,
-        "recency": 0.7546,
+        "recency": 0.5621,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -442,80 +380,69 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-000",
-      "headline_en": "Maternal and child health: Maternal deaths decline by 32 percent, no progress for under-five mortality since 2018",
-      "summary_en": "Maternal mortality drops 32% but child mortality under five remains stagnant, highlighting gaps in healthcare progress.",
-      "topic": "health",
+      "id": "mo-20261226-016",
+      "headline_en": "Cosumar sells its 45% stake in Wilmaco to a Wilmar subsidiary for 107 MDH",
+      "summary_en": "Cosumar sells 45% stake in Wilmaco to Wilmar subsidiary for 107 MDH",
+      "topic": "economy, business and finance",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-24T19:25:00+00:00",
-      "salience": 0.6766,
+      "day_n": 1,
+      "first_published": "2026-12-26T07:53:00+00:00",
+      "salience": 0.6929,
       "components": {
-        "attention_mass": 0.4608,
+        "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.4611,
+        "recency": 0.9252,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
         "diaspora",
-        "independent",
-        "palace_close"
+        "independent"
       ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/12/sante_enquete1.jpg",
+      "image_url": "https://static.yabiladi.com/files/articles/11a7fbfc8ad73c5ad89c23394a5c211520261226085436.webp",
       "articles": [
+        {
+          "source_name": "L'Économiste",
+          "newsroom": "leconomiste",
+          "alignment": "independent",
+          "title": "Cosumar cède sa participation dans Wilmaco à Wilmar pour 107 MDH",
+          "url": "https://www.leconomiste.com/flash-infos/cosumar-cede-sa-participation-dans-wilmaco-a-wilmar-pour-107-mdh/",
+          "lang": "fr",
+          "published_at": "2026-12-26T10:43:00+00:00",
+          "is_lead": false
+        },
         {
           "source_name": "Yabiladi",
           "newsroom": "yabiladi",
           "alignment": "diaspora",
-          "title": "La mortalité maternelle a reculé de près d’un tiers au Maroc en moins de dix ans",
-          "url": "https://www.yabiladi.com/articles/details/211550/mortalite-maternelle-recule-pres-d-un.html",
+          "title": "Cosumar cède ses 45% dans Wilmaco à une filiale de Wilmar pour 107 MDH",
+          "url": "https://www.yabiladi.com/articles/details/211632/cosumar-dans-wilmaco-filiale-wilmar.html",
           "lang": "fr",
-          "published_at": "2026-12-25T10:56:00+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Hespress FR",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "Santé maternelle et infantile : les décès maternels reculent de 32 %",
-          "url": "https://fr.hespress.com/501766-sante-maternelle-et-infantile-les-deces-maternels-reculent-de-32.html",
-          "lang": "fr",
-          "published_at": "2026-12-24T19:31:45+00:00",
+          "published_at": "2026-12-26T07:53:00+00:00",
           "is_lead": true
-        },
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Santé maternelle et infantile: 32% de décès en moins chez les mères, aucun progrès chez les moins de cinq ans depuis 2018",
-          "url": "https://fr.le360.ma/societe/sante-maternelle-et-infantile-32-de-deces-en-moins-chez-les-meres-aucun-progres-chez-les-moins-de_2IDU74MTAZCZTC4ZI3XJUPZ6NA/",
-          "lang": "fr",
-          "published_at": "2026-12-24T19:25:00+00:00",
-          "is_lead": false
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20261226-001",
-      "headline_en": "Agadir deploys AI-equipped police patrols 'Amane' and 'Madar'",
+      "id": "mo-20261226-000",
+      "headline_en": "Agadir deploys AI-equipped smart patrols 'Amane' and 'Madar'",
       "summary_en": "Agadir deploys AI-equipped police patrols 'Amane' and 'Madar' to enhance surveillance and response, raising concerns about privacy and oversight.",
-      "topic": "society",
+      "topic": "politics",
       "beat_relevance": "relevant",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T14:26:37+00:00",
-      "salience": 0.64,
+      "salience": 0.6103,
       "components": {
         "attention_mass": 0.6092,
         "alignment_entropy": 0.8113,
-        "recency": 0.5815,
+        "recency": 0.4332,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -569,21 +496,21 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-011",
-      "headline_en": "Government sets price cap of 5 dirhams per sardine at ports, industry remains cautious",
-      "summary_en": "Government caps sardine prices at 5 dirhams in southern ports, aiming to curb inflation, but fishermen remain skeptical.",
-      "topic": "economy, business and finance",
+      "id": "mo-20261226-005",
+      "headline_en": "Morocco-Israel diplomatic relations resume as ambassadors exchanged",
+      "summary_en": "Moroccan-Jewish community reacts to upgraded diplomatic ties with Israel",
+      "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-25T11:13:47+00:00",
-      "salience": 0.6317,
+      "day_n": 2,
+      "first_published": "2026-12-25T08:45:00+00:00",
+      "salience": 0.604,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.6194,
+        "recency": 0.4809,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -591,33 +518,238 @@
         "independent",
         "palace_close"
       ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/sardine-1.jpg",
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2020/12/juifs-maroc-1.jpg",
       "articles": [
         {
           "source_name": "Hespress",
           "newsroom": "hespress",
           "alignment": "independent",
-          "title": "الحكومة تنشد تسقيف سعر السردين في 5 دراهم بالموانئ.. ومهنيون يتحفظون",
-          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d8%aa%d9%86%d8%b4%d8%af-%d8%aa%d8%b3%d9%82%d9%8a%d9%81-%d8%b3%d8%b9%d8%b1-%d8%a7%d9%84%d8%b3%d8%b1%d8%af%d9%8a%d9%86-%d9%81%d9%8a-5-%d8%af%d8%b1%d8%a7%d9%87-1861501.html",
+          "title": "الطائفة اليهودية المغربية تترقب تداعيات تبادل السفراء بين الرباط وتل أبيب",
+          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%b7%d8%a7%d8%a6%d9%81%d8%a9-%d8%a7%d9%84%d9%8a%d9%87%d9%88%d8%af%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8%d9%8a%d8%a9-%d8%aa%d8%b1%d8%a7%d9%87%d9%86-%d8%b9%d9%84%d9%89-%d8%aa-1861473.html",
           "lang": "ar",
-          "published_at": "2026-12-25T18:00:59+00:00",
+          "published_at": "2026-12-25T19:00:48+00:00",
           "is_lead": true
         },
         {
           "source_name": "Le360",
           "newsroom": "le360",
           "alignment": "palace_close",
-          "title": "Sardine: le gouvernement annonce un prix plafonné à 5 DH au port et 7 DH au marché de gros",
-          "url": "https://fr.le360.ma/economie/sardine-le-gouvernement-annonce-un-prix-plafonne-a-5-dh-au-port-et-7-dh-au-marche-de-gros_H4C2KTSB5VHJTEOO6MJOL46JVU/",
+          "title": "«Nous savions que nous écrivions l’histoire»: la reprise des relations Maroc-Israël racontée des premières loges",
+          "url": "https://fr.le360.ma/politique/nous-savions-que-nous-ecrivions-lhistoire-la-reprise-des-relations-maroc-israel-racontee-des_DPLAIXEXHNBH3L4KHPZVEXBA24/",
           "lang": "fr",
-          "published_at": "2026-12-25T11:13:47+00:00",
+          "published_at": "2026-12-25T08:45:00+00:00",
           "is_lead": false
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20261226-024",
+      "id": "mo-20261226-026",
+      "headline_en": "Upstream freezing disrupts dozens of companies ... and a tax audit combats \"invoice splitting\"",
+      "summary_en": "Tax authority investigates invoice-splitting to evade tax seizures",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-26T10:00:34+00:00",
+      "salience": 0.5797,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8984,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2025/05/bureau-change.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "الحجز في المنبع يربك عشرات المقاولات .. وافتحاص ضريبي يكافح \"تجزئة الفواتير\"",
+          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%ad%d8%ac%d8%b2-%d9%81%d9%8a-%d8%a7%d9%84%d9%85%d9%86%d8%a8%d8%b9-%d9%8a%d8%b1%d8%a8%d9%83-%d8%b9%d8%b4%d8%b1%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d9%82%d8%a7%d9%88%d9%84%d8%a7%d8%aa-1860901.html",
+          "lang": "ar",
+          "published_at": "2026-12-26T10:00:34+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261226-006",
+      "headline_en": "CNDH records 11 deaths of migrants at the Algerian border and calls for an investigation into violence",
+      "summary_en": "New migrant deaths at Algerian border spark human rights concerns",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-25T13:01:17+00:00",
+      "salience": 0.5859,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": -0.0,
+        "recency": 0.3904,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/migrants-1.jpg",
+      "articles": [
+        {
+          "source_name": "TelQuel",
+          "newsroom": "telquel",
+          "alignment": "independent",
+          "title": "Sebta : le CNDH recense 11 décès et appelle à enquêter sur les violences subies par les migrants",
+          "url": "https://telquel.ma/instant-t/2026/12/25/sebta-le-cndh-recense-11-deces-et-appelle-a-enqueter-sur-les-violences-subies-par-les-migrants_2024733/",
+          "lang": "fr",
+          "published_at": "2026-12-25T14:00:20+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "وفيات جديدة لمهاجرين بحدود الجزائر",
+          "url": "https://www.hespress.com/%d9%88%d9%81%d9%8a%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%84%d9%85%d9%87%d8%a7%d8%ac%d8%b1%d9%8a%d9%86-%d8%a8%d8%ad%d8%af%d9%88%d8%af-%d8%a7%d9%84%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1-1861307.html",
+          "lang": "ar",
+          "published_at": "2026-12-25T13:01:17+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261226-048",
+      "headline_en": "A Spanish institute warns of a weakening in security cooperation with Morocco",
+      "summary_en": "Spanish institute warns against weakening security cooperation with Morocco",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-26T08:37:07+00:00",
+      "salience": 0.5696,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8478,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/03/BCIJ_Guardia_civil.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress FR",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "Un institut espagnol met en garde contre un affaiblissement de la coopération sécuritaire avec le Maroc",
+          "url": "https://fr.hespress.com/501900-un-institut-espagnol-met-en-garde-contre-un-affaiblissement-de-la-cooperation-securitaire-avec-le-maroc.html",
+          "lang": "fr",
+          "published_at": "2026-12-26T08:37:07+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261226-007",
+      "headline_en": "Moroccan dirham appreciates by 0.3% against the euro",
+      "summary_en": "Dirham rises 0.3% against euro amid stable dollar rate",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-26T09:19:00+00:00",
+      "salience": 0.5745,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": -0.0,
+        "recency": 0.9332,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2021/08/Le-dirham-s-apprecie-face-l-euro-et-se-deprecie-face-au-dollar.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress FR",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "Le dirham s'apprécie de 0,3% face à l'euro du 17 au 23 décembre",
+          "url": "https://fr.hespress.com/501933-le-dirham-sapprecie-de-03-face-a-leuro-du-17-au-23-decembre.html",
+          "lang": "fr",
+          "published_at": "2026-12-26T10:55:25+00:00",
+          "is_lead": true
+        },
+        {
+          "source_name": "L'Économiste",
+          "newsroom": "leconomiste",
+          "alignment": "independent",
+          "title": "Marché des changes : le dirham gagne 0,3 % face à l’euro",
+          "url": "https://www.leconomiste.com/flash-infos/marche-des-changes-le-dirham-gagne-03-face-a-leuro/",
+          "lang": "fr",
+          "published_at": "2026-12-26T09:19:00+00:00",
+          "is_lead": false
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261226-030",
+      "headline_en": "New rules regulate access for construction companies to public contracts in Morocco",
+      "summary_en": "New criteria set for construction companies bidding on public contracts",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-26T07:00:08+00:00",
+      "salience": 0.5585,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.7926,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2025/03/chantier.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "قواعد جديدة تضبط ولوج مقاولات البناء إلى الصفقات العمومية بالمغرب",
+          "url": "https://www.hespress.com/%d9%82%d9%88%d8%a7%d8%b9%d8%af-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d8%aa%d8%b6%d8%a8%d8%b7-%d9%88%d9%84%d9%88%d8%ac-%d9%85%d9%82%d8%a7%d9%88%d9%84%d8%a7%d8%aa-%d8%a7%d9%84%d8%a8%d9%86%d8%a7%d8%a1-%d8%a5-1860573.html",
+          "lang": "ar",
+          "published_at": "2026-12-26T07:00:08+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261226-020",
       "headline_en": "Justice Minister reveals lease contract flaws and opens door to legal reforms",
       "summary_en": "Justice minister reveals illegal rental practices like 'saro' and calls for legal reforms to protect vulnerable groups.",
       "topic": "economy, business and finance",
@@ -627,11 +759,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-26T04:00:12+00:00",
-      "salience": 0.5878,
+      "salience": 0.5399,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.939,
+        "recency": 0.6995,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -654,64 +786,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-006",
-      "headline_en": "CNDH reports 11 migrant deaths and calls for investigation into abuses in Ceuta",
-      "summary_en": "Human rights body documents 455 anti-migrant hate posts in Ceuta and 11 migrant deaths, calling for investigation into abuses.",
-      "topic": "society",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-24T18:07:36+00:00",
-      "salience": 0.6126,
-      "components": {
-        "attention_mass": 0.2696,
-        "alignment_entropy": -0.0,
-        "recency": 0.524,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/09/sebtaa.jpg",
-      "articles": [
-        {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
-          "alignment": "independent",
-          "title": "Sebta : le CNDH recense 11 décès et appelle à enquêter sur les violences subies par les migrants",
-          "url": "https://telquel.ma/instant-t/2026/12/25/sebta-le-cndh-recense-11-deces-et-appelle-a-enqueter-sur-les-violences-subies-par-les-migrants_2024733/",
-          "lang": "fr",
-          "published_at": "2026-12-25T14:00:20+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Hespress FR",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "Sebta : le CNDH recense 455 publications haineuses contre les migrants",
-          "url": "https://fr.hespress.com/501794-sebta-le-cndh-recense-455-publications-haineuses-contre-les-migrants.html",
-          "lang": "fr",
-          "published_at": "2026-12-24T22:19:53+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "Hespress FR",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "Décès de migrants à Sebta : le CNDH réclame toute la vérité",
-          "url": "https://fr.hespress.com/501750-deces-de-migrants-a-sebta-le-cndh-reclame-toute-la-verite.html",
-          "lang": "fr",
-          "published_at": "2026-12-24T18:07:36+00:00",
-          "is_lead": false
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-045",
+      "id": "mo-20261226-044",
       "headline_en": "Research center: average bank liquidity deficit worsens to 14.74 billion dirhams",
       "summary_en": "Bank liquidity deficit rises to 147.4 billion dirhams, signaling worsening financial stability in the banking sector.",
       "topic": "economy, business and finance",
@@ -721,11 +796,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-26T02:26:57+00:00",
-      "salience": 0.576,
+      "salience": 0.5311,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8801,
+        "recency": 0.6556,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -758,11 +833,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-26T01:00:19+00:00",
-      "salience": 0.5657,
+      "salience": 0.5235,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8287,
+        "recency": 0.6173,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -785,56 +860,8 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-008",
-      "headline_en": "Morocco and India strengthen strategic partnership, trade reaches nearly $4 billion",
-      "summary_en": "India strengthens strategic partnership with Morocco, focusing on industry, infrastructure, digital, and defense sectors.",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-24T19:20:00+00:00",
-      "salience": 0.5628,
-      "components": {
-        "attention_mass": 0.2696,
-        "alignment_entropy": 1.0,
-        "recency": 0.2748,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent",
-        "palace_close"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/Sanjay-Rana1.jpeg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "من الدفاع إلى الصناعة .. الهند ترفع الشراكة الاستراتيجية مع المغرب",
-          "url": "https://www.hespress.com/%d9%85%d9%86-%d8%a7%d9%84%d8%af%d9%81%d8%a7%d8%b9-%d8%a5%d9%84%d9%89-%d8%a7%d9%84%d8%b5%d9%86%d8%a7%d8%b9%d8%a9-%d8%a7%d9%84%d9%87%d9%86%d8%af-%d8%aa%d8%b1%d9%81%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1-1861093.html",
-          "lang": "ar",
-          "published_at": "2026-12-24T22:30:50+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Maroc-Inde: près de 4 milliards de dollars d’échanges commerciaux et un partenariat stratégique qui s’étoffe",
-          "url": "https://fr.le360.ma/politique/maroc-inde-pres-de-4-milliards-de-dollars-dechanges-commerciaux-et-un-partenariat-strategique-qui_6ZTIYHKQXJE4LO24CS52IY6VSI/",
-          "lang": "fr",
-          "published_at": "2026-12-24T19:20:00+00:00",
-          "is_lead": false
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-101",
-      "headline_en": "OCP raises 5 billion dirham through a new hybrid bond issue",
+      "id": "mo-20261226-079",
+      "headline_en": "Housing aid: 137,709 beneficiaries since 2024",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
@@ -842,35 +869,35 @@
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-12-25T18:39:00+00:00",
-      "salience": 0.5272,
+      "first_published": "2026-12-25T18:53:58+00:00",
+      "salience": 0.4957,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6359,
+        "recency": 0.4787,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
-        "independent"
+        "palace_close"
       ],
-      "image_url": null,
+      "image_url": "https://fr.le360.ma/resizer/v2/BCHVAQLKIVFN7BSPRNK2UL4HSE.jpg?auth=25f90f833c6da90f7672f2c4bd3dcf5c799be9c341ea750a2320446dab2d8e3d&smart=true&width=1376&height=768",
       "articles": [
         {
-          "source_name": "L'Économiste",
-          "newsroom": "leconomiste",
-          "alignment": "independent",
-          "title": "OCP lève 5 MMDH à travers une nouvelle émission obligataire hybride",
-          "url": "https://www.leconomiste.com/flash-infos/ocp-leve-5-mmdh-a-travers-une-nouvelle-emission-obligataire-hybride/",
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "Aide au logement: 137.709 bénéficiaires depuis 2024",
+          "url": "https://fr.le360.ma/politique/aide-au-logement-137709-beneficiaires-depuis-2024_OCCM5HY4QBCMDANQQBBGSGBPMI/",
           "lang": "fr",
-          "published_at": "2026-12-25T18:39:00+00:00",
+          "published_at": "2026-12-25T18:53:58+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20261226-018",
+      "id": "mo-20261226-014",
       "headline_en": "Two former mayors jailed for financial crimes",
       "summary_en": "",
       "topic": "crime, law and justice",
@@ -878,13 +905,13 @@
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-12-25T11:03:30+00:00",
-      "salience": 0.5188,
+      "salience": 0.4885,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5941,
+        "recency": 0.4426,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -917,8 +944,167 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-010",
-      "headline_en": "Moroccan sardines pressure Spanish canning industry",
+      "id": "mo-20261226-076",
+      "headline_en": "Prices and purchasing power: Fatima Ezzahra El Mansouri unveils stronger regulatory framework",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-25T19:49:54+00:00",
+      "salience": 0.4995,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4976,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/VDMDKI6UAZDUXMGIOOFNM3IGUU.jpeg?auth=f73caeca05718a4053367e620ec7529599ae4f860b1d2ccc6dfd8be19776c0e6&smart=true&width=4160&height=2773",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "Prix et pouvoir d’achat: Fatima Ezzahra El Mansouri dévoile un dispositif de régulation renforcé",
+          "url": "https://fr.le360.ma/politique/prix-et-pouvoir-dachat-fatima-ezzahra-el-mansouri-devoile-un-dispositif-de-regulation-renforce_V7DLYPFYANCVVBCFOUFEOI2Y34/",
+          "lang": "fr",
+          "published_at": "2026-12-25T19:49:54+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261226-050",
+      "headline_en": "OCP: second issue of 5 billion dirhams oversubscribed",
+      "summary_en": "OCP successfully issues 5 billion dirham perpetual bonds, raising capital amid national economic pressures.",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-25T21:26:18+00:00",
+      "salience": 0.5064,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.5321,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/01/Group-OCP.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress FR",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "OCP : une deuxième émission de 5 MMDH sursouscrite",
+          "url": "https://fr.hespress.com/501927-ocp-une-deuxieme-emission-de-5-mmdh-sursouscrite.html",
+          "lang": "fr",
+          "published_at": "2026-12-25T21:26:18+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261226-041",
+      "headline_en": "Crossing through occupied Ceuta sparks anger among Moroccans",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-25T13:35:47+00:00",
+      "salience": 0.4768,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3838,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/ceuta-espagne-frontiere.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "عبور سبتة المحتلة يؤجج غضب المغاربة",
+          "url": "https://www.hespress.com/%d8%b9%d8%a8%d9%88%d8%b1-%d8%b3%d8%a8%d8%aa%d8%a9-%d8%a7%d9%84%d9%85%d8%ad%d8%aa%d9%84%d8%a9-%d9%8a%d8%a4%d8%ac%d8%ac-%d8%ba%d8%b6%d8%a8-%d8%a7%d9%84%d9%85%d8%ba%d8%a7%d8%b1%d8%a8%d8%a9-1861340.html",
+          "lang": "ar",
+          "published_at": "2026-12-25T13:35:47+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261226-013",
+      "headline_en": "Retirees look to a 'mobile pension' after new increases are approved",
+      "summary_en": "Retirees demand 'mobile pension' linked to wage revisions",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-12-25T07:30:56+00:00",
+      "salience": 0.519,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": 1.0,
+        "recency": 0.6556,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent",
+        "state"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2025/08/Faible-pension-de-retraite.jpg",
+      "articles": [
+        {
+          "source_name": "SNRT News",
+          "newsroom": "snrt",
+          "alignment": "state",
+          "title": "متقاعدون يتطلعون إلى \"معاش متحرك \" بعد إقرار زيادات جديدة",
+          "url": "https://snrtnews.com/ar/article/164770",
+          "lang": "ar",
+          "published_at": "2026-12-26T02:27:01+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "المتقاعدون يطالبون بـ \"المعاش المتحرك'\"",
+          "url": "https://www.hespress.com/%d8%a7%d9%84%d9%85%d8%aa%d9%82%d8%a7%d8%b9%d8%af%d9%88%d9%86-%d9%8a%d8%b7%d8%a7%d9%84%d8%a8%d9%88%d9%86-%d8%a8%d9%80-%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%b4-%d8%a7%d9%84%d9%85%d8%aa%d8%ad%d8%b1%d9%83-1860981.html",
+          "lang": "ar",
+          "published_at": "2026-12-25T07:30:56+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261226-004",
+      "headline_en": "Moroccan sardines put pressure on Spanish canning industry",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
@@ -927,11 +1113,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T19:14:31+00:00",
-      "salience": 0.5304,
+      "salience": 0.4971,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6518,
+        "recency": 0.4855,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -964,11 +1150,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T18:29:04+00:00",
-      "salience": 0.5263,
+      "salience": 0.4941,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6316,
+        "recency": 0.4705,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -991,44 +1177,81 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-076",
-      "headline_en": "Prices and purchasing power: Fatima Ezzahra El Mansouri unveils stronger regulatory framework",
-      "summary_en": "Prime Minister El Mansouri unveils a strengthened price regulation plan to stabilize markets and protect citizens' purchasing power.",
+      "id": "mo-20261226-052",
+      "headline_en": "Budget: the Ministry of Finance identifies risks threatening its balance",
+      "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-12-25T19:49:54+00:00",
-      "salience": 0.5336,
+      "first_published": "2026-12-25T17:35:34+00:00",
+      "salience": 0.4907,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.668,
+        "recency": 0.4533,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
-        "palace_close"
+        "independent"
       ],
-      "image_url": "https://fr.le360.ma/resizer/v2/VDMDKI6UAZDUXMGIOOFNM3IGUU.jpeg?auth=f73caeca05718a4053367e620ec7529599ae4f860b1d2ccc6dfd8be19776c0e6&smart=true&width=4160&height=2773",
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/12/MEF.jpg",
       "articles": [
         {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Prix et pouvoir d’achat: Fatima Ezzahra El Mansouri dévoile un dispositif de régulation renforcé",
-          "url": "https://fr.le360.ma/politique/prix-et-pouvoir-dachat-fatima-ezzahra-el-mansouri-devoile-un-dispositif-de-regulation-renforce_V7DLYPFYANCVVBCFOUFEOI2Y34/",
+          "source_name": "Hespress FR",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "Budget : le MEF identifie les risques qui menacent ses équilibres",
+          "url": "https://fr.hespress.com/501802-budget-le-mef-identifie-les-risques-qui-menacent-ses-equilibres.html",
           "lang": "fr",
-          "published_at": "2026-12-25T19:49:54+00:00",
+          "published_at": "2026-12-25T17:35:34+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20261226-019",
+      "id": "mo-20261226-017",
+      "headline_en": "Casablanca: Demonstration blocked outside Ibn Rochd University Hospital in support of Cherkab and Seddar",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-25T16:00:00+00:00",
+      "salience": 0.4848,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.4242,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "diaspora"
+      ],
+      "image_url": "https://static.yabiladi.com/files/articles/yabiladi.d7ba62d9c988c1610ef6b0446999db3520261225164853.webp",
+      "articles": [
+        {
+          "source_name": "Yabiladi",
+          "newsroom": "yabiladi",
+          "alignment": "diaspora",
+          "title": "Casablanca : manifestation empêchée devant le CHU Ibn Rochd en soutien à Cherkab et Seddar",
+          "url": "https://www.yabiladi.com/articles/details/211609/casablanca-manifestation-empechee-devant-rochd.html",
+          "lang": "fr",
+          "published_at": "2026-12-25T16:00:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261226-015",
       "headline_en": "Health Minister chairs meeting to assess and address sectoral shortcomings",
       "summary_en": "Health minister reviews implementation of 47 measures to fix institutional failures in healthcare, revealing uneven progress.",
       "topic": "health",
@@ -1036,13 +1259,13 @@
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-12-25T09:15:48+00:00",
-      "salience": 0.5639,
+      "salience": 0.519,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.8801,
+        "recency": 0.6556,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -1076,46 +1299,9 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-038",
-      "headline_en": "The Moroccan Jewish community awaits the implications of the exchange of ambassadors between Rabat and Tel Aviv",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-25T19:00:48+00:00",
-      "salience": 0.5291,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.6456,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2020/12/juifs-maroc-1.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "الطائفة اليهودية المغربية تترقب تداعيات تبادل السفراء بين الرباط وتل أبيب",
-          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%b7%d8%a7%d8%a6%d9%81%d8%a9-%d8%a7%d9%84%d9%8a%d9%87%d9%88%d8%af%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8%d9%8a%d8%a9-%d8%aa%d8%b1%d8%a7%d9%87%d9%86-%d8%b9%d9%84%d9%89-%d8%aa-1861473.html",
-          "lang": "ar",
-          "published_at": "2026-12-25T19:00:48+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
       "id": "mo-20261226-077",
       "headline_en": "Bjijou promises 800 annual budget jobs and new protections for healthcare workers",
-      "summary_en": "Health minister pledges 800 annual public sector jobs and new protections for healthcare workers to address staffing shortages.",
+      "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
       "labelled": true,
@@ -1123,11 +1309,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T19:40:24+00:00",
-      "salience": 0.5327,
+      "salience": 0.4989,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6636,
+        "recency": 0.4943,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1150,8 +1336,45 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-079",
-      "headline_en": "Housing aid: 137,709 beneficiaries since 2024",
+      "id": "mo-20261226-025",
+      "headline_en": "Before entering Nasdaq ... an American cybersecurity company attracts Mzouar and Al-Shami",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-26T12:00:18+00:00",
+      "salience": 0.4752,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9762,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2025/12/Nasdaq.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "قبل ولوج \"ناسداك\" .. شركة أمريكية للأمن السيبراني تستقطب مزوار والشامي",
+          "url": "https://www.hespress.com/%d9%82%d8%a8%d9%84-%d9%88%d9%84%d9%88%d8%ac-%d9%86%d8%a7%d8%b3%d8%af%d8%a7%d9%83-%d8%b4%d8%b1%d9%83%d8%a9-%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d9%8a%d8%a9-%d9%84%d9%84%d8%a3%d9%85%d9%86-%d8%a7%d9%84-1861751.html",
+          "lang": "ar",
+          "published_at": "2026-12-26T12:00:18+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261226-084",
+      "headline_en": "2027 Finance Law: Changes in taxation for individuals and businesses (IR, IS, VAT…)",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
@@ -1159,110 +1382,36 @@
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-12-25T18:53:58+00:00",
-      "salience": 0.5285,
+      "first_published": "2026-12-25T16:30:00+00:00",
+      "salience": 0.4866,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6426,
+        "recency": 0.4331,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
         "palace_close"
       ],
-      "image_url": "https://fr.le360.ma/resizer/v2/BCHVAQLKIVFN7BSPRNK2UL4HSE.jpg?auth=25f90f833c6da90f7672f2c4bd3dcf5c799be9c341ea750a2320446dab2d8e3d&smart=true&width=1376&height=768",
+      "image_url": "https://fr.le360.ma/resizer/v2/JUM2BNRXABB6TAEZ3XUITKH7PI.JPG?auth=ebc3d1172ae5a402a9b1c841782ed4448603e539e6266c3e58b8fa87f455cf51&smart=true&width=6000&height=4000",
       "articles": [
         {
           "source_name": "Le360",
           "newsroom": "le360",
           "alignment": "palace_close",
-          "title": "Aide au logement: 137.709 bénéficiaires depuis 2024",
-          "url": "https://fr.le360.ma/politique/aide-au-logement-137709-beneficiaires-depuis-2024_OCCM5HY4QBCMDANQQBBGSGBPMI/",
+          "title": "LF 2027: IR, IS, TVA… Ce qui change dans la fiscalité des particuliers et des entreprises",
+          "url": "https://fr.le360.ma/economie/lf-2027-ir-is-tva-ce-qui-change-dans-la-fiscalite-des-particuliers-et-des-entreprises_5VC3V4BFEJBYZNPODJPOIG6FDE/",
           "lang": "fr",
-          "published_at": "2026-12-25T18:53:58+00:00",
+          "published_at": "2026-12-25T16:30:00+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20261226-021",
-      "headline_en": "Casablanca: Demonstration blocked outside Ibn Rochd University Hospital in support of Cherkab and Seddar",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-25T16:00:00+00:00",
-      "salience": 0.5139,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.5694,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "diaspora"
-      ],
-      "image_url": "https://static.yabiladi.com/files/articles/yabiladi.d7ba62d9c988c1610ef6b0446999db3520261225164853.webp",
-      "articles": [
-        {
-          "source_name": "Yabiladi",
-          "newsroom": "yabiladi",
-          "alignment": "diaspora",
-          "title": "Casablanca : manifestation empêchée devant le CHU Ibn Rochd en soutien à Cherkab et Seddar",
-          "url": "https://www.yabiladi.com/articles/details/211609/casablanca-manifestation-empechee-devant-rochd.html",
-          "lang": "fr",
-          "published_at": "2026-12-25T16:00:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-059",
-      "headline_en": "Spain: coexistence tested by anti-Moroccan rhetoric",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-25T18:00:00+00:00",
-      "salience": 0.5238,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.6189,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
-          "alignment": "independent",
-          "title": "Espagne : le vivre-ensemble à l’épreuve des discours anti-marocains",
-          "url": "https://telquel.ma/2026/12/25/espagne-le-vivre-ensemble-a-lepreuve-des-discours-anti-marocains_2024736",
-          "lang": "fr",
-          "published_at": "2026-12-25T18:00:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-012",
-      "headline_en": "Ain Aouda-Oued Zem road expansion to improve connectivity between Rabat-Salé-Kénitra and Béni Mellal-Khénifra",
+      "id": "mo-20261226-008",
+      "headline_en": "1.9 billion dirham investment to expand road between Rabat-Salé-Kénitra and Béni Mellal-Khénifra",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
@@ -1271,11 +1420,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T18:00:00+00:00",
-      "salience": 0.5143,
+      "salience": 0.482,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.6323,
+        "recency": 0.471,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -1309,55 +1458,8 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-017",
-      "headline_en": "Errachidia tensions escalate as traditional miners move to intensify action over 'explosive cards'",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-25T06:00:26+00:00",
-      "salience": 0.5095,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.5476,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/tafilalet-mines.jpeg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "توتر تافيلالت يستنفر \"لجنة المتفجرات\"",
-          "url": "https://www.hespress.com/%d8%aa%d9%88%d8%aa%d8%b1-%d8%aa%d8%a7%d9%81%d9%8a%d9%84%d8%a7%d9%84%d8%aa-%d9%8a%d8%b3%d8%aa%d9%86%d9%81%d8%b1-%d9%84%d8%ac%d9%86%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%81%d8%ac%d8%b1%d8%a7%d8%aa-1861301.html",
-          "lang": "ar",
-          "published_at": "2026-12-25T15:03:43+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "\"بطاقات المتفجرات\" تدفع منجميين تقليديين إلى التصعيد في إقليم الرشيدية",
-          "url": "https://www.hespress.com/%d8%a8%d8%b7%d8%a7%d9%82%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%aa%d9%81%d8%ac%d8%b1%d8%a7%d8%aa-%d8%aa%d8%af%d9%81%d8%b9-%d9%85%d9%86%d8%ac%d9%85%d9%8a%d9%8a%d9%86-%d8%aa%d9%82%d9%84%d9%8a%d8%af%d9%8a-1860918.html",
-          "lang": "ar",
-          "published_at": "2026-12-25T06:00:26+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-014",
-      "headline_en": "Poland seeks to invest in Morocco’s 2030 World Cup infrastructure projects",
+      "id": "mo-20261226-012",
+      "headline_en": "Poland seeks to invest in Morocco's 2030 World Cup infrastructure",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "central",
@@ -1366,11 +1468,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T15:56:00+00:00",
-      "salience": 0.5139,
+      "salience": 0.4848,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5694,
+        "recency": 0.4242,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1384,7 +1486,7 @@
           "newsroom": "yabiladi",
           "alignment": "diaspora",
           "title": "Poland eyes a role in Morocco’s 2030 World Cup investment drive",
-          "url": "https://en.yabiladi.com/articles/details/211604/poland-eyes-role-morocco-s-2030.html",
+          "url": "https://en.yabiladi.com/articles/details/211604/poland-eyes-role-morocco-2030.html",
           "lang": "fr",
           "published_at": "2026-12-25T16:00:00+00:00",
           "is_lead": false
@@ -1403,82 +1505,8 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-084",
-      "headline_en": "2027 Finance Law: Changes in taxation for individuals and businesses (IR, IS, VAT…)",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-25T16:30:00+00:00",
-      "salience": 0.5163,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.5814,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/JUM2BNRXABB6TAEZ3XUITKH7PI.JPG?auth=ebc3d1172ae5a402a9b1c841782ed4448603e539e6266c3e58b8fa87f455cf51&smart=true&width=6000&height=4000",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "LF 2027: IR, IS, TVA… Ce qui change dans la fiscalité des particuliers et des entreprises",
-          "url": "https://fr.le360.ma/economie/lf-2027-ir-is-tva-ce-qui-change-dans-la-fiscalite-des-particuliers-et-des-entreprises_5VC3V4BFEJBYZNPODJPOIG6FDE/",
-          "lang": "fr",
-          "published_at": "2026-12-25T16:30:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-051",
-      "headline_en": "Budget: the Ministry of Finance identifies risks threatening its balance",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-25T17:35:34+00:00",
-      "salience": 0.5217,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.6085,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/12/MEF.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress FR",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "Budget : le MEF identifie les risques qui menacent ses équilibres",
-          "url": "https://fr.hespress.com/501802-budget-le-mef-identifie-les-risques-qui-menacent-ses-equilibres.html",
-          "lang": "fr",
-          "published_at": "2026-12-25T17:35:34+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-040",
-      "headline_en": "Crossing through occupied Ceuta sparks anger among Moroccans",
+      "id": "mo-20261226-060",
+      "headline_en": "Spain: coexistence tested by anti-Moroccan rhetoric",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "central",
@@ -1486,86 +1514,12 @@
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-12-25T13:35:47+00:00",
-      "salience": 0.503,
+      "first_published": "2026-12-25T18:00:00+00:00",
+      "salience": 0.4922,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5152,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/ceuta-espagne-frontiere.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "عبور سبتة المحتلة يؤجج غضب المغاربة",
-          "url": "https://www.hespress.com/%d8%b9%d8%a8%d9%88%d8%b1-%d8%b3%d8%a8%d8%aa%d8%a9-%d8%a7%d9%84%d9%85%d8%ad%d8%aa%d9%84%d8%a9-%d9%8a%d8%a4%d8%ac%d8%ac-%d8%ba%d8%b6%d8%a8-%d8%a7%d9%84%d9%85%d8%ba%d8%a7%d8%b1%d8%a8%d8%a9-1861340.html",
-          "lang": "ar",
-          "published_at": "2026-12-25T13:35:47+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-036",
-      "headline_en": "Details of a new tax map in Morocco betting on reducing worker taxes",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-25T12:00:40+00:00",
-      "salience": 0.4964,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4822,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/billet.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "تفاصيل خارطة جبائية جديدة بالمغرب تراهن على تخفيف ضرائب الأجراء",
-          "url": "https://www.hespress.com/%d8%aa%d9%81%d8%a7%d8%b5%d9%8a%d9%84-%d8%ae%d8%a7%d8%b1%d8%b7%d8%a9-%d8%ac%d8%a8%d8%a7%d8%a6%d9%8a%d8%a9-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d8%a8%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d8%aa%d8%b1%d8%a7-1861294.html",
-          "lang": "ar",
-          "published_at": "2026-12-25T12:00:40+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-063",
-      "headline_en": "Morocco-Israel: Yair Lapid reveals the diplomatic calendar and mentions deployment to Gaza",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-25T13:37:46+00:00",
-      "salience": 0.5032,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.5159,
+        "recency": 0.4611,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1578,47 +1532,71 @@
           "source_name": "TelQuel",
           "newsroom": "telquel",
           "alignment": "independent",
-          "title": "Maroc-Israël : Yaïr Lapid dévoile le calendrier diplomatique et évoque le déploiement à Gaza",
-          "url": "https://telquel.ma/instant-t/2026/12/25/maroc-israel-yair-lapid-devoile-le-calendrier-diplomatique-et-evoque-le-deploiement-a-gaza_2024726/",
+          "title": "Espagne : le vivre-ensemble à l’épreuve des discours anti-marocains",
+          "url": "https://telquel.ma/2026/12/25/espagne-le-vivre-ensemble-a-lepreuve-des-discours-anti-marocains_2024736",
           "lang": "fr",
-          "published_at": "2026-12-25T13:37:46+00:00",
+          "published_at": "2026-12-25T18:00:00+00:00",
           "is_lead": true
         }
       ],
-      "posts": []
+      "posts": [
+        {
+          "id": "2136406869434384458",
+          "handle": "SamirBennis",
+          "author_name": "Samir Bennis",
+          "alignment": "palace_close",
+          "gloss_en": "Samir Bennis argues Spain’s campaign to demonize Morocco backfired, exposing Spanish racism and political radicalization internationally.",
+          "text": "España cae en la fosa que pretendía cavar para Marruecos Al decidir lanzar una campaña ininterrumpida de demonización de Marruecos, en la que se ha recurrido a los métodos más abyectos y ruines, las cloacas del periodismo español, sus aliados en la derecha y la extrema derecha y los grupos de presión económicos que mueven los hilos entre bambalinas pensaban que iban a dañar la imagen de Marruecos, desquiciarlo y desestabilizarlo. Pero el tiro les ha salido por la culata, pues esta campaña ha contribuido a que, sobre todo en los países árabes, en África y en Asia, se preste cada vez más atención a los problemas de racismo y xenofobia de los que adolece España, así como al resurgimiento de discursos de raigambre franquista en el debate público español. La guinda del pastel fue la entrevista de aquel individuo, cuyo discurso ilustra hasta dónde puede llegar la radicalización de los sectores reaccionarios afines al PP y a Vox, vanagloriándose de haber atropellado a un marroquí con su coche. Una secuencia que no sólo causó estupor e indignación en Marruecos y en muchos otros países, sino que se hizo viral y adquirió una amplia repercusión mediática internacional. Mediante esta campaña de demonización lanzada desde todos los frentes, sus promotores pensaban disponer de una palanca que les permitiría meter en cintura a Marruecos y, sobre todo, poner coto a su desarrollo y a sus ambiciones. Unas ambiciones que incomodan a amplios sectores de una élites españolas que siguen mirando a Marruecos con las mismas gafas de los años ochenta y que parecen incapaces de asumir las profundas transformaciones que ha experimentado nuestro país desde entonces. Pero, al final, quienes han alentado esta campaña han acabado cayendo en la fosa que pretendían cavar para Marruecos. Lejos de conseguir su propósito, han contribuido a proyectar ante la opinión pública internacional la imagen de una España insegura, sumida en una miríada de problemas políticos y económicos y en una polarización cada vez más profunda, cuyos sectores más reaccionarios proyectan sobre Marruecos las frustraciones y las contradicciones de su propio país.",
+          "lang": "es",
+          "url": "https://x.com/SamirBennis/status/2136406869434384458",
+          "published_at": "2026-12-25T10:21:04+00:00",
+          "beat_relevance": "central",
+          "engagement": {
+            "likes": 337,
+            "reposts": 59,
+            "replies": 265,
+            "views": 19985
+          },
+          "thread_parts": 1,
+          "parts": [],
+          "variants": [],
+          "quoted": null,
+          "reply_to": null
+        }
+      ]
     },
     {
-      "id": "mo-20261226-052",
-      "headline_en": "Public procurement: the State accounts for nearly 69% of public contracts value",
+      "id": "mo-20261226-074",
+      "headline_en": "Gibraltar-Sebta, the alliance Moulay Ismaïl wanted",
       "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
+      "topic": "politics",
+      "beat_relevance": "relevant",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-12-25T14:39:16+00:00",
-      "salience": 0.5077,
+      "first_published": "2026-12-26T12:02:14+00:00",
+      "salience": 0.4755,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5384,
+        "recency": 0.9776,
         "burst": 0.0,
-        "beat_affinity": 1.0
+        "beat_affinity": 0.7
       },
       "alignments": [
-        "independent"
+        "palace_close"
       ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/12/omcp_marches_publics.jpg",
+      "image_url": "https://fr.le360.ma/resizer/v2/M4KJTNTUINB5PHCWEXDTZ6JVJY.jpg?auth=bd7ca83cff0c2318409a19a31aa8a5d608a7313f2bd0dc4e178663a92107c04b&smart=true&width=2409&height=1355",
       "articles": [
         {
-          "source_name": "Hespress FR",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "Commande publique : L’État concentre près de 69 % de la valeur des marchés publics",
-          "url": "https://fr.hespress.com/501849-commande-publique-letat-concentre-pres-de-69-de-la-valeur-des-marches-publics.html",
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "Gibraltar-Sebta, l’alliance que voulait Moulay Ismaïl",
+          "url": "https://fr.le360.ma/politique/gibraltar-sebta-lalliance-que-voulait-moulay-ismail_TSMLBDCXCFA5BOG5GCNURTRANQ/",
           "lang": "fr",
-          "published_at": "2026-12-25T14:39:16+00:00",
+          "published_at": "2026-12-26T12:02:14+00:00",
           "is_lead": true
         }
       ],
@@ -1635,11 +1613,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T13:00:23+00:00",
-      "salience": 0.5005,
+      "salience": 0.4749,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5027,
+        "recency": 0.3744,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1662,37 +1640,37 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-062",
-      "headline_en": "Defense industry: who will be assigned the lands of Nouaceur and Sidi Yahya?",
+      "id": "mo-20261226-040",
+      "headline_en": "Tafilalet tensions mobilize the \"Explosives Committee\"",
       "summary_en": "",
-      "topic": "politics",
+      "topic": "crime, law and justice",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-12-25T14:00:57+00:00",
-      "salience": 0.5049,
+      "first_published": "2026-12-25T15:03:43+00:00",
+      "salience": 0.4816,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5243,
+        "recency": 0.4079,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
         "independent"
       ],
-      "image_url": null,
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/tafilalt-travailleurs-des-mines.jpeg",
       "articles": [
         {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
+          "source_name": "Hespress",
+          "newsroom": "hespress",
           "alignment": "independent",
-          "title": "Industrie de défense : qui attribuera les terrains de Nouaceur et Sidi Yahya",
-          "url": "https://telquel.ma/instant-t/2026/12/25/industrie-de-defense-qui-attribuera-les-terrains-de-nouaceur-et-sidi-yahya_2024660/",
-          "lang": "fr",
-          "published_at": "2026-12-25T14:00:57+00:00",
+          "title": "توتر تافيلالت يستنفر \"لجنة المتفجرات\"",
+          "url": "https://www.hespress.com/%d8%aa%d9%88%d8%aa%d8%b1-%d8%aa%d8%a7%d9%81%d9%8a%d9%84%d8%a7%d9%84%d8%aa-%d9%8a%d8%b3%d8%aa%d9%86%d9%81%d8%b1-%d9%84%d8%ac%d9%86%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%81%d8%ac%d8%b1%d8%a7%d8%aa-1861301.html",
+          "lang": "ar",
+          "published_at": "2026-12-25T15:03:43+00:00",
           "is_lead": true
         }
       ],
@@ -1709,11 +1687,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T18:39:24+00:00",
-      "salience": 0.5272,
+      "salience": 0.4948,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6361,
+        "recency": 0.4738,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1736,6 +1714,117 @@
       "posts": []
     },
     {
+      "id": "mo-20261226-018",
+      "headline_en": "The Spanish Government and the International Organization for Migration support the return of \"stranded individuals in Morocco\"",
+      "summary_en": "",
+      "topic": "human interest",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-26T11:48:13+00:00",
+      "salience": 0.4736,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9681,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/10/ceuta-migrants-retour.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "الحكومة الإسبانية والمنظمة الدولية للهجرة تدعمان إعادة \"عالقين في المغرب\"",
+          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d8%a7%d9%84%d8%a5%d8%b3%d8%a8%d8%a7%d9%86%d9%8a%d8%a9-%d9%88%d8%a7%d9%84%d9%85%d9%86%d8%b8%d9%85%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d9%84-1861743.html",
+          "lang": "ar",
+          "published_at": "2026-12-26T11:48:13+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261226-063",
+      "headline_en": "Defense industry: who will be assigned the lands of Nouaceur and Sidi Yahya?",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-25T14:00:57+00:00",
+      "salience": 0.4781,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3905,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "TelQuel",
+          "newsroom": "telquel",
+          "alignment": "independent",
+          "title": "Industrie de défense : qui attribuera les terrains de Nouaceur et Sidi Yahya",
+          "url": "https://telquel.ma/instant-t/2026/12/25/industrie-de-defense-qui-attribuera-les-terrains-de-nouaceur-et-sidi-yahya_2024660/",
+          "lang": "fr",
+          "published_at": "2026-12-25T14:00:57+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261226-064",
+      "headline_en": "Morocco-Israel: Yair Lapid reveals the diplomatic calendar and mentions deployment to Gaza",
+      "summary_en": "",
+      "topic": "politics",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-25T13:37:46+00:00",
+      "salience": 0.4769,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3843,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "TelQuel",
+          "newsroom": "telquel",
+          "alignment": "independent",
+          "title": "Maroc-Israël : Yaïr Lapid dévoile le calendrier diplomatique et évoque le déploiement à Gaza",
+          "url": "https://telquel.ma/instant-t/2026/12/25/maroc-israel-yair-lapid-devoile-le-calendrier-diplomatique-et-evoque-le-deploiement-a-gaza_2024726/",
+          "lang": "fr",
+          "published_at": "2026-12-25T13:37:46+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
       "id": "mo-20261226-078",
       "headline_en": "Agadir: 447 cameras and new command center to boost urban security",
       "summary_en": "",
@@ -1746,11 +1835,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T19:31:53+00:00",
-      "salience": 0.5319,
+      "salience": 0.4983,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6597,
+        "recency": 0.4914,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1773,83 +1862,9 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-041",
-      "headline_en": "New deaths of migrants at the Algerian border",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-25T13:01:17+00:00",
-      "salience": 0.5006,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.503,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/migrants-1.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "وفيات جديدة لمهاجرين بحدود الجزائر",
-          "url": "https://www.hespress.com/%d9%88%d9%81%d9%8a%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%84%d9%85%d9%87%d8%a7%d8%ac%d8%b1%d9%8a%d9%86-%d8%a8%d8%ad%d8%af%d9%88%d8%af-%d8%a7%d9%84%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1-1861307.html",
-          "lang": "ar",
-          "published_at": "2026-12-25T13:01:17+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-043",
-      "headline_en": "Felipe reopens the issue of occupied Togor",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-25T12:35:24+00:00",
-      "salience": 0.4988,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.494,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/roi-phelipe-espagne.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "فيليبي يثير مجددا ملف الثغور المحتلة",
-          "url": "https://www.hespress.com/%d9%81%d9%8a%d9%84%d9%8a%d8%a8%d9%8a-%d9%8a%d8%ab%d9%8a%d8%b1-%d9%85%d8%ac%d8%af%d8%af%d8%a7-%d9%85%d9%84%d9%81-%d8%a7%d9%84%d8%ab%d8%ba%d9%88%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%aa%d9%84%d8%a9-1861333.html",
-          "lang": "ar",
-          "published_at": "2026-12-25T12:35:24+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-050",
+      "id": "mo-20261226-051",
       "headline_en": "Bank liquidity: the deficit widens to 147.4 billion dirhams by end of December",
-      "summary_en": "Bank liquidity deficit widens to 147.4 billion dirhams by end-December 2026, according to BMCE Capital.",
+      "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
       "labelled": true,
@@ -1857,11 +1872,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T19:32:59+00:00",
-      "salience": 0.532,
+      "salience": 0.4984,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6602,
+        "recency": 0.4918,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -1884,128 +1899,118 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-013",
-      "headline_en": "Ten-hour wait sparks traveler anger at Ceuta border heading to Morocco",
+      "id": "mo-20261226-091",
+      "headline_en": "OCP raises 5 billion dirham through a new hybrid bond issue",
       "summary_en": "",
-      "topic": "society",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-25T12:13:00+00:00",
-      "salience": 0.4974,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4871,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "diaspora"
-      ],
-      "image_url": "https://static.yabiladi.com/files/articles/yabiladi.78cd29419dd33347fee9e6869c082ffe20261225124157.webp",
-      "articles": [
-        {
-          "source_name": "Yabiladi",
-          "newsroom": "yabiladi",
-          "alignment": "diaspora",
-          "title": "Ten-hour wait sparks anger among travelers heading to Morocco via Ceuta",
-          "url": "https://en.yabiladi.com/articles/details/211580/ten-hour-wait-sparks-anger-among.html",
-          "lang": "fr",
-          "published_at": "2026-12-25T12:15:00+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Yabiladi",
-          "newsroom": "yabiladi",
-          "alignment": "diaspora",
-          "title": "Dix heures d’attente à Ceuta : la colère des voyageurs en route vers le Maroc",
-          "url": "https://www.yabiladi.com/articles/details/211581/heures-d-attente-ceuta-colere-voyageurs.html",
-          "lang": "fr",
-          "published_at": "2026-12-25T12:13:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-049",
-      "headline_en": "OCP: second issue of 5 billion dirhams oversubscribed",
-      "summary_en": "OCP successfully issues 5 billion dirham perpetual bonds, raising capital amid national economic pressures.",
       "topic": "economy, business and finance",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-12-25T21:26:18+00:00",
-      "salience": 0.5429,
+      "first_published": "2026-12-25T18:39:00+00:00",
+      "salience": 0.4947,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7143,
+        "recency": 0.4737,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/01/Group-OCP.jpg",
+      "image_url": null,
       "articles": [
         {
-          "source_name": "Hespress FR",
-          "newsroom": "hespress",
+          "source_name": "L'Économiste",
+          "newsroom": "leconomiste",
           "alignment": "independent",
-          "title": "OCP : une deuxième émission de 5 MMDH sursouscrite",
-          "url": "https://fr.hespress.com/501927-ocp-une-deuxieme-emission-de-5-mmdh-sursouscrite.html",
+          "title": "OCP lève 5 MMDH à travers une nouvelle émission obligataire hybride",
+          "url": "https://www.leconomiste.com/flash-infos/ocp-leve-5-mmdh-a-travers-une-nouvelle-emission-obligataire-hybride/",
           "lang": "fr",
-          "published_at": "2026-12-25T21:26:18+00:00",
+          "published_at": "2026-12-25T18:39:00+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20261226-074",
-      "headline_en": "Morocco Fintech Center launches regional fintech series in Marrakech",
+      "id": "mo-20261226-043",
+      "headline_en": "Felipe reopens the issue of occupied Togor",
       "summary_en": "",
-      "topic": "economy, business and finance",
+      "topic": "politics",
       "beat_relevance": "central",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-12-25T11:37:00+00:00",
-      "salience": 0.4949,
+      "first_published": "2026-12-25T12:35:24+00:00",
+      "salience": 0.4736,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4744,
+        "recency": 0.368,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
       "alignments": [
-        "diaspora"
+        "independent"
       ],
-      "image_url": "https://static.yabiladi.com/files/articles/yabiladi.359db645bf9c413cd7dd3dde4bbe3b3d20261225120101.webp",
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/roi-phelipe-espagne.jpg",
       "articles": [
         {
-          "source_name": "Yabiladi",
-          "newsroom": "yabiladi",
-          "alignment": "diaspora",
-          "title": "Morocco Fintech Center launches regional fintech series in Marrakech",
-          "url": "https://en.yabiladi.com/articles/details/211570/morocco-fintech-center-launches-regional.html",
-          "lang": "fr",
-          "published_at": "2026-12-25T11:37:00+00:00",
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "فيليبي يثير مجددا ملف الثغور المحتلة",
+          "url": "https://www.hespress.com/%d9%81%d9%8a%d9%84%d9%8a%d8%a8%d9%8a-%d9%8a%d8%ab%d9%8a%d8%b1-%d9%85%d8%ac%d8%af%d8%af%d8%a7-%d9%85%d9%84%d9%81-%d8%a7%d9%84%d8%ab%d8%ba%d9%88%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%aa%d9%84%d8%a9-1861333.html",
+          "lang": "ar",
+          "published_at": "2026-12-25T12:35:24+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20261226-064",
+      "id": "mo-20261226-075",
+      "headline_en": "Morocco-Senegal: At Fanaye, the mobile hospital tests field cooperation",
+      "summary_en": "",
+      "topic": "health",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-26T11:38:07+00:00",
+      "salience": 0.4723,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9613,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/CP6MQPMNMRE7FP5DY5PLQ7J6Y4.jpg?auth=7e622c4bdcb81d0e01efe51a4f94db55ae0023c78d1d65cdb4461080aeda6704&smart=true&width=1600&height=900",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "Maroc-Sénégal: à Fanaye, l’hôpital mobile teste la coopération de terrain",
+          "url": "https://fr.le360.ma/societe/maroc-senegal-a-fanaye-lhopital-mobile-teste-la-cooperation-de-terrain_OFCRSW37ORBAZCUOBKNVS4CIZ4/",
+          "lang": "fr",
+          "published_at": "2026-12-26T11:38:07+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261226-065",
       "headline_en": "Moroccan Interior Ministry to prepare for remote renewal of national ID cards",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2013,13 +2018,13 @@
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-12-25T11:33:41+00:00",
-      "salience": 0.4947,
+      "salience": 0.4705,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4733,
+        "recency": 0.3526,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2042,7 +2047,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-065",
+      "id": "mo-20261226-066",
       "headline_en": "Defense sector: Moroccan majority ownership in company capital may no longer be the rule",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2050,13 +2055,13 @@
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-12-25T11:30:13+00:00",
-      "salience": 0.4944,
+      "salience": 0.4703,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4722,
+        "recency": 0.3517,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2079,43 +2084,6 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-044",
-      "headline_en": "Algeria hands over 49 Moroccans through 'Zouag Begal'",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-25T11:27:42+00:00",
-      "salience": 0.4943,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4713,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2024/12/algerie-maroc-frontiere.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "الجزائر تسلم 49 مغربيا عبر \"زوج بغال\"",
-          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1-%d8%aa%d8%b3%d9%84%d9%85-49-%d9%85%d8%ba%d8%b1%d8%a8%d9%8a%d8%a7-%d8%b9%d8%a8%d8%b1-%d8%b2%d9%88%d8%ac-%d8%a8%d8%ba%d8%a7%d9%84-1861295.html",
-          "lang": "ar",
-          "published_at": "2026-12-25T11:27:42+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
       "id": "mo-20261226-053",
       "headline_en": "Waiting times, medicines, medical equipment: measures to revive public hospitals",
       "summary_en": "",
@@ -2124,13 +2092,13 @@
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-12-25T11:25:25+00:00",
-      "salience": 0.4941,
+      "salience": 0.4701,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4706,
+        "recency": 0.3505,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2153,7 +2121,44 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-066",
+      "id": "mo-20261226-089",
+      "headline_en": "Sardine: Government announces a price cap of 5 dirhams at the port and 7 dirhams at the wholesale market",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "central",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-12-25T11:13:47+00:00",
+      "salience": 0.4695,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.3477,
+        "burst": 0.0,
+        "beat_affinity": 1.0
+      },
+      "alignments": [
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/OKIOEBJGWNHRTBNTWBCRO2UL3I.jpg?auth=22a25d374634c1de20fa276068f3e18262255ae0fedba384ec3df8f09b5b5d95&smart=true&width=1280&height=720",
+      "articles": [
+        {
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "Sardine: le gouvernement annonce un prix plafonné à 5 DH au port et 7 DH au marché de gros",
+          "url": "https://fr.le360.ma/economie/sardine-le-gouvernement-annonce-un-prix-plafonne-a-5-dh-au-port-et-7-dh-au-marche-de-gros_H4C2KTSB5VHJTEOO6MJOL46JVU/",
+          "lang": "fr",
+          "published_at": "2026-12-25T11:13:47+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261226-067",
       "headline_en": "Cement and oil companies: how much will the 40% tax cost them?",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2161,13 +2166,13 @@
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-12-25T10:40:29+00:00",
-      "salience": 0.4912,
+      "salience": 0.468,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4561,
+        "recency": 0.3398,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2190,7 +2195,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-067",
+      "id": "mo-20261226-068",
       "headline_en": "Defense industry: broad powers and special regime for new DIFAA agency",
       "summary_en": "",
       "topic": "politics",
@@ -2198,13 +2203,13 @@
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-12-25T10:30:42+00:00",
-      "salience": 0.4906,
+      "salience": 0.4675,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.453,
+        "recency": 0.3375,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2227,7 +2232,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-027",
+      "id": "mo-20261226-023",
       "headline_en": "Jamal El Asri criticizes rapprochement with Israel and warns of Israeli infiltration risks",
       "summary_en": "",
       "topic": "politics",
@@ -2235,13 +2240,13 @@
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-12-25T10:00:52+00:00",
-      "salience": 0.4888,
+      "salience": 0.4661,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4438,
+        "recency": 0.3306,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2264,6 +2269,43 @@
       "posts": []
     },
     {
+      "id": "mo-20261226-092",
+      "headline_en": "Casablanca Stock Exchange: Over 5.77 billion dirhams in transactions from December 21 to 25",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-26T10:48:43+00:00",
+      "salience": 0.4658,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9289,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": null,
+      "articles": [
+        {
+          "source_name": "L'Économiste",
+          "newsroom": "leconomiste",
+          "alignment": "independent",
+          "title": "Bourse de Casablanca : plus de 5,77 MMDH d’échanges du 21 au 25 décembre",
+          "url": "https://www.leconomiste.com/flash-infos/bourse-de-casablanca-plus-de-577-mmdh-dechanges-du-21-au-25-decembre/",
+          "lang": "fr",
+          "published_at": "2026-12-26T10:48:43+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
       "id": "mo-20261226-054",
       "headline_en": "Water security: Morocco aims for 1.8 billion cubic meters of desalinated water per year and 27 billion cubic meters of storage capacity by 2031",
       "summary_en": "",
@@ -2272,13 +2314,13 @@
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-12-25T09:45:56+00:00",
-      "salience": 0.4878,
+      "salience": 0.4654,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4392,
+        "recency": 0.3271,
         "burst": 0.0,
         "beat_affinity": 1.0
       },
@@ -2301,92 +2343,155 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-090",
-      "headline_en": "«We knew we were writing history»: Morocco-Israel relations resume from the inside",
+      "id": "mo-20261226-049",
+      "headline_en": "European carbon mechanism: what risks for Moroccan exporters?",
       "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
       "day_n": 1,
-      "first_published": "2026-12-25T08:45:00+00:00",
-      "salience": 0.4842,
+      "first_published": "2026-12-26T10:36:32+00:00",
+      "salience": 0.4642,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.421,
+        "recency": 0.9211,
         "burst": 0.0,
-        "beat_affinity": 1.0
+        "beat_affinity": 0.7
       },
       "alignments": [
-        "palace_close"
+        "independent"
       ],
-      "image_url": "https://fr.le360.ma/resizer/v2/KGK2URK2V5CZVEFAO3YIFLJTPE.jpeg?auth=72e30d8f9be5ab407acbedab39edd55b1909e752c452966e50fc1da221063267&smart=true&width=1280&height=824",
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2022/05/Marche-du-carbone.jpg",
       "articles": [
         {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "«Nous savions que nous écrivions l’histoire»: la reprise des relations Maroc-Israël racontée des premières loges",
-          "url": "https://fr.le360.ma/politique/nous-savions-que-nous-ecrivions-lhistoire-la-reprise-des-relations-maroc-israel-racontee-des_DPLAIXEXHNBH3L4KHPZVEXBA24/",
+          "source_name": "Hespress FR",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "Mécanisme carbone européen : quels risques pour les exportateurs marocains ?",
+          "url": "https://fr.hespress.com/501079-mecanisme-carbone-europeen-quels-risques-pour-les-exportateurs-marocains.html",
           "lang": "fr",
-          "published_at": "2026-12-25T08:45:00+00:00",
+          "published_at": "2026-12-26T10:36:32+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20261226-009",
-      "headline_en": "Government works to resolve crisis of North Cyprus university degrees by end of year",
+      "id": "mo-20261226-027",
+      "headline_en": "Phosphate bonds attract American investment funds",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-26T09:09:56+00:00",
+      "salience": 0.4535,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8673,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/phosphate.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "سندات الفوسفاط تغري صناديق أمريكية",
+          "url": "https://www.hespress.com/%d8%a7%d8%b3%d8%aa%d8%ab%d9%85%d8%a7%d8%b1%d8%a7%d8%aa-%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d9%8a%d8%a9-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%b3%d9%86%d8%af%d8%a7%d8%aa-%d8%a7%d9%84%d9%81%d9%88-1860865.html",
+          "lang": "ar",
+          "published_at": "2026-12-26T09:09:56+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261226-029",
+      "headline_en": "Expectations of a decline in fertilizer prices in 2027",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-26T08:19:31+00:00",
+      "salience": 0.4475,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8375,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/angrais-phosphate.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "توقعات بتراجع أسعار الأسمدة في 2027",
+          "url": "https://www.hespress.com/%d8%aa%d9%88%d9%82%d8%b9%d8%a7%d8%aa-%d8%a8%d8%aa%d8%b1%d8%a7%d8%ac%d8%b9-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%a3%d8%b3%d9%85%d8%af%d8%a9-%d9%81%d9%8a-2027-1861330.html",
+          "lang": "ar",
+          "published_at": "2026-12-26T08:19:31+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261226-019",
+      "headline_en": "The Government raises health employment positions ... and unresolved professional files fuel tensions",
       "summary_en": "",
       "topic": "education",
       "beat_relevance": "relevant",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-24T20:00:27+00:00",
-      "salience": 0.4839,
+      "day_n": 1,
+      "first_published": "2026-12-26T08:00:13+00:00",
+      "salience": 0.4453,
       "components": {
-        "attention_mass": 0.2696,
-        "alignment_entropy": 1.0,
-        "recency": 0.4804,
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.8263,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
       "alignments": [
-        "diaspora",
         "independent"
       ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/02/etudiants-sit-in-1.jpg",
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/Youns-Bjijou.jpg",
       "articles": [
-        {
-          "source_name": "Yabiladi",
-          "newsroom": "yabiladi",
-          "alignment": "diaspora",
-          "title": "Diplômes de Chypre du Nord gelés : une issue se profile pour les étudiants marocains",
-          "url": "https://www.yabiladi.com/articles/details/211576/diplomes-chypre-nord-geles-issue.html",
-          "lang": "fr",
-          "published_at": "2026-12-25T11:55:00+00:00",
-          "is_lead": false
-        },
         {
           "source_name": "Hespress",
           "newsroom": "hespress",
           "alignment": "independent",
-          "title": "الحكومة تكثف الجهد لإنهاء أزمة شهادات جامعات شمال قبرص قبل نهاية السنة",
-          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d8%aa%d9%83%d8%ab%d9%81-%d8%a7%d9%84%d8%ac%d9%87%d8%af-%d9%84%d8%a5%d9%86%d9%87%d8%a7%d8%a1-%d8%a3%d8%b2%d9%85%d8%a9-%d8%b4%d9%87%d8%a7%d8%af%d8%a7%d8%aa-1861067.html",
+          "title": "الحكومة ترفع مناصب التوظيف بالصحة .. وملفات مهنية عالقة تؤجج الاحتقان",
+          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d8%aa%d8%b1%d9%81%d8%b9-%d9%85%d9%86%d8%a7%d8%b5%d8%a8-%d8%a7%d9%84%d8%aa%d9%88%d8%b8%d9%8a%d9%81-%d8%a8%d8%a7%d9%84%d8%b5%d8%ad%d8%a9-%d9%88%d9%85%d9%84-1861107.html",
           "lang": "ar",
-          "published_at": "2026-12-24T20:00:27+00:00",
+          "published_at": "2026-12-26T08:00:13+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20261226-030",
+      "id": "mo-20261226-031",
       "headline_en": "Monetary Office expands financial freedom for 'Financial Pole' companies in investment and transfers",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2396,11 +2501,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-26T05:00:47+00:00",
-      "salience": 0.4759,
+      "salience": 0.4259,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9793,
+        "recency": 0.7295,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2423,7 +2528,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-031",
+      "id": "mo-20261226-032",
       "headline_en": "Weak local assembly challenges the effectiveness of smart phone import tariffs in Morocco",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2433,11 +2538,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-26T03:00:29+00:00",
-      "salience": 0.4602,
+      "salience": 0.4142,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.9008,
+        "recency": 0.6711,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2460,44 +2565,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-029",
-      "headline_en": "Istiqlal Party distances itself from the Minister's relief of officials and managers",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-24T23:00:50+00:00",
-      "salience": 0.4561,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2806,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/Najwa-Koukouss.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "حزب الاستقلال \"يأخذ مسافة\" من إعفاء الوزيرة كوكوس لمسؤولين ومدراء",
-          "url": "https://www.hespress.com/%d8%ad%d8%b2%d8%a8-%d8%a7%d9%84%d8%a7%d8%b3%d8%aa%d9%82%d9%84%d8%a7%d9%84-%d9%8a%d8%a3%d8%ae%d8%b0-%d9%85%d8%b3%d8%a7%d9%81%d8%a9-%d9%85%d9%86-%d8%a5%d8%b9%d9%81%d8%a7%d8%a1-%d8%a7%d9%84%d9%88-1861042.html",
-          "lang": "ar",
-          "published_at": "2026-12-24T23:00:50+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-046",
+      "id": "mo-20261226-045",
       "headline_en": "Protecting children from violence: the General Prosecutor at the Court of Appeal highlights the importance of early monitoring and reporting",
       "summary_en": "",
       "topic": "crime, law and justice",
@@ -2507,11 +2575,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-26T02:26:58+00:00",
-      "salience": 0.456,
+      "salience": 0.4111,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8801,
+        "recency": 0.6556,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2534,7 +2602,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-047",
+      "id": "mo-20261226-046",
       "headline_en": "Electronic payments: tax cuts for traders and artisans from 2027 to 2031",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2544,11 +2612,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-26T02:27:03+00:00",
-      "salience": 0.456,
+      "salience": 0.4111,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8802,
+        "recency": 0.6557,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2571,65 +2639,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-002",
-      "headline_en": "Fouzi Lekjaa inaugurates new customs museum in Rabat",
-      "summary_en": "",
-      "topic": "education",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-25T17:30:00+00:00",
-      "salience": 0.4536,
-      "components": {
-        "attention_mass": 0.4608,
-        "alignment_entropy": 0.9183,
-        "recency": 0.6462,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "independent",
-        "palace_close"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/lejkaa.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "لقجع يدشن المتحف الجديد للجمارك",
-          "url": "https://www.hespress.com/%d9%84%d9%82%d8%ac%d8%b9-%d9%8a%d8%af%d8%b4%d9%86-%d8%a7%d9%84%d9%85%d8%aa%d8%ad%d9%81-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af-%d9%84%d9%84%d8%ac%d9%85%d8%a7%d8%b1%d9%83-1861524.html",
-          "lang": "ar",
-          "published_at": "2026-12-25T19:02:00+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
-          "alignment": "independent",
-          "title": "La douane expose ses saisies insolites dans son nouveau musée à Rabat",
-          "url": "https://telquel.ma/instant-t/2026/12/25/la-douane-expose-ses-saisies-insolites-dans-son-nouveau-musee-a-rabat_2024785/",
-          "lang": "fr",
-          "published_at": "2026-12-25T17:45:50+00:00",
-          "is_lead": false
-        },
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "À Rabat, un musée retrace plus de douze siècles d’histoire douanière marocaine",
-          "url": "https://fr.le360.ma/societe/a-rabat-un-musee-retrace-plus-de-douze-siecles-dhistoire-douaniere-marocaine_6W7U7WQ52NCLXF5DH5J6IZS2EQ/",
-          "lang": "fr",
-          "published_at": "2026-12-25T17:30:00+00:00",
-          "is_lead": false
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-032",
+      "id": "mo-20261226-033",
       "headline_en": "Ireland highlights investment attractiveness in Morocco",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2639,11 +2649,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-26T01:22:46+00:00",
-      "salience": 0.4483,
+      "salience": 0.4054,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8417,
+        "recency": 0.627,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2666,95 +2676,21 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-094",
-      "headline_en": "Sidi Bennour: Conserved assets seized from four real estate developers prosecuted for fraud.",
-      "summary_en": "",
-      "topic": "crime, law and justice",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-24T18:54:45+00:00",
-      "salience": 0.4473,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2365,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/KHZDCGWVURHB3D3YOSPJ4ZHDAU.png?auth=6059d1f64dd2ad5e2e905d653782cdd2a1e0fd0003b231d57d25cbb85676a0f6&smart=true&width=1600&height=1067",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Sidi Bennour: saisie conservatoire des biens de quatre promoteurs immobiliers poursuivis pour faux",
-          "url": "https://fr.le360.ma/societe/sidi-bennour-saisie-conservatoire-des-biens-de-quatre-promoteurs-immobiliers-poursuivis-pour-faux_KND5EQ7TWBE6RDEPF5LNZYRWYA/",
-          "lang": "fr",
-          "published_at": "2026-12-24T18:54:45+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-095",
-      "headline_en": "Public tenders: Amounts jump 35% in 2025.",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-24T18:40:17+00:00",
-      "salience": 0.4468,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2342,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/CDU4M4V5XJBXDAZBBJ37JMZJDM.jpg?auth=64b8f542816c681925ba99c8f63485e8f9a93068c14e5d9621ae66d16c2b0cc8&smart=true&width=2048&height=1152",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Marchés publics: les montants bondissent de 35% en 2025",
-          "url": "https://fr.le360.ma/economie/marches-publics-les-montants-bondissent-de-35-en-2025_ZWDJOFX4MRBKLHBGDYRFL223LM/",
-          "lang": "fr",
-          "published_at": "2026-12-24T18:40:17+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-020",
-      "headline_en": "ONP: 55% increase in fish landings at Essaouira port, 14% decrease at Nador",
+      "id": "mo-20261226-055",
+      "headline_en": "ONP: 55% increase in fishing landings at the port of Essaouira",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-24T23:50:04+00:00",
-      "salience": 0.4466,
+      "day_n": 1,
+      "first_published": "2026-12-26T01:08:01+00:00",
+      "salience": 0.4041,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8332,
+        "recency": 0.6206,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2772,133 +2708,12 @@
           "lang": "fr",
           "published_at": "2026-12-26T01:08:01+00:00",
           "is_lead": true
-        },
-        {
-          "source_name": "Hespress FR",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "ONP : baisse de 14% des débarquements de pêche au port de Nador",
-          "url": "https://fr.hespress.com/501756-onp-baisse-de-14-des-debarquements-de-peche-au-port-de-nador-2.html",
-          "lang": "fr",
-          "published_at": "2026-12-24T23:50:04+00:00",
-          "is_lead": false
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20261226-070",
-      "headline_en": "AMDH calls for free part-time university education in public institutions",
-      "summary_en": "",
-      "topic": "education",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-24T18:30:56+00:00",
-      "salience": 0.4465,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2326,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
-          "alignment": "independent",
-          "title": "L’AMDH réclame la gratuité des études en horaires aménagés à l’université publique",
-          "url": "https://telquel.ma/instant-t/2026/12/24/lamdh-reclame-la-gratuite-des-etudes-en-horaires-amenages-a-luniversite-publique_2024636/",
-          "lang": "fr",
-          "published_at": "2026-12-24T18:30:56+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-098",
-      "headline_en": "Fnideq: A simulation exercise against mass entry attempts to Sebta.",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-24T18:09:46+00:00",
-      "salience": 0.4458,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2292,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/OXNIGG2CGJHITI6X4GMWGYASNE.jpg?auth=ce4d96d2445c847cf82f51beac2a59cb145b3e2b3e12ada6b3c3ef92c6b65c99&smart=true&width=1300&height=975",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Fnideq: un exercice de simulation face aux tentatives d’entrée massive à Sebta",
-          "url": "https://fr.le360.ma/societe/fnideq-un-exercice-de-simulation-face-aux-tentatives-dentree-massive-a-sebta_5KCOZ5HTLZFUFEQGSNDKTF7TYM/",
-          "lang": "fr",
-          "published_at": "2026-12-24T18:09:46+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-071",
-      "headline_en": "Casablanca-Settat region to hold 51% of company replacing AREP",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "central",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-24T18:00:53+00:00",
-      "salience": 0.4456,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2278,
-        "burst": 0.0,
-        "beat_affinity": 1.0
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "TelQuel",
-          "newsroom": "telquel",
-          "alignment": "independent",
-          "title": "La région de Casablanca-Settat détiendra 51% de la société appelée à remplacer l’AREP",
-          "url": "https://telquel.ma/instant-t/2026/12/24/la-region-de-casablanca-settat-detiendra-51-de-la-societe-appelee-a-remplacer-larep_2024634/",
-          "lang": "fr",
-          "published_at": "2026-12-24T18:00:53+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-033",
+      "id": "mo-20261226-034",
       "headline_en": "High Israeli expectations for rising tourist inflows to Morocco",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2908,11 +2723,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T23:00:23+00:00",
-      "salience": 0.4325,
+      "salience": 0.3936,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7625,
+        "recency": 0.568,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2935,7 +2750,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-025",
+      "id": "mo-20261226-021",
       "headline_en": "El Azami warns of exclusion of villages and peripheral areas from public investment",
       "summary_en": "",
       "topic": "politics",
@@ -2945,11 +2760,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T22:00:57+00:00",
-      "salience": 0.4263,
+      "salience": 0.389,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7317,
+        "recency": 0.545,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -2972,7 +2787,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-037",
+      "id": "mo-20261226-035",
       "headline_en": "Rumors of Eid slaughter ban disrupt livestock markets and deepen losses for 'Kasaba'",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -2982,11 +2797,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T21:00:49+00:00",
-      "salience": 0.4203,
+      "salience": 0.3845,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.7017,
+        "recency": 0.5227,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3009,7 +2824,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-072",
+      "id": "mo-20261226-071",
       "headline_en": "Rapper Maes arrested in Morocco at request of French courts",
       "summary_en": "",
       "topic": "crime, law and justice",
@@ -3019,11 +2834,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T18:54:00+00:00",
-      "salience": 0.4085,
+      "salience": 0.3757,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6426,
+        "recency": 0.4787,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3046,7 +2861,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-055",
+      "id": "mo-20261226-056",
       "headline_en": "Larache: over 15,000 tons of fish landed by end of November",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3056,11 +2871,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T18:16:45+00:00",
-      "salience": 0.4052,
+      "salience": 0.3733,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6262,
+        "recency": 0.4664,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3083,7 +2898,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-060",
+      "id": "mo-20261226-061",
       "headline_en": "By end of 2025, Morocco reused less than half of the available treated wastewater",
       "summary_en": "",
       "topic": "environment",
@@ -3093,11 +2908,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T17:41:31+00:00",
-      "salience": 0.4022,
+      "salience": 0.371,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.611,
+        "recency": 0.4552,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3120,44 +2935,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-034",
-      "headline_en": "Moroccan tea market challenges 'Hannout Mall' before Competition Council",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-25T17:00:38+00:00",
-      "salience": 0.3988,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.5939,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/the.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "سوق الشاي بالمغرب يضع تحديات \"مول الحانوت\" أمام مجلس المنافسة",
-          "url": "https://www.hespress.com/%d8%b3%d9%88%d9%82-%d8%a7%d9%84%d8%b4%d8%a7%d9%8a-%d8%a8%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d9%8a%d8%b6%d8%b9-%d8%aa%d8%ad%d8%af%d9%8a%d8%a7%d8%aa-%d9%85%d9%88%d9%84-%d8%a7%d9%84%d8%ad%d8%a7%d9%86-1861286.html",
-          "lang": "ar",
-          "published_at": "2026-12-25T17:00:38+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-061",
+      "id": "mo-20261226-062",
       "headline_en": "CFG Bank: AGR judges the 600 million dirham profit target for 2029 credible",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3167,11 +2945,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T16:19:12+00:00",
-      "salience": 0.3954,
+      "salience": 0.366,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5771,
+        "recency": 0.4299,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3194,44 +2972,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-035",
-      "headline_en": "Three major companies compete for Casablanca tunnel project",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-25T16:05:47+00:00",
-      "salience": 0.3943,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.5717,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": "https://i1.hespress.com/wp-content/uploads/2024/09/chantier.jpg",
-      "articles": [
-        {
-          "source_name": "Hespress",
-          "newsroom": "hespress",
-          "alignment": "independent",
-          "title": "3 شركات كبرى تتنافس على نفق بالبيضاء",
-          "url": "https://www.hespress.com/3-%d8%b4%d8%b1%d9%83%d8%a7%d8%aa-%d9%83%d8%a8%d8%b1%d9%89-%d8%aa%d8%aa%d9%86%d8%a7%d9%81%d8%b3-%d8%b9%d9%84%d9%89-%d9%86%d9%81%d9%82-%d8%a8%d8%a7%d9%84%d8%a8%d9%8a%d8%b6%d8%a7%d8%a1-1861398.html",
-          "lang": "ar",
-          "published_at": "2026-12-25T16:05:47+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-026",
+      "id": "mo-20261226-022",
       "headline_en": "Coastal shifts redraw economic connectivity challenges between Morocco and Africa",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3241,11 +2982,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T16:00:16+00:00",
-      "salience": 0.3939,
+      "salience": 0.3649,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5696,
+        "recency": 0.4243,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3268,8 +3009,8 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-016",
-      "headline_en": "Morocco’s wheat imports expected to decline in 2026–2027 season",
+      "id": "mo-20261226-011",
+      "headline_en": "Moroccan wheat imports expected to decline in 2026–2027 season",
       "summary_en": "",
       "topic": "economy, business and finance",
       "beat_relevance": "relevant",
@@ -3278,11 +3019,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T14:57:00+00:00",
-      "salience": 0.3931,
+      "salience": 0.3642,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5655,
+        "recency": 0.4212,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3315,7 +3056,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-103",
+      "id": "mo-20261226-094",
       "headline_en": "Social entrepreneurship: Bidaya and Swisscontact call for a more favorable framework in Morocco",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3325,11 +3066,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T15:38:00+00:00",
-      "salience": 0.3922,
+      "salience": 0.3636,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5608,
+        "recency": 0.4178,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3362,11 +3103,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T12:46:15+00:00",
-      "salience": 0.3796,
+      "salience": 0.3542,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4978,
+        "recency": 0.3708,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3389,81 +3130,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-102",
-      "headline_en": "Health: The 12 regions mobilized to address problems in facilities",
-      "summary_en": "",
-      "topic": "health",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-25T12:15:00+00:00",
-      "salience": 0.3774,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4871,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "L'Économiste",
-          "newsroom": "leconomiste",
-          "alignment": "independent",
-          "title": "Santé : les 12 régions mobilisées pour remédier aux dysfonctionnements des établissements",
-          "url": "https://www.leconomiste.com/flash-infos/sante-les-12-regions-mobilisees-pour-remedier-aux-dysfonctionnements-des-etablissements/",
-          "lang": "fr",
-          "published_at": "2026-12-25T12:15:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-100",
-      "headline_en": "Bond market: Rates ease on most maturities",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-25T12:12:00+00:00",
-      "salience": 0.3772,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4861,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "L'Économiste",
-          "newsroom": "leconomiste",
-          "alignment": "independent",
-          "title": "Marché obligataire : détente des taux sur la majorité des maturités",
-          "url": "https://www.leconomiste.com/flash-infos/marche-obligataire-detente-des-taux-sur-la-majorite-des-maturites/",
-          "lang": "fr",
-          "published_at": "2026-12-25T12:12:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-068",
+      "id": "mo-20261226-069",
       "headline_en": "Key interest rate: AGR sees 25 basis point increase as credible in 2027",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3471,13 +3138,13 @@
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-12-25T10:26:52+00:00",
-      "salience": 0.3704,
+      "salience": 0.3473,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4518,
+        "recency": 0.3366,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3500,7 +3167,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-089",
+      "id": "mo-20261226-090",
       "headline_en": "Morocco has «bought half the hemicycle»: Tertsch still needs to find the receipt…",
       "summary_en": "",
       "topic": "politics",
@@ -3508,13 +3175,13 @@
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-12-25T09:37:45+00:00",
-      "salience": 0.3673,
+      "salience": 0.3451,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4367,
+        "recency": 0.3253,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3537,54 +3204,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-023",
-      "headline_en": "Local authorities report a total surplus of 7.52 billion dirhams as of end-November, tax revenues up 7.3%",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-25T09:32:00+00:00",
-      "salience": 0.3672,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4362,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "L'Économiste",
-          "newsroom": "leconomiste",
-          "alignment": "independent",
-          "title": "Collectivités territoriales : un excédent global de 7,52 MMDH à fin novembre",
-          "url": "https://www.leconomiste.com/flash-infos/collectivites-territoriales-un-excedent-global-de-752-mmdh-a-fin-novembre/",
-          "lang": "fr",
-          "published_at": "2026-12-25T09:36:00+00:00",
-          "is_lead": true
-        },
-        {
-          "source_name": "L'Économiste",
-          "newsroom": "leconomiste",
-          "alignment": "independent",
-          "title": "Collectivités territoriales : Les recettes fiscales progressent de 7,3% à fin novembre",
-          "url": "https://www.leconomiste.com/flash-infos/collectivites-territoriales-les-recettes-fiscales-progressent-de-73-a-fin-novembre/",
-          "lang": "fr",
-          "published_at": "2026-12-25T09:32:00+00:00",
-          "is_lead": false
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-069",
+      "id": "mo-20261226-070",
       "headline_en": "Morocco 2030 Foundation reviews progress on World Cup projects",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -3592,13 +3212,13 @@
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-12-25T09:30:22+00:00",
-      "salience": 0.3669,
+      "salience": 0.3447,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4345,
+        "recency": 0.3236,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3621,81 +3241,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-105",
-      "headline_en": "Foreign exchange market (Dec 14–18): USD/MAD pair appreciates by 1.66%",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-25T09:29:52+00:00",
-      "salience": 0.3669,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4343,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "L'Économiste",
-          "newsroom": "leconomiste",
-          "alignment": "independent",
-          "title": "Marché des changes (14-18 décembre) : la paire USD/MAD s’apprécie de 1,66%",
-          "url": "https://www.leconomiste.com/flash-infos/marche-des-changes-14-18-decembre-la-paire-usd-mad-sapprecie-de-166/",
-          "lang": "fr",
-          "published_at": "2026-12-25T09:29:52+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-106",
-      "headline_en": "CFC Status: The Exchange Office strengthens exchange facilities",
-      "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 1,
-      "first_published": "2026-12-25T09:30:02+00:00",
-      "salience": 0.3669,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4344,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "independent"
-      ],
-      "image_url": null,
-      "articles": [
-        {
-          "source_name": "L'Économiste",
-          "newsroom": "leconomiste",
-          "alignment": "independent",
-          "title": "Statut CFC: L’Office des changes renforce les facilités de change",
-          "url": "https://www.leconomiste.com/statut-cfc-l-office-des-changes-renforce-les-facilites-de-change/",
-          "lang": "fr",
-          "published_at": "2026-12-25T09:30:02+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-028",
+      "id": "mo-20261226-024",
       "headline_en": "Minister's husband enters Nabigh race; hearts in Nabigh respond to intervention accusations",
       "summary_en": "",
       "topic": "politics",
@@ -3703,13 +3249,13 @@
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-12-25T09:00:19+00:00",
-      "salience": 0.3651,
+      "salience": 0.3434,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4255,
+        "recency": 0.3169,
         "burst": 0.0,
         "beat_affinity": 0.7
       },
@@ -3732,21 +3278,143 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-005",
-      "headline_en": "King sends condolences to Saudi King over the death of Princess Mashael bint Abdelaziz",
+      "id": "mo-20261226-009",
+      "headline_en": "Customs opens new museum in Rabat displaying its historic seizures",
+      "summary_en": "",
+      "topic": "crime, law and justice",
+      "beat_relevance": "marginal",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-25T17:30:00+00:00",
+      "salience": 0.3391,
+      "components": {
+        "attention_mass": 0.2696,
+        "alignment_entropy": 1.0,
+        "recency": 0.4565,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "independent",
+        "palace_close"
+      ],
+      "image_url": "https://fr.le360.ma/resizer/v2/OUUJGHKDHRGPJEWNRYNS7QLNNA.jpg?auth=73857118360b3a6d8ad283931cc0c3c14966f2e6ba332f6f288869e9801cc120&smart=true&width=600&height=400",
+      "articles": [
+        {
+          "source_name": "TelQuel",
+          "newsroom": "telquel",
+          "alignment": "independent",
+          "title": "La douane expose ses saisies insolites dans son nouveau musée à Rabat",
+          "url": "https://telquel.ma/instant-t/2026/12/25/la-douane-expose-ses-saisies-insolites-dans-son-nouveau-musee-a-rabat_2024785/",
+          "lang": "fr",
+          "published_at": "2026-12-25T17:45:50+00:00",
+          "is_lead": false
+        },
+        {
+          "source_name": "Le360",
+          "newsroom": "le360",
+          "alignment": "palace_close",
+          "title": "À Rabat, un musée retrace plus de douze siècles d’histoire douanière marocaine",
+          "url": "https://fr.le360.ma/societe/a-rabat-un-musee-retrace-plus-de-douze-siecles-dhistoire-douaniere-marocaine_6W7U7WQ52NCLXF5DH5J6IZS2EQ/",
+          "lang": "fr",
+          "published_at": "2026-12-25T17:30:00+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261226-059",
+      "headline_en": "Dakhla: ban on harvesting conch products in Tiniguir 1 zone",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "relevant",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 2,
+      "first_published": "2026-12-25T02:54:18+00:00",
+      "salience": 0.3292,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.2458,
+        "burst": 0.0,
+        "beat_affinity": 0.7
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/12/produits-conchylicoles.webp",
+      "articles": [
+        {
+          "source_name": "Hespress FR",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "Dakhla : interdiction de la récolte des produits conchylicoles dans la zone de Tiniguir 1",
+          "url": "https://fr.hespress.com/501774-dakhla-interdiction-de-la-recolte-des-produits-conchylicoles-dans-la-zone-de-tiniguir-1.html",
+          "lang": "fr",
+          "published_at": "2026-12-25T02:54:18+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261226-036",
+      "headline_en": "Al-Moumouhi appointed head of lawyers in Tétouan",
+      "summary_en": "",
+      "topic": "economy, business and finance",
+      "beat_relevance": "marginal",
+      "labelled": true,
+      "corroboration_only": false,
+      "excluded": false,
+      "day_n": 1,
+      "first_published": "2026-12-26T11:03:53+00:00",
+      "salience": 0.3277,
+      "components": {
+        "attention_mass": 0.0,
+        "alignment_entropy": 0.0,
+        "recency": 0.9387,
+        "burst": 0.0,
+        "beat_affinity": 0.35
+      },
+      "alignments": [
+        "independent"
+      ],
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/elmamouhi-mohamed.jpg",
+      "articles": [
+        {
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "المموحي على رأس المحامين بتطوان",
+          "url": "https://www.hespress.com/%d8%a7%d9%84%d9%85%d9%85%d9%88%d8%ad%d9%8a-%d8%b9%d9%84%d9%89-%d8%b1%d8%a3%d8%b3-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d9%85%d9%8a%d9%86-%d8%a8%d8%aa%d8%b7%d9%88%d8%a7%d9%86-1861730.html",
+          "lang": "ar",
+          "published_at": "2026-12-26T11:03:53+00:00",
+          "is_lead": true
+        }
+      ],
+      "posts": []
+    },
+    {
+      "id": "mo-20261226-002",
+      "headline_en": "King Mohammed VI sends condolences to Saudi King Salman for the death of Princess Mashael bint Abdulaziz",
       "summary_en": "",
       "topic": "politics",
       "beat_relevance": "marginal",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-12-25T12:19:59+00:00",
-      "salience": 0.3537,
+      "salience": 0.3267,
       "components": {
         "attention_mass": 0.2696,
         "alignment_entropy": 1.0,
-        "recency": 0.5292,
+        "recency": 0.3942,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -3780,192 +3448,118 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-058",
-      "headline_en": "Dakhla: ban on harvesting conch products in Tiniguir 1 zone",
+      "id": "mo-20261226-037",
+      "headline_en": "Al-Sa'id heads the automotive repair federation",
       "summary_en": "",
       "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
+      "beat_relevance": "marginal",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-25T02:54:18+00:00",
-      "salience": 0.346,
+      "day_n": 1,
+      "first_published": "2026-12-26T10:23:26+00:00",
+      "salience": 0.3225,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.33,
+        "recency": 0.9127,
         "burst": 0.0,
-        "beat_affinity": 0.7
+        "beat_affinity": 0.35
       },
       "alignments": [
         "independent"
       ],
-      "image_url": "https://f2.hespress.com/wp-content/uploads/2026/12/produits-conchylicoles.webp",
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/fatima-elsaid-1.jpg",
       "articles": [
         {
-          "source_name": "Hespress FR",
+          "source_name": "Hespress",
           "newsroom": "hespress",
           "alignment": "independent",
-          "title": "Dakhla : interdiction de la récolte des produits conchylicoles dans la zone de Tiniguir 1",
-          "url": "https://fr.hespress.com/501774-dakhla-interdiction-de-la-recolte-des-produits-conchylicoles-dans-la-zone-de-tiniguir-1.html",
-          "lang": "fr",
-          "published_at": "2026-12-25T02:54:18+00:00",
+          "title": "السعيد ترأس فيدرالية إصلاح السيارات",
+          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%b3%d8%b9%d9%8a%d8%af-%d8%aa%d8%b1%d8%a3%d8%b3-%d9%81%d9%8a%d8%af%d8%b1%d8%a7%d9%84%d9%8a%d8%a9-%d8%a5%d8%b5%d9%84%d8%a7%d8%ad-%d8%a7%d9%84%d8%b3%d9%8a%d8%a7%d8%b1%d8%a7%d8%aa-1861697.html",
+          "lang": "ar",
+          "published_at": "2026-12-26T10:23:26+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20261226-091",
-      "headline_en": "Rabat: Uncertainty surrounding the new poultry wholesale market worries professionals.",
+      "id": "mo-20261226-038",
+      "headline_en": "Al-Baghl elected new lawyer union president in Tangier",
       "summary_en": "",
       "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
+      "beat_relevance": "marginal",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-24T20:51:11+00:00",
-      "salience": 0.3313,
+      "day_n": 1,
+      "first_published": "2026-12-26T09:55:48+00:00",
+      "salience": 0.3191,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2564,
+        "recency": 0.8954,
         "burst": 0.0,
-        "beat_affinity": 0.7
+        "beat_affinity": 0.35
       },
       "alignments": [
-        "palace_close"
+        "independent"
       ],
-      "image_url": "https://fr.le360.ma/resizer/v2/RDVMFCROMZD73JROHIUCHVU23Y.jpeg?auth=a0c3e20ad26105ed31f92eb39a4b58bd31f6fc07c66273e273096a5e2b1caae2&smart=true&width=1600&height=900",
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/elections-avocats-tanger.jpeg",
       "articles": [
         {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Rabat: l’incertitude autour du nouveau marché de gros de la volaille préoccupe les professionnels",
-          "url": "https://fr.le360.ma/societe/rabat-lincertitude-autour-du-nouveau-marche-de-gros-de-la-volaille-preoccupe-les-professionnels_QE77TUTS2ZBNFHPPOBDCHOHF6M/",
-          "lang": "fr",
-          "published_at": "2026-12-24T20:51:11+00:00",
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "البغيل نقيبا جديدا للمحامين في طنجة",
+          "url": "https://www.hespress.com/%d8%a7%d9%84%d8%a8%d8%ba%d9%8a%d9%84-%d9%86%d9%82%d9%8a%d8%a8%d8%a7-%d8%ac%d8%af%d9%8a%d8%af%d8%a7-%d9%84%d9%84%d9%85%d8%ad%d8%a7%d9%85%d9%8a%d9%86-%d9%81%d9%8a-%d8%b7%d9%86%d8%ac%d8%a9-1861698.html",
+          "lang": "ar",
+          "published_at": "2026-12-26T09:55:48+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20261226-096",
-      "headline_en": "Over 200,000 civil servants and employees enrolled in the university.",
-      "summary_en": "",
-      "topic": "education",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-24T18:27:48+00:00",
-      "salience": 0.3264,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2321,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/AECFZGPWW5GLDHMCVA4VBASM7U.jpg?auth=c3a08732a6ced831aeb799376c16dbea57670e4f812a642a2db88215df04d0e7&smart=true&width=1920&height=1080",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Plus de 200.000 fonctionnaires et salariés inscrits à l’université",
-          "url": "https://fr.le360.ma/economie/plus-de-200000-fonctionnaires-et-salaries-inscrits-a-luniversite_UFOXBSDYPZAXRD44TW5D372XPE/",
-          "lang": "fr",
-          "published_at": "2026-12-24T18:27:48+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-092",
-      "headline_en": "Cybersecurity: Moroccan banks strengthen their defenses.",
+      "id": "mo-20261226-028",
+      "headline_en": "Rising travel costs weaken Moroccans' holiday bookings during New Year's vacation",
       "summary_en": "",
       "topic": "economy, business and finance",
-      "beat_relevance": "relevant",
+      "beat_relevance": "marginal",
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-24T18:17:17+00:00",
-      "salience": 0.3261,
+      "day_n": 1,
+      "first_published": "2026-12-26T09:00:42+00:00",
+      "salience": 0.3124,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.2304,
+        "recency": 0.8618,
         "burst": 0.0,
-        "beat_affinity": 0.7
+        "beat_affinity": 0.35
       },
       "alignments": [
-        "palace_close"
+        "independent"
       ],
-      "image_url": "https://fr.le360.ma/resizer/v2/77K3ZNQ2EBAPJHOZ4CKLDT35NQ.png?auth=3e9c402b833adb2b8ac738abd948a6172e4d59b265b9eca0484aa0b3dbea342c&smart=true&width=1282&height=846",
+      "image_url": "https://i1.hespress.com/wp-content/uploads/2026/12/marrakech.jpg",
       "articles": [
         {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Cybersécurité: le secteur bancaire marocain renforce ses défenses",
-          "url": "https://fr.le360.ma/economie/cybersecurite-le-secteur-bancaire-marocain-renforce-ses-defenses_P2IFCTLNK5EZ7E3XXDA4J72TJY/",
-          "lang": "fr",
-          "published_at": "2026-12-24T18:17:17+00:00",
+          "source_name": "Hespress",
+          "newsroom": "hespress",
+          "alignment": "independent",
+          "title": "ارتفاع تكاليف السفر يضعف حجوزات المغاربة خلال عطلة رأس السنة",
+          "url": "https://www.hespress.com/%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d8%aa%d9%83%d8%a7%d9%84%d9%8a%d9%81-%d8%a7%d9%84%d8%b3%d9%81%d8%b1-%d9%8a%d8%b6%d8%b9%d9%81-%d8%ad%d8%ac%d9%88%d8%b2%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%ba%d8%a7-1861410.html",
+          "lang": "ar",
+          "published_at": "2026-12-26T09:00:42+00:00",
           "is_lead": true
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20261226-099",
-      "headline_en": "Daniel Gil Flores: “It is politically profitable to make Morocco and Moroccans scapegoats for social unrest.”",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "relevant",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-24T17:48:25+00:00",
-      "salience": 0.3252,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2259,
-        "burst": 0.0,
-        "beat_affinity": 0.7
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/PUFICJXIANH6LEXXYK3NIKM3KY.png?auth=2cc662546b044492193ae38094d3ace3068c5b737b5b4bab7a4686a9abcbc607&smart=true&width=1672&height=941",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Daniel Gil Flores: «Il est politiquement rentable de faire du Maroc et des Marocains les boucs émissaires du malaise social»",
-          "url": "https://fr.le360.ma/societe/daniel-gil-flores-il-est-politiquement-rentable-de-faire-du-maroc-et-des-marocains-les-boucs_X34MYLNLRRARXP4YC7B4WCLXPA/",
-          "lang": "fr",
-          "published_at": "2026-12-24T17:48:25+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-048",
+      "id": "mo-20261226-047",
       "headline_en": "With five medals, Morocco finishes third in the Arab Mathematical Olympiad",
       "summary_en": "",
       "topic": "education",
@@ -3975,11 +3569,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-26T02:26:58+00:00",
-      "salience": 0.316,
+      "salience": 0.2711,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.8801,
+        "recency": 0.6556,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4012,11 +3606,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T18:10:07+00:00",
-      "salience": 0.2647,
+      "salience": 0.2329,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.6233,
+        "recency": 0.4643,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4049,11 +3643,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T16:55:00+00:00",
-      "salience": 0.2583,
+      "salience": 0.2281,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5916,
+        "recency": 0.4407,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4076,7 +3670,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-104",
+      "id": "mo-20261226-093",
       "headline_en": "What distinguishes Schiele Morocco in its market? | Serv’City",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -4086,11 +3680,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T16:36:26+00:00",
-      "salience": 0.2568,
+      "salience": 0.227,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.584,
+        "recency": 0.4351,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4113,8 +3707,8 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-015",
-      "headline_en": "Six students honored in Casablanca university stock market championship",
+      "id": "mo-20261226-010",
+      "headline_en": "Six Moroccan university students honored in Casablanca stock market competition",
       "summary_en": "",
       "topic": "education",
       "beat_relevance": "marginal",
@@ -4123,11 +3717,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T15:16:00+00:00",
-      "salience": 0.2547,
+      "salience": 0.2254,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5734,
+        "recency": 0.4271,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4170,11 +3764,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T14:55:12+00:00",
-      "salience": 0.2489,
+      "salience": 0.2211,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5444,
+        "recency": 0.4055,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4197,7 +3791,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-056",
+      "id": "mo-20261226-057",
       "headline_en": "Marrakech celebrates the 41st anniversary of its UNESCO World Heritage inscription",
       "summary_en": "",
       "topic": "arts, culture, entertainment and media",
@@ -4207,11 +3801,11 @@
       "excluded": false,
       "day_n": 1,
       "first_published": "2026-12-25T13:15:56+00:00",
-      "salience": 0.2416,
+      "salience": 0.2157,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5081,
+        "recency": 0.3785,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4242,13 +3836,13 @@
       "labelled": true,
       "corroboration_only": false,
       "excluded": false,
-      "day_n": 1,
+      "day_n": 2,
       "first_published": "2026-12-25T12:23:23+00:00",
-      "salience": 0.238,
+      "salience": 0.213,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.4899,
+        "recency": 0.3649,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4271,7 +3865,7 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-057",
+      "id": "mo-20261226-058",
       "headline_en": "ONDA: over 129,000 passengers at the Ouarzazate airport by end of November",
       "summary_en": "",
       "topic": "economy, business and finance",
@@ -4281,11 +3875,11 @@
       "excluded": false,
       "day_n": 2,
       "first_published": "2026-12-25T04:11:16+00:00",
-      "salience": 0.2096,
+      "salience": 0.1919,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.3481,
+        "recency": 0.2593,
         "burst": 0.0,
         "beat_affinity": 0.35
       },
@@ -4308,58 +3902,21 @@
       "posts": []
     },
     {
-      "id": "mo-20261226-093",
-      "headline_en": "Christmas in Casablanca: Business is not festive this year.",
+      "id": "mo-20261226-073",
+      "headline_en": "Casablanca News, Morocco",
       "summary_en": "",
-      "topic": "economy, business and finance",
-      "beat_relevance": "marginal",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": false,
-      "day_n": 2,
-      "first_published": "2026-12-24T19:12:29+00:00",
-      "salience": 0.1879,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2394,
-        "burst": 0.0,
-        "beat_affinity": 0.35
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/4Z3YHXBAQBH2XAE6LYETHVU3BA.png?auth=df7afc111fda88b53e35433b1e2430ed2057b3c98c0110f4d2b62330480ae71d&smart=true&width=1671&height=941",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "Noël à Casablanca: le commerce n’est pas de la fête cette année",
-          "url": "https://fr.le360.ma/societe/noel-a-casablanca-le-commerce-nest-pas-de-la-fete-cette-annee_K2RUDGYOL5H5ZO55ZJCLIJSOQU/",
-          "lang": "fr",
-          "published_at": "2026-12-24T19:12:29+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-022",
-      "headline_en": "Casablanca news Morocco",
-      "summary_en": "",
-      "topic": "politics",
+      "topic": "education",
       "beat_relevance": "off_beat",
       "labelled": true,
       "corroboration_only": false,
       "excluded": true,
       "day_n": 1,
-      "first_published": "2026-12-25T10:17:54+00:00",
-      "salience": 0.1161,
+      "first_published": "2026-12-25T16:27:25+00:00",
+      "salience": 0.0865,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.5804,
+        "recency": 0.4323,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -4375,24 +3932,14 @@
           "title": "Actualités casablanca Maroc",
           "url": "https://www.yabiladi.com/articles/tagged/3224/casablanca.html",
           "lang": "fr",
-          "published_at": "2026-12-25T16:27:24+00:00",
+          "published_at": "2026-12-25T16:27:25+00:00",
           "is_lead": true
-        },
-        {
-          "source_name": "Yabiladi",
-          "newsroom": "yabiladi",
-          "alignment": "diaspora",
-          "title": "Actualités algerie Maroc",
-          "url": "https://www.yabiladi.com/articles/tagged/1416/algerie.html",
-          "lang": "fr",
-          "published_at": "2026-12-25T10:17:54+00:00",
-          "is_lead": false
         }
       ],
       "posts": []
     },
     {
-      "id": "mo-20261226-075",
+      "id": "mo-20261226-072",
       "headline_en": "Yabiladi Actualités //",
       "summary_en": "",
       "topic": "education",
@@ -4402,11 +3949,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-12-25T15:17:48+00:00",
-      "salience": 0.1106,
+      "salience": 0.0824,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.553,
+        "recency": 0.4119,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -4439,11 +3986,11 @@
       "excluded": true,
       "day_n": 1,
       "first_published": "2026-12-25T15:04:40+00:00",
-      "salience": 0.1096,
+      "salience": 0.0816,
       "components": {
         "attention_mass": 0.0,
         "alignment_entropy": 0.0,
-        "recency": 0.548,
+        "recency": 0.4082,
         "burst": 0.0,
         "beat_affinity": 0.0
       },
@@ -4464,83 +4011,153 @@
         }
       ],
       "posts": []
-    },
-    {
-      "id": "mo-20261226-073",
-      "headline_en": "Spain: Felipe VI calls for migrant rights respect after Ceuta events",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "off_beat",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": true,
-      "day_n": 1,
-      "first_published": "2026-12-25T11:04:00+00:00",
-      "salience": 0.0927,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.4636,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "diaspora"
-      ],
-      "image_url": "https://static.yabiladi.com/files/articles/yabiladi.3217cab9f25d0a3fdd6598a46f9ee6b020261225113330.webp",
-      "articles": [
-        {
-          "source_name": "Yabiladi",
-          "newsroom": "yabiladi",
-          "alignment": "diaspora",
-          "title": "Espagne : Felipe VI appelle au respect des droits des migrants après les événements de Ceuta",
-          "url": "https://www.yabiladi.com/articles/details/211561/espagne-felipe-appelle-respect-droits.html",
-          "lang": "fr",
-          "published_at": "2026-12-25T11:04:00+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
-    },
-    {
-      "id": "mo-20261226-097",
-      "headline_en": "Aïnouche of the day. Algeria: The politics of body-to-body at the top of the state.",
-      "summary_en": "",
-      "topic": "politics",
-      "beat_relevance": "off_beat",
-      "labelled": true,
-      "corroboration_only": false,
-      "excluded": true,
-      "day_n": 2,
-      "first_published": "2026-12-24T18:10:16+00:00",
-      "salience": 0.0459,
-      "components": {
-        "attention_mass": 0.0,
-        "alignment_entropy": 0.0,
-        "recency": 0.2293,
-        "burst": 0.0,
-        "beat_affinity": 0.0
-      },
-      "alignments": [
-        "palace_close"
-      ],
-      "image_url": "https://fr.le360.ma/resizer/v2/LOAXK7ZP25HRHCJVXBPAXR35MY.jpg?auth=6fc7f8946ee71f8877d4c646be240d623e49ac5f3522e1c5478b8b238a5a6278&smart=true&width=1600&height=900",
-      "articles": [
-        {
-          "source_name": "Le360",
-          "newsroom": "le360",
-          "alignment": "palace_close",
-          "title": "L’Aïnouche du jour. Algérie: la politique du corps-à-corps au sommet de l’État",
-          "url": "https://fr.le360.ma/medias/lainouche-du-jour-algerie-la-politique-du-corps-a-corps-au-sommet-de-letat_DG34LU6KI5AMRAFMEO55272L2E/",
-          "lang": "fr",
-          "published_at": "2026-12-24T18:10:16+00:00",
-          "is_lead": true
-        }
-      ],
-      "posts": []
     }
   ],
-  "voices": [],
+  "voices": [
+    {
+      "id": "2136744204571132066",
+      "handle": "Lahcenhaddad",
+      "author_name": "Lahcen Haddad",
+      "alignment": "palace_close",
+      "gloss_en": "Lahcen Haddad critiques Spanish inconsistency on decolonization: condemning British rule in Gibraltar while defending Spanish control of Ceuta and Melilla.",
+      "text": "GIBRALTAR ES UNA COLONIA, PERO CEUTA Y MELILLA SON ESPAÑA: LA GRAN CONTRADICCIÓN ESPAÑOLA El eurodiputado alemán @LukasSieperMdEP planteó una pregunta de enorme pertinencia en el Parlamento Europeo: ¿no debería Europa superar las disputas territoriales heredadas del colonialismo, como las de #Gibraltar y #Ceuta? La respuesta de la eurodiputada de @vox_es Margaritade la Pisa (@MargaPisa) fue reveladora: «Ceuta es Europa. Ceuta es España. Y Gibraltar también». ¡Ahí está toda la contradicción! Cuando se trata de Gibraltar, #España invoca la historia, la geografía, la integridad territorial y la necesidad de poner fin al colonialismo. Cuando se trata de Ceuta y #Melilla, pretende que la historia deje de contar, que la geografía sea irrelevante y que cualquier reivindicación territorial marroquí sea inadmisible. Si siglos de presencia española bastan para legitimar definitivamente la soberanía sobre Ceuta y Melilla, ¿por qué tres siglos de presencia británica no bastan para legitimar la soberanía británica sobre Gibraltar? Si la voluntad de los habitantes es determinante en Ceuta y Melilla, ¿por qué no lo es en Gibraltar, donde la población ha expresado su voluntad en dos referéndums? Y si la historia y la geografía legitiman las reivindicaciones españolas, ¿con qué argumento se pretende negar a #Marruecos el derecho a invocar esos mismos criterios? Los contextos jurídicos son diferentes, pero la contradicción política es flagrante. España quiere que el #colonialismo termine donde comienzan sus reivindicaciones y que la historia termine donde comienzan las de Marruecos. Eso no es defender principios universales. Es defender intereses nacionales disfrazados de principios universales.",
+      "lang": "es",
+      "url": "https://x.com/Lahcenhaddad/status/2136744204571132066",
+      "published_at": "2026-12-26T08:41:31+00:00",
+      "beat_relevance": "relevant",
+      "engagement": {
+        "likes": 75,
+        "reposts": 12,
+        "replies": 43,
+        "views": 2232
+      },
+      "thread_parts": 1,
+      "parts": [],
+      "variants": [],
+      "quoted": {
+        "handle": "VOX_Europa_",
+        "text": "🇪🇸 Un eurodiputado presenta Ceuta como un resto colonial. La respuesta: «Ceuta es Europa. Ceuta es España, y Gibraltar también.» @margapisa ⬇️ https://t.co/RbiqwPvqXs"
+      },
+      "reply_to": null
+    },
+    {
+      "id": "2136575438327529904",
+      "handle": "SamirBennis",
+      "author_name": "Samir Bennis",
+      "alignment": "palace_close",
+      "gloss_en": "Samir Bennis argues Spain denies self-determination to Ceuta and Melilla’s Moroccan-descendant population while demanding it for Gibraltar.",
+      "text": "There is a fundamental historical mischaracterization here. While the people of Gibraltar were given the opportunity on two occasions, in 1967 and 2002, to express their views on the territory’s sovereignty through a referendum, no comparable consultation has ever taken place in Ceuta and Melilla. Spaniards are never tire of telling us that Ceuta and Melilla are as Spanish as Madrid and Salamanca and that the inhabitants of both enclaves, including those of Moroccan descent, wish to remain Spanish. Yet not only have the Spanish authorities never put that question to a referendum, thereby allowing the inhabitants of both enclaves to express their views on their political future, but the population of Moroccan origin has also remained underrepresented at the highest levels of political power. How else can one explain that, over the past five decades, since Spain embarked on its transition to a new regime following Franco’s death, there has been only one instance of a politician of Moroccan origin acceding to the presidency of either Ceuta or Melilla? Mustafa Aberchán, who was elected president of Melilla in July 1999, remained in office for barely more than a year before being ousted through a motion of no confidence backed by, among others, the PP and the PSOE, an initiative that Aberchán himself characterized as xenophobic and racist. Equally telling is the exceedingly limited representation of the population of Moroccan descent in the Spanish Parliament over the past five decades. The most recent and particularly revealing case is that of Riduan Moh Abdelkader, who was elected to the Congress of Deputies in the November 29 general election. And what was the reaction of the PP, Vox, and several Spanish media outlets to his election? Rather than viewing the electoral mobilization of Spanish citizens of Moroccan descent as an expression of their democratic rights, they proceeded to cast doubt on the legitimacy of the electoral outcome and entertain allegations of Moroccan interference. A PP politician even went so far as to characterize the arrival of voters from Morocco as an “invasion.”",
+      "lang": "en",
+      "url": "https://x.com/SamirBennis/status/2136575438327529904",
+      "published_at": "2026-12-25T21:30:54+00:00",
+      "beat_relevance": "relevant",
+      "engagement": {
+        "likes": 82,
+        "reposts": 11,
+        "replies": 12,
+        "views": 2884
+      },
+      "thread_parts": 1,
+      "parts": [],
+      "variants": [],
+      "quoted": {
+        "handle": "DanielJHannan",
+        "text": "No question that Ceuta is Spanish. By law and, more important, by the right of self-determination. Which is what makes it so silly to claim, in the same sentence, that Gibraltar is Spanish."
+      },
+      "reply_to": null
+    },
+    {
+      "id": "2136537326423867577",
+      "handle": "SamirBennis",
+      "author_name": "Samir Bennis",
+      "alignment": "palace_close",
+      "gloss_en": "Samir Bennis argues Spain cannot weaponize economic ties with Morocco due to asymmetric interdependence, especially in automotive and chemical sectors.",
+      "text": "Ever since the outbreak of the mass entry crisis in Ceuta, a whole host of Spanish politicians, journalists, and analysts have been peddling the notion that Spain possesses economic levers it could wield to rein in Morocco and keep it in check. What this condescending discourse betrays is a profound lack of understanding of the economic realities underpinning Madrid-Rabat relations. At the heart of these relations is not unilateral dependence, but an asymmetric interdependence that creates strategic vulnerabilities for both countries. Put simply, Spain cannot weaponize its economic ties with Morocco without seriously undermining its own economic interests. Are those Spaniards who are so fond of boasting about Morocco’s supposed economic dependence aware that Morocco accounted for 84.65% of Spain’s imports of automotive wiring sets in 2025? Are they aware of the potentially devastating consequences that a prolonged disruption of Moroccan supplies would have for Spain’s automotive industry? Are they equally aware that Morocco accounted for 78.24% of Spain’s imports of phosphoric and polyphosphoric acids, whereas Spain absorbed a mere 9.25% of Morocco’s worldwide exports of these products? More importantly, it is Spain, not Morocco, that accumulated a bilateral merchandise trade surplus of $36.9 billion between 2000 and 2025, contributing to the creation of tens of thousands of Spanish jobs. It is therefore high time that the Spanish elite abandoned its antiquated, zero-sum conception of relations with Morocco. Behind its illusions of Spain’s supposed economic supremacy lies a geopolitical reality, that is to say that any attempt to economically \"punish\" Morocco would come at Spain’s own expense. https://t.co/VIdozNhApm",
+      "lang": "en",
+      "url": "https://x.com/SamirBennis/status/2136537326423867577",
+      "published_at": "2026-12-25T18:59:28+00:00",
+      "beat_relevance": "central",
+      "engagement": {
+        "likes": 128,
+        "reposts": 23,
+        "replies": 25,
+        "views": 2806
+      },
+      "thread_parts": 1,
+      "parts": [],
+      "variants": [],
+      "quoted": null,
+      "reply_to": null
+    },
+    {
+      "id": "2136493897706533269",
+      "handle": "Lahcenhaddad",
+      "author_name": "Lahcen Haddad",
+      "alignment": "palace_close",
+      "gloss_en": "Lahcen Haddad criticizes a media headline for equating Morocco’s territorial claim on Ceuta with Russian invasion and Catalan separatism.",
+      "text": "CEUTA: EL GEÓGRAFO DESMONTA MITOS Y EL MUNDO LOS FABRICA @elmundoes entrevista a un geógrafo que desmonta el mito de las fronteras naturales e inmutables, pero titula como si la soberanía española sobre Ceuta fuera una ley de la naturaleza. Y, de paso, mete en el mismo saco la reivindicación marroquí sobre Ceuta, la invasión rusa de Ucrania y el independentismo catalán: tres realidades históricas, políticas y jurídicas radicalmente distintas. La ironía es formidable: un artículo destinado a desmontar los mitos geográficos acaba reproduciendo precisamente los mecanismos de construcción ideológica que denuncia el propio experto. El geógrafo cuestiona los dogmas territoriales. El titular los consagra. ¿Periodismo o geografía al servicio de una obsesión nacionalista? @rfcolmenero77",
+      "lang": "es",
+      "url": "https://x.com/Lahcenhaddad/status/2136493897706533269",
+      "published_at": "2026-12-25T16:06:54+00:00",
+      "beat_relevance": "relevant",
+      "engagement": {
+        "likes": 42,
+        "reposts": 6,
+        "replies": 7,
+        "views": 1789
+      },
+      "thread_parts": 1,
+      "parts": [],
+      "variants": [],
+      "quoted": {
+        "handle": "elmundoes",
+        "text": "Las mentiras de los mapas: por qué Ceuta no es Marruecos, Ucrania no es Rusia y Cataluña no es independiente https://t.co/Bh64kHuETS"
+      },
+      "reply_to": null
+    },
+    {
+      "id": "2136439353723207734",
+      "handle": "Lahcenhaddad",
+      "author_name": "Lahcen Haddad",
+      "alignment": "palace_close",
+      "gloss_en": "Lahcen Haddad contrasts Morocco’s openness to Spanish cultural presence with Spanish political resistance to Arabic language teaching.",
+      "text": "¿Por qué Marruecos no teme al español y la España de la «superioridad democrática» teme al árabe? Excelente y valiente análisis del profesor Daniel Gil Flores. Marruecos acoge 11 centros educativos públicos españoles, seis centros del Instituto Cervantes y sus respectivas extensiones, nueve universidades con estudios hispánicos y numerosos centros que ofrecen enseñanza del español, incluidos establecimientos privados. Más de 12.100 estudiantes universitarios marroquíes estudian español o cursan estudios hispánicos. ¿Por qué los marroquíes no percibimos la enseñanza del español como una amenaza para nuestra identidad, mientras que determinados sectores políticos españoles presentan la enseñanza del árabe como un peligro? ¿Por qué lo que se considera cooperación cultural en Marruecos se califica de injerencia extranjera en España? ¿Acaso Marruecos demuestra, en este ámbito, mayor apertura hacia España que España hacia Marruecos? Las lenguas y las culturas deberían servir para tender puentes, no para levantar muros. La instrumentalización electoral de la morofobia perjudica tanto a la sociedad española como a las relaciones entre nuestros dos países. https://t.co/mNa1k2uZO3 EL ÁRABE: UNA LENGUA DE EXTRAORDINARIA BELLEZA El árabe es una de las lenguas más fascinantes y hermosas del mundo. Su riqueza léxica, su musicalidad, la diversidad de sus sonidos, la elegancia de su caligrafía y la sofisticación de su sistema morfológico le confieren una extraordinaria capacidad expresiva. A partir de una sola raíz consonántica pueden generarse familias enteras de palabras, conceptos y matices semánticos. Su tradición poética milenaria, su dominio de la metáfora y su refinamiento retórico hacen del árabe una lengua de una belleza excepcional. Aprender árabe no es una amenaza para ninguna identidad: es abrir una ventana a una de las grandes tradiciones intelectuales, científicas y literarias de la humanidad. Temer una lengua es privarse voluntariamente de la riqueza de una civilización. SIN EL ÁRABE, EL ESPAÑOL SERÍA UNA LENGUA MUCHO MÁS POBRE Se estima que el español cuenta con alrededor de 4.000 arabismos. La influencia del árabe está presente en la ciencia, las matemáticas, la agricultura, la arquitectura, el comercio, la administración y la vida cotidiana. Álgebra, algoritmo, cifra, alcalde, aduana, almacén, aceite, azúcar, aceituna, azafrán, almohada, alfombra, azulejo, ajedrez, azar, guitarra no — pero sí laúd — y hasta la maravillosa expresión «ojalá» testimonian ese legado lingüístico. ¡Cuántas veces quienes rechazan el árabe recurren, sin saberlo, a palabras que esa misma lengua transmitió al español! El español es una lengua magnífica, precisamente porque ha sabido enriquecerse a través de siglos de intercambios culturales. Rechazar el legado árabe es desconocer una parte fundamental de la propia identidad cultural española.",
+      "lang": "es",
+      "url": "https://x.com/Lahcenhaddad/status/2136439353723207734",
+      "published_at": "2026-12-25T12:30:09+00:00",
+      "beat_relevance": "relevant",
+      "engagement": {
+        "likes": 113,
+        "reposts": 20,
+        "replies": 67,
+        "views": 4951
+      },
+      "thread_parts": 3,
+      "parts": [
+        {
+          "id": "2136439353723207734",
+          "url": "https://x.com/Lahcenhaddad/status/2136439353723207734",
+          "text": "¿Por qué Marruecos no teme al español y la España de la «superioridad democrática» teme al árabe? Excelente y valiente análisis del profesor Daniel Gil Flores. Marruecos acoge 11 centros educativos públicos españoles, seis centros del Instituto Cervantes y sus respectivas extensiones, nueve universidades con estudios hispánicos y numerosos centros que ofrecen enseñanza del español, incluidos establecimientos privados. Más de 12.100 estudiantes universitarios marroquíes estudian español o cursan estudios hispánicos. ¿Por qué los marroquíes no percibimos la enseñanza del español como una amenaza para nuestra identidad, mientras que determinados sectores políticos españoles presentan la enseñanza del árabe como un peligro? ¿Por qué lo que se considera cooperación cultural en Marruecos se califica de injerencia extranjera en España? ¿Acaso Marruecos demuestra, en este ámbito, mayor apertura hacia España que España hacia Marruecos? Las lenguas y las culturas deberían servir para tender puentes, no para levantar muros. La instrumentalización electoral de la morofobia perjudica tanto a la sociedad española como a las relaciones entre nuestros dos países. https://t.co/mNa1k2uZO3",
+          "published_at": "2026-12-25T12:30:09+00:00"
+        },
+        {
+          "id": "2136492743249539131",
+          "url": "https://x.com/Lahcenhaddad/status/2136492743249539131",
+          "text": "EL ÁRABE: UNA LENGUA DE EXTRAORDINARIA BELLEZA El árabe es una de las lenguas más fascinantes y hermosas del mundo. Su riqueza léxica, su musicalidad, la diversidad de sus sonidos, la elegancia de su caligrafía y la sofisticación de su sistema morfológico le confieren una extraordinaria capacidad expresiva. A partir de una sola raíz consonántica pueden generarse familias enteras de palabras, conceptos y matices semánticos. Su tradición poética milenaria, su dominio de la metáfora y su refinamiento retórico hacen del árabe una lengua de una belleza excepcional. Aprender árabe no es una amenaza para ninguna identidad: es abrir una ventana a una de las grandes tradiciones intelectuales, científicas y literarias de la humanidad. Temer una lengua es privarse voluntariamente de la riqueza de una civilización.",
+          "published_at": "2026-12-25T16:02:18+00:00"
+        },
+        {
+          "id": "2136503813523546193",
+          "url": "https://x.com/Lahcenhaddad/status/2136503813523546193",
+          "text": "SIN EL ÁRABE, EL ESPAÑOL SERÍA UNA LENGUA MUCHO MÁS POBRE Se estima que el español cuenta con alrededor de 4.000 arabismos. La influencia del árabe está presente en la ciencia, las matemáticas, la agricultura, la arquitectura, el comercio, la administración y la vida cotidiana. Álgebra, algoritmo, cifra, alcalde, aduana, almacén, aceite, azúcar, aceituna, azafrán, almohada, alfombra, azulejo, ajedrez, azar, guitarra no — pero sí laúd — y hasta la maravillosa expresión «ojalá» testimonian ese legado lingüístico. ¡Cuántas veces quienes rechazan el árabe recurren, sin saberlo, a palabras que esa misma lengua transmitió al español! El español es una lengua magnífica, precisamente porque ha sabido enriquecerse a través de siglos de intercambios culturales. Rechazar el legado árabe es desconocer una parte fundamental de la propia identidad cultural española.",
+          "published_at": "2026-12-25T16:46:18+00:00"
+        }
+      ],
+      "variants": [],
+      "quoted": null,
+      "reply_to": null
+    }
+  ],
   "research": [
     {
       "id": "ja-1871642",
@@ -4611,16 +4228,6 @@
       "type": null,
       "free": false,
       "url": "https://www.jeuneafrique.com/1870870/politique/maroc-espagne-peut-on-gouverner-contre-la-geographie/"
-    },
-    {
-      "id": "ja-1871307",
-      "source": "Jeune Afrique",
-      "title": "Zineb Bentahila, l’atout américain de Mohammed VI en Israël",
-      "summary": "Elle a travaillé auprès de Taïeb Fassi Fihri, puis de la princesse Lalla Joumala, avant de devenir la numéro deux de l’ambassade du Maroc à Washington. Et depuis le 14 décembre, elle est la première ambassadrice du royaume en Israël. Portrait d’une négociatrice aguerrie.",
-      "published_at": "2026-12-16T07:03:12+00:00",
-      "type": "Portrait",
-      "free": false,
-      "url": "https://www.jeuneafrique.com/1871307/politique/zineb-bentahila-latout-americain-de-mohammed-vi-en-israel/"
     }
   ],
   "research_days": 10
