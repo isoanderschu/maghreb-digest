@@ -62,7 +62,7 @@ def assess(countries: list[str], folder: Path) -> tuple[list[dict], list[str], l
     problems, minor, rows = [], [], []
     gnews_by_country: dict[str, list[str]] = {}
     x_down: dict[str, str] = {}
-    x_accounts = x_posts = 0
+    x_accounts = x_bought = 0
     for c in countries:
         name = NAMES.get(c, c)
         f = folder / f"run-summary-{c}.json"
@@ -97,7 +97,7 @@ def assess(countries: list[str], folder: Path) -> tuple[list[dict], list[str], l
                          f"({x.get('carried', 0)} articles carried over from the last run)")
         xr = s.get("x") or {}
         x_accounts += xr.get("accounts", 0)
-        x_posts += xr.get("posts_in_window", 0)
+        x_bought += xr.get("bought", 0)
         why = x_failure(xr)
         if why:
             x_down[name] = why
@@ -107,8 +107,11 @@ def assess(countries: list[str], folder: Path) -> tuple[list[dict], list[str], l
         rows.append([name, str(st.get("visible", "-")), f"{ok}/{ok + failed}",
                      ", ".join(x["name"] for x in down) or "ok"])
     # Answers without a single post, across enough accounts that a quiet day
-    # cannot explain it: the provider is up but no longer delivers.
-    if not x_down and x_accounts >= X_SILENT_ACCOUNTS and x_posts == 0:
+    # cannot explain it: the provider is up but no longer delivers. Counted on
+    # what came back, not on the posts in the window, which yesterday's cache
+    # fills for another day. A quick rebuild is safe: each account is asked from
+    # 30 minutes before its newest known post, so that post comes back.
+    if not x_down and x_accounts >= X_SILENT_ACCOUNTS and x_bought == 0:
         x_down["All countries"] = f"no posts at all from {x_accounts} accounts"
     if x_down:
         problems.append({"kind": "x", "country": ", ".join(x_down),

@@ -277,7 +277,7 @@ def fetch_accounts(
     began = time.monotonic()
     deadline = began + x_api.X_BUDGET_S
 
-    bought = 0
+    bought, spent, balance = 0, 0.0, None
     errors, stopped = 0, False
 
     for n, account in enumerate(accounts):
@@ -292,16 +292,12 @@ def fetch_accounts(
             # other people (Iraq's @Thaer350, ~70 a day), which drop_replies
             # would discard after we had paid for them. Costs the account's
             # self-reply thread parts, which such accounts rarely write.
-            raw = x_api.timeline(handle, start, key, replies=not account.get("skip_replies"),
-                                 deadline=deadline)
-        except x_api.XBudgetExceeded as exc:
+            raw, cost, left = x_api.timeline(
+                handle, start, key, replies=not account.get("skip_replies"), deadline=deadline)
+        except (x_api.XBudgetExceeded, x_api.XRefused) as exc:
             # This account's partial pages are dropped, not kept: keeping the
             # newest pages would move its since_time past the older posts we
             # never got, and the next run would not ask for them again.
-            outage = str(exc)
-            skipped = len(accounts) - n
-            break
-        except x_api.XRefused as exc:
             outage = str(exc)
             skipped = len(accounts) - n
             break
@@ -310,6 +306,7 @@ def fetch_accounts(
             print(f"       x: STOPPED - {exc}")
             print(f"       x: serving {len(by_id)} cached post(s) still in window")
             stopped = True
+            skipped = len(accounts) - n
             break
         except Exception as exc:  # noqa: BLE001 - one bad account must not fail the run
             print(f"       x:{handle:18s} ERROR {type(exc).__name__}: {exc}")
@@ -325,6 +322,8 @@ def fetch_accounts(
 
         streak = 0
         bought += len(raw)
+        spent += cost
+        balance = left if left is not None else balance
         fresh = 0
         for row in raw:
             # A pure repost carries someone else's words; the account is the
@@ -356,23 +355,21 @@ def fetch_accounts(
     _save_cached(cache_path, out)
 
     # The spend line. `bought` is what this run PAID FOR (posts returned by the
-    # API, one credit each, before repost filtering); everything else in the
+    # API, before repost filtering); everything else in the
     # window came from cache. If bought regularly exceeds fresh by a wide
     # margin, the incremental since_time logic has regressed - that asymmetry
     # is the early warning that posts are being bought twice.
-    # In an outage the balance call would only add one more timeout.
-    closing = None if outage else x_api.balance(key, deadline)
     LAST_RUN.update(provider=x_api.NAME, accounts=len(accounts), bought=bought,
-                    errors=errors, credits_exhausted=stopped, credits_after=closing,
-                    credits_spent=bought * x_api.CREDITS_PER_POST, posts_in_window=len(out),
+                    errors=errors, credits_exhausted=stopped, credits_after=balance,
+                    credits_spent=spent, posts_in_window=len(out),
                     outage=outage, skipped=skipped,
                     seconds=round(time.monotonic() - began, 1))
-    spend = f", {x_api.NAME} balance {closing:,}" if closing is not None else ""
-    if spend and bought:
-        spend += f" (-{bought * x_api.CREDITS_PER_POST:,} this run)"
+    spend = f", {x_api.NAME} balance {balance:,.0f}" if balance is not None else ""
+    if spend and spent:
+        spend += f" (-{spent:,.0f} this run)"
     print(f"       x: bought {bought} post(s) across "
           f"{len(accounts)} account(s){spend}")
-    if closing is not None and closing < x_api.LOW_CREDITS:
+    if balance is not None and balance < x_api.LOW_CREDITS:
         print(f"       x: WARNING balance below {x_api.LOW_CREDITS:,} credits - "
               f"X posts stop at zero; top up at {x_api.NAME}")
     return out

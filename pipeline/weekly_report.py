@@ -472,7 +472,7 @@ def build(days: int) -> tuple[str, str, str]:
     jev_failed = sum((s.get("jev") or {}).get("failed", 0)
                      for r in all_runs for s in r["summaries"].values())
     if latest_x is not None and latest_x < x_api.LOW_CREDITS:
-        problems.append(f"X ({x_api.NAME}) credits are low: {latest_x:,} left "
+        problems.append(f"X ({x_api.NAME}) credits are low: {latest_x:,.0f} left "
                         f"(about ${latest_x / x_api.CREDITS_PER_USD:.2f}) - top up soon")
 
     # What is left at TypeSafe and Anthropic: the last known balance minus every

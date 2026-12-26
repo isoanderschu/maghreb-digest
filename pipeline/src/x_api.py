@@ -14,8 +14,15 @@ Posts are read from each account's TIMELINE, not from X's search: when
 twitterapi.io closed, search broke at several providers for days while
 timelines kept answering.
 
-Billing: 1 credit per post returned, reposts included; failed calls and polls
-with nothing new are free. The $10 pack is 80,000 credits.
+Billing: 1 credit per post returned, reposts included, half for a cached copy;
+failed calls and polls with nothing new are free. The $10 pack is 80,000
+credits. Every answer states what it cost and what is left.
+
+Rate limit: 30 timeline reads a minute for the whole key (10 before the first
+pack), shared by the two countries that build at the same time. The four
+countries have 37 accounts, so waiting is normal. HTTP 429 says how long; a
+wait is not a failure and only the time budget ends it. The batch endpoint
+does not help: each of its accounts counts as one read.
 
 Standard library only: weekly_report.py imports it without the pipeline's
 dependencies.
@@ -25,18 +32,18 @@ from __future__ import annotations
 import http.client
 import json
 import os
+import random
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime
+from typing import NamedTuple
 
 NAME = "xdataapi.io"
 KEY_ENV = "XDATAAPI_KEY"
 BASE = "https://api.xdataapi.io"
-ME = f"{BASE}/v1/me"            # balance; free to read
 CREDITS_PER_USD = 8_000
-CREDITS_PER_POST = 1            # checked live 2026-12-26: 69 posts, 69 credits
 LOW_CREDITS = 6_600             # ~3 weeks at ~310 posts a day
 PAGE = 100                      # the endpoint's maximum
 MAX_PAGES = 3                   # 300 new posts per account per run is ample
@@ -47,8 +54,8 @@ RATE_SLEEP = 1.2
 # another, Iraq's 20 handles ran the build into its 25-minute watchdog before
 # any story was made. So:
 #   - a call waits at most TIMEOUT and is tried OUTAGE_ATTEMPTS times when the
-#     service is unreachable (timeout, connection error, 5xx); 429 keeps its
-#     own longer backoff, since that is the API working as designed;
+#     service is unreachable (timeout, connection error, 5xx); a 429 is waited
+#     out, since that is the API working as designed;
 #   - x_fetch stops after OUTAGE_STREAK accounts in a row failing that way, and
 #     at once when the service refuses us outright (XRefused, XCreditExhausted);
 #   - X_BUDGET_S caps the whole fetch, for a half-working service where
@@ -58,7 +65,6 @@ RATE_SLEEP = 1.2
 # operation, not a whole response, so a server dripping a body slowly can
 # still overrun it. The 25-minute watchdog in run.py stays the backstop.
 TIMEOUT = 20
-CREDITS_TIMEOUT = 10    # the balance is bookkeeping; never wait long for it
 OUTAGE_ATTEMPTS = 2
 X_BUDGET_S = 300
 
@@ -113,19 +119,21 @@ def is_outage(exc: BaseException) -> bool:
 
 def _retry_after(exc: urllib.error.HTTPError, default: float) -> float:
     try:
-        return max(float(exc.headers.get("Retry-After")), default)
+        return float(exc.headers.get("Retry-After"))
     except (AttributeError, TypeError, ValueError):
         return default
 
 
 def get(url: str, api_key: str, attempts: int = 5, deadline: float | None = None) -> dict:
-    """One GET, with backoff on 429 (the provider's Retry-After if longer).
+    """One GET. A 429 is waited out, for as long as the provider says.
 
+    Rate-limit waits do not count as attempts when there is a deadline to end
+    them: counting them dropped accounts that only had to wait their turn.
     An outage error (see is_outage) is tried only OUTAGE_ATTEMPTS times.
     With a deadline, no request waits past it (XBudgetExceeded instead).
     """
-    outages = 0
-    for i in range(attempts):
+    outages = waits = i = 0
+    while True:
         left = _remaining(deadline)
         req = urllib.request.Request(url, headers={"x-api-key": api_key})
         try:
@@ -139,13 +147,18 @@ def get(url: str, api_key: str, attempts: int = 5, deadline: float | None = None
                 raise XRefused(f"{NAME} does not accept the API key (HTTP 401)") from exc
             if exc.code == 410:
                 raise XRefused(f"{NAME} says the service is closed (HTTP 410)") from exc
-            if exc.code == 429 and i < attempts - 1:
-                _pause(_retry_after(exc, 2**i), deadline)
+            if exc.code == 429 and (deadline is not None or waits < attempts - 1):
+                # The random part keeps two countries that wait for the same
+                # moment from asking in the same instant again.
+                _pause(_retry_after(exc, 2 ** min(waits, 5)) + random.uniform(0.2, 1.5),
+                       deadline)
+                waits += 1
                 continue
             if exc.code >= 500:
                 outages += 1
                 if outages < OUTAGE_ATTEMPTS and i < attempts - 1:
                     _pause(2.0, deadline)
+                    i += 1
                     continue
             raise
         except Exception as exc:
@@ -158,32 +171,7 @@ def get(url: str, api_key: str, attempts: int = 5, deadline: float | None = None
             if i == attempts - 1:
                 raise
             _pause(1.0, deadline)
-    return {}
-
-
-def balance(api_key: str, deadline: float | None = None) -> int | None:
-    """Credits left, or None - never let bookkeeping break the fetch.
-
-    With a deadline it waits only for the time left, and not at all after it.
-    """
-    for attempt in range(2):
-        try:
-            left = _remaining(deadline)
-            req = urllib.request.Request(ME, headers={"x-api-key": api_key})
-            with urllib.request.urlopen(
-                    req, timeout=CREDITS_TIMEOUT if left is None
-                    else min(CREDITS_TIMEOUT, left)) as r:
-                return int(json.load(r)["balance"])
-        except Exception as exc:  # noqa: BLE001 - instrumentation only
-            # Refused for coming within a second of another call: once more.
-            if attempt or getattr(exc, "code", None) != 429:
-                return None
-            wait = RATE_SLEEP
-        try:
-            _pause(wait, deadline)
-        except XBudgetExceeded:
-            return None
-    return None
+            i += 1
 
 
 def avatar_url(handle: str, api_key: str) -> str | None:
@@ -216,10 +204,17 @@ def _raw(t: dict) -> dict:
     }
 
 
+class Timeline(NamedTuple):
+    posts: list[dict]
+    credits: float          # what these posts cost
+    balance: float | None   # credits left afterwards
+
+
 def timeline(handle: str, since: datetime, api_key: str, replies: bool = True,
-             deadline: float | None = None) -> list[dict]:
+             deadline: float | None = None) -> Timeline:
     """The account's posts newer than `since`, newest first, reposts included."""
     out: list[dict] = []
+    cost, left = 0.0, None
     params = {"count": PAGE, "since": int(since.timestamp()),
               "replies": "true" if replies else "false"}
     for page in range(MAX_PAGES):
@@ -228,7 +223,9 @@ def timeline(handle: str, since: datetime, api_key: str, replies: bool = True,
         data = get(f"{BASE}/v1/users/{handle}/tweets?{urllib.parse.urlencode(params)}",
                    api_key, deadline=deadline)
         out.extend(_raw(t) for t in data["data"])
+        cost += data.get("credits_charged") or 0
+        left = data.get("balance_remaining", left)
         if not data.get("next_cursor"):
             break
         params["cursor"] = data["next_cursor"]
-    return out
+    return Timeline(out, cost, left)
