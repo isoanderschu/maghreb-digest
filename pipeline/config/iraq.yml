@@ -291,9 +291,8 @@ exclude_url_patterns:
   - horoscope
   - videos
 
-# For accounts with `topic_filter: true`: the search only returns posts that
-# contain one of these words, so off-topic posts are never bought. Proper
-# names, not topics, so Twitter's word matching is exact.
+# For accounts with `topic_filter: true`: only posts that contain one of these
+# words are kept. Proper names, not topics, so whole-word matching is exact.
 x_topic_terms: [Iraq, Iraqi, Iraqis, "Iraq’s", Kurdistan, KRG, KRI, Peshmerga,
   Baghdad, Erbil, Kirkuk, Najaf, Basra, Mosul, Sulaimani, Sulaymaniyah, Duhok,
   Koya, Soran, Sinjar, Zaidi, Sudani, Barzani, Talabani, PUK, KDP, PMF, Hashd,
@@ -310,7 +309,7 @@ x_accounts:
   - handle: vvanwilgenburg
     name: Wladimir van Wilgenburg
     alignment: independent
-    # Only his posts naming Iraq or Kurdistan are bought (x_topic_terms).
+    # Only his posts naming Iraq or Kurdistan are kept (x_topic_terms).
     topic_filter: true
 
   - handle: KurdistanWatch

@@ -1,7 +1,7 @@
 """Redo only the X layer of an already published page.
 
 For a day when the news build published but the X fetch failed (21/11/2026:
-twitterapi.io search down during the morning build, so the pages went out with
+the X provider down during the morning build, so the pages went out with
 almost no posts). Runs the same steps as run.py stages 1 (X part) and 6 -
 fetch, drop replies, collapse duplicates, Qwen gloss + relevance, Jev
 attachment - against the stories ALREADY on web/data/<country>.json, and
@@ -19,8 +19,7 @@ also holds the news-source posts) is not touched.
 
 The window is the last `window_hours` from NOW, not from the morning build.
 
-Costs money even with --dry-run (twitterapi.io: 15 credits per search call,
-also when empty; Qwen; Jev - a few cents per country). Run:
+Costs money even with --dry-run (one X credit per post; Qwen; Jev - a few cents per country). Run:
   python3 pipeline/refresh_x.py morocco [--dry-run] [--require-accounts N]
 """
 from __future__ import annotations

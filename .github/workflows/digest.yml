@@ -168,8 +168,9 @@ jobs:
           TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           # X commentary layer. Absent, the digest still publishes: run.py logs
-          # "x: skipped" and every story simply has no posts attached.
-          TWITTERAPI_IO_KEY: ${{ secrets.TWITTERAPI_IO_KEY }}
+          # "x: skipped" and every story simply has no posts attached, and
+          # the alert job emails (pipeline/notify_run.py).
+          XDATAAPI_KEY: ${{ secrets.XDATAAPI_KEY }}
           # Provider chain for the labelling passes. Unset = Anthropic,
           # which is the pre-existing behaviour. See pipeline/src/llm.py.
           DIGEST_LLM: ${{ vars.DIGEST_LLM }}

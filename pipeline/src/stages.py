@@ -206,7 +206,7 @@ def _fetch_x(run: Run, do_x: bool) -> tuple[list[dict], list[dict], list[dict], 
     try:
         terms = run.cfg.get("x_topic_terms") or []
         # News sources first: they make stories, and if the X fetch stops
-        # early (x_fetch.X_BUDGET_S / OUTAGE_STREAK) commentary is what
+        # early (x_api.X_BUDGET_S, x_fetch.OUTAGE_STREAK) commentary is what
         # should go missing.
         posts = x_fetch.fetch_accounts(
             [{"handle": s["handle"], "name": s["name"], "alignment": s["alignment"]}
@@ -249,6 +249,8 @@ def _fetch_x(run: Run, do_x: bool) -> tuple[list[dict], list[dict], list[dict], 
         print(f"       x: skipped - {exc}")
     except Exception as exc:  # noqa: BLE001 - X must never break the digest
         print(f"       x: ERROR {type(exc).__name__}: {exc}")
+        # So the alert job hears about it (notify_run.py).
+        x_fetch.LAST_RUN["outage"] = f"crashed with {type(exc).__name__}"
         posts = []
     return posts, articles, health, x_trace
 

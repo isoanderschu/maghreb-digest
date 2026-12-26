@@ -1,16 +1,6 @@
-"""X (Twitter) intake via twitterapi.io.
+"""X (Twitter) intake: the accounts' recent posts, cached between runs.
 
-Route choice, measured 2026-08-18/19:
-
-  - **nitter is gone.** Twelve public instances were probed; every one returned
-    an empty body, a 502, or a Cloudflare/Anubis bot wall. It was never a
-    production route (it violates X's ToS) and it is no longer even a recon one.
-  - **Official X API**: pay-per-use is the only tier open to new developers
-    since Feb 2026, at $0.005 per post read - roughly 33x this, for the same
-    data.
-  - **twitterapi.io**: $0.15 per 1,000 posts, no minimum. `advanced_search`
-    takes `from:<handle> since_time:<unix>`, so each run pays only for posts it
-    has not already seen.
+Who we buy the posts from, and how that service is called, is in x_api.py.
 
 Volume is small and extremely lumpy: measured over a week, three Moroccan
 accounts produce ~20 posts/day between them while the other five manage under
@@ -23,14 +13,9 @@ published_at (tz-aware), lang.
 from __future__ import annotations
 
 import html
-import http.client
 import json
-import os
 import re
 import time
-import urllib.error
-import urllib.parse
-import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -39,46 +24,12 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 import fetch
+import x_api
 
-API = "https://api.twitterapi.io/twitter/tweet/advanced_search"
-# Balance, in credits (100,000 = $1; a post costs ~15). Free to read. Used only
-# to PRINT spend per run - the one number that turns "why did we burn $0.10 in
-# a day" from archaeology into a grep. The balance updates lazily, so per-run
-# deltas are indicative rather than exact - which is fine for a smoke alarm.
-# Pricing (twitterapi.io/pricing, checked 2026-11-21): every search call costs
-# at least 15 credits, an EMPTY one too (on 2026-08-21 an empty search still
-# measured 0); non-200 answers are not billed. A lagging balance can make a
-# paid call look free.
-INFO = "https://api.twitterapi.io/oapi/my/info"
-LOW_CREDITS = 5_000     # ~$0.05 ~= 4 months of measured volume; warn below this
-MAX_PAGES = 10          # 20 posts/page; 200 posts per account per run is ample
-RATE_SLEEP = 1.2        # the API 429s readily; one call every ~1.2s is accepted
-
-# Outage handling. twitterapi.io has timed out or answered 503 for a whole
-# morning build. With 5 attempts x 30 s timeout per account, one account after
-# another, Iraq's 20 handles ran the build into its 25-minute watchdog before
-# any story was made. A healthy search answers in
-# 1-3 s (70 s for Iraq's 20 accounts), so:
-#   - a call waits at most TIMEOUT and is tried OUTAGE_ATTEMPTS times when the
-#     service is unreachable (timeout, connection error, 5xx); 429 keeps its
-#     own longer backoff, since that is the API working as designed;
-#   - OUTAGE_STREAK accounts in a row failing that way stop the X fetch for
-#     the run, like an exhausted credit (402): the remaining accounts would
-#     fail identically, and the cached posts still in the window are served;
-#   - X_BUDGET_S caps the whole fetch, for a half-working service where
-#     successes keep resetting the streak. It is checked before every request,
-#     retry sleep and page (a slow paginated account otherwise ran 412 s
-#     on its own).
-# Worst case is ~2 minutes for an outage and X_BUDGET_S for anything else.
-# The budget is BEST EFFORT: urllib's timeout bounds each blocking socket
-# operation, not a whole response, so a server dripping a body slowly can
-# still overrun it. Nothing here can cancel that read; the
-# 25-minute watchdog in run.py stays the backstop for it.
-TIMEOUT = 20
-CREDITS_TIMEOUT = 10    # the balance is bookkeeping; never wait long for it
-OUTAGE_ATTEMPTS = 2
+# This many accounts in a row unreachable stop the X fetch for the run: the
+# remaining ones would fail identically, and the cached posts still in the
+# window are served. The other outage limits are in x_api.py.
 OUTAGE_STREAK = 3
-X_BUDGET_S = 300
 
 # Same-author duplicate collapsing - see collapse_duplicates.
 NEAR_DUP = 0.55
@@ -111,57 +62,6 @@ class XConfigError(RuntimeError):
     """Accounts are configured but no key is present - say so, do not guess."""
 
 
-class XCreditExhausted(RuntimeError):
-    """The API key is valid but out of credit (HTTP 402).
-
-    Worth its own type because it is not a per-account failure: every remaining
-    account will fail identically, so the run should stop asking rather than
-    print the same error once per handle.
-    """
-
-
-class XBudgetExceeded(RuntimeError):
-    """The X fetch used up X_BUDGET_S. Checked before every request, retry
-    sleep and page, so one slow paginated account cannot overrun it."""
-
-
-def _remaining(deadline: float | None) -> float | None:
-    """Seconds left before the deadline; raises once it has passed."""
-    if deadline is None:
-        return None
-    left = deadline - time.monotonic()
-    if left <= 0:
-        raise XBudgetExceeded(f"X fetch over its {X_BUDGET_S}s budget")
-    return left
-
-
-def _pause(seconds: float, deadline: float | None) -> None:
-    left = _remaining(deadline)
-    if left is not None and seconds >= left:
-        raise XBudgetExceeded(f"X fetch over its {X_BUDGET_S}s budget")
-    time.sleep(seconds)
-
-
-def _credits(key: str, deadline: float | None = None) -> int | None:
-    """Current balance, or None - never let bookkeeping break the fetch.
-
-    With a deadline it waits only for the time left, and not at all after it.
-    """
-    try:
-        left = _remaining(deadline)
-        req = urllib.request.Request(INFO, headers={"x-api-key": key})
-        with urllib.request.urlopen(
-                req, timeout=CREDITS_TIMEOUT if left is None
-                else min(CREDITS_TIMEOUT, left)) as r:
-            return int(json.load(r).get("recharge_credits"))
-    except Exception:  # noqa: BLE001 - instrumentation only
-        return None
-
-
-def _key() -> str | None:
-    return os.getenv("TWITTERAPI_IO_KEY") or None
-
-
 def _clean(raw: str | None) -> str:
     """Unescape entities and collapse whitespace, keeping newlines as spaces.
 
@@ -174,87 +74,22 @@ def _clean(raw: str | None) -> str:
 
 
 def _parse_dt(value: str | None) -> datetime | None:
-    """X stamps 'Wed Aug 19 08:14:51 +0000 2026', which is not RFC-822 order."""
+    """ISO 8601, or X's own 'Wed Aug 19 08:14:51 +0000 2026' (saved fixtures)."""
     if not value:
         return None
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        pass
     try:
         return datetime.strptime(value, "%a %b %d %H:%M:%S %z %Y")
     except ValueError:
         return None
 
 
-def _is_outage(exc: BaseException) -> bool:
-    """The service is unreachable or broken, not this one request.
-
-    Timeouts, refused or dropped connections, DNS failures and 5xx answers.
-    HTTPError is a URLError subclass, so it is checked first: a 4xx (a bad
-    handle or query) is about the request and must not count.
-    """
-    if isinstance(exc, urllib.error.HTTPError):
-        return exc.code >= 500
-    return isinstance(exc, (TimeoutError, ConnectionError, urllib.error.URLError,
-                            http.client.HTTPException))
-
-
-def _call(url: str, key: str, attempts: int = 5, deadline: float | None = None) -> dict:
-    """One GET with exponential backoff on 429. The API rate-limits readily.
-
-    An outage error (see _is_outage) is tried only OUTAGE_ATTEMPTS times.
-    With a deadline, no request waits past it (XBudgetExceeded instead).
-    """
-    outages = 0
-    for i in range(attempts):
-        left = _remaining(deadline)
-        req = urllib.request.Request(url, headers={"x-api-key": key})
-        try:
-            with urllib.request.urlopen(
-                    req, timeout=TIMEOUT if left is None else min(TIMEOUT, left)) as r:
-                return json.load(r)
-        except urllib.error.HTTPError as exc:
-            if exc.code == 402:
-                raise XCreditExhausted(
-                    "twitterapi.io credit exhausted (HTTP 402) - top up at "
-                    "twitterapi.io; the digest publishes without X until then"
-                ) from exc
-            if exc.code == 429 and i < attempts - 1:
-                _pause(2**i, deadline)
-                continue
-            if exc.code >= 500:
-                outages += 1
-                if outages < OUTAGE_ATTEMPTS and i < attempts - 1:
-                    _pause(2.0, deadline)
-                    continue
-            raise
-        except Exception as exc:
-            # A timeout cut short by the deadline is the budget, not an outage.
-            _remaining(deadline)
-            if _is_outage(exc):
-                outages += 1
-                if outages >= OUTAGE_ATTEMPTS:
-                    raise
-            if i == attempts - 1:
-                raise
-            _pause(1.0, deadline)
-    return {}
-
-
-def _search(query: str, key: str, deadline: float | None = None) -> list[dict]:
-    tweets: list[dict] = []
-    cursor = ""
-    for _ in range(MAX_PAGES):
-        params = {"query": query, "queryType": "Latest"}
-        if cursor:
-            params["cursor"] = cursor
-        data = _call(f"{API}?{urllib.parse.urlencode(params)}", key, deadline=deadline)
-        batch = data.get("tweets") or []
-        tweets.extend(batch)
-        if not data.get("has_next_page") or not batch:
-            break
-        cursor = data.get("next_cursor") or ""
-        if not cursor:
-            break
-        _pause(RATE_SLEEP, deadline)
-    return tweets
+def _names_topic(text: str, terms: list[str]) -> bool:
+    """Whether the post contains one of the terms as a whole word or phrase."""
+    return any(re.search(rf"(?<!\w){re.escape(t)}(?!\w)", text, re.I) for t in terms)
 
 
 _URL_RE = re.compile(r"https?://\S+")
@@ -392,11 +227,6 @@ def fetch_accounts(
 ) -> list[dict]:
     """Fetch recent posts for every active account.
 
-    One query per handle rather than one OR'd query for all of them: `Latest`
-    ordering interleaves accounts, so a loud account can push a quiet one off
-    the end of the result set before pagination finishes. Twelve extra calls a
-    day costs nothing and cannot silently lose an account.
-
     Posts are CACHED between runs, which fixes two things at once:
 
       - **The window is rebuilt, not re-fetched.** The digest covers 48h but
@@ -409,7 +239,7 @@ def fetch_accounts(
         before. Posts already paid for are still in the window and are still
         shown; only genuinely new ones are missing.
     """
-    key = key or _key()
+    key = key or x_api.key()
     accounts = [a for a in accounts if a.get("active", True)]
     if not accounts:
         return []
@@ -420,18 +250,21 @@ def fetch_accounts(
     by_id = {p["id"]: p for p in cached}
 
     if not key:
+        LAST_RUN.update(provider=x_api.NAME, accounts=len(accounts), bought=0, errors=0,
+                        posts_in_window=0, skipped=len(accounts),
+                        outage=f"the API key {x_api.KEY_ENV} is not set")
         raise XConfigError(
-            "x_accounts configured but TWITTERAPI_IO_KEY is unset; "
+            f"x_accounts configured but {x_api.KEY_ENV} is unset; "
             "set it in .env locally or as a repo secret in CI"
         )
 
-    # Outage stop (see OUTAGE_STREAK / X_BUDGET_S): why the fetch stopped
+    # Outage stop (see OUTAGE_STREAK and x_api.X_BUDGET_S): why the fetch stopped
     # early, and how many accounts were left without new posts.
     outage, skipped, streak = None, 0, 0
     began = time.monotonic()
-    deadline = began + X_BUDGET_S
+    deadline = began + x_api.X_BUDGET_S
 
-    opening = _credits(key, deadline)
+    opening = x_api.balance(key, deadline)
     bought = 0
     errors, stopped = 0, False
 
@@ -443,31 +276,24 @@ def fetch_accounts(
         seen = [p["published_at"] for p in cached if p["handle"] == handle]
         start = max(cutoff, max(seen) - timedelta(minutes=30)) if seen else cutoff
         try:
-            query = f"from:{handle} since_time:{int(start.timestamp())}"
             # `skip_replies`: an account whose output is mostly replies to
             # other people (Iraq's @Thaer350, ~70 a day), which drop_replies
             # would discard after we had paid for them. Costs the account's
             # self-reply thread parts, which such accounts rarely write.
-            if account.get("skip_replies"):
-                query += " -filter:replies"
-            # `topic_terms`: buy only the posts that name the country. For a
-            # prolific regional account (Iraq's @vvanwilgenburg: 84 posts in
-            # 48 h, 54 judged off-topic - Iran, Syria, the UK) the search
-            # itself filters, so the posts we would discard are never paid
-            # for. Measured 29/09: 35 of 84 bought, every one about Iraq or
-            # Kurdistan, 2 relevant posts missed.
-            if account.get("topic_terms"):
-                query += " (" + " OR ".join(
-                    f'"{t}"' if " " in t else t for t in account["topic_terms"]) + ")"
-            raw = _search(query, key, deadline)
-        except XBudgetExceeded as exc:
+            raw = x_api.timeline(handle, start, key, replies=not account.get("skip_replies"),
+                                 deadline=deadline)
+        except x_api.XBudgetExceeded as exc:
             # This account's partial pages are dropped, not kept: keeping the
             # newest pages would move its since_time past the older posts we
             # never got, and the next run would not ask for them again.
             outage = str(exc)
             skipped = len(accounts) - n
             break
-        except XCreditExhausted as exc:
+        except x_api.XRefused as exc:
+            outage = str(exc)
+            skipped = len(accounts) - n
+            break
+        except x_api.XCreditExhausted as exc:
             # Not per-account: every remaining handle fails the same way.
             print(f"       x: STOPPED - {exc}")
             print(f"       x: serving {len(by_id)} cached post(s) still in window")
@@ -478,9 +304,9 @@ def fetch_accounts(
             errors += 1
             # Strictly consecutive: any account that got an answer, even a
             # 4xx about its own query, shows the service is up.
-            streak = streak + 1 if _is_outage(exc) else 0
+            streak = streak + 1 if x_api.is_outage(exc) else 0
             if streak >= OUTAGE_STREAK:
-                outage = f"twitterapi.io unreachable for {streak} accounts in a row"
+                outage = f"{x_api.NAME} unreachable for {streak} accounts in a row"
                 skipped = len(accounts) - n - 1
                 break
             continue
@@ -494,6 +320,12 @@ def fetch_accounts(
             # what THIS voice is saying. Quote-posts are kept - they carry the
             # author's own line above the quoted material.
             if row.get("retweeted_tweet") and not account.get("include_reposts"):
+                continue
+            # `topic_terms`: keep only the posts that name the country, for a
+            # prolific regional account (Iraq's @vvanwilgenburg: 84 posts in
+            # 48 h, 54 judged off-topic - Iran, Syria, the UK).
+            terms = account.get("topic_terms")
+            if terms and not _names_topic(_clean(row.get("text")), terms):
                 continue
             item = _normalise(row, account)
             if item and item["published_at"] >= cutoff:
@@ -512,25 +344,25 @@ def fetch_accounts(
     _save_cached(cache_path, out)
 
     # The spend line. `bought` is what this run PAID FOR (posts returned by the
-    # API, ~15 credits each, before repost filtering); everything else in the
+    # API, one credit each, before repost filtering); everything else in the
     # window came from cache. If bought regularly exceeds fresh by a wide
     # margin, the incremental since_time logic has regressed - that asymmetry
     # is the early warning that posts are being bought twice.
     # In an outage the balance call would only add one more timeout.
-    closing = None if outage else _credits(key, deadline)
-    LAST_RUN.update(accounts=len(accounts), bought=bought, errors=errors,
-                    credits_exhausted=stopped, credits_before=opening,
+    closing = None if outage else x_api.balance(key, deadline)
+    LAST_RUN.update(provider=x_api.NAME, accounts=len(accounts), bought=bought,
+                    errors=errors, credits_exhausted=stopped, credits_before=opening,
                     credits_after=closing, posts_in_window=len(out),
                     outage=outage, skipped=skipped,
                     seconds=round(time.monotonic() - began, 1))
-    spend = f", balance {closing:,}" if closing is not None else ""
+    spend = f", {x_api.NAME} balance {closing:,}" if closing is not None else ""
     if opening is not None and closing is not None and opening > closing:
         spend += f" (-{opening - closing:,} this run)"
     print(f"       x: bought {bought} post(s) across "
           f"{len(accounts)} account(s){spend}")
-    if closing is not None and closing < LOW_CREDITS:
-        print(f"       x: WARNING balance below {LOW_CREDITS:,} credits - "
-              "the X layer dies into 402 soon; top up at twitterapi.io")
+    if closing is not None and closing < x_api.LOW_CREDITS:
+        print(f"       x: WARNING balance below {x_api.LOW_CREDITS:,} credits - "
+              f"X posts stop at zero; top up at {x_api.NAME}")
     return out
 
 

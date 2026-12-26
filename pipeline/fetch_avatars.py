@@ -7,8 +7,8 @@
 Stored locally for the same reason the outlet logos are (see fetch_logos.py):
 the reader's browser should talk to us and no one else, and hotlinking
 pbs.twimg.com would announce on every page view which dissidents and ministers
-she reads. twitterapi.io returns the avatar URL in `twitter/user/info`, one
-cheap metadata call per handle - not a post purchase.
+she reads. The X provider (src/x_api.py) returns the avatar URL for one credit
+per handle.
 
 Run this when the account list changes, not on every digest build. Avatars
 change rarely; a stale one is a cosmetic miss, not a wrong fact.
@@ -16,7 +16,6 @@ change rarely; a stale one is a cosmetic miss, not a wrong fact.
 from __future__ import annotations
 
 import json
-import os
 import sys
 import urllib.request
 from pathlib import Path
@@ -25,17 +24,18 @@ import yaml
 
 ROOT = Path(__file__).parent
 AVATAR_DIR = ROOT.parent / "web" / "public" / "avatars"
-INFO = "https://api.twitterapi.io/twitter/user/info"
+sys.path.insert(0, str(ROOT / "src"))
+import x_api  # noqa: E402
 
 
 def _key() -> str:
-    key = os.getenv("TWITTERAPI_IO_KEY")
+    key = x_api.key()
     if not key:
         for line in (ROOT.parent / ".env").read_text().splitlines():
-            if line.startswith("TWITTERAPI_IO_KEY="):
+            if line.startswith(f"{x_api.KEY_ENV}="):
                 key = line.partition("=")[2].strip().strip("'\"")
     if not key:
-        sys.exit("TWITTERAPI_IO_KEY unset")
+        sys.exit(f"{x_api.KEY_ENV} unset")
     return key
 
 
@@ -74,13 +74,7 @@ def fetch(countries: list[str]) -> None:
     for account in _accounts(countries):
         handle = account["handle"]
         try:
-            req = urllib.request.Request(
-                f"{INFO}?userName={handle}", headers={"x-api-key": key}
-            )
-            with urllib.request.urlopen(req, timeout=30) as r:
-                info = json.load(r)
-            data = info.get("data") if isinstance(info.get("data"), dict) else info
-            pic = (data or {}).get("profilePicture")
+            pic = x_api.avatar_url(handle, key)
             if not pic:
                 print(f"  {handle:18s} no avatar returned")
                 continue

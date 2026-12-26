@@ -43,7 +43,9 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 import notify  # noqa: E402
+import x_api  # noqa: E402
 from notify import BAD, GOOD, MUTED, WARN, color, esc  # noqa: E402
 
 REPO = os.getenv("GITHUB_REPOSITORY", "isoanderschu/maghreb-digest")
@@ -51,7 +53,6 @@ COUNTRIES = ["morocco", "algeria", "tunisia", "iraq"]
 NAMES = {"morocco": "Morocco", "algeria": "Algeria", "tunisia": "Tunisia", "iraq": "Iraq"}
 BERLIN = ZoneInfo("Europe/Berlin")
 ROOT = Path(__file__).resolve().parent.parent
-LOW_X_CREDITS = 150_000  # x_fetch.LOW_CREDITS
 HAIKU = "claude-haiku-4-5"
 LOW_RUNWAY_DAYS = 21
 CREDITS = ROOT / "pipeline" / "config" / "credits.json"
@@ -163,7 +164,8 @@ _LOG_COST = [
     ("jev", re.compile(r"x-attach: .*? " + _NUM + ",")),
     ("ai", re.compile(r"llm: total " + _NUM)),
 ]
-_LOG_X = re.compile(r"x: bought .*?balance ([0-9,]+)(?: \(-([0-9,]+) this run\))?")
+_LOG_X = re.compile(r"x: bought .*?" + re.escape(x_api.NAME)
+                    + r" balance ([0-9,]+)(?: \(-([0-9,]+) this run\))?")
 
 
 def log_costs(rid: str) -> dict[str, dict]:
@@ -188,7 +190,7 @@ def log_costs(rid: str) -> dict[str, dict]:
         if hit:
             row["credits_after"] = int(hit.group(1).replace(",", ""))
             if hit.group(2):
-                row["x"] += int(hit.group(2).replace(",", "")) / 100_000
+                row["x"] += int(hit.group(2).replace(",", "")) / x_api.CREDITS_PER_USD
     return out
 
 
@@ -348,7 +350,7 @@ def build(days: int) -> tuple[str, str, str]:
         for r in rs:
             a = r["alert"]
             if a and a.get("problems"):
-                alert_bits.append(", ".join({"build": "build failed", "jev": "Jev down", "gnews": "Google News down"}.get(p["kind"], p["kind"]) for p in a["problems"]))
+                alert_bits.append(", ".join({"build": "build failed", "jev": "Jev down", "gnews": "Google News down", "x": "X down"}.get(p["kind"], p["kind"]) for p in a["problems"]))
                 alerts_sent += 1 if a.get("email_sent") else 0
             elif r["alert_red"] and not a:
                 alert_bits.append("yes (red run)")
@@ -455,8 +457,11 @@ def build(days: int) -> tuple[str, str, str]:
     # Credits and spend.
     latest_x = None
     for r in reversed(all_runs):
+        # Only the current provider's readings: another one's credits have
+        # another value.
         vals = [s["x"]["credits_after"] for s in r["summaries"].values()
-                if (s.get("x") or {}).get("credits_after") is not None]
+                if (s.get("x") or {}).get("provider") == x_api.NAME
+                and s["x"].get("credits_after") is not None]
         latest_x = min(vals) if vals else None
         if latest_x is None:
             vals = [lc["credits_after"] for lc in r["log_costs"].values()
@@ -466,9 +471,9 @@ def build(days: int) -> tuple[str, str, str]:
             break
     jev_failed = sum((s.get("jev") or {}).get("failed", 0)
                      for r in all_runs for s in r["summaries"].values())
-    if latest_x is not None and latest_x < LOW_X_CREDITS:
-        problems.append(f"X (twitterapi.io) credits are low: {latest_x:,} left "
-                        f"(about ${latest_x / 100_000:.2f}) - top up soon")
+    if latest_x is not None and latest_x < x_api.LOW_CREDITS:
+        problems.append(f"X ({x_api.NAME}) credits are low: {latest_x:,} left "
+                        f"(about ${latest_x / x_api.CREDITS_PER_USD:.2f}) - top up soon")
     # X: each run's own before/after misses most of the drop, because the
     # balance updates late (10.3¢ against a real 25¢, 25-31 Oct). The week's
     # figure is the fall in the balance across the whole week.
@@ -477,9 +482,9 @@ def build(days: int) -> tuple[str, str, str]:
         for r in all_runs if r["created"].date() >= day_list[0]
         for s in r["summaries"].values()
         for v in ((s.get("x") or {}).get("credits_before"), (s.get("x") or {}).get("credits_after"))
-        if v is not None and s.get("started_at"))
+        if v is not None and s.get("started_at") and s["x"].get("provider") == x_api.NAME)
     if len(readings) > 1:
-        totals["x"] = max(totals["x"], (readings[0][1] - readings[-1][1]) / 100_000)
+        totals["x"] = max(totals["x"], (readings[0][1] - readings[-1][1]) / x_api.CREDITS_PER_USD)
 
     # What is left at TypeSafe and Anthropic: the last known balance minus every
     # run since that moment.
@@ -497,8 +502,8 @@ def build(days: int) -> tuple[str, str, str]:
          else ("Jev (Vercel)", totals["jev"], vercel_left())),
         ("Qwen (DeepInfra)", qwen_week, deepinfra_left()),
         ("Haiku (Anthropic)", totals["haiku"], left["anthropic"]),
-        ("X posts (twitterapi.io)", totals["x"],
-         latest_x / 100_000 if latest_x is not None else None),
+        (f"X posts ({x_api.NAME})", totals["x"],
+         latest_x / x_api.CREDITS_PER_USD if latest_x is not None else None),
     ]
 
     total = totals["jev"] + totals["ai"] + totals["x"]

@@ -87,7 +87,7 @@ articles from that source that are still inside the window are carried over,
 and the source is flagged.
 
 X posts of the commentary accounts are fetched in the same step through
-twitterapi.io ([`x_fetch.py`](pipeline/src/x_fetch.py)), but are only judged
+xdataapi.io ([`x_fetch.py`](pipeline/src/x_fetch.py), [`x_api.py`](pipeline/src/x_api.py)), but are only judged
 in step 11.
 
 ### 2. Free filters
@@ -313,7 +313,7 @@ pipeline/
   run.py              one country's build, from fetch to snapshot
   src/stages.py       the stages, in the order run.py calls them
   src/                fetch, enrich, junkgate, jev, embed, cluster, label,
-                      jevmerge, transgate, x_fetch, x_attach, score,
+                      jevmerge, transgate, x_api, x_fetch, x_attach, score,
                       overview, freshness, research, llm, ...
   config/             one file per country: sources, X accounts, rules
   config/junk_questions.yml   the junk gate's questions and per-country approvals
@@ -332,7 +332,7 @@ python3 pipeline/run.py morocco
 ```
 
 The build needs `DEEPINFRA_API_KEY`, `ANTHROPIC_API_KEY`, `AI_GATEWAY_API_KEY`
-(Jev) and `TWITTERAPI_IO_KEY` in the environment or a `.env` file at the repo
+(Jev) and `XDATAAPI_KEY` in the environment or a `.env` file at the repo
 root. Without a key, that step is skipped and the build still finishes.
 
 Offline tests, also run by CI on every change to `pipeline/`:
@@ -340,7 +340,7 @@ Offline tests, also run by CI on every change to `pipeline/`:
 ```bash
 python3 pipeline/check_build.py      # whole build on two saved days, compared with the expected page
 python3 pipeline/check_intake.py     # fetch retries and carry-over
-python3 pipeline/check_x_outage.py   # X outage stop
+python3 pipeline/check_x_outage.py   # X outage stop, provider format and alert
 ```
 
 `check_build.py` replaces every network and model call with fixed answers and

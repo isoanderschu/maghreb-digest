@@ -11,8 +11,11 @@ Immediate email when, for any country built in this run:
     failed) - the page went out unfiltered and unmerged;
   - Google News was down: its requests still failing after the build's
     retries (intake.py) at 2+ outlets of one country, or at outlets in 2+
-    countries.
-Not emailed: one source failing, low volume, low credits.
+    countries;
+  - X was down: the fetch stopped early (provider unreachable or closed, key
+    refused, credit used up), at least half of a country's accounts failed, or
+    every account came back empty.
+Not emailed: one source or a few X accounts failing, low volume, low credits.
 
 A page that never updated at all (the run did not start, the commit or the
 deploy failed, Vercel is down) is caught separately by the freshness check on
@@ -39,11 +42,27 @@ import notify  # noqa: E402
 
 NAMES = {"morocco": "Morocco", "algeria": "Algeria", "tunisia": "Tunisia", "iraq": "Iraq"}
 
+X_SILENT_ACCOUNTS = 15   # Iraq alone has 20; its smallest neighbours 5
+
+
+def x_failure(xr: dict) -> str | None:
+    """Why a country's X fetch counts as down, or None."""
+    if xr.get("outage"):
+        return xr["outage"]
+    if xr.get("credits_exhausted"):
+        return "the X credit is used up"
+    errors, accounts = xr.get("errors", 0), xr.get("accounts", 0)
+    if accounts and errors * 2 >= accounts:
+        return f"{errors} of {accounts} accounts failed"
+    return None
+
 
 def assess(countries: list[str], folder: Path) -> tuple[list[dict], list[str], list[list[str]]]:
     """(problems, minor notes, table rows). A problem is one email-worthy outage."""
     problems, minor, rows = [], [], []
     gnews_by_country: dict[str, list[str]] = {}
+    x_down: dict[str, str] = {}
+    x_accounts = x_posts = 0
     for c in countries:
         name = NAMES.get(c, c)
         f = folder / f"run-summary-{c}.json"
@@ -77,15 +96,26 @@ def assess(countries: list[str], folder: Path) -> tuple[list[dict], list[str], l
             minor.append(f"{name}: {x['name']} still failing after retries "
                          f"({x.get('carried', 0)} articles carried over from the last run)")
         xr = s.get("x") or {}
-        if xr.get("outage"):
-            minor.append(f"{name}: X fetching stopped early ({xr['outage']}); "
-                         f"of {xr.get('accounts', '?')} accounts, "
-                         f"{xr.get('errors', 0)} failed and {xr.get('skipped', 0)} "
-                         f"were not asked or not completed; "
-                         f"{xr.get('posts_in_window', 0)} posts available in the window")
+        x_accounts += xr.get("accounts", 0)
+        x_posts += xr.get("posts_in_window", 0)
+        why = x_failure(xr)
+        if why:
+            x_down[name] = why
+        elif xr.get("errors"):
+            minor.append(f"{name}: {xr['errors']} of {xr['accounts']} X accounts failed")
         st = s.get("stats") or {}
         rows.append([name, str(st.get("visible", "-")), f"{ok}/{ok + failed}",
                      ", ".join(x["name"] for x in down) or "ok"])
+    # Answers without a single post, across enough accounts that a quiet day
+    # cannot explain it: the provider is up but no longer delivers.
+    if not x_down and x_accounts >= X_SILENT_ACCOUNTS and x_posts == 0:
+        x_down["All countries"] = f"no posts at all from {x_accounts} accounts"
+    if x_down:
+        problems.append({"kind": "x", "country": ", ".join(x_down),
+                         "what": "X posts could not be fetched ("
+                                 + "; ".join(f"{k}: {v}" for k, v in x_down.items()) + ")",
+                         "reader": "the news is up to date, but new X posts are missing, "
+                                   "and so are stories that come only from X"})
     if any(len(v) >= 2 for v in gnews_by_country.values()) or len(gnews_by_country) >= 2:
         affected = "; ".join(f"{k}: {', '.join(v)}" for k, v in gnews_by_country.items())
         problems.append({"kind": "gnews", "country": ", ".join(gnews_by_country),
@@ -98,7 +128,8 @@ def assess(countries: list[str], folder: Path) -> tuple[list[dict], list[str], l
 def email(problems: list[dict], minor: list[str], run_url: str) -> tuple[str, str, str]:
     today = datetime.now(timezone.utc).strftime("%-d %b")
     kinds = sorted({p["kind"] for p in problems})
-    label = {"build": "build failed", "jev": "Jev down", "gnews": "Google News down"}
+    label = {"build": "build failed", "jev": "Jev down", "gnews": "Google News down",
+             "x": "X down"}
     subject = f"Digest problem {today}: " + ", ".join(label[k] for k in kinds)
     items = [f"<b>{notify.esc(p['what'])}</b><br>"
              f"<span style=\"color:{notify.MUTED}\">What readers see: "

@@ -56,6 +56,7 @@ if __name__ == "__main__":
 import jev  # noqa: E402
 import llm  # noqa: E402
 import stages  # noqa: E402
+import x_api  # noqa: E402
 import x_fetch  # noqa: E402
 from fetch import fetch_source  # noqa: E402
 
@@ -226,8 +227,7 @@ def main() -> None:
             "llm": llm_rows,
             "llm_usd": round(sum(r["usd"] for r in llm_rows.values()), 5),
             "x": {**xr, "credits_spent": x_spent,
-                  # twitterapi.io: 100,000 credits per US dollar (x_fetch.py header).
-                  "usd": round(x_spent / 100_000, 5) if x_spent is not None else None},
+                  "usd": round(x_spent / x_api.CREDITS_PER_USD, 5) if x_spent is not None else None},
         }
         sp = ROOT / "out" / f"run-summary-{args.country}.json"
         sp.write_text(json.dumps(summary, ensure_ascii=False, indent=1))
